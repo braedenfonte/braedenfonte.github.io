@@ -32,7 +32,7 @@ d.setAttribute("data-mode",lite?"lite":"3d");window.BF_MODE={pref:m,lite:lite,wh
 <link rel="stylesheet" href="/css/walkhours.css?v=20261119a">
 <link rel="stylesheet" href="/css/studylog.css?v=20261123a">
 <script defer src="/js/mapdata.js?v=20261113"></script>
-<script defer src="/js/app.js?v=20261120picks"></script>
+<script defer src="/js/app.js?v=20261129seed"></script>
 <script defer src="/js/campusmap.js?v=20261120a"></script>
 <script defer src="/js/shell.js?v=20261120a"></script>
 <script defer src="/js/walkhours.js?v=20261119a"></script>
@@ -215,7 +215,7 @@ d.setAttribute("data-mode",lite?"lite":"3d");window.BF_MODE={pref:m,lite:lite,wh
 <!-- FOOTBALL -->
 <section class="view" id="v-football">
   <div class="page-h"><span class="eyebrow">Go Bills</span><h2>Football</h2><p>Switch between the Bills and the college scoreboard.</p></div>
-  <div class="seg fb-seg" id="fbSeg" role="tablist" aria-label="Football section"><button type="button" data-fbt="bills" class="on">Bills</button><button type="button" data-fbt="college">College</button></div>
+  <div class="seg fb-seg" id="fbSeg" role="tablist" aria-label="Football section"><button type="button" data-fbt="bills" class="on">Bills</button><button type="button" data-fbt="seed">#1 Seed</button><button type="button" data-fbt="college">College</button></div>
   <div id="fbBills">
   <div class="panel bills-strip" id="billsStrip"></div>
   <div class="grid g2 sec">
@@ -226,6 +226,7 @@ d.setAttribute("data-mode",lite?"lite":"3d");window.BF_MODE={pref:m,lite:lite,wh
   <div class="sec"><div class="sec-h"><h3>Bills news</h3></div><div class="grid g2" id="billsNews"></div></div>
   <div class="sec"><div class="sec-h"><h3>Bills schedule</h3></div><div class="up-list" id="billsSched"></div><p class="fine" id="billsSrc"></p></div>
   </div>
+  <div id="fbSeed" hidden><iframe id="seedFrame" title="Bills #1 seed model" style="width:100%;min-height:900px;border:0;display:block;background:transparent" loading="lazy"></iframe></div>
   <div id="fbCollege" hidden>
   <div class="sec-h"><h3 id="fbLabel">College football</h3></div>
   <div class="sec">
