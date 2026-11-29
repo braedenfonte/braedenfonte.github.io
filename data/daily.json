@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T06:35:00-05:00",
+ "updated": "2026-11-29T06:50:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,58 @@
   }
  ],
  "football": {
-  "label": "Week 14 recap (Thursday–Friday games)",
+  "label": "Week 14 recap",
   "results": [
+   {
+    "away": "Auburn",
+    "home": "Alabama",
+    "as": 30,
+    "hs": 23,
+    "homeRank": 6,
+    "blurb": "Auburn won the Iron Bowl and likely knocked Alabama out of the College Football Playoff.",
+    "stats": [
+     "Byrum Brown (AUB): 8/11, 134 yds, TD, INT; 27 car, 127 yds, 2 TD",
+     "Daniel Hill (ALA): 14 car, 141 yds, TD",
+     "Keelon Russell (ALA): 19/31, 216 yds, TD, INT"
+    ]
+   },
+   {
+    "away": "Michigan",
+    "home": "Ohio State",
+    "as": 0,
+    "hs": 45,
+    "homeRank": 25,
+    "blurb": "Ohio State shut out Michigan as Jeremiah Smith set a Big Ten touchdown record.",
+    "stats": [
+     "Jeremiah Smith: 8 rec, 90 yds, 3 TD",
+     "Bo Jackson: 24 car, 170 yds, 3 TD",
+     "Luke Fahey: 18/36, 253 yds, 3 TD"
+    ]
+   },
+   {
+    "away": "Washington",
+    "home": "Oregon",
+    "as": 33,
+    "hs": 27,
+    "homeRank": 14,
+    "blurb": "Washington won in double overtime at Autzen and kept Oregon out of the Big Ten title game.",
+    "stats": [
+     "Demond Williams Jr.: 28/39, 270 yds, 3 TD, plus a rushing TD",
+     "Chris Lawson: 7 rec, 147 yds, TD",
+     "Dylan Raiola (ORE): 21/35, 214 yds, TD"
+    ]
+   },
+   {
+    "away": "Georgia Tech",
+    "home": "Georgia",
+    "as": 0,
+    "hs": 63,
+    "homeRank": 1,
+    "blurb": "Georgia scored on its first four drives in the biggest rout in the rivalry's history.",
+    "stats": [
+     "Gunner Stockton: 20/26, 233 yds, 4 TD, plus a rushing TD"
+    ]
+   },
    {
     "away": "West Virginia",
     "home": "Utah",
@@ -469,61 +519,26 @@
     ]
    },
    {
-    "away": "Texas",
-    "home": "Texas A&M",
-    "as": 16,
-    "hs": 6,
-    "awayRank": 5,
-    "blurb": "Texas held Texas A&M without a touchdown at Kyle Field.",
+    "away": "Army",
+    "home": "Rice",
+    "as": 35,
+    "hs": 17,
+    "blurb": "Army beat Rice in Houston to become bowl-eligible.",
     "stats": [
-     "Arch Manning: 18/34, 143 yds, TD, INT",
-     "Cam Coleman: 4 rec, 37 yds, TD",
-     "Aaron Gregory (A&M): 7 rec, 120 yds"
+     "Cale Hellums: 21 car, 101 yds, 2 TD",
+     "Colin Leahey (RICE): 9 car, 69 yds, TD"
     ]
    },
    {
-    "away": "Nebraska",
-    "home": "Iowa",
-    "as": 7,
-    "hs": 31,
-    "homeRank": 13,
-    "blurb": "Iowa routed Nebraska at Kinnick Stadium on Black Friday.",
+    "away": "Navy",
+    "home": "Charlotte",
+    "as": 28,
+    "hs": 26,
+    "blurb": "Navy held off Charlotte by two points behind Jackson Gutierrez.",
     "stats": [
-     "Hank Brown: 13/18, 173 yds, TD",
-     "Jamal Rule (NEB): 18 car, 106 yds, TD",
-     "Anthony Colandrea (NEB): 19/29, 153 yds, INT"
+     "Jackson Gutierrez: 33 car, 166 yds, 3 TD; 7/11, 90 yds, TD",
+     "Derrick Eley (CLT): 8 rec, 199 yds, 2 TD"
     ]
-   },
-   {
-    "away": "Florida",
-    "home": "Florida State",
-    "as": 26,
-    "hs": 10,
-    "blurb": "Florida beat rival Florida State in Tallahassee.",
-    "stats": [
-     "Jadan Baugh: 19 car, 77 yds, TD",
-     "Jayden Woods: 3 sacks",
-     "Ashton Daniels (FSU): 18/32, 183 yds, 2 INT"
-    ]
-   },
-   {
-    "away": "Mississippi State",
-    "home": "Ole Miss",
-    "as": 17,
-    "hs": 41,
-    "blurb": "Ole Miss won the Egg Bowl comfortably in Oxford.",
-    "stats": [
-     "Trinidad Chambliss: 23/36, 237 yds, 2 TD",
-     "Joshua Dye: 20 car, 91 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "TCU",
-    "home": "Texas Tech",
-    "as": 27,
-    "hs": 48,
-    "blurb": "Texas Tech pulled away from TCU on Thursday night in Lubbock.",
-    "stats": []
    },
    {
     "away": "Air Force",
@@ -539,151 +554,98 @@
   ],
   "upcoming": [
    {
-    "away": "Notre Dame",
-    "home": "Syracuse",
-    "kick": "2026-11-28T17:00:00Z",
-    "note": "ABC · JMA Wireless Dome",
-    "awayRank": 3
+    "away": "Jacksonville State",
+    "home": "Liberty",
+    "kick": "2026-12-05T00:00:00Z",
+    "note": "CBSSN · Conference USA Championship, Williams Stadium",
+    "homeRank": 21
    },
    {
-    "away": "Boston College",
+    "away": "Texas Tech",
+    "home": "Utah",
+    "kick": "2026-12-05T01:00:00Z",
+    "note": "ABC · Big 12 Championship, AT&T Stadium (Arlington)",
+    "awayRank": 9,
+    "homeRank": 2
+   },
+   {
+    "away": "San Diego State",
+    "home": "Boise State",
+    "kick": "2026-12-05T01:00:00Z",
+    "note": "CBS · Pac-12 Championship, Albertsons Stadium",
+    "homeRank": 22
+   },
+   {
+    "away": "Wake Forest",
     "home": "Miami",
-    "kick": "2026-11-28T17:00:00Z",
-    "note": "ESPN · Hard Rock Stadium",
+    "kick": "2026-12-05T17:00:00Z",
+    "note": "ABC · ACC Championship, Bank of America Stadium (Charlotte)",
+    "awayRank": 8,
     "homeRank": 4
    },
    {
-    "away": "Michigan",
-    "home": "Ohio State",
-    "kick": "2026-11-28T17:00:00Z",
-    "note": "Fox · Ohio Stadium",
-    "homeRank": 25
-   },
-   {
-    "away": "Navy",
-    "home": "Charlotte",
-    "kick": "2026-11-28T17:00:00Z",
-    "note": "ESPN+ · Jerry Richardson Stadium"
-   },
-   {
-    "away": "Army",
-    "home": "Rice",
-    "kick": "2026-11-28T19:00:00Z",
-    "note": "Away at Rice (First Community Stadium, Houston) · ESPN+",
-    "army": true
-   },
-   {
-    "away": "Georgia Tech",
+    "away": "Texas",
     "home": "Georgia",
-    "kick": "2026-11-28T20:30:00Z",
-    "note": "ABC · Sanford Stadium",
+    "kick": "2026-12-05T21:00:00Z",
+    "note": "ABC · SEC Championship, Mercedes-Benz Stadium (Atlanta)",
+    "awayRank": 5,
     "homeRank": 1
    },
    {
-    "away": "USC",
+    "away": "Indiana",
     "home": "UCLA",
-    "kick": "2026-11-28T20:30:00Z",
-    "note": "CBS · Rose Bowl",
-    "awayRank": 15,
+    "kick": "2026-12-06T01:00:00Z",
+    "note": "Fox · Big Ten Championship, Lucas Oil Stadium (Indianapolis)",
+    "awayRank": 12,
     "homeRank": 10
    },
    {
-    "away": "Cincinnati",
-    "home": "BYU",
-    "kick": "2026-11-28T20:30:00Z",
-    "note": "Fox · LaVell Edwards Stadium",
-    "homeRank": 11
-   },
-   {
-    "away": "Duke",
-    "home": "Wake Forest",
-    "kick": "2026-11-28T20:30:00Z",
-    "note": "ESPN · Winston-Salem",
-    "homeRank": 8
-   },
-   {
-    "away": "Oklahoma",
-    "home": "Missouri",
-    "kick": "2026-11-28T21:15:00Z",
-    "note": "SEC Network · Columbia, Mo.",
-    "awayRank": 19,
-    "homeRank": 24
-   },
-   {
-    "away": "Purdue",
-    "home": "Indiana",
-    "kick": "2026-11-29T00:00:00Z",
-    "note": "FS1 · Bloomington",
-    "homeRank": 12
-   },
-   {
-    "away": "Tennessee",
-    "home": "Vanderbilt",
-    "kick": "2026-11-29T00:00:00Z",
-    "note": "ESPN · FirstBank Stadium",
-    "awayRank": 7
-   },
-   {
-    "away": "Auburn",
-    "home": "Alabama",
-    "kick": "2026-11-29T00:30:00Z",
-    "note": "ABC · Iron Bowl, Bryant-Denny Stadium",
-    "homeRank": 6
-   },
-   {
-    "away": "Washington",
-    "home": "Oregon",
-    "kick": "2026-11-29T00:30:00Z",
-    "note": "NBC · Autzen Stadium",
-    "homeRank": 14
-   },
-   {
-    "away": "Arizona State",
-    "home": "Arizona",
-    "kick": "2026-11-29T02:00:00Z",
-    "note": "Fox · Territorial Cup",
-    "homeRank": 16
+    "away": "Navy",
+    "home": "Army",
+    "kick": "2026-12-12T20:00:00Z",
+    "note": "Home (designated) at MetLife Stadium · CBS · Sat Dec 12 (Army's next game)",
+    "army": true
    }
   ],
   "poll": "AP Top 25, Week 13 (Nov 22)"
  },
  "location": {
-  "name": "Dubrovnik",
-  "wiki": "Dubrovnik",
-  "country": "Croatia",
-  "region": "Dubrovnik-Neretva County, Dalmatian coast",
-  "lat": 42.6408,
-  "lon": 18.11,
-  "tagline": "The walled \"Pearl of the Adriatic,\" once a sea republic of its own",
-  "intro": "Dubrovnik is a port city on Croatia's southern Adriatic coast, ringed by stone walls built mostly between the 13th and 17th centuries. For centuries it was the capital of the Republic of Ragusa, a free maritime state, until French forces abolished it in 1808. Its Old City has been a UNESCO World Heritage Site since 1979.",
+  "name": "Kaieteur Falls",
+  "wiki": "Kaieteur_Falls",
+  "country": "Guyana",
+  "region": "Kaieteur National Park, Potaro-Siparuni Region",
+  "lat": 5.175,
+  "lon": -59.4805,
+  "tagline": "A single 226-meter plunge in the middle of Guyana's rainforest",
+  "intro": "Kaieteur Falls drops the Potaro River over a sandstone and conglomerate cliff deep in Guyana's interior. With a 226 m (741 ft) single drop and a heavy flow, it is among the most powerful waterfalls on Earth. It sits inside Kaieteur National Park, closer to the Brazilian border than to the Caribbean coast, and most visitors arrive by small plane.",
   "stats": [
    {
-    "label": "Population",
-    "value": "41,562 (2021 census)"
+    "label": "Single drop",
+    "value": "226 m (741 ft)"
    },
    {
-    "label": "City walls",
-    "value": "about 1,940 m (6,360 ft) long"
+    "label": "Total height",
+    "value": "251 m (822 ft) with cascades"
    },
    {
-    "label": "Wall height",
-    "value": "up to about 25 m (82 ft)"
+    "label": "Average flow",
+    "value": "663 m³/s (23,400 cu ft/s)"
    },
    {
-    "label": "World Heritage since",
-    "value": "1979"
+    "label": "National park",
+    "value": "630 km² (242 sq mi)"
    }
   ],
   "facts": [
-   "The Republic of Ragusa abolished the slave trade in 1418.",
-   "Its Lazarete, founded in 1377, was one of the first quarantine hospitals, built to keep plague out of the city.",
-   "The pharmacy at the Franciscan monastery opened in 1317 and is called the oldest European pharmacy still in operation.",
-   "Parts of the landside wall are 4 to 6 m (13 to 20 ft) thick, and the walls largely survived the 1667 earthquake that killed over 5,000 people.",
-   "The Old Town stood in for King's Landing in Game of Thrones and also appears in Star Wars: The Last Jedi."
+   "It is about four and a half times the height of Niagara Falls and about twice the height of Victoria Falls.",
+   "Long known to Indigenous nations, it was first recorded by Europeans in 1870 by a party led by British geologist Charles Barrington Brown.",
+   "The tiny golden rocket frog breeds only inside the leaves of one bromeliad, Brocchinia micrantha, in the park and nowhere else in the world.",
+   "In 1999 a presidential order grew the national park from about 10 km² (5 sq mi) to 630 km² (242 sq mi).",
+   "Werner Herzog filmed his documentary The White Diamond here, and the park's airstrip is only about a 15-minute walk from the top of the falls."
   ],
-  "bestTime": "May, June or September for warm sea and fewer crowds than July and August.",
-  "gettingThere": "United flies seasonal nonstops from Newark to Dubrovnik Airport, about 15.5 km (9.5 mi) from the city; otherwise connect through a European hub.",
-  "tip": "Walk the city walls early in the morning before the cruise crowds and the midday heat arrive."
+  "bestTime": "The falls run fullest in the rainy months (roughly May to August); drier months give clearer skies for the flight in.",
+  "gettingThere": "Fly nonstop from JFK to Georgetown's Cheddi Jagan International Airport (about 5 hours), then take a small-plane day trip to Kaieteur International Airport beside the falls.",
+  "tip": "Book a day-trip flight that also stops at Orinduik Falls, and bring rain gear: the spray and sudden showers soak the lookout trails."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -730,54 +692,55 @@
   ],
   "lines": [
    {
-    "game": "Michigan @ Ohio State",
-    "kick": "2026-11-28T17:00:00Z",
-    "spread": "OSU −10.5",
-    "total": "37.5",
-    "ml": "OSU −425 / MICH +330"
+    "game": "Buffalo Bills @ New England Patriots",
+    "kick": "2026-12-06T21:25:00Z",
+    "spread": "BUF −12.5",
+    "total": "44.5",
+    "ml": "BUF −790 / NE +554",
+    "bills": true
    },
    {
-    "game": "Army @ Rice",
-    "kick": "2026-11-28T19:00:00Z",
-    "spread": "ARMY −4.5",
-    "total": "46.5",
-    "ml": "ARMY −198 / RICE +164"
+    "game": "Texas @ Georgia",
+    "kick": "2026-12-05T21:00:00Z",
+    "spread": "UGA −9.5",
+    "total": "44.5",
+    "ml": "UGA −305 / TEX +245"
    },
    {
-    "game": "Auburn @ Alabama",
-    "kick": "2026-11-29T00:30:00Z",
-    "spread": "ALA −14.5",
-    "total": "50.5",
-    "ml": "ALA −675 / AUB +490"
+    "game": "Indiana @ UCLA",
+    "kick": "2026-12-06T01:00:00Z",
+    "spread": "IU −13.5",
+    "total": "39.5",
+    "ml": "IU −520 / UCLA +390"
    }
   ],
   "probs": [
    {
-    "game": "Notre Dame @ Syracuse",
-    "fav": "Notre Dame",
-    "p": 95
-   },
-   {
-    "game": "Purdue @ Indiana",
-    "fav": "Indiana",
-    "p": 95
-   },
-   {
-    "game": "Boise State @ Colorado State",
+    "game": "San Diego State @ Boise State",
     "fav": "Boise State",
-    "p": 94
+    "p": 91
    },
    {
-    "game": "Sacramento State @ Hawaii",
-    "fav": "Hawaii",
-    "p": 94
+    "game": "Indiana @ UCLA",
+    "fav": "Indiana",
+    "p": 83
    },
    {
-    "game": "Coastal Carolina @ James Madison",
-    "fav": "James Madison",
-    "p": 90
+    "game": "Jacksonville State @ Liberty",
+    "fav": "Liberty",
+    "p": 81
+   },
+   {
+    "game": "Toledo @ Buffalo",
+    "fav": "Toledo",
+    "p": 72
+   },
+   {
+    "game": "Texas @ Georgia",
+    "fav": "Georgia",
+    "p": 67
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Nov 27); movers: JournalArta market recap (Nov 28); odds: DraftKings via ESPN (Nov 28); win probabilities: ESPN FPI. Bills at Patriots line left out (published lines disagree)."
+  "sources": "S&P 500 close and story: AP via WTOP (Nov 27); movers: JournalArta market recap (Nov 28); odds: DraftKings via ESPN (Nov 29); win probabilities: ESPN FPI (Nov 29)."
  }
 }
