@@ -13,6 +13,7 @@ Personal site of Braeden Fonte, USMA Class of 2028. `data/daily.json` refreshes 
 | `js/shell.js` | Home-screen campus (2D map, labels, status chips), low-power mode, sound, intro |
 | `js/campus3d.js` | The 3D campus (Three.js). Loads in the background, never on phones or low-power mode |
 | `js/demos.js` | TSP, Monte Carlo and queue demos on the Projects page |
+| `bills-seed/` | Football → #1 Seed tab: Bills AFC #1-seed simulator. `index.html` is built from `src/` with `node src/build.js` (needs `data/games.csv` from nflverse next to it); `node src/tests.js` checks the tiebreakers. The page loads live nflverse data itself, so no routine is needed. |
 | `vendor/` | Three.js, KaTeX and fonts, stored here so nothing depends on a CDN |
 
 All paths are absolute (`/data/...`, `/js/...`). The routines only write files in `data/` and `routines/`;

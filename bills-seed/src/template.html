@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bills #1 Seed Odds</title>
+<style>
+/* Colors match braedenfonte.com (same variable names). Dark is the default. */
+:root{
+  --bg:#0e0c0d; --surface:#171415; --surface-2:#201c1d; --line:#2d2728; --fg:#f4efef; --muted:#a2989a; --faint:#6e6466;
+  --accent:#e0243c; --accent-soft:rgba(224,36,60,.14); --bills:#4fa3ff; --bills-soft:rgba(79,163,255,.16); --good:#35c7a5;
+  --display:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --r:14px; color-scheme:dark }
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --bg:#f6f3f3; --surface:#fff; --surface-2:#efe9e9; --line:#e1d8d9; --fg:#191314; --muted:#62585a; --faint:#958a8c;
+  --accent:#c41630; --accent-soft:rgba(196,22,48,.09); --bills:#1f6fd1; --bills-soft:rgba(31,111,209,.12); --good:#0f8f72; color-scheme:light }}
+:root[data-theme="light"]{
+  --bg:#f6f3f3; --surface:#fff; --surface-2:#efe9e9; --line:#e1d8d9; --fg:#191314; --muted:#62585a; --faint:#958a8c;
+  --accent:#c41630; --accent-soft:rgba(196,22,48,.09); --bills:#1f6fd1; --bills-soft:rgba(31,111,209,.12); --good:#0f8f72; color-scheme:light }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bills)}
+.muted{color:var(--muted)} .faint{color:var(--faint)} .tnum{font-variant-numeric:tabular-nums}
+.fine{font-size:12.5px;color:var(--faint)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:14px} .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))} .g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+header h1{font-size:clamp(26px,4vw,38px);margin:6px 0 4px}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;margin-right:6px}
+.dot.old{background:#f2a33a}
+.prog{height:3px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--bills);transition:width .15s}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.big{font:800 clamp(64px,11vw,112px)/1 var(--display);color:var(--bills);letter-spacing:-.04em;margin:10px 0 6px}
+.big small{font-size:.38em;letter-spacing:0;color:var(--muted);font-weight:600}
+.ci{font:500 13px var(--mono);color:var(--muted)}
+.chg{font:600 13px var(--mono);padding:2px 8px;border-radius:999px;margin-left:6px}
+.up{background:rgba(53,199,165,.15);color:var(--good)} .down{background:var(--accent-soft);color:var(--accent)}
+.kpi b{display:block;font:700 26px var(--display);margin-top:4px}
+.kpi span{font-size:12.5px;color:var(--muted)}
+/* bars */
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:64px 1fr 54px;align-items:center;gap:8px;font-size:13px}
+.bar .t{height:14px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--bills);border-radius:4px}
+.bar.dim .t i{background:var(--faint)}
+.bar .v{text-align:right;font-family:var(--mono);font-size:12.5px}
+/* scenario bar + tabs */
+.scen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px}
+.chip:hover{border-color:var(--bills)} .chip.on{background:var(--bills-soft);border-color:var(--bills);color:var(--fg)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:14px 0 16px}
+.tabs button{background:none;border:0;padding:10px 12px;font-weight:600;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--fg);border-color:var(--accent)}
+.tab[hidden]{display:none}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12.5px}
+tr.me td{background:var(--bills-soft)}
+.cell-bar{position:relative;height:10px;background:var(--surface-2);border-radius:3px;min-width:80px}
+.cell-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--bills);border-radius:3px}
+.lev{display:grid;grid-template-columns:minmax(170px,1.3fr) 2fr 70px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.lev .t{height:12px;background:var(--surface-2);border-radius:3px;position:relative}
+.lev .t i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.lev.bills .t i{background:var(--bills)}
+.tag{font:600 10.5px var(--mono);padding:1px 6px;border-radius:5px;background:var(--surface-2);color:var(--muted);margin-left:6px}
+.root{color:var(--bills);font-weight:600}
+h3.sec{font-size:19px;margin:4px 0 4px} p.lead{margin:2px 0 12px;color:var(--muted)}
+.wk{margin-bottom:14px}
+.wk h4{font-size:16px;margin-bottom:6px}
+/* game picker */
+.pick-wk{margin:16px 0 6px;font:600 13px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pick{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.pick button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;text-align:left;display:flex;justify-content:space-between;gap:6px}
+.pick button.home{flex-direction:row-reverse;text-align:right}
+.pick button.on{background:var(--bills-soft);border-color:var(--bills)}
+.pick button.off{opacity:.45}
+.pick .mid{text-align:center;font:500 11px var(--mono);color:var(--faint)}
+.pick.bills button{border-left:3px solid var(--bills)}
+.conf-row{display:grid;grid-template-columns:200px 90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.conf-row{grid-template-columns:1fr}.lev{grid-template-columns:1fr 1fr 56px}}
+.lvl{font:700 11px var(--mono);padding:3px 8px;border-radius:6px;text-align:center;align-self:start}
+.lvl.High{background:rgba(53,199,165,.15);color:var(--good)} .lvl.Medium{background:rgba(242,163,58,.16);color:#d9902a} .lvl.Low{background:var(--accent-soft);color:var(--accent)}
+.note{border-left:3px solid var(--bills);padding:8px 12px;background:var(--surface-2);border-radius:0 10px 10px 0;font-size:13.5px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Go Bills · Playoff model</span>
+  <h1>How the Bills get the AFC #1 seed</h1>
+  <div class="muted">Only the #1 seed gets the bye and home field through the AFC title game. This page simulates the rest of the season and counts how often Buffalo lands there.</div>
+  <div class="status" id="status"><span><span class="dot old"></span>Loading game data…</span></div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+
+<section class="hero">
+  <div class="panel">
+    <span class="eyebrow" id="heroLabel">Chance of the #1 seed</span>
+    <div class="big tnum" id="p1">--<small>%</small></div>
+    <div class="ci" id="p1ci">running simulations…</div>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="kpi"><span>Record now</span><b id="kRec">—</b></div>
+      <div class="kpi"><span>Projected wins</span><b id="kWins">—</b></div>
+      <div class="kpi"><span>Win AFC East</span><b id="kDiv">—</b></div>
+      <div class="kpi"><span>Make playoffs</span><b id="kPO">—</b></div>
+    </div>
+  </div>
+  <div class="panel">
+    <span class="eyebrow">Where the Bills finish (seeds 1–7)</span>
+    <div class="bars" id="seedBars"></div>
+    <p class="fine" style="margin:10px 0 0">Share of simulated seasons ending at each seed. Seeds 1–4 are division winners; 5–7 are wild cards.</p>
+  </div>
+</section>
+
+<div class="scen" id="presets"></div>
+<div class="fine" id="pickNote"></div>
+
+<nav class="tabs" id="tabs"></nav>
+
+<section class="tab" data-tab="record">
+  <h3 class="sec">By the Bills' own record</h3>
+  <p class="lead">The Bills have 6 games left. This is the #1-seed chance for each final record, and how much the Christmas game at Denver changes it.</p>
+  <div class="panel"><table id="recTable"></table></div>
+  <p class="fine">Range = 95% confidence interval from the simulation. Records seen in under 0.1% of seasons are hidden.</p>
+</section>
+
+<section class="tab" data-tab="rivals" hidden>
+  <h3 class="sec">By rival</h3>
+  <p class="lead">Who can still catch Buffalo, and how many wins each rival needs before the Bills start to sweat.</p>
+  <div class="panel"><table id="rivalTable"></table></div>
+  <div class="grid g2" style="margin-top:14px" id="rivalCards"></div>
+</section>
+
+<section class="tab" data-tab="weeks" hidden>
+  <h3 class="sec">Week by week</h3>
+  <p class="lead">For each week left: what a Bills win or loss does, and the other games worth rooting for.</p>
+  <div id="weekList"></div>
+</section>
+
+<section class="tab" data-tab="tiebreak" hidden>
+  <h3 class="sec">Tiebreaker deep-dive</h3>
+  <p class="lead">When the Bills finish tied for the AFC's best record, the NFL's tiebreakers decide the #1 seed. Here is how often that happens and which rule settles it.</p>
+  <div class="grid g4" id="tbKpis"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="panel"><h4>Which rule breaks the tie</h4><div class="bars" id="tbSteps"></div></div>
+    <div class="panel"><h4>Tied with whom</h4><table id="tbOpp"></table></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h4>Tiebreaker scoreboard right now</h4><p class="fine" style="margin:4px 0 8px">Based on games already played. "Common" = record vs opponents both teams have played.</p><table id="tbNow"></table></div>
+  <div class="panel" style="margin-top:14px"><h4>The NFL's order of tiebreakers</h4><div id="tbRules" class="muted" style="font-size:13.5px"></div></div>
+</section>
+
+<section class="tab" data-tab="leverage" hidden>
+  <h3 class="sec">Game leverage</h3>
+  <p class="lead">How many points of #1-seed chance swing on each remaining game: the chance if one side wins minus the chance if the other side wins.</p>
+  <div class="panel" id="levList"></div>
+</section>
+
+<section class="tab" data-tab="picker" hidden>
+  <h3 class="sec">Game picker</h3>
+  <p class="lead">Click the winner of any game. Click again to undo. Every number on the page re-runs with your picks. The % is the model's chance for that team.</p>
+  <div class="scen"><button class="chip" id="clearPicks">Clear all picks</button><span class="fine" id="pickCount"></span></div>
+  <div id="pickList"></div>
+</section>
+
+<section class="tab" data-tab="experts" hidden>
+  <h3 class="sec">Compared with the experts</h3>
+  <p class="lead">Our model (no picks) next to published numbers. Expert numbers are saved snapshots and do not update; check their dates.</p>
+  <div class="panel" id="expList"></div>
+</section>
+
+<section class="tab" data-tab="model" hidden>
+  <h3 class="sec">How the model works, and how much to trust each part</h3>
+  <div class="panel" id="confList"></div>
+  <div class="panel" style="margin-top:14px" id="sensBox"></div>
+</section>
+
+<p class="fine" style="margin-top:28px">Data: nflverse games file (schedule, scores, betting lines), loaded fresh from GitHub each time this page opens. For fun and info only, not betting advice.</p>
+</div>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+/* Saved copy of the 2026 schedule, used only if the live file can't be loaded. */
+var SNAPSHOT = /*SNAPSHOT*/;
+</script>
+<script>
+/* ================================================================
+   PAGE CODE
+   1. Load the newest nflverse file (falls back to the saved copy).
+   2. Build the model and run 50,000 seasons in small chunks.
+   3. Every tab reads from the same simulation results.
+   ================================================================ */
+var E = Engine, SEASON = 2026, N_SIMS = 50000, ME = 'BUF';
+var LIVE_URL = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv';
+var RIVALS = ['DEN', 'KC', 'PIT', 'CIN', 'JAX'];
+var NICK = { ARI:'Cardinals',ATL:'Falcons',BAL:'Ravens',BUF:'Bills',CAR:'Panthers',CHI:'Bears',CIN:'Bengals',CLE:'Browns',DAL:'Cowboys',DEN:'Broncos',DET:'Lions',GB:'Packers',HOU:'Texans',IND:'Colts',JAX:'Jaguars',KC:'Chiefs',LA:'Rams',LAC:'Chargers',LV:'Raiders',MIA:'Dolphins',MIN:'Vikings',NE:'Patriots',NO:'Saints',NYG:'Giants',NYJ:'Jets',PHI:'Eagles',PIT:'Steelers',SEA:'Seahawks',SF:'49ers',TB:'Buccaneers',TEN:'Titans',WAS:'Commanders' };
+// Published numbers, saved by hand on Nov 28, 2026. They do not update.
+var EXPERTS = [
+  { name: 'ESPN (FPI-based playoff odds)', p: 0.83, when: 'Nov 28, after Black Friday', note: 'As reported by Bills On SI / Yahoo.', url: 'https://sports.yahoo.com/nfl/articles/bills-updated-afc-playoff-picture-201000183.html' },
+  { name: 'Next Gen Stats-linked model', p: 0.80, when: 'Nov 27–28, after Black Friday', note: 'As reported by Bills On SI. Was 53% before Thanksgiving.', url: 'https://www.si.com/nfl/bills/onsi/bills-benefit-in-big-way-on-black-friday-thanks-to-aaron-rodgers-less-steelers-win-week-12' },
+  { name: 'NYT playoff simulator', p: 0.63, when: 'Nov 27, before Denver lost at Pittsburgh', note: 'As reported by WBUF. Likely higher now. (One other outlet printed 19% from the same tool; that looks like an error.)', url: 'https://wbuf.com/buffalo-bills-playoff-odds-2026/' },
+  { name: 'DraftKings futures (−125)', p: 0.556, p2: 0.48, when: 'Nov 25, before Thanksgiving', note: '−125 means 55.6% before removing the sportsbook cut; about 48% after, compared with the other teams\' prices (DEN +250, KC +480, CIN +1200, JAX +1700).', url: 'https://www.foxsports.com/stories/nfl/2026-nfl-odds-no-1-seed-chiefs-49ers' }
+];
+
+var model, base = null, cur = null, picks = [], sens = null, liveInfo = '', runId = 0;
+function $(s) { return document.querySelector(s); }
+function pc(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+function pts(x) { return (x >= 0 ? '+' : '−') + Math.abs(x * 100).toFixed(1); }
+function wilson(k, n) { // 95% confidence interval for a share k/n
+  if (!n) return [0, 0]; var z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* ---------- follow the website's light/dark setting ---------- */
+function syncTheme() {
+  try { var t = parent.document.documentElement.getAttribute('data-theme'); if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); } catch (e) {}
+}
+syncTheme(); try { parent.document.addEventListener('bf:theme', syncTheme); } catch (e) {}
+
+/* ---------- 1. load data ---------- */
+function start(games, info) {
+  liveInfo = info;
+  model = E.buildModel(games);
+  picks = model.rem.map(function () { return null; });
+  buildTabs(); buildPresets(); buildPicker(); renderStatus();
+  run(true);
+}
+fetch(LIVE_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (txt) {
+  var g = E.gamesFromRows(E.parseCSV(txt), SEASON);
+  if (g.length < 250) throw 0;
+  start(g, 'live');
+}).catch(function () { start(SNAPSHOT, 'snapshot'); });
+
+function renderStatus() {
+  var played = model.games.filter(function (g) { return g.hs != null; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+  var last = played[played.length - 1];
+  $('#status').innerHTML = '<span><span class="dot ' + (liveInfo === 'live' ? '' : 'old') + '"></span>' + (liveInfo === 'live' ? 'Live data, loaded ' + new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Live file unavailable: using saved copy') + '</span>' +
+    '<span>' + model.played + ' of ' + model.games.length + ' games final</span>' +
+    (last ? '<span>Latest final: ' + last.a + ' ' + last.as + ' @ ' + last.h + ' ' + last.hs + ' (' + last.day + ')</span>' : '') +
+    '<span>' + N_SIMS.toLocaleString() + ' simulated seasons</span>';
+}
+
+/* ---------- 2. run the simulation ---------- */
+function run(isBase) {
+  var id = ++runId, anyPick = picks.some(function (p) { return p; });
+  E.simulate(model, N_SIMS, anyPick ? picks : null, { seed: 2026 }, function (f) { if (id === runId) $('#prog').style.width = (f * 100) + '%'; }, function (res) {
+    if (id !== runId) return;               // a newer run started; ignore this one
+    cur = res; if (!anyPick) base = res;
+    renderAll();
+    if (isBase) runSensitivity();
+  });
+}
+// Re-run the model a few different ways to see how much the answer depends on our choices.
+function runSensitivity() {
+  var variants = [
+    { label: 'No team-strength drift', m: model, o: { drift: 0 } },
+    { label: 'Double the drift', m: model, o: { drift: 1.8 } },
+    { label: 'Power ratings only (ignore posted lines)', m: E.buildModel(model.games, { source: 'ratings' }), o: {} }
+  ], out = [];
+  (function next(i) {
+    if (i === variants.length) { sens = out; renderHero(); renderModel(); return; }
+    var v = variants[i];
+    E.simulate(v.m, 15000, null, Object.assign({ seed: 99 + i }, v.o), null, function (r) { out.push({ label: v.label, p: share(r, ME, 1) }); next(i + 1); });
+  })(0);
+}
+
+/* ---------- helpers that read simulation results ---------- */
+function ci(res, t) { return res.confTeams.indexOf(E.TID[t]); }
+function seedOf(res, s, t) { return res.seed[s * res.confTeams.length + ci(res, t)]; }
+function share(res, t, seed) { var k = 0; for (var s = 0; s < res.n; s++) if (seedOf(res, s, t) === seed) k++; return k / res.n; }
+function remIndex(team, week) { for (var k = 0; k < model.rem.length; k++) { var g = model.games[model.rem[k]]; if (g.w === week && (g.h === team || g.a === team)) return k; } return -1; }
+// did team win remaining game k in simulation s?
+function won(res, s, k, team) { var o = res.out[s * res.nRem + k], g = model.games[model.rem[k]]; return g.h === team ? o === 0 : o === 1; }
+// chance of #1 seed split by the result of each remaining game
+function conditional(res) {
+  var nR = res.nRem, hw = new Float64Array(nR), hn = new Float64Array(nR), aw = new Float64Array(nR), an = new Float64Array(nR), bi = ci(res, ME), NC = res.confTeams.length;
+  for (var s = 0; s < res.n; s++) {
+    var one = res.seed[s * NC + bi] === 1 ? 1 : 0, off = s * nR;
+    for (var k = 0; k < nR; k++) { var o = res.out[off + k]; if (o === 0) { hn[k]++; hw[k] += one; } else if (o === 1) { an[k]++; aw[k] += one; } }
+  }
+  var rows = [];
+  for (var k = 0; k < nR; k++) {
+    var g = model.games[model.rem[k]], ph = hn[k] ? hw[k] / hn[k] : null, pa = an[k] ? aw[k] / an[k] : null;
+    rows.push({ k: k, g: g, ph: ph, pa: pa, swing: ph != null && pa != null ? Math.abs(ph - pa) : 0, root: ph != null && pa != null ? (ph >= pa ? g.h : g.a) : null, forced: !!picks[k] });
+  }
+  return rows;
+}
+
+/* ---------- 3. draw everything ---------- */
+function renderAll() { renderHero(); renderRecord(); renderRivals(); renderWeeks(); renderTiebreak(); renderLeverage(); renderExperts(); renderModel(); renderPickerState(); }
+
+function renderHero() {
+  var res = cur, n = res.n, p = share(res, ME, 1), k = Math.round(p * n), c = wilson(k, n);
+  var anyPick = picks.some(function (x) { return x; });
+  $('#heroLabel').textContent = anyPick ? 'Chance of the #1 seed — with your picks' : 'Chance of the #1 seed';
+  var diff = anyPick && base ? p - share(base, ME, 1) : null;
+  $('#p1').innerHTML = (p * 100).toFixed(1) + '<small>%</small>' + (diff != null ? '<span class="chg ' + (diff >= 0 ? 'up' : 'down') + '">' + pts(diff) + ' vs model</span>' : '');
+  var rng = '';
+  if (!anyPick && sens) { var all = sens.map(function (v) { return v.p; }).concat([p]); rng = ' · model range ' + pc(Math.min.apply(null, all), 0) + '–' + pc(Math.max.apply(null, all), 0); }
+  $('#p1ci').textContent = '95% CI ' + pc(c[0]) + '–' + pc(c[1]) + rng;
+  // record, projected wins, division, playoffs
+  var bi = ci(res, ME), NC = res.confTeams.length, wsum = 0, div = 0, po = 0;
+  for (var s = 0; s < n; s++) { var sd = res.seed[s * NC + bi]; wsum += res.wins2[s * NC + bi] / 2; if (sd >= 1 && sd <= 4) div++; if (sd >= 1) po++; }
+  var S = nowStandings(), t = E.TID[ME];
+  $('#kRec').textContent = recStr(S, t);
+  $('#kWins').textContent = (wsum / n).toFixed(1);
+  // "100%" only if it happened in every single simulated season
+  function big(x) { return x === 1 ? '100%' : x > 0.995 ? '>99%' : pc(x, 0); }
+  $('#kDiv').textContent = big(div / n);
+  $('#kPO').textContent = big(po / n);
+  var h = '';
+  for (var sd2 = 1; sd2 <= 8; sd2++) {
+    var sh = share(res, ME, sd2 === 8 ? 0 : sd2);
+    h += '<div class="bar' + (sd2 === 1 ? '' : ' dim') + '"><span>' + (sd2 === 8 ? 'Out' : '#' + sd2 + ' seed') + '</span><span class="t"><i style="width:' + (sh * 100) + '%"></i></span><span class="v">' + (sh > 0 && sh < 0.001 ? '<0.1%' : pc(sh)) + '</span></div>';
+  }
+  $('#seedBars').innerHTML = h;
+}
+function nowStandings() { var b = model.base; return E.standings(model.L, b.R, b.HS, b.AS); }
+function recStr(S, t) { var w = 0, l = 0, ti = 0; model.L.tg[t].forEach(function (i) { var r = S.R[i]; if (r !== r) return; var mine = model.L.H[i] === t ? r : 1 - r; if (mine === 1) w++; else if (mine === 0) l++; else ti++; }); return w + '-' + l + (ti ? '-' + ti : ''); }
+
+/* By record */
+function renderRecord() {
+  var res = cur, bi = ci(res, ME), NC = res.confTeams.length, kd = remIndex(ME, 16), bins = {};
+  for (var s = 0; s < res.n; s++) {
+    var w2 = res.wins2[s * NC + bi], b = bins[w2] || (bins[w2] = { n: 0, k: 0, dn: 0, dk: 0, ln: 0, lk: 0 }), one = res.seed[s * NC + bi] === 1;
+    b.n++; if (one) b.k++;
+    if (kd >= 0) { if (won(res, s, kd, ME)) { b.dn++; if (one) b.dk++; } else { b.ln++; if (one) b.lk++; } }
+  }
+  var h = '<tr><th>Final record</th><th class="n">How likely</th><th>#1 seed chance</th><th class="n">95% range</th><th class="n">…if they beat DEN</th><th class="n">…if they lose at DEN</th></tr>';
+  Object.keys(bins).map(Number).sort(function (a, b) { return b - a; }).forEach(function (w2) {
+    var b = bins[w2]; if (b.n / res.n < 0.001) return;
+    var w = Math.floor(w2 / 2), t = w2 % 2, l = 17 - w - t, p = b.k / b.n, c = wilson(b.k, b.n);
+    var lbl = w + '-' + l + (t ? '-1' : '') + (w === 16 ? ' (win out)' : '');
+    h += '<tr' + (w === 16 ? ' class="me"' : '') + '><td><b>' + lbl + '</b></td><td class="n">' + pc(b.n / res.n) + '</td><td><div style="display:flex;align-items:center;gap:8px"><div class="cell-bar" style="flex:1"><i style="width:' + (p * 100) + '%"></i></div><b class="tnum" style="width:52px;text-align:right">' + pc(p, 0) + '</b></div></td><td class="n">' + pc(c[0], 0) + '–' + pc(c[1], 0) + '</td><td class="n">' + (b.dn > 30 ? pc(b.dk / b.dn, 0) : '—') + '</td><td class="n">' + (b.ln > 30 ? pc(b.lk / b.ln, 0) : '—') + '</td></tr>';
+  });
+  $('#recTable').innerHTML = h;
+}
+
+/* By rival */
+function renderRivals() {
+  var res = cur, NC = res.confTeams.length, bi = ci(res, ME), S = nowStandings();
+  // any AFC team with at least a 0.5% shot at #1 also shows up
+  var list = RIVALS.slice(); res.confTeams.forEach(function (t) { var a = E.TEAMS[t]; if (a !== ME && list.indexOf(a) < 0 && share(res, a, 1) > 0.005) list.push(a); });
+  var h = '<tr><th>Team</th><th class="n">Record</th><th class="n">Proj. wins</th><th class="n">Their #1 chance</th><th class="n">Bills #1 if they win out</th><th class="n">Bills win the tie*</th></tr>', cards = '';
+  list.forEach(function (a) {
+    var ri = ci(res, a), wsum = 0, byW = {}, maxW = 0;
+    for (var s = 0; s < res.n; s++) {
+      var w2 = res.wins2[s * NC + ri]; wsum += w2 / 2; maxW = Math.max(maxW, w2);
+      var b = byW[w2] || (byW[w2] = { n: 0, k: 0 }); b.n++; if (res.seed[s * NC + bi] === 1) b.k++;
+    }
+    var tie = tieVs(res, a), top = byW[maxW];
+    h += '<tr><td><b>' + a + '</b> <span class="muted">' + NICK[a] + '</span></td><td class="n">' + recStr(S, E.TID[a]) + '</td><td class="n">' + (wsum / res.n).toFixed(1) + '</td><td class="n">' + pc(share(res, a, 1)) + '</td><td class="n">' + (top && top.n > 30 ? pc(top.k / top.n, 0) : '—') + '</td><td class="n">' + (tie.n >= 20 ? pc(tie.k / tie.n, 0) + ' <span class="faint">(' + tie.n + ')</span>' : '—') + '</td></tr>';
+    // card: Bills #1 chance by this rival's final wins
+    var bars = Object.keys(byW).map(Number).sort(function (x, y) { return y - x; }).filter(function (w2) { return byW[w2].n / res.n >= 0.01; }).map(function (w2) {
+      var b = byW[w2], p = b.k / b.n; return '<div class="bar"><span>' + (w2 / 2) + ' wins</span><span class="t"><i style="width:' + (p * 100) + '%"></i></span><span class="v">' + pc(p, 0) + '</span></div>';
+    }).join('');
+    cards += '<div class="panel"><h4>If the ' + NICK[a] + ' finish with…</h4><p class="fine" style="margin:2px 0 0">Bills #1-seed chance by ' + a + "'s final win total (totals seen in 1%+ of seasons).</p><div class=\"bars\">" + bars + '</div></div>';
+  });
+  $('#rivalTable').innerHTML = h + '<tr><td colspan="6" class="fine">* Of simulated seasons where only these two teams tie for the AFC\'s best record (count in brackets).</td></tr>';
+  $('#rivalCards').innerHTML = cards;
+}
+function tieVs(res, a) { // two-team ties for #1 between the Bills and team a
+  var bit = 1 << ci(res, a), n = 0, k = 0;
+  for (var i = 0; i < res.tieOpp.length; i++) if (res.tieOpp[i] === bit) { n++; k += res.tieWon[i]; }
+  return { n: n, k: k };
+}
+
+/* Week by week */
+function renderWeeks() {
+  var rows = conditional(cur), weeks = {}, h = '';
+  rows.forEach(function (r) { (weeks[r.g.w] = weeks[r.g.w] || []).push(r); });
+  Object.keys(weeks).map(Number).sort(function (a, b) { return a - b; }).forEach(function (w) {
+    var list = weeks[w].slice().sort(function (a, b) { return b.swing - a.swing; });
+    var mine = list.filter(function (r) { return r.g.h === ME || r.g.a === ME; })[0];
+    var others = list.filter(function (r) { return r !== mine && r.swing >= 0.002; }).slice(0, 4);
+    h += '<div class="panel wk"><h4>Week ' + w + ' <span class="faint" style="font:500 12px var(--mono)">' + (list[0].g.day || '') + '</span></h4>';
+    if (mine) {
+      var opp = mine.g.h === ME ? mine.g.a : mine.g.h, home = mine.g.h === ME, pw = home ? mine.ph : mine.pa, pl = home ? mine.pa : mine.ph;
+      var pwin = home ? model.pHome[mine.k] : 1 - model.pHome[mine.k];
+      h += '<div class="note"><b>Bills ' + (home ? 'vs ' : 'at ') + NICK[opp] + '</b> · Bills win ' + pc(pwin, 0) + ' of the time' + (mine.forced ? ' <span class="tag">your pick</span>' : '') + '<br>#1 seed chance: <b>' + (pw != null ? pc(pw, 0) : '—') + '</b> with a win, <b>' + (pl != null ? pc(pl, 0) : '—') + '</b> with a loss.</div>';
+    } else h += '<p class="muted" style="margin:4px 0">No Bills game left this week.</p>';
+    if (others.length) h += '<div class="muted" style="font-size:13.5px">Root for: ' + others.map(function (r) { return '<span class="root">' + NICK[r.root] + '</span> (' + r.g.a + ' @ ' + r.g.h + ', ' + pts(r.swing).replace('+', '±') + ' pts)'; }).join(' · ') + '</div>';
+    else h += '<div class="fine">No other game this week moves the Bills\' odds by more than 0.2 points.</div>';
+    h += '</div>';
+  });
+  $('#weekList').innerHTML = h;
+}
+
+/* Tiebreakers */
+function renderTiebreak() {
+  var res = cur, n = res.n, T = res.tieStep.length, won = res.tieWon.reduce(function (a, b) { return a + b; }, 0);
+  var steps = {}; res.tieStep.forEach(function (s) { steps[s] = (steps[s] || 0) + 1; });
+  $('#tbKpis').innerHTML =
+    '<div class="panel kpi"><span>Seasons where Bills tie for best AFC record</span><b>' + pc(T / n) + '</b></div>' +
+    '<div class="panel kpi"><span>Bills win those ties</span><b>' + (T ? pc(won / T, 0) : '—') + '</b></div>' +
+    '<div class="panel kpi"><span>#1 seed won outright (no tie)</span><b>' + pc(share(res, ME, 1) - won / n) + '</b></div>' +
+    '<div class="panel kpi"><span>Ties decided past strength of schedule</span><b>' + (T ? pc(res.tieStep.filter(function (s) { return /Points|Net|Coin/.test(s); }).length / T, 1) : '—') + '</b></div>';
+  $('#tbSteps').innerHTML = Object.keys(steps).sort(function (a, b) { return steps[b] - steps[a]; }).map(function (s) {
+    return '<div class="bar" style="grid-template-columns:170px 1fr 54px"><span>' + esc(s) + '</span><span class="t"><i style="width:' + (steps[s] / T * 100) + '%"></i></span><span class="v">' + pc(steps[s] / T, 0) + '</span></div>';
+  }).join('') || '<p class="muted">No ties in this scenario.</p>';
+  var opp = {}; res.tieOpp.forEach(function (m, i) {
+    var names = res.confTeams.filter(function (t, j) { return m & (1 << j); }).map(function (t) { return E.TEAMS[t]; }).join(' + ');
+    var o = opp[names] || (opp[names] = { n: 0, k: 0 }); o.n++; o.k += res.tieWon[i];
+  });
+  $('#tbOpp').innerHTML = '<tr><th>Tied with</th><th class="n">Seasons</th><th class="n">Bills win</th></tr>' + Object.keys(opp).sort(function (a, b) { return opp[b].n - opp[a].n; }).slice(0, 8).map(function (k) { return '<tr><td>' + k + '</td><td class="n">' + pc(opp[k].n / n) + '</td><td class="n">' + pc(opp[k].k / opp[k].n, 0) + '</td></tr>'; }).join('');
+  // current tiebreaker scoreboard
+  var S = nowStandings(), b = E.TID[ME], h = '<tr><th>Team</th><th class="n">Record</th><th>Head-to-head vs BUF</th><th class="n">Conf. record</th><th class="n">Common games (BUF / them)</th><th class="n">SOV</th><th class="n">SOS</th></tr>';
+  [ME].concat(RIVALS).forEach(function (a) {
+    var t = E.TID[a], conf = E.recordVs(S, t, function (o) { return E.CONF_OF[o] === 'AFC'; });
+    var hh = a === ME ? '—' : h2hText(S, b, t);
+    var com = a === ME ? '—' : (function () { var g = [b, t], r1 = E.recordVs(S, b, commonOk(S, g)), r2 = E.recordVs(S, t, commonOk(S, g)); return fmtRec(r1) + ' / ' + fmtRec(r2); })();
+    h += '<tr' + (a === ME ? ' class="me"' : '') + '><td><b>' + a + '</b></td><td class="n">' + recStr(S, t) + '</td><td>' + hh + '</td><td class="n">' + fmtRec(conf) + '</td><td class="n">' + com + '</td><td class="n">' + E.STEP.sov.fn(S, t).toFixed(3) + '</td><td class="n">' + E.STEP.sos.fn(S, t).toFixed(3) + '</td></tr>';
+  });
+  $('#tbNow').innerHTML = h;
+  $('#tbRules').innerHTML = '<p><b>Two teams tied for the #1 seed (different divisions):</b> 1) head-to-head · 2) record vs AFC teams · 3) record in common games (at least 4) · 4) strength of victory (combined record of teams beaten) · 5) strength of schedule · 6) points scored/allowed rank in the AFC · 7) same, whole NFL · 8) net points in AFC games · 9) net points, all games · 10) net touchdowns · 11) coin toss.</p>' +
+    '<p><b>Three or more tied:</b> first keep only the top team from each division (using division tiebreakers), then the same list, except head-to-head only counts if one team beat (or lost to) <i>all</i> the others. Whenever a step knocks a team out, start over at step 1.</p>' +
+    '<p><b>Division ties</b> (e.g. Bills vs Patriots) use: head-to-head, division record, common games, conference record, then strength of victory and the rest.</p>' +
+    '<p class="fine">Not modeled: net touchdowns (the file has no touchdown counts), so the model skips to a coin toss. That step decides well under 1% of ties.</p>';
+}
+function commonOk(S, grp) { var sets = grp.map(function (t) { var m = {}; model.L.tg[t].forEach(function (i) { if (S.R[i] === S.R[i]) m[model.L.H[i] === t ? model.L.A[i] : model.L.H[i]] = 1; }); return m; }); return function (o) { return sets.every(function (m) { return m[o]; }); }; }
+function fmtRec(r) { var w = r[0], n = r[1], t = (w * 2) % 2 ? 1 : 0; return Math.floor(w) + '-' + (n - Math.floor(w) - t) + (t ? '-1' : ''); }
+function h2hText(S, b, t) {
+  var r = E.recordVs(S, b, function (o) { return o === t; });
+  var left = model.rem.some(function (i) { var g = model.games[i]; return (g.h === ME && g.a === E.TEAMS[t]) || (g.a === ME && g.h === E.TEAMS[t]); });
+  if (!r[1]) return left ? '<span class="muted">Not yet played</span>' : '<span class="faint">Don\'t meet</span>';
+  return (r[0] > r[1] / 2 ? '<span class="root">Bills lead ' : r[0] < r[1] / 2 ? '<span style="color:var(--accent)">' + E.TEAMS[t] + ' leads ' : '<span>Split ') + fmtRec(r) + '</span>' + (left ? ' <span class="faint">(1 left)</span>' : '');
+}
+
+/* Leverage */
+function renderLeverage() {
+  var rows = conditional(cur).filter(function (r) { return !r.forced; }).sort(function (a, b) { return b.swing - a.swing; }).slice(0, 25), mx = rows.length ? rows[0].swing : 1;
+  $('#levList').innerHTML = rows.map(function (r) {
+    var isB = r.g.h === ME || r.g.a === ME;
+    return '<div class="lev' + (isB ? ' bills' : '') + '"><div><b>' + r.g.a + ' @ ' + r.g.h + '</b> <span class="faint" style="font:500 11px var(--mono)">Wk ' + r.g.w + '</span><br><span class="muted" style="font-size:12.5px">Root for <span class="root">' + NICK[r.root] + '</span> · ' + r.g.h + ' win: ' + pc(r.ph, 0) + ' · ' + r.g.a + ' win: ' + pc(r.pa, 0) + '</span></div><div class="t"><i style="width:' + (r.swing / mx * 100) + '%"></i></div><div class="tnum" style="text-align:right;font-weight:700">' + (r.swing * 100).toFixed(1) + ' pts</div></div>';
+  }).join('') + '<p class="fine">Bills games in blue. Games you already picked are left out. Small swings (under ~0.5 pts) are partly simulation noise.</p>';
+}
+
+/* Experts */
+function renderExperts() {
+  if (!base) return;
+  var p = share(base, ME, 1), c = wilson(Math.round(p * base.n), base.n), mx = 1;
+  var rows = [{ name: 'This model (live)', p: p, when: 'Updates every time the page opens', note: '95% CI ' + pc(c[0]) + '–' + pc(c[1]), me: true }].concat(EXPERTS);
+  $('#expList').innerHTML = rows.map(function (r) {
+    return '<div class="lev' + (r.me ? ' bills' : '') + '" style="grid-template-columns:minmax(200px,1.2fr) 2fr 64px"><div><b>' + esc(r.name) + '</b><br><span class="fine">' + esc(r.when) + '</span></div><div><div class="t"><i style="width:' + (r.p / mx * 100) + '%;' + (r.me ? '' : 'background:var(--faint)') + '"></i></div><div class="fine" style="margin-top:4px">' + esc(r.note) + (r.url ? ' <a href="' + r.url + '" target="_blank" rel="noopener" style="color:var(--bills)">source ↗</a>' : '') + '</div></div><div class="tnum" style="text-align:right;font:700 18px var(--display)">' + pc(r.p, 0) + (r.p2 ? '<div class="fine">' + pc(r.p2, 0) + ' no-vig</div>' : '') + '</div></div>';
+  }).join('') + '<div class="note">Why they differ: the NYT and DraftKings numbers are from <i>before</i> Denver lost 27–5 at Pittsburgh (and DraftKings before the Bills beat KC). The two post-Black-Friday numbers (ESPN 83%, NGS-linked 80%) are the fair comparison.</div>';
+}
+
+/* Model + confidence */
+function renderModel() {
+  var srcCount = {}; model.src.forEach(function (s) { srcCount[s] = (srcCount[s] || 0) + 1; });
+  var R = model.ratings, top = E.TEAMS.map(function (t, i) { return [t, R.r[i]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6).map(function (x) { return x[0] + ' ' + (x[1] >= 0 ? '+' : '') + x[1].toFixed(1); }).join(', ');
+  var T = cur ? cur.tieStep.length : 0, late = cur ? cur.tieStep.filter(function (s) { return /Points|Net|Coin/.test(s); }).length : 0;
+  var parts = [
+    ['Game results & schedule', 'High', 'Straight from the nflverse file, reloaded every visit, so it updates after every game (usually within hours). ' + model.played + ' games final. Records were checked against published AFC standings on Nov 28.'],
+    ['Win chances from betting lines', 'High', (srcCount.Moneyline || 0) + ' remaining games have a posted moneyline. We convert it to a win chance and remove the sportsbook\'s cut. Betting lines are the best public forecast of a single game.'],
+    ['Power ratings for later weeks', 'Medium', (srcCount['Power rating'] || 0) + ' games have no line yet, so we use ratings fitted to every spread posted this season (recent weeks count more). Home field fitted at ' + R.hfa.toFixed(1) + ' pts. Top teams: ' + top + '. They can\'t see injuries or QB changes until the market reacts.'],
+    ['Team-strength uncertainty', 'Medium', 'Each simulated week, every team\'s rating wanders a little (random walk, about 0.9 pts per week, so ~2 pts by Week 18), like FiveThirtyEight\'s approach. The size of that wobble is a judgment call; the sensitivity check below shows it barely moves the answer.'],
+    ['Game outcomes', 'High', 'Final margin = expected margin + random noise (13.5-pt spread, the standard for NFL games). About 1 in 250 games is a tie. Scores are simulated only for the late points-based tiebreakers.'],
+    ['NFL tiebreaker rules', 'High', 'Full official order for division, wild card and seeding ties, including 3+ team ties, the same-division first step, sweep rule, common games (min. 4), SOV and SOS. Tested: replaying 2020–2024 reproduces every real AFC and NFC seed (10 of 10), plus 10 hand-made tie cases.'],
+    ['Points-based tiebreak steps', 'Low', 'These use simulated scores, which are rough. They decide ' + (T ? pc(late / T, 1) : '—') + ' of the Bills\' ties for #1 here, so they hardly matter.'],
+    ['Simulation size', 'High', N_SIMS.toLocaleString() + ' seasons. Sampling error on the headline number is about ±' + (cur ? (196 * Math.sqrt(share(cur, ME, 1) * (1 - share(cur, ME, 1)) / cur.n)).toFixed(1) : '0.4') + ' pts.'],
+    ['Not modeled', 'Low', 'Injuries beyond what the market prices in, teams resting starters in Week 18, weather. These are the biggest real-world risks to any model like this.']
+  ];
+  $('#confList').innerHTML = parts.map(function (p) { return '<div class="conf-row"><b>' + p[0] + '</b><span class="lvl ' + p[1] + '">' + p[1] + '</span><span class="muted" style="font-size:13.5px">' + p[2] + '</span></div>'; }).join('');
+  if (base) {
+    var p0 = share(base, ME, 1);
+    $('#sensBox').innerHTML = '<h4>Sensitivity check</h4><p class="fine" style="margin:4px 0 10px">Same question, run with different model choices. If these were far apart, the headline number would be fragile.</p>' +
+      '<div class="bars">' + [{ label: 'Main model', p: p0 }].concat(sens || []).map(function (v) { return '<div class="bar" style="grid-template-columns:260px 1fr 54px"><span>' + esc(v.label) + '</span><span class="t"><i style="width:' + (v.p * 100) + '%"></i></span><span class="v">' + pc(v.p) + '</span></div>'; }).join('') + '</div>' + (sens ? '' : '<p class="fine">Running…</p>');
+  }
+}
+
+/* ---------- tabs, presets, game picker ---------- */
+function buildTabs() {
+  var t = [['record', "Bills' record"], ['rivals', 'By rival'], ['weeks', 'Week by week'], ['tiebreak', 'Tiebreakers'], ['leverage', 'Game leverage'], ['picker', 'Game picker'], ['experts', 'vs. Experts'], ['model', 'Model & confidence']];
+  $('#tabs').innerHTML = t.map(function (x, i) { return '<button data-t="' + x[0] + '"' + (i ? '' : ' class="on"') + '>' + x[1] + '</button>'; }).join('');
+  $('#tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tab').forEach(function (s) { s.hidden = s.dataset.tab !== b.dataset.t; });
+  });
+}
+// set every remaining game for a team to W or L (except weeks listed in "except")
+function teamResult(p, team, res, except) {
+  model.rem.forEach(function (i, k) {
+    var g = model.games[i]; if (g.h !== team && g.a !== team) return;
+    var r = except && except[g.w] ? except[g.w] : res; if (!r) return;
+    p[k] = (r === 'W') === (g.h === team) ? 'H' : 'A';
+  });
+  return p;
+}
+var PRESETS = [
+  ['Model (no picks)', function () { return null; }],
+  ['Bills win out', function (p) { return teamResult(p, 'BUF', 'W'); }],
+  ['Bills lose at DEN, win the rest', function (p) { return teamResult(p, 'BUF', 'W', { 16: 'L' }); }],
+  ['Bills go 4-2 (lose at GB and DEN)', function (p) { return teamResult(p, 'BUF', 'W', { 14: 'L', 16: 'L' }); }],
+  ['Broncos win out', function (p) { return teamResult(p, 'DEN', 'W'); }],
+  ['Chaos: Bills 3-3, DEN & JAX win out', function (p) { teamResult(p, 'BUF', 'W', { 14: 'L', 15: 'L', 16: 'L' }); teamResult(p, 'JAX', 'W'); return teamResult(p, 'DEN', 'W', { 16: null }); }]
+];
+function buildPresets() {
+  $('#presets').innerHTML = '<span class="eyebrow" style="color:var(--muted);margin-right:4px">Scenarios</span>' + PRESETS.map(function (p, i) { return '<button class="chip' + (i ? '' : ' on') + '" data-p="' + i + '">' + p[0] + '</button>'; }).join('');
+  $('#presets').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-p]'); if (!b) return;
+    var p = model.rem.map(function () { return null; }), out = PRESETS[+b.dataset.p][1](p);
+    picks = out || p; afterPick(+b.dataset.p);
+  });
+}
+function buildPicker() {
+  var h = '', lastW = 0;
+  model.rem.forEach(function (i, k) {
+    var g = model.games[i], ph = model.pHome[k];
+    if (g.w !== lastW) { h += '<div class="pick-wk">Week ' + g.w + '</div>'; lastW = g.w; }
+    h += '<div class="pick' + (g.h === ME || g.a === ME ? ' bills' : '') + '" data-k="' + k + '"><button data-side="A"><b>' + g.a + ' <span class="muted" style="font-weight:400">' + NICK[g.a] + '</span></b><span class="tnum muted">' + pc(1 - ph, 0) + '</span></button><span class="mid">' + (g.day || '').slice(5) + '<br>' + (g.neutral ? 'neutral' : '@') + '</span><button class="home" data-side="H"><b>' + g.h + ' <span class="muted" style="font-weight:400">' + NICK[g.h] + '</span></b><span class="tnum muted">' + pc(ph, 0) + '</span></button></div>';
+  });
+  $('#pickList').innerHTML = h;
+  $('#pickList').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = +b.parentNode.dataset.k, side = b.dataset.side;
+    picks[k] = picks[k] === side ? null : side; afterPick(-1);
+  });
+  $('#clearPicks').addEventListener('click', function () { picks = model.rem.map(function () { return null; }); afterPick(0); });
+}
+var pickTimer;
+function afterPick(presetIdx) {
+  document.querySelectorAll('#presets .chip').forEach(function (c) { c.classList.toggle('on', +c.dataset.p === presetIdx); });
+  renderPickerState();
+  clearTimeout(pickTimer); pickTimer = setTimeout(function () { run(false); }, 250);
+}
+function renderPickerState() {
+  var n = 0;
+  document.querySelectorAll('#pickList .pick').forEach(function (row) {
+    var p = picks[+row.dataset.k]; if (p) n++;
+    row.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', p === b.dataset.side); b.classList.toggle('off', !!p && p !== b.dataset.side); });
+  });
+  $('#pickCount').textContent = n ? n + ' game' + (n > 1 ? 's' : '') + ' picked' : 'No picks yet';
+  $('#pickNote').textContent = n ? 'Showing results with your ' + n + ' pick' + (n > 1 ? 's' : '') + '. Every tab reflects them.' : '';
+}
+</script>
+</body>
+</html>

@@ -1532,9 +1532,17 @@ function renderSong(){
 }
 
 /* ---------- football sub-tabs ---------- */
+// #1 Seed tab: the model page (/bills-seed/) only loads the first time the tab is opened.
+// It pulls the newest nflverse game file itself, so it updates after every game.
+function loadSeedFrame(){
+  const f = $("#seedFrame"); if (!f || f.getAttribute("src")) return;
+  f.addEventListener("load", () => { try { const d = f.contentDocument, fit = () => { f.style.height = d.documentElement.scrollHeight + "px"; }; new ResizeObserver(fit).observe(d.body); fit(); } catch(e){} });
+  f.setAttribute("src", "/bills-seed/");
+}
 function setFbTab(k){
   document.querySelectorAll("[data-fbt]").forEach(b => b.classList.toggle("on", b.dataset.fbt === k));
-  $("#fbBills").hidden = k !== "bills"; $("#fbCollege").hidden = k !== "college";
+  $("#fbBills").hidden = k !== "bills"; $("#fbCollege").hidden = k !== "college"; $("#fbSeed").hidden = k !== "seed";
+  if (k === "seed") loadSeedFrame();
   store.set("bf-fbtab", k);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-fbt]"); if (b) setFbTab(b.dataset.fbt); });
