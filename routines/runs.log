@@ -154,3 +154,4 @@
 2026-11-29T07:46-05:00 | health-check | RETRY morning-update | FAIL: Canvas key expired (decks and Canvas due dates not refreshed) |
 2026-11-29T07:47-05:00 | morning-update | FAIL | health-check re-run: kept 06:58 data (Week 14 recap, Bills 10-1, Kaieteur Falls, markets/lines), timestamps refreshed; study.enc kept | Canvas key still expired, make a new one (check exit 2; decks and Canvas due dates not refreshed); flights skipped (laptop off); trip tracker skipped (Chrome off)
 2026-11-29T17:46-05:00 | nightly-prep | FAIL | No classes tomorrow (2026-11-30, N/A from saved day-codes); night/night2/days/sleep rebuilt | Canvas key expired, make a new one (check exit 2; Tuesday's Day 2 prep will need it)
+2026-11-29T18:43-05:00 | health-check | RETRY nightly-prep | FAIL: Canvas key expired (check exit 2; Tuesday's Day 2 prep will need it) |
