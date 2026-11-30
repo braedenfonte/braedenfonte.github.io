@@ -162,3 +162,4 @@
 2026-11-30T07:47-05:00 | health-check | RETRY morning-update | FAIL: Canvas key expired (check exit 2; decks and Canvas due dates not refreshed) |
 2026-11-30T07:48-05:00 | morning-update | FAIL | health-check re-run: kept 06:35 data (AP Week 14, Bills 10-1, Rock Islands, markets/lines), brief/alarm/tonight/song kept, timestamps refreshed; study.enc kept | Canvas key still expired, make a new one (check exit 2; decks and Canvas due dates not refreshed); flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept)
 2026-11-30T17:48-05:00 | nightly-prep | FAIL | Day 2 (2-36): MA486 L36 Gradient Descent built+archived (notes not posted, built from Lesson Guide); MS300 no skill; night/night2/sleep/days rebuilt | MA481X not built: Canvas key expired, make a new one (check exit 2)
+2026-11-30T18:43-05:00 | health-check | RETRY nightly-prep | FAIL: MA481X not built, Canvas key expired (check exit 2) |
