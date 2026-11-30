@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-29T06:50:00-05:00",
+ "updated": "2026-11-30T06:35:27-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
   "l": 1
  },
- "standing": "Leads the AFC East by 4.5 games",
+ "standing": "Leads the AFC East by 4 games",
  "pf": 326,
  "pa": 218,
  "results": [
@@ -114,18 +114,18 @@
   },
   {
    "team": "New England Patriots",
-   "w": 5,
+   "w": 6,
    "l": 5
   },
   {
    "team": "New York Jets",
-   "w": 3,
+   "w": 4,
    "l": 8
   },
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 9
+   "l": 10
   }
  ],
  "lastGame": {
@@ -148,12 +148,12 @@
    "b": "The win was Buffalo's seventh straight. Kansas City fell to 8-3 and a game behind Denver in the AFC West."
   },
   {
-   "h": "Allen struggles in the weather",
-   "b": "Josh Allen went 10-of-21 for 81 yards with two interceptions inside the Chiefs' 20. He is the first QB since Ben Roethlisberger in 2008 to win a prime-time game with a passer rating under 20."
+   "h": "Jets top Dolphins",
+   "b": "The Jets won 23-12 in Miami on Sunday, moving to 4-8 and dropping the Dolphins to 1-10 at the bottom of the division."
   },
   {
-   "h": "Cook and special teams carry the offense",
-   "b": "James Cook III ran 32 times for 117 yards and the only Bills touchdown, and punter Tommy Doman dropped three punts inside the 20. Next up: at New England on Sunday, Dec. 6 at 4:25 p.m."
+   "h": "Patriots win, Bills head to Foxborough",
+   "b": "New England beat the Chargers 35-10 on Sunday to reach 6-5, four games back. Buffalo plays at New England on Sunday, Dec. 6 at 4:25 p.m.; DraftKings has the Bills favored by 10.5."
   }
  ],
  "schedule": [
@@ -200,5 +200,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Recaps from buffalobills.com, NFL.com and AP via NBC (Nov 26 Thanksgiving game); AFC East records via Yahoo Sports; no Bills game this weekend, checked ESPN Nov 29 (Patriots, Jets, Dolphins play today)."
+ "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP via NBC (Nov 26); Week 13 AFC East scores, records and odds from ESPN (Nov 30)."
 }

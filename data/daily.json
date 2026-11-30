@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:47:08-05:00",
+ "updated": "2026-11-30T06:35:27-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -556,16 +556,16 @@
    {
     "away": "Jacksonville State",
     "home": "Liberty",
-    "kick": "2026-12-05T00:00:00Z",
+    "kick": "2026-12-04T23:00:00Z",
     "note": "CBSSN · Conference USA Championship, Williams Stadium",
-    "homeRank": 21
+    "homeRank": 22
    },
    {
     "away": "Texas Tech",
     "home": "Utah",
     "kick": "2026-12-05T01:00:00Z",
     "note": "ABC · Big 12 Championship, AT&T Stadium (Arlington)",
-    "awayRank": 9,
+    "awayRank": 8,
     "homeRank": 2
    },
    {
@@ -573,14 +573,14 @@
     "home": "Boise State",
     "kick": "2026-12-05T01:00:00Z",
     "note": "CBS · Pac-12 Championship, Albertsons Stadium",
-    "homeRank": 22
+    "homeRank": 23
    },
    {
     "away": "Wake Forest",
     "home": "Miami",
     "kick": "2026-12-05T17:00:00Z",
     "note": "ABC · ACC Championship, Bank of America Stadium (Charlotte)",
-    "awayRank": 8,
+    "awayRank": 7,
     "homeRank": 4
    },
    {
@@ -596,8 +596,8 @@
     "home": "UCLA",
     "kick": "2026-12-06T01:00:00Z",
     "note": "Fox · Big Ten Championship, Lucas Oil Stadium (Indianapolis)",
-    "awayRank": 12,
-    "homeRank": 10
+    "awayRank": 10,
+    "homeRank": 15
    },
    {
     "away": "Navy",
@@ -607,45 +607,45 @@
     "army": true
    }
   ],
-  "poll": "AP Top 25, Week 13 (Nov 22)"
+  "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Kaieteur Falls",
-  "wiki": "Kaieteur_Falls",
-  "country": "Guyana",
-  "region": "Kaieteur National Park, Potaro-Siparuni Region",
-  "lat": 5.175,
-  "lon": -59.4805,
-  "tagline": "A single 226-meter plunge in the middle of Guyana's rainforest",
-  "intro": "Kaieteur Falls drops the Potaro River over a sandstone and conglomerate cliff deep in Guyana's interior. With a 226 m (741 ft) single drop and a heavy flow, it is among the most powerful waterfalls on Earth. It sits inside Kaieteur National Park, closer to the Brazilian border than to the Caribbean coast, and most visitors arrive by small plane.",
+  "name": "Rock Islands",
+  "wiki": "Rock_Islands",
+  "country": "Palau",
+  "region": "Southern Lagoon, Koror State",
+  "lat": 7.25,
+  "lon": 134.35,
+  "tagline": "Hundreds of mushroom-shaped limestone islands in a turquoise Pacific lagoon",
+  "intro": "The Rock Islands, also called Chelbacheb, are a scatter of 250 to 300 small limestone and coral islands in Palau's Southern Lagoon between Koror and Peleliu. Many are shaped like green umbrellas, undercut at the waterline by erosion and grazing sea life. The surrounding reefs and marine lakes make it one of the most famous diving and snorkeling areas on Earth, and it became a UNESCO World Heritage Site in 2012.",
   "stats": [
    {
-    "label": "Single drop",
-    "value": "226 m (741 ft)"
+    "label": "Islands",
+    "value": "About 250-300"
    },
    {
-    "label": "Total height",
-    "value": "251 m (822 ft) with cascades"
+    "label": "Total land area",
+    "value": "42 km² (16 sq mi)"
    },
    {
-    "label": "Average flow",
-    "value": "663 m³/s (23,400 cu ft/s)"
+    "label": "Highest point",
+    "value": "207 m (679 ft)"
    },
    {
-    "label": "National park",
-    "value": "630 km² (242 sq mi)"
+    "label": "UNESCO listing",
+    "value": "2012 (Rock Islands Southern Lagoon)"
    }
   ],
   "facts": [
-   "It is about four and a half times the height of Niagara Falls and about twice the height of Victoria Falls.",
-   "Long known to Indigenous nations, it was first recorded by Europeans in 1870 by a party led by British geologist Charles Barrington Brown.",
-   "The tiny golden rocket frog breeds only inside the leaves of one bromeliad, Brocchinia micrantha, in the park and nowhere else in the world.",
-   "In 1999 a presidential order grew the national park from about 10 km² (5 sq mi) to 630 km² (242 sq mi).",
-   "Werner Herzog filmed his documentary The White Diamond here, and the park's airstrip is only about a 15-minute walk from the top of the falls."
+   "Jellyfish Lake on Eil Malk is about 12,000 years old and holds millions of golden jellyfish that migrate across it every day.",
+   "The golden jellyfish vanished from Jellyfish Lake in late 1998 after El Niño warming, reappeared in 2000 and were back to normal numbers by 2012.",
+   "Scuba diving is banned in Jellyfish Lake: below about 15 m the water has no oxygen and is laced with toxic hydrogen sulfide.",
+   "In 2009 Palau created what is described as the world's first shark sanctuary, banning commercial shark fishing across about 600,000 km² of ocean.",
+   "Since 2017 every visitor gets the Palau Pledge, an eco-promise stamped into their passport on arrival."
   ],
-  "bestTime": "The falls run fullest in the rainy months (roughly May to August); drier months give clearer skies for the flight in.",
-  "gettingThere": "Fly nonstop from JFK to Georgetown's Cheddi Jagan International Airport (about 5 hours), then take a small-plane day trip to Kaieteur International Airport beside the falls.",
-  "tip": "Book a day-trip flight that also stops at Orinduik Falls, and bring rain gear: the spray and sudden showers soak the lookout trails."
+  "bestTime": "February to April, the driest months; it is about 28 °C (82 °F) year-round, with more rain from June to October.",
+  "gettingThere": "No direct flights from New York. Fly to Koror's airport with a connection through Guam (United) or Taipei; plan on roughly a full day of travel each way. Palau uses the US dollar.",
+  "tip": "Snorkel Jellyfish Lake with a permit (about $100, good for 5 days) and leave the fins kicking gently: the jellyfish are fragile."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -694,9 +694,9 @@
    {
     "game": "Buffalo Bills @ New England Patriots",
     "kick": "2026-12-06T21:25:00Z",
-    "spread": "BUF −12.5",
-    "total": "44.5",
-    "ml": "BUF −790 / NE +554",
+    "spread": "BUF −10.5",
+    "total": "43.5",
+    "ml": "BUF −559 / NE +421",
     "bills": true
    },
    {
@@ -704,14 +704,14 @@
     "kick": "2026-12-05T21:00:00Z",
     "spread": "UGA −9.5",
     "total": "44.5",
-    "ml": "UGA −305 / TEX +245"
+    "ml": "UGA −340 / TEX +270"
    },
    {
-    "game": "Indiana @ UCLA",
-    "kick": "2026-12-06T01:00:00Z",
-    "spread": "IU −13.5",
-    "total": "39.5",
-    "ml": "IU −520 / UCLA +390"
+    "game": "Texas Tech @ Utah",
+    "kick": "2026-12-05T01:00:00Z",
+    "spread": "UTAH −2.5",
+    "total": "61.5",
+    "ml": "UTAH −142 / TTU +120"
    }
   ],
   "probs": [
@@ -726,14 +726,14 @@
     "p": 83
    },
    {
+    "game": "Bills @ Patriots",
+    "fav": "Bills",
+    "p": 82
+   },
+   {
     "game": "Jacksonville State @ Liberty",
     "fav": "Liberty",
     "p": 81
-   },
-   {
-    "game": "Toledo @ Buffalo",
-    "fav": "Toledo",
-    "p": 72
    },
    {
     "game": "Texas @ Georgia",
@@ -741,6 +741,6 @@
     "p": 67
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Nov 27); movers: JournalArta market recap (Nov 28); odds: DraftKings via ESPN (Nov 29); win probabilities: ESPN FPI (Nov 29)."
+  "sources": "S&P 500 close and story: AP via WTOP (Nov 27); movers: JournalArta market recap (Nov 28); odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
  }
 }
