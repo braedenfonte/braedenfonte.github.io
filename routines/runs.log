@@ -156,3 +156,4 @@
 2026-11-29T17:46-05:00 | nightly-prep | FAIL | No classes tomorrow (2026-11-30, N/A from saved day-codes); night/night2/days/sleep rebuilt | Canvas key expired, make a new one (check exit 2; Tuesday's Day 2 prep will need it)
 2026-11-29T18:43-05:00 | health-check | RETRY nightly-prep | FAIL: Canvas key expired (check exit 2; Tuesday's Day 2 prep will need it) |
 2026-11-29T18:44-05:00 | health-check | FAIL | nightly-prep checked; retry already done today (18:43), not retried again | nightly-prep failed twice: Canvas key expired: make a new token in Canvas (Account > Settings > New Access Token) and replace the 'Canvas' secret in the Routines environment; NIGHTLY_FIRE_URL fires the health check instead of nightly-prep (this run got the re-run text), fix that trigger
+2026-11-29T19:08-05:00 | text-inbox | OK | 0 texts handled, CIS ping |
