@@ -211,3 +211,23 @@ Where this differs from older notes above, this section wins.
   `build.py`, `lidar_fetch.py`, `lidar_heights.py`, `build.py` again, `lidar_trees.py` (prints how many crowns touch a building; must be 0).
   As of Nov 30, 2026 no finished newer survey was found. NYS lists "NYCDEP 2025", which covers West Point, as in progress.
 - Google photo tiles are off unless the URL has `?tiles=google`.
+
+## Update Dec 1, 2026: real photo ground and winter trees (overrides older notes where they differ)
+- **Ground photos (`js/aerial.js`, 3D "Real look" only, loaded after someone taps 3D view):**
+  - Winter and spring: New York State's spring 2025 photo (leaves off, about 1 ft), read live from the state's free public map
+    service. The state says the photos are free to use through its web services, but no clear permission to republish was found.
+    **Do NOT save copies of these photos in this repo.** Keep the credit on the map. The visitor's own browser may cache them (Cache API
+    `bf-aerial-1`). This means visitors' browsers contact orthos.its.ny.gov. No key, no cost.
+  - Summer and fall, the quick first view, and the backup: USDA NAIP, September 2019 (public domain, credit shown), stored in
+    `campus/aerial/` and made by `campus/src/aerial_summer.py`. If the state's service is down, these are recolored to fit the season.
+  - Sharper areas: central campus and Michie, plus one 600 m patch that follows the view when zoomed in. Phones get smaller photos
+    and fewer trees. Data-saver mode gets only the small stored photo. Neon uses no photos.
+- **ArcGIS trap:** if the area's shape doesn't match the picture's shape, the server quietly draws a BIGGER area. Always ask in web
+  mercator (3857) with a matching width and height. Asking in degrees stretched the area from 1,800 m to 2,384 m north-south.
+- **Measured fit (photo vs. our outlines; a planted 3.6 m test shift was found every time):** 2025 photo about 0.7 m off, NAIP about
+  1.3 m off, and both are corrected in code. Some mostly wooded areas had too few edges to measure. Tall roofs lean a few meters in aerial photos.
+- **Trees:** run `campus/src/aerial_trees.py` after `lidar_trees.py`. It removes "trees" with no green in the summer infrared photo
+  (walls, rails, lamps) and any past the map edge, and marks evergreens found in the leaf-off infrared photo. **A negative crown radius
+  in `campus/trees.json` means evergreen.** Result: 36,287 trees, 745 evergreen, 0 crowns touching an outline, house roof or tower.
+- **Winter** swaps leafy trees for see-through bare branches. Other seasons use leaves. Evergreens stay all year.
+- **Light follows the real time of day, not the site's light/dark theme.** Only the base under the map follows the theme.
