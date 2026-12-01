@@ -6,7 +6,7 @@ import numpy as np, tifffile
 from pyproj import Transformer
 dem_paths, repo = sys.argv[1].split(','), sys.argv[2]; STEP = int(sys.argv[3]) if len(sys.argv) > 3 else 10
 raw = json.load(gzip.open(repo + '/campus/src/westpoint-raw.json.gz')); lat0, lon0 = raw['lat0'], raw['lon0']
-MY = math.pi/180*6378137.0; MX = MY*math.cos(math.radians(lat0))
+MY = 110574.0; MX = 111320.0*math.cos(math.radians(lat0))   # the map's own scale (fitted to 742 OSM corners, 4 cm error). Do NOT use 111319: it stretches everything north-south by 0.67%
 X0, Y0, X1, Y1 = -1050, -1400, 2250, 2200   # same extent as the current map grid (keeps every overlay lined up)
 cols, rows = (X1 - X0)//STEP + 1, (Y1 - Y0)//STEP + 1
 xs = X0 + np.arange(cols)*STEP; ys = Y0 + np.arange(rows)*STEP

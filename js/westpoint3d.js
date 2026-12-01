@@ -86,7 +86,7 @@ export async function create(o){
   const syncHouse = () => { houseMat.color.copy(wallMat.color); houseMat.emissive.copy(wallMat.emissive); houseMat.emissiveIntensity = wallMat.emissiveIntensity; };   // houses follow the day/night/neon look of the other walls
   const WALL = { barracks: [0.70, 0.68, 0.64], hall: [0.74, 0.72, 0.67] }, HOUSE = [[0.9, 0.88, 0.83], [0.78, 0.72, 0.62], [0.62, 0.4, 0.33], [0.82, 0.8, 0.74]];
   const ROOF = { barracks: [0.3, 0.33, 0.38], hall: [0.38, 0.4, 0.44], house: [0.42, 0.27, 0.22] };
-  const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
+  const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
   const wp = [], wu = [], wc = [], wl = [], rp = [], rc = [], rl = [], hp = [], hu = [], hc = [], hl = [];   // hp..: house walls (siding texture)
   let curHouse = false;   // wl / rl: which landmark each triangle belongs to (-1 = none)
   const lmOf = {}; o.landmarks.forEach((l, i) => { if (l.bi != null) lmOf[l.bi] = i; });
@@ -124,12 +124,15 @@ export async function create(o){
     tri(rp, rc_, rl, [V(g0, eave), V(g1, eave), V(gr, ridge)], wcol.map(v => v*0.92), lm); tri(rp, rc_, rl, [V(h0, eave), V(h1, eave), V(hr, ridge)], wcol.map(v => v*0.92), lm);
   }
   const rc_ = rc;
+  const boxy = P => { let A = 0, best = 0, ux = 1, uy = 0; P.forEach((a, k) => { const c = P[(k + 1) % P.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); A += a[0]*c[1] - c[0]*a[1]; if (L > best){ best = L; ux = (c[0] - a[0])/L; uy = (c[1] - a[1])/L; } });
+    const s = P.map(p => p[0]*ux + p[1]*uy), t = P.map(p => p[1]*ux - p[0]*uy); return Math.abs(A)/2/((Math.max(...s) - Math.min(...s))*(Math.max(...t) - Math.min(...t))) >= 0.82; };   // close to a plain rectangle?
   D.buildings.forEach(b => {
     const P = map.pts(b.p); let lo = 1e9, hi = -1e9; P.forEach(p => { const h = gy(p[0], p[1]); if (h < lo) lo = h; if (h > hi) hi = h; });
     const F = 4.2, hh = { "Washington Hall": 16, "Pershing Barracks": 4*F, "Bradley Barracks": 6*F, "Eisenhower Barracks": 6*F, "MacArthur Barracks": 6*F, "Scott Barracks": 4*F, "Thayer Hall": 4*F }[b.n] || b.h;   // real floor counts
     const floors = Math.max(1, Math.round(hh/4.2)), top = b.r ? Math.max(b.r*S*VE, hi + 3*S) : hi + floors*4.2*S, lm = lmOf[b.i] != null ? lmOf[b.i] : -1; tops[b.i] = { P, lo, top, floors, yF: top - floors*4.2*S };   // roof at the 2022 LiDAR-measured height (b.r, m above sea level) when known, else N floors above the highest ground
     const jit = 0.94 + ((b.i*37) % 13)/100, wcol = (b.k === "house" ? HOUSE[b.i % HOUSE.length] : b.n && PLAIN_FRONT_RX.test(b.n) ? [0.8, 0.8, 0.77] : WALL[b.k]).map(v => v*jit);
     curB = b.n ? b.i : -1;
+    if (b.k === "house" && P.length >= 4 && !boxy(P)){ curHouse = true; extrude(P, lo - 2*S, top, wcol, HROOF[b.i % HROOF.length], lm, false, Math.max(1, Math.round((top - lo)/S/3.2))); curHouse = false; return; }
     if (b.k === "house" && P.length >= 4){ gable(P, lo - 2*S, top, wcol, b.i, lm); return; }
     extrude(P, lo - 2*S, top, wcol, ROOF[b.k].map(v => v*jit), lm, false, floors);
     if (b.tw){ const [tx, ty, tw, td, tz] = b.tw, Q = map.pts([tx - tw/2, ty - td/2, tx + tw/2, ty - td/2, tx + tw/2, ty + td/2, tx - tw/2, ty + td/2]);   // tower measured in the 2022 LiDAR
@@ -331,7 +334,11 @@ export async function create(o){
 
   /* ---------- trees placed by hand where the photo method misses them: the 8 on Pershing's Central Area side, the row between
      Pershing and Bartlett, the apron in front of Washington Hall / Eisenhower / MacArthur, and the big ones around the Plain ---------- */
-  { const T = [], add2 = (pts, s2) => pts.forEach(p => T.push([p[0], p[1], s2]));
+  { const T = [], gap = (x, y) => { let m = 99; D.buildings.forEach(b => { const P = map.pts(b.p); let inB = false;
+      for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [ax, ay] = P[i], [bx, by] = P[j], wx = bx - ax, wy = by - ay, t = Math.min(1, Math.max(0, ((x - ax)*wx + (y - ay)*wy)/((wx*wx + wy*wy) || 1e-9)));
+        m = Math.min(m, Math.hypot(x - ax - t*wx, y - ay - t*wy)); if ((ay > y) !== (by > y) && x < wx*(y - ay)/wy + ax) inB = !inB; }
+      if (inB) m = -1; }); return m; };   // metres to the nearest wall (-1 = inside a building)
+    const add2 = (pts, s2) => pts.forEach(p => { const k = Math.min(s2, (gap(p[0], p[1]) - 2.6)/6.6); if (k >= 0.35){ T.push([p[0], p[1], k]); handTrees.push(p); } });
     add2([515, 525, 535, 545, 555, 565, 575, 585].map(y => [253, y]), 1);                 // Pershing patio, Central Area side
     add2([516, 530, 544, 558, 572, 586].map(y => [322, y]), 1.05);                        // between Pershing and Bartlett
     add2([[150, 702], [138, 724], [126, 746], [212, 712], [232, 700], [248, 684], [164, 742], [222, 734], [118, 700], [262, 668]], 1.15);   // the apron
@@ -397,27 +404,23 @@ export async function create(o){
       const l = new THREE.LineSegments(g, keep(new THREE.LineBasicMaterial({ color: c, toneMapped: false }))); l.userData.keep = true; scene.add(l); }); }
 
   /* ---------- trees on the open hillsides ---------- */
-  if (D.trees && D.trees.length){ const T = D.trees, step = PHONE ? 2 : 1, n = Math.floor(T.length/3/step), d = new THREE.Object3D(), c = new THREE.Color();
+  const plantLidar = T => { const step = PHONE ? 2 : 1, n = Math.ceil(T.length/4/step), d = new THREE.Object3D(), c = new THREE.Color();
     const crownG = new THREE.IcosahedronGeometry(1, PHONE ? 0 : 1); { const pa = crownG.attributes.position; for (let i = 0; i < pa.count; i++){ const f = 0.8 + ((i*7919) % 23)/23*0.4; pa.setXYZ(i, pa.getX(i)*f, pa.getY(i)*f*0.9, pa.getZ(i)*f); } crownG.computeVertexNormals(); }
     const leaves = new THREE.InstancedMesh(keep(crownG), keep(new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true })), n);
     const pines = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(1, 1, 6)), keep(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true })), n);
-    const trunks = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.5, 0.7, 1, 5)), keep(new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 1 })), n);
+    const trunks = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.18, 0.3, 1, 5)), keep(new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 1 })), n);
     let nl = 0, np = 0, nt = 0;
-    for (let k = 0; k < n; k++){ const j = k*step*3, x = T[j], y = T[j + 1], h = Math.max(5, T[j + 2]); if (map.heightAt(x, y) < 1.5) continue;
-      const r1 = ((x*73856093 ^ y*19349663) >>> 0) % 1000/1000, g = gy(x, y), pine = r1 < 0.14;
-      const cr = Math.min(7.5, Math.max(2.6, h*(pine ? 0.16 : 0.27)))*(PHONE ? 1.35 : 1);
+    for (let k = 0; k < n; k++){ const j = k*step*4, x = T[j]/10, y = T[j + 1]/10, h = T[j + 2]/10, cr = T[j + 3]/10; if (!(map.heightAt(x, y) >= 1.2)) continue;
+      if (handTrees.some(t => Math.hypot(t[0] - x, t[1] - y) < 6)) continue;
+      const r1 = (((T[j]*73856093) ^ (T[j + 1]*19349663)) >>> 0) % 1000/1000, g = gy(x, y), pine = r1 < 0.14;
       d.rotation.set(0, r1*6.28, 0);
-      if (pine){ d.position.set(x*S, g + (h*0.62)*S, -y*S); d.scale.set(cr*S, h*0.8*S, cr*S); d.updateMatrix(); pines.setMatrixAt(np, d.matrix); pines.setColorAt(np++, c.setRGB(0.1 + r1*0.06, 0.24 + r1*0.08, 0.15)); }
-      else { d.position.set(x*S, g + (h - cr*0.95)*S, -y*S); d.scale.set(cr*S, cr*0.9*S, cr*S); d.updateMatrix(); leaves.setMatrixAt(nl, d.matrix); leaves.setColorAt(nl++, c.setRGB(0.17 + r1*0.12, 0.33 + r1*0.13, 0.13 + r1*0.05)); }
-      if (!PHONE){ d.position.set(x*S, g + (h - cr)*0.5*S, -y*S); d.scale.set(S, Math.max(1, h - cr)*S, S); d.updateMatrix(); trunks.setMatrixAt(nt++, d.matrix); } }
+      if (pine){ d.position.set(x*S, g + h*0.58*S, -y*S); d.scale.set(cr*0.85*S, h*0.84*S, cr*0.85*S); d.updateMatrix(); pines.setMatrixAt(np, d.matrix); pines.setColorAt(np++, c.setRGB(0.1 + r1*0.06, 0.24 + r1*0.08, 0.15)); }
+      else { const ch = Math.min(h*0.42, Math.max(cr, h*0.3));   // half the crown height: tall trees get a taller crown, never a wider one
+        d.position.set(x*S, g + (h - ch)*S, -y*S); d.scale.set(cr*S, ch*S, cr*S); d.updateMatrix(); leaves.setMatrixAt(nl, d.matrix); leaves.setColorAt(nl++, c.setRGB(0.17 + r1*0.12, 0.33 + r1*0.13, 0.13 + r1*0.05)); }
+      if (!PHONE){ const th = h*0.5; d.position.set(x*S, g + th*0.5*S, -y*S); d.scale.set(S, th*S, S); d.updateMatrix(); trunks.setMatrixAt(nt++, d.matrix); } }
     leaves.count = nl; pines.count = np; trunks.count = nt;
-    [leaves, pines, trunks].forEach(m => { m.castShadow = !PHONE; m.receiveShadow = true; m.userData.keep = true; scene.add(m); }); forest.push(leaves, pines); }
-  else { const grid = map.busyGrid(), spots = []; let s = 3; const rnd = () => (s = (s*9301 + 49297) % 233280)/233280;
-    for (let i = 0; i < 16000 && spots.length < 3400; i++){ const x = BB.x0 + rnd()*w, y = BB.y0 + rnd()*hgt; if (map.heightAt(x, y) < 2 || grid.busy(x, y)) continue; spots.push([x, y, 0.7 + rnd()*0.7, rnd()]); }
-    const inst = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(5*S, 15*S, 5)), keep(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true })), spots.length), d = new THREE.Object3D(), c = new THREE.Color();
-    spots.forEach((t, i) => { d.position.set(t[0]*S, gy(t[0], t[1]) + 7*S*t[2], -t[1]*S); d.scale.setScalar(t[2]); d.rotation.y = i; d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
-      inst.setColorAt(i, t[3] < 0.1 ? c.setRGB(0.62, 0.42, 0.16) : t[3] < 0.18 ? c.setRGB(0.66, 0.56, 0.2) : c.setRGB(0.16 + t[3]*0.1, 0.36 + t[3]*0.14, 0.17)); });
-    inst.castShadow = true; inst.receiveShadow = true; scene.add(inst); forest.push(inst); }
+    [leaves, pines, trunks].forEach(m => { m.castShadow = !PHONE; m.receiveShadow = true; m.userData.keep = true; m.visible = !tilesOn; scene.add(m); }); pines.userData.evergreen = true; forest.push(leaves, pines);
+    if (worldReady) world.apply(); renderer.shadowMap.needsUpdate = true; invalidate(); };
 
   /* ---------- extras: monuments, flagpole, South Dock, signposts, accent outlines ---------- */
   const accent = keep(new THREE.MeshStandardMaterial({ color: 0xe0243c, emissive: 0xe0243c, emissiveIntensity: 0.4, roughness: 0.6 })), stone = keep(new THREE.MeshStandardMaterial({ color: 0xcfcabd, roughness: 0.9 }));
@@ -625,6 +628,7 @@ export async function create(o){
     leaves.count = n; leaves.castShadow = trunks.castShadow = true; leaves.receiveShadow = true; scene.add(leaves, trunks); treeMeshes = [leaves, trunks];
     renderer.shadowMap.needsUpdate = true; invalidate();
   }
+  fetch("/campus/trees.json?v=20261130a").then(r => { if (!r.ok) throw new Error("trees"); return r.json(); }).then(T => { if (!dead) plantLidar(T); }).catch(() => {});   // the map works fine without trees
   async function startTiles(){
     const nc = navigator.connection; if (nc && nc.saveData) return;
     if (!/(^|\.)braedenfonte\.com$|^localhost$/.test(location.hostname)) return;   // the key only works there anyway
@@ -772,7 +776,7 @@ export async function create(o){
         else { blk(x, y, h, 20, 8, 3.2, 0, w0, 0x9b2a24); blk(x, y, h, 7, 6, 4, 3.2, w0, 0xf0efe9, -3); blk(x, y, h, 1, 1, 3, 7.2, w0, 0x222222, -3);   // tug pushing
           for (let k = 0; k < b.barges; k++){ const f = 10 + 32 + k*62; blk(x, y, h, 60, 11, 3, 0, w0, 0x3b3a38, f); blk(x, y, h, 54, 9.5, 1.6, 3, w0, k % 2 ? 0x6b5a45 : 0x4a4f55, f); } } }
       mesh.count = n; mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; }
-    fetch("/campus/movers.json?v=20261119d").then(r => r.json()).then(j => { data = { rail: j.rail.map(r => Object.assign(prep(r.p), { name: r.name })), river: prep(j.river) }; }).catch(() => {});
+    fetch("/campus/movers.json?v=20261130a").then(r => r.json()).then(j => { data = { rail: j.rail.map(r => Object.assign(prep(r.p), { name: r.name })), river: prep(j.river) }; }).catch(() => {});
     return { step };
   })();
 
@@ -942,7 +946,7 @@ export async function create(o){
       rainMat.color.set(0x5ff0ff); rainMat.opacity = 0.85; snowMat.size = 3.4; snowMat.color.set(0xe6f7ff); snowMat.blending = THREE.AdditiveBlending;
       forest.forEach(m => { if (!m.userData.neon){ m.userData.neon = true; m.material = keep(new THREE.MeshLambertMaterial({ color: 0x9a9aa4 })); } });
       renderer.toneMappingExposure = 1.15; }
-    function applySeason(){ const se = seasonNow(); forest.forEach(m => { if (!m.instanceColor) return; if (!base.has(m)) base.set(m, m.instanceColor.array.slice()); const b = base.get(m), a = m.instanceColor.array;
+    function applySeason(){ const se = seasonNow(); forest.forEach(m => { if (!m.instanceColor || m.userData.evergreen) return; if (!base.has(m)) base.set(m, m.instanceColor.array.slice()); const b = base.get(m), a = m.instanceColor.array;
       for (let i = 0; i < m.count; i++){ const k = i*3, h = (i*2654435761 >>> 0) % 100; cc.setRGB(b[k], b[k + 1], b[k + 2]);
         if (se === "fall" && h < 78) cc.lerp(new THREE.Color(FALL[h % FALL.length]), 0.75);
         else if (se === "winter" && h < 70) cc.setRGB(0.36, 0.31, 0.27);

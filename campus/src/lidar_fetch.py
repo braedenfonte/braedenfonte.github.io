@@ -8,7 +8,7 @@ BASE = 'https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_SE4County_1_A22/
 get = lambda u: urllib.request.urlopen(BASE + u, timeout=60).read()
 ept = json.loads(get('ept.json')); bx0, by0, bz0, bx1 = ept['bounds'][0], ept['bounds'][1], ept['bounds'][2], ept['bounds'][3]; W = bx1 - bx0
 d = json.load(open(repo + '/campus/westpoint.json')); lat0, lon0 = d['lat0'], d['lon0']
-R = 6378137.0; MY = math.pi/180*R; MX = MY*math.cos(math.radians(lat0))
+R = 6378137.0; MY = 110574.0; MX = 111320.0*math.cos(math.radians(lat0))   # the map's own scale (fitted to 742 OSM corners, 4 cm error). Do NOT use 111319: it stretches everything north-south by 0.67%
 xs = [v for b in d['buildings'] for v in b['p'][0::2]]; ys = [v for b in d['buildings'] for v in b['p'][1::2]]
 X0, X1 = min(xs) - 30, max(xs) + 30; Y0, Y1 = min(ys) - 30, max(ys) + 30   # every building on the map
 def merc(x, y):
