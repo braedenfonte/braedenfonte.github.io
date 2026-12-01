@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T06:35:27-05:00",
+ "updated": "2026-12-01T06:39:56-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -140,20 +140,20 @@
  },
  "news": [
   {
-   "h": "Bass wins it from 57 at the buzzer",
-   "b": "Tyler Bass hit a 54-yarder to tie the game and a 57-yarder as time expired in rain and wind to beat Kansas City 13-10 in the Bills' first home Thanksgiving game."
-  },
-  {
    "h": "Bills 10-1, best start since 1991",
-   "b": "The win was Buffalo's seventh straight. Kansas City fell to 8-3 and a game behind Denver in the AFC West."
+   "b": "Tyler Bass's 57-yard field goal at the buzzer beat Kansas City 13-10 on Thanksgiving for Buffalo's seventh straight win. The Bills lead the AFC East by four games."
   },
   {
-   "h": "Jets top Dolphins",
-   "b": "The Jets won 23-12 in Miami on Sunday, moving to 4-8 and dropping the Dolphins to 1-10 at the bottom of the division."
+   "h": "Allen up for sportsmanship award again",
+   "b": "Josh Allen is the Bills' nominee for the NFL's Art Rooney Sportsmanship Award for the third straight year; players vote on the winner in December."
   },
   {
-   "h": "Patriots win, Bills head to Foxborough",
-   "b": "New England beat the Chargers 35-10 on Sunday to reach 6-5, four games back. Buffalo plays at New England on Sunday, Dec. 6 at 4:25 p.m.; DraftKings has the Bills favored by 10.5."
+   "h": "Andre Reed's No. 83 to be retired",
+   "b": "The Bills will retire Hall of Fame receiver Andre Reed's No. 83 during the 2027 season, the first number retired at the new Highmark Stadium."
+  },
+  {
+   "h": "Next up: at New England Sunday",
+   "b": "Buffalo plays at the 6-5 Patriots on Sunday, Dec. 6 at 4:25 p.m. on CBS. DraftKings has the Bills favored by 10.5. The team also signed QB Clayton Tune to the practice squad."
   }
  ],
  "schedule": [
@@ -200,5 +200,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP via NBC (Nov 26); Week 13 AFC East scores, records and odds from ESPN (Nov 30)."
+ "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP (Nov 26); AFC East records and odds from ESPN (Nov 30); team news from buffalobills.com (Dec 1)."
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:48:18-05:00",
+ "updated": "2026-12-01T06:39:56-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -610,84 +610,84 @@
   "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Rock Islands",
-  "wiki": "Rock_Islands",
-  "country": "Palau",
-  "region": "Southern Lagoon, Koror State",
-  "lat": 7.25,
-  "lon": 134.35,
-  "tagline": "Hundreds of mushroom-shaped limestone islands in a turquoise Pacific lagoon",
-  "intro": "The Rock Islands, also called Chelbacheb, are a scatter of 250 to 300 small limestone and coral islands in Palau's Southern Lagoon between Koror and Peleliu. Many are shaped like green umbrellas, undercut at the waterline by erosion and grazing sea life. The surrounding reefs and marine lakes make it one of the most famous diving and snorkeling areas on Earth, and it became a UNESCO World Heritage Site in 2012.",
+  "name": "Okavango Delta",
+  "wiki": "Okavango_Delta",
+  "country": "Botswana",
+  "region": "North-West District, Kalahari Basin",
+  "lat": -19.4,
+  "lon": 22.9,
+  "tagline": "A river that never reaches the sea, flooding the Kalahari into Africa's great inland oasis",
+  "intro": "The Okavango River rises in the highlands of Angola, crosses Namibia and then fans out across the flat Kalahari sands of northern Botswana instead of reaching the ocean. Summer rain in Angola takes about a month to travel 1,200 km downstream, so the delta floods at its peak between June and August, in Botswana's dry winter, drawing huge herds of wildlife. In 2014 it became the 1,000th site on UNESCO's World Heritage List.",
   "stats": [
    {
-    "label": "Islands",
-    "value": "About 250-300"
+    "label": "Peak flood area",
+    "value": "Up to about 15,000 km²"
    },
    {
-    "label": "Total land area",
-    "value": "42 km² (16 sq mi)"
+    "label": "Bird species",
+    "value": "Over 400"
    },
    {
-    "label": "Highest point",
-    "value": "207 m (679 ft)"
+    "label": "Water lost to evaporation",
+    "value": "About 96-98%"
    },
    {
     "label": "UNESCO listing",
-    "value": "2012 (Rock Islands Southern Lagoon)"
+    "value": "2014 (1,000th site)"
    }
   ],
   "facts": [
-   "Jellyfish Lake on Eil Malk is about 12,000 years old and holds millions of golden jellyfish that migrate across it every day.",
-   "The golden jellyfish vanished from Jellyfish Lake in late 1998 after El Niño warming, reappeared in 2000 and were back to normal numbers by 2012.",
-   "Scuba diving is banned in Jellyfish Lake: below about 15 m the water has no oxygen and is laced with toxic hydrogen sulfide.",
-   "In 2009 Palau created what is described as the world's first shark sanctuary, banning commercial shark fishing across about 600,000 km² of ocean.",
-   "Since 2017 every visitor gets the Palau Pledge, an eco-promise stamped into their passport on arrival."
+   "It is one of the few large inland deltas: the river ends in the desert and almost all of its water evaporates or soaks into the ground.",
+   "The flood peaks in the middle of the dry season, because the rain that feeds it fell months earlier and 1,200 km away in Angola.",
+   "Red lechwe, a water-loving antelope, is the most abundant large mammal, with about 88,000 animals.",
+   "All of the Big Five live here, along with 71 fish species and 1,068 plant species.",
+   "At peak flood the delta swells to about three times its permanent size."
   ],
-  "bestTime": "February to April, the driest months; it is about 28 °C (82 °F) year-round, with more rain from June to October.",
-  "gettingThere": "No direct flights from New York. Fly to Koror's airport with a connection through Guam (United) or Taipei; plan on roughly a full day of travel each way. Palau uses the US dollar.",
-  "tip": "Snorkel Jellyfish Lake with a permit (about $100, good for 5 days) and leave the fins kicking gently: the jellyfish are fragile."
+  "bestTime": "June to September: the flood is high, the weather is dry and mild, and animals crowd onto the islands. October is the hardest month for visitors because of the heat.",
+  "gettingThere": "No direct flights from New York: fly to Johannesburg (United flies nonstop from Newark), then about 2 hours to Maun, the gateway town. Most camps are reached by light aircraft from Maun.",
+  "tip": "Do at least one mokoro trip: a dugout canoe poled silently through the channels gets you close to elephants and hippos without an engine."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Fri Nov 27 close",
-  "story": "Stocks rallied in a shortened post-Thanksgiving session after several days of erratic swings for big tech companies, with chipmakers leading. The S&P 500 gained 5.6% for the week, its biggest weekly gain since April 2025.",
+  "asOf": "Mon Nov 30 close",
+  "story": "Tech stocks led a gain to start the week, with chipmakers Broadcom and Micron driving the Nasdaq up 1.4%. The S&P 500 still ended November down 3.0% for the month.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,297",
-    "chg": 1.6
+    "value": "7,345",
+    "chg": 0.65
    }
   ],
   "movers": [
    {
-    "sym": "MRVL",
-    "move": "+7.3%",
+    "sym": "GOOGL",
+    "move": "+7.4%",
     "dir": 1,
-    "why": "Led a chip and networking rally as investors returned to AI suppliers"
+    "why": "Led individual gains as tech rallied"
    },
    {
-    "sym": "ANET",
-    "move": "+6.6%",
+    "sym": "TSLA",
+    "move": "+3.4%",
     "dir": 1,
-    "why": "Rose with networking stocks in the AI-supplier rebound"
+    "why": "Rose with megacap tech"
    },
    {
-    "sym": "ARM",
-    "move": "+6.2%",
+    "sym": "AMZN",
+    "move": "+1.8%",
     "dir": 1,
-    "why": "Gained with the semiconductor group"
+    "why": "Rose with megacap tech"
    },
    {
-    "sym": "TSM",
-    "move": "+3.2%",
-    "dir": 1,
-    "why": "Rose after a U.S. tariff plan spared chips"
-   },
-   {
-    "sym": "VRTX",
-    "move": "−5.2%",
+    "sym": "MSFT",
+    "move": "−1.2%",
     "dir": -1,
-    "why": "Health care stocks lagged the broader market"
+    "why": "Slipped as chip stocks led the rally"
+   },
+   {
+    "sym": "AAPL",
+    "move": "−1.3%",
+    "dir": -1,
+    "why": "Lagged the tech rally"
    }
   ],
   "lines": [
@@ -741,6 +741,6 @@
     "p": 67
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Nov 27); movers: JournalArta market recap (Nov 28); odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
+  "sources": "S&P 500 close and story: AP via WTOP (Nov 30); movers: MarketAlleys closing tape (Nov 30); odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
  }
 }
