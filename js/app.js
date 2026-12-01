@@ -256,7 +256,7 @@ if (matchMedia("(hover:hover)").matches) {
 }
 
 /* ---------- routing ---------- */
-const VIEWS = ["home","brief","flights","football","daily","games","place","schedule","about","resume","courses","study","projects","business","finance","memory","personal","contact"];
+const VIEWS = ["home","map","brief","flights","football","daily","games","place","schedule","about","resume","courses","study","projects","business","finance","memory","personal","contact"];
 let curView = null;
 function showView(v){
   curView = v;

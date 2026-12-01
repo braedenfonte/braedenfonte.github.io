@@ -541,16 +541,16 @@ export async function create(o){
     L(canvas, "pointercancel", ev => { touches.delete(ev.pointerId); pinch = null; drag = null; }),
     L(canvas, "pointerleave", () => { if (o.tip) o.tip(null); if (hot){ highlight(null); o.onHover(null); } }),
     L(canvas, "wheel", ev => { if (tween) return; ev.preventDefault(); zoomAt(1 + Math.max(-0.3, Math.min(0.3, ev.deltaY*0.0015)), ev); }, { passive: false }),   // scroll = zoom toward the cursor
-    L(document, "keydown", ev => { if (!active || /input|textarea/i.test(ev.target.tagName)) return; const k = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40], a: [-40, 0], d: [40, 0], w: [0, -40], s: [0, 40] }[ev.key]; if (k){ pan(-k[0], -k[1]); atHome = false; invalidate(); } }),   // arrows / WASD move around
+    L(document, "keydown", ev => { if (!active || /input|textarea|select/i.test(ev.target.tagName)) return; const k = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40], a: [-40, 0], d: [40, 0], w: [0, -40], s: [0, 40] }[ev.key]; if (k){ pan(-k[0], -k[1]); atHome = false; invalidate(); } }),   // arrows / WASD move around
     L(document, "visibilitychange", () => { if (!document.hidden) invalidate(); })
   ];
   /* ---------- building info cards: tap/click a named building for a game-style card; the building lights up */
   const INFO = { "Washington Hall": ["Dining hall", "The cadet mess. All 4,400 cadets eat lunch here at the same time, run from the Poop Deck."], "Cadet Chapel": ["Chapel", "Gothic chapel on the hill (1910) with one of the largest church organs in the world."],
     "Thayer Hall": ["Academic", "The old riding hall, now classrooms. The math department is on the 2nd floor on the river side."], "Bartlett Hall": ["Academic", "Science center: physics, chemistry and engineering labs."],
-    "Jefferson Hall Library": ["Library", "The library and learning center at the edge of the Plain."], "Taylor Hall": ["Headquarters", "Superintendent's headquarters, with the big tower."], "Mahan Hall": ["Academic", "Engineering and computer science classrooms and labs."],
+    "Jefferson Hall Library": ["Library", "The library and learning center at the edge of the Plain."], "Taylor Hall": ["Headquarters", "Superintendent's headquarters, with the big tower."], "Mahan Hall": ["Academic", "Engineering and social sciences departments, high above the river."],
     "Eisenhower Hall": ["Theater", "Ike Hall: the big theater and club on the river."], "Arvin Gymnasium": ["Gym", "Arvin Cadet Physical Development Center: the gym, pools and the IOCT."], "Cullum Hall": ["Memorial hall", "Ballroom and memorial hall on the bluff above the river."],
     "Holleder Center": ["Arena", "Army hockey and basketball arena."], "Thayer Hotel": ["Hotel", "The historic hotel just inside Thayer Gate."] };
-  let card = null, cardLine = null;
+  let card = null, cardLine = null, pin = null;
   function showCard(name){ const b = D.buildings.find(q => q.n === name), T = b && tops[b.i]; if (!b) return; const typ = (INFO[name] || [])[0] || (/Barracks/.test(name) ? "Barracks" : b.k === "house" ? "Housing" : "Academic / support"), txt = (INFO[name] || [])[1] || (/Barracks/.test(name) ? "Cadet barracks: rooms for the companies of a regiment." : "Part of the U.S. Military Academy at West Point.");
     if (card) card.remove(); card = document.createElement("div"); card.className = "bcard"; card.innerHTML = '<button type="button" class="bc-x" aria-label="Close">×</button><span class="bc-t"></span><b class="bc-n"></b><p class="bc-d"></p>';
     card.querySelector(".bc-t").textContent = typ; card.querySelector(".bc-n").textContent = name; card.querySelector(".bc-d").textContent = txt; stage.appendChild(card);
@@ -963,7 +963,7 @@ export async function create(o){
       tintNow = tint; tileMats.forEach(m => m.color && m.color.set(tint));
       hemi.intensity = night ? 0.9 : kind === "clear" ? 1.5 : 1.15; sun.intensity = night ? 0.25 : kind === "clear" ? (dusk ? 1.6 : 2.5) : 0.9; sun.color.set(dusk ? 0xffb37a : night ? 0x9fb4ff : 0xfff3df);
       wallMat.emissiveIntensity = night ? 0.9 : 0; lamps.visible = night || dusk; nightNow = night || dusk; applySeason(); if (NEON) neonize(night, dusk, kind); renderer.shadowMap.needsUpdate = true;
-      panel.querySelectorAll("button[data-k]").forEach(b => b.classList.toggle("on", st[b.dataset.k] === b.dataset.v)); invalidate();
+      panel.querySelectorAll("select[data-k]").forEach(q => { q.value = st[q.dataset.k]; }); invalidate();
     }
     let fogK = null;
     const skies = {}; function skyTex(stops){ const k = stops.join(); if (skies[k]) return skies[k]; const c = document.createElement("canvas"); c.width = 4; c.height = 256; const g = c.getContext("2d"), lg = g.createLinearGradient(0, 0, 0, 256);
@@ -977,21 +977,28 @@ export async function create(o){
         pos[k + 1] = y; pos[k + 3] = pos[k]; pos[k + 4] = y - (kind === "rain" ? 0.02*box : 0); pos[k + 5] = pos[k + 2]; }
       g.attributes.position.needsUpdate = true; return true; }
     const panel = document.createElement("div"); panel.className = "wx-panel";
-    panel.innerHTML = '<span class="wx-h">Weather</span>' + [["live", "Live"], ["clear", "Sun"], ["rain", "Rain"], ["snow", "Snow"], ["fog", "Fog"]].map(([v, t]) => '<button type="button" data-k="wx" data-v="' + v + '">' + t + '</button>').join("") +
-      '<span class="wx-h">Time</span>' + [["live", "Live"], ["day", "Day"], ["sunset", "Sunset"], ["night", "Night"]].map(([v, t]) => '<button type="button" data-k="tod" data-v="' + v + '">' + t + '</button>').join("") +
-      '<span class="wx-h">Season</span>' + [["live", "Live"], ["spring", "Spring"], ["summer", "Summer"], ["fall", "Fall"], ["winter", "Winter"]].map(([v, t]) => '<button type="button" data-k="season" data-v="' + v + '">' + t + '</button>').join("") +
-      '<span class="wx-h">Style</span><button type="button" data-style="neon"' + (NEON ? ' class="on"' : '') + '>Neon game</button><button type="button" data-style="real"' + (NEON ? '' : ' class="on"') + '>Real look</button>' +
-      '<span class="wx-h">Start an event</span>' + [["chute", "Parachute drop"], ["cannon", "Fire cannon"], ["parade", "Parade"], ["retreat", "Retreat"], ["pt", "PT run"], ["game", "Game day"], ["ball", "Ball games"]].map(([v, t]) => '<button type="button" data-ev="' + v + '">' + t + '</button>').join("");
-    { const ICON = { "wx:live": "📡", "wx:clear": "☀️", "wx:rain": "🌧️", "wx:snow": "❄️", "wx:fog": "🌫️", "tod:live": "🕑", "tod:day": "🌤️", "tod:sunset": "🌇", "tod:night": "🌙",
-        "season:live": "📅", "season:spring": "🌷", "season:summer": "🌳", "season:fall": "🍂", "season:winter": "⛄", "ev:chute": "🪂", "ev:cannon": "💥", "ev:parade": "🎖️", "ev:retreat": "🇺🇸", "ev:pt": "🏃", "ev:game": "🏈", "ev:ball": "⚾" };
-      panel.querySelectorAll("button").forEach(b => { const k = b.dataset.ev ? "ev:" + b.dataset.ev : b.dataset.k + ":" + b.dataset.v; if (ICON[k]) b.insertAdjacentHTML("afterbegin", '<span class="wx-i" aria-hidden="true">' + ICON[k] + '</span>'); b.classList.add("cat-" + (b.dataset.ev ? "ev" : b.dataset.k)); });
-      panel.querySelectorAll(".wx-h").forEach((h, i) => h.classList.add("cat-h", ["cat-h-wx", "cat-h-tod", "cat-h-season", "cat-h-style", "cat-h-ev"][i] || "cat-h-x")); }
-    panel.insertAdjacentHTML("afterbegin", '<button type="button" class="wx-toggle" aria-expanded="true">Controls</button>');
-    if (matchMedia("(max-width:860px)").matches) panel.classList.add("closed");
+    /* Three small buttons: Scene, Events, Style. Each opens one menu; only one is open at a time. */
+    const opt = (k, label, list) => '<label><span>' + label + '</span><select data-k="' + k + '">' + list.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join("") + '</select></label>';
+    const ico = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+    const MENUS = [
+      ["scene", "Scene", ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
+        opt("wx", "Weather", [["live", "Live"], ["clear", "Sun"], ["rain", "Rain"], ["snow", "Snow"], ["fog", "Fog"]]) + opt("tod", "Time", [["live", "Live"], ["day", "Day"], ["sunset", "Sunset"], ["night", "Night"]]) +
+        opt("season", "Season", [["live", "Live"], ["spring", "Spring"], ["summer", "Summer"], ["fall", "Fall"], ["winter", "Winter"]]) + '<button type="button" class="sc-live">Reset to live</button>'],
+      ["events", "Events", ico('<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>'),
+        [["chute", "Parachute drop"], ["cannon", "Fire cannon"], ["parade", "Parade"], ["retreat", "Retreat"], ["pt", "PT run"], ["game", "Game day"], ["ball", "Ball games"]].map(([v, t]) => '<button type="button" data-ev="' + v + '">' + t + '</button>').join("")],
+      ["style", "Style", ico('<path d="M12 3a9 9 0 100 18c1.6 0 2-1.2 1.4-2.2-.8-1.4.1-2.8 1.7-2.8H17a4 4 0 004-4c0-5-4-9-9-9z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/>'),
+        '<button type="button" data-style="real" aria-pressed="' + !NEON + '">Real look</button><button type="button" data-style="neon" aria-pressed="' + NEON + '">Neon game</button>']];
+    panel.innerHTML = MENUS.map(([id, t, i, body]) => '<div class="sc-menu" id="sc-' + id + '" data-menu="' + id + '" role="group" aria-label="' + t + '" hidden>' + body + '</div>').join("") +
+      '<div class="sc-bar">' + MENUS.map(([id, t, i]) => '<button type="button" class="sc-btn" data-open="' + id + '" aria-expanded="false" aria-controls="sc-' + id + '">' + i + '<span>' + t + '</span></button>').join("") + '</div>';
+    const openMenu = id => { panel.querySelectorAll(".sc-menu").forEach(m => { m.hidden = m.dataset.menu !== id; }); panel.querySelectorAll(".sc-btn").forEach(q => q.setAttribute("aria-expanded", q.dataset.open === id ? "true" : "false")); };
     panel.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-      if (b.classList.contains("wx-toggle")){ panel.classList.toggle("closed"); b.setAttribute("aria-expanded", panel.classList.contains("closed") ? "false" : "true"); return; }
-      if (b.dataset.style){ try{ localStorage.setItem("bf-style", b.dataset.style); }catch(x){} location.href = location.pathname + "?style=" + b.dataset.style + location.hash; return; }
-      if (b.dataset.ev === "chute"){ sky.drop(); return; } if (b.dataset.ev){ events.start(b.dataset.ev); return; } st[b.dataset.k] = b.dataset.v; apply(); });
+      if (b.dataset.open){ openMenu(b.getAttribute("aria-expanded") === "true" ? null : b.dataset.open); return; }
+      if (b.classList.contains("sc-live")){ st.wx = st.tod = st.season = "live"; apply(); return; }
+      if (b.dataset.style){ if ((b.dataset.style === "neon") === NEON){ openMenu(null); return; } try{ localStorage.setItem("bf-style", b.dataset.style); sessionStorage.setItem("bf-3d-once", "1"); }catch(x){} location.href = location.pathname + "?style=" + b.dataset.style + location.hash; return; }
+      if (b.dataset.ev){ openMenu(null); if (b.dataset.ev === "chute") sky.drop(); else events.start(b.dataset.ev); } });
+    panel.addEventListener("change", e => { if (e.target.dataset.k){ st[e.target.dataset.k] = e.target.value; apply(); } });
+    panel.addEventListener("keydown", e => { if (e.key !== "Escape") return; const q = panel.querySelector('.sc-btn[aria-expanded="true"]'); if (q){ openMenu(null); q.focus(); } });
+    canvas.addEventListener("pointerdown", () => openMenu(null));   // tap the map to close
     stage.appendChild(panel);
     // live: real weather + daylight at West Point right now (falls back to clear/day if offline)
     fetch("https://api.open-meteo.com/v1/forecast?latitude=41.39&longitude=-73.96&current=weather_code,is_day&timezone=America%2FNew_York").then(r => r.json()).then(j => {
@@ -1007,10 +1014,17 @@ export async function create(o){
   return {
     highlight, retheme, skip, zoom,
     setActive(on){ active = on; if (on){ resize(); invalidate(); } else { skip(); if (raf){ cancelAnimationFrame(raf); raf = 0; } } },
+    goTo(p){   // "Where is it?": red pin over the place, then fly there (null = remove the pin)
+      if (pin){ pin.removeFromParent(); pin = null; } if (!p){ invalidate(); return; }
+      const T = p.bi != null && tops[p.bi], top = Math.max(T ? T.top : 0, gy(p.x, p.y) + (p.h || 0)*S), tz = T && D.buildings[p.bi].tw ? Math.max(top, D.buildings[p.bi].tw[4]*S) : top;
+      const red = keep(new THREE.MeshBasicMaterial({ color: 0xe0243c, toneMapped: false, depthTest: false, transparent: true })); pin = new THREE.Group();
+      const cone = new THREE.Mesh(keep(new THREE.ConeGeometry(0.42, 1.1, 20)), red), ball = new THREE.Mesh(keep(new THREE.SphereGeometry(0.5, 20, 14)), red); cone.rotation.x = Math.PI; cone.position.y = 0.55; ball.position.y = 1.25;
+      pin.add(cone, ball); pin.children.forEach(m => { m.renderOrder = 20; }); pin.position.set(p.x*S, tz + 0.15, -p.y*S); pin.userData.keep = true; scene.add(pin);
+      atHome = false; fly({ tx: p.x*S, ty: (gy(p.x, p.y) + tz)/2, tz: -p.y*S, az: HOME.az + 0.3, pol: 0.95, dist: 24 }, 700); invalidate(); },
     flyHome(instant){ atHome = true; fly(homeFor(), instant ? 0 : 520); },
     focus(id, done){ const l = o.landmarks.find(q => q.id === id); if (!l){ if (done) done(); return; } atHome = false; const p = V(l.x, l.y, (l.h || 0)/2);
       fly(tilesOn ? { tx: p.x, ty: p.y, tz: p.z, az: HOME3D.az + 0.35, pol: 1.22, dist: 9 } : { tx: p.x, ty: p.y, tz: p.z, az: HOME.az + 0.4, pol: 1.08, dist: 17 }, 650, done); },
     playIntro(done){ const to = homeFor(), p = V(650, 1250, 0); atHome = true; Object.assign(cur, { tx: p.x, ty: 0, tz: p.z, az: 0.15, pol: 1.44, dist: 200 }); fly(to, 4600, done); },
-    dispose(){ dead = true; world.panel.remove(); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
+    dispose(){ dead = true; world.panel.remove(); if (card) card.remove(); stage.querySelectorAll(".legend-banner").forEach(q => q.remove()); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
   };
 }
