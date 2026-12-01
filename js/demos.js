@@ -38,7 +38,8 @@ mount.innerHTML =
  '</div></div><p class="demo-why" id="qWhy"></p></article>';
 
 const $ = id => document.getElementById(id);
-function fit(cv){ const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = +cv.getAttribute("height"); cv.style.height = h+"px";
+function fit(cv){ const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = +(cv.dataset.h || (cv.dataset.h = cv.getAttribute("height")));   // setting cv.height below rewrites the attribute, so keep the first value
+  cv.style.height = h+"px";
   if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
   const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return { x, w, h }; }
 /* one ticker per demo: smooth frames normally, 4 updates a second in low-power mode, stops when you leave the page */
@@ -53,10 +54,10 @@ function ticker(step){
 
 /* ================= TSP ================= */
 (() => {
-  const cv = $("tspCv"); let pts = [], tour = [], phase = "idle", nnLen = 0, swaps = 0, flash = null, gen = null, acc = 0;
+  const cv = $("tspCv"); let pts = [], tour = [], phase = "idle", nnLen = 0, swaps = 0, flash = null, gen = null, acc = 0, asp = 1.5;   // asp = map width / height (height is 1)
   const D = (a, b) => Math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]);
   const len = t => t.reduce((s, c, i) => s + D(c, t[(i + 1) % t.length]), 0);
-  function fresh(){ const n = +$("tspN").value; pts = Array.from({length: n}, () => [0.05 + Math.random()*0.9, 0.07 + Math.random()*0.86]); tour = []; phase = "idle"; nnLen = 0; swaps = 0; flash = null; tk.stop(); paint(); }
+  function fresh(){ const n = +$("tspN").value, f = fit(cv); asp = f.w > 40 ? f.w/f.h : 1.5; pts = Array.from({length: n}, () => [(0.05 + Math.random()*0.9)*asp, 0.07 + Math.random()*0.86]); tour = []; gen = null; phase = "idle"; nnLen = 0; swaps = 0; flash = null; tk.stop(); paint(); }
   function* nn(){ const used = new Set([0]); tour = [0];
     while (tour.length < pts.length){ const l = tour[tour.length - 1]; let b = -1, bd = 1e9; for (let i = 0; i < pts.length; i++) if (!used.has(i)){ const d = D(l, i); if (d < bd){ bd = d; b = i; } } tour.push(b); used.add(b); yield; } }
   function* opt(){ const n = tour.length; let better = true;
@@ -67,11 +68,11 @@ function ticker(step){
   function finish(){ if (phase === "nn"){ nnLen = len(tour); phase = "nnDone"; } else if (phase === "opt"){ phase = "done"; flash = null; } tk.stop(); paint(); }
   const tk = ticker(dt => { acc += dt * (+$("tspSp").value) * (phase === "nn" ? 9 : 5); let did = false;
     while (acc >= 1 && gen){ acc -= 1; did = true; if (gen.next().done){ gen = null; finish(); return; } } if (did) paint(); });
-  function run(p){ if (p === "opt" && phase !== "nnDone" && phase !== "done") { run("nn"); return; } if (p === "opt" && phase === "done") return;
+  function run(p){ if (p === "opt" && phase !== "nnDone") return;
     phase = p; if (p === "nn"){ swaps = 0; nnLen = 0; } gen = p === "nn" ? nn() : opt(); acc = 0;
     if (lite()){ while (!gen.next().done); gen = null; finish(); } else tk.start(); paint(); }
   function paint(){
-    const { x, w, h } = fit(cv), A = css("--accent"), F = css("--fg"), M = css("--faint"), X = p => [p[0]*w, p[1]*h];
+    const { x, w, h } = fit(cv), A = css("--accent"), F = css("--fg"), M = css("--faint"), k = Math.min(w/asp, h), ox = (w - k*asp)/2, oy = (h - k)/2, X = p => [ox + p[0]*k, oy + p[1]*k];   // same scale both ways
     x.clearRect(0, 0, w, h);
     if (tour.length > 1){ x.strokeStyle = phase === "nn" || phase === "nnDone" ? M : A; x.lineWidth = 1.8; x.lineJoin = "round"; x.beginPath();
       tour.forEach((c, i) => { const p = X(pts[c]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }); if (tour.length === pts.length) x.closePath(); x.stroke(); }
@@ -85,11 +86,12 @@ function ticker(step){
     $("tspGain").textContent = after && nnLen ? fmt((1 - cur/nnLen)*100, 1)+"%" : "—";
     $("tspSw").textContent = swaps;
     $("tspState").textContent = {idle:"Ready", nn:"Building route…", nnDone:"Route built. Now try 2-opt", opt:"Uncrossing roads…", done:"No swap helps: done"}[phase];
-    $("tspOpt").disabled = phase === "idle" || phase === "nn" || phase === "done";
+    $("tspOpt").disabled = phase !== "nnDone";
   }
   $("tspNN").onclick = () => run("nn"); $("tspOpt").onclick = () => run("opt"); $("tspNew").onclick = fresh;
   $("tspN").oninput = fresh; $("tspSp").oninput = paint;
-  addEventListener("resize", paint); document.addEventListener("bf:theme", paint); document.addEventListener("bf:view", e => { if (e.detail === "projects") paint(); });
+  const back = () => { if (!onPage()) return; paint(); if (gen && !tk.on){ acc = 0; tk.start(); } };   // leaving the page pauses a run; pick it back up
+  addEventListener("resize", paint); document.addEventListener("bf:theme", paint); document.addEventListener("bf:view", back); document.addEventListener("visibilitychange", back);
   fresh();
 })();
 

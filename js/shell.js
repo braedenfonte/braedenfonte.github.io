@@ -432,7 +432,7 @@ function onView(v){
   }
   if (v === "home") paintToday();
   if (v === "study" || v === "courses") loadKatex();
-  if (v === "projects") loadScript("/js/demos.js?v=20261113").catch(() => { const m = $("#demoMount"); if (m) m.innerHTML = '<p class="fine">The demos could not load. Check your connection and reload.</p>'; });
+  if (v === "projects") loadScript("/js/demos.js?v=20261201").catch(() => { const m = $("#demoMount"); if (m) m.innerHTML = '<p class="fine">The demos could not load. Check your connection and reload.</p>'; });
 }
 document.addEventListener("bf:view", e => onView(e.detail));
 document.addEventListener("bf:auth", e => { if (e.detail) loadKatex(); });
