@@ -5395,24 +5395,24 @@
 },
 {
 "n": "Cadet Chapel",
-"cx": 5.5,
-"cy": 488.6,
-"ground": 74.2,
-"ground_med": 82.7,
-"main": 32.7,
-"top": 52.5,
+"cx": 9.0,
+"cy": 488.1,
+"ground": 72.2,
+"ground_med": 81.2,
+"main": 34.9,
+"top": 54.5,
 "map_h": 30,
-"cover": 0.96,
-"best_cover": 1.0,
+"cover": 0.99,
+"best_cover": 0.99,
 "shift": [
-2,
+0,
 0
 ],
-"pts": 5905,
+"pts": 5513,
 "tw": [
 4.6,
 497.5,
-12.5,
+12.6,
 12.7,
 127.4
 ]

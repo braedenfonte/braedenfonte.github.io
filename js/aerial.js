@@ -1,4 +1,4 @@
-/* Real aerial photos on the 3D map's ground.
+/* Real aerial photos on the 3D map's ground and roofs.
    Winter + spring: New York State, spring 2025, leaves off, about 1 ft. Read live from the state's free public map service
      (nothing is copied onto this site; the visitor's own browser may keep its copy so the next visit is fast).
    Summer + fall: USDA NAIP, September 2019, public domain, stored in /campus/aerial (made by campus/src/aerial_summer.py).
@@ -19,8 +19,8 @@ export function aerialGround(o){
   const rect = r => new THREE.Vector4((r[0] - B.x0)/W, (r[1] - B.y0)/H, (r[2] - B.x0)/W, (r[3] - B.y0)/H);
   const U = { aAll: { value: blank }, aCore: { value: blank }, aWest: { value: blank }, aSpot: { value: blank }, aSpotOn: { value: 0 }, aRS: { value: new THREE.Vector4(0, 0, 1, 1) }, aOn: { value: 0 }, aHas: { value: new THREE.Vector2(0, 0) }, aRC: { value: rect(CORE) }, aRW: { value: rect(WEST) },
     aLook: { value: new THREE.Vector3(0, 0, 0) } };   // aLook: x = turn leaves brown (winter), y = fall colors, z = fresh green (spring)
-  mat.onBeforeCompile = s => { Object.assign(s.uniforms, U);
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+  U.aNy = { value: 0 };   // 1 = the 2025 photo is showing, 0 = 2019: roofs lean differently in each
+  const GLSL = `#include <common>
 uniform sampler2D aAll, aCore, aWest, aSpot; uniform float aOn, aSpotOn; uniform vec4 aRS; uniform vec2 aHas; uniform vec4 aRC, aRW; uniform vec3 aLook;
 float inRect(vec2 p, vec4 r){ vec2 q = (p - r.xy)/(r.zw - r.xy), e = smoothstep(vec2(0.0), vec2(0.06), q)*(1.0 - smoothstep(vec2(0.94), vec2(1.0), q)); return e.x*e.y; }
 float lumOf(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -32,13 +32,23 @@ vec3 season(vec3 c, vec2 p){
   c = mix(c, mix(vec3(2.1, 0.75, 0.22), vec3(1.9, 1.25, 0.25), n)*(L*1.1 + 0.01), canopy*aLook.y*0.72);
   c *= mix(vec3(1.0), vec3(0.95, 1.1, 0.88), aLook.z);
   float sh = 1.0 - smoothstep(0.012, 0.075, L);   // the photo has its own shadows baked in: soften them so they don't fight the map's sun
-  return c*(1.0 + sh*vec3(0.95, 0.8, 0.62)) + sh*0.006; }`)
+  return c*(1.0 + sh*vec3(0.95, 0.8, 0.62)) + sh*0.006; }
+vec3 photoAt(vec2 p){ vec3 ph = texture2D(aAll, p).rgb, pc = texture2D(aCore, (p - aRC.xy)/(aRC.zw - aRC.xy)).rgb, pw = texture2D(aWest, (p - aRW.xy)/(aRW.zw - aRW.xy)).rgb, ps = texture2D(aSpot, (p - aRS.xy)/(aRS.zw - aRS.xy)).rgb;
+  ph = mix(ph, ps, inRect(p, aRS)*aSpotOn); ph = mix(ph, pw, inRect(p, aRW)*aHas.y); return mix(ph, pc, inRect(p, aRC)*aHas.x); }`;
+  mat.onBeforeCompile = s => { Object.assign(s.uniforms, U);
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", GLSL)
       .replace("#include <map_fragment>", `#include <map_fragment>
-{ vec3 ph = texture2D(aAll, vMapUv).rgb, pc = texture2D(aCore, (vMapUv - aRC.xy)/(aRC.zw - aRC.xy)).rgb, pw = texture2D(aWest, (vMapUv - aRW.xy)/(aRW.zw - aRW.xy)).rgb, ps = texture2D(aSpot, (vMapUv - aRS.xy)/(aRS.zw - aRS.xy)).rgb;
-  ph = mix(ph, ps, inRect(vMapUv, aRS)*aSpotOn);
-  ph = mix(ph, pw, inRect(vMapUv, aRW)*aHas.y); ph = mix(ph, pc, inRect(vMapUv, aRC)*aHas.x);
-  diffuseColor.rgb = mix(diffuseColor.rgb, season(ph, vMapUv), aOn); }`); };
+  diffuseColor.rgb = mix(diffuseColor.rgb, season(photoAt(vMapUv), vMapUv), aOn);`); };
   mat.needsUpdate = true;
+  /* Roofs: the same photos, read from where each roof point really appears. aLean (m east, north) undoes the lean: xy = 2025 photo, zw = 2019.
+     No season recoloring here: green copper and turf roofs stay green. k = world units per meter. */
+  function roof(m, k){ m.onBeforeCompile = s => { Object.assign(s.uniforms, U, { aBox: { value: new THREE.Vector4(B.x0, B.y0, W, H) } });
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aLean; uniform float aNy; uniform vec4 aBox; varying vec2 vRoof; varying float vUse;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRoof = (vec2(position.x, -position.z)/" + k.toFixed(6) + " + mix(aLean.zw, aLean.xy, aNy) - aBox.xy)/aBox.zw; vUse = aNy > 0.5 || aLean.z < 1e5 ? 1.0 : 0.0;");   // newer buildings aren't in the 2019 photo
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", GLSL + "\nvarying vec2 vRoof; varying float vUse;")
+      .replace("#include <color_fragment>", `#include <color_fragment>
+{ vec3 c = photoAt(vRoof); float sh = 1.0 - smoothstep(0.008, 0.05, lumOf(c));   // lift dark photo shadows a little
+  diffuseColor.rgb = mix(diffuseColor.rgb, (c*(1.0 + sh*vec3(0.7, 0.6, 0.5)) + sh*0.004)*diffuse, aOn*step(0.99, vUse)); }`); }; m.needsUpdate = true; }
 
   const merc = (x, y) => [R*(lon0 + x/KX)*RAD, R*Math.log(Math.tan(Math.PI/4 + (lat0 + y/KY)*RAD/2))];
   // Web mercator, and a picture shape that matches the area: otherwise the server quietly draws a bigger area than we ask for
@@ -65,7 +75,7 @@ vec3 season(vec3 c, vec2 p){
 
   const credit = document.createElement("div"); credit.className = "tiles-credit aerial-credit"; credit.hidden = true; stage.appendChild(credit);
   let run = 0, season = "", raf = 0, hidden = false, kind = "", spotKey = "";
-  function show(k){ kind = k; credit.textContent = CREDIT[k] || ""; credit.hidden = hidden || !k; }
+  function show(k){ kind = k; U.aNy.value = k === "ny" ? 1 : 0; credit.textContent = CREDIT[k] || ""; credit.hidden = hidden || !k; }
   function fadeIn(){ if (U.aOn.value >= 1 || raf) return; const t0 = performance.now(), f = now => { raf = 0; if (dead) return; U.aOn.value = Math.min(1, Math.max(0, (now - t0)/700)); redraw(); if (U.aOn.value < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
   const look = (x, y, z) => U.aLook.value.set(x, y, z);
   function put(slot, t, k){ if (slot === "all"){ U.aAll.value = t; U.aHas.value.set(0, 0); U.aSpotOn.value = 0; spotKey = ""; show(k); fadeIn(); } else if (slot === "core"){ U.aCore.value = t; U.aHas.value.x = 1; } else { U.aWest.value = t; U.aHas.value.y = 1; } redraw(); }
@@ -96,7 +106,7 @@ vec3 season(vec3 c, vec2 p){
         if (me === run && kind === "ny" && want === k){ U.aSpot.value = t; U.aRS.value.copy(rect(r)); U.aSpotOn.value = 1; spotKey = k; redraw(); }
         while (spots.size > (phone ? 2 : 4)){ const old = [...spots.keys()].find(q => q !== spotKey); if (!old) break; const ot = spots.get(old); spots.delete(old); ot.dispose(); made.splice(made.indexOf(ot), 1); }
       }catch(e){} if (want === k) want = ""; }, 650); }
-  return { set, focus, uniforms: U, state: () => ({ season, kind, on: U.aOn.value, core: U.aHas.value.x, west: U.aHas.value.y, spot: spotKey }),
+  return { set, focus, roof, uniforms: U, state: () => ({ season, kind, on: U.aOn.value, core: U.aHas.value.x, west: U.aHas.value.y, spot: spotKey }),
     hide(on){ hidden = on; show(kind); },
     dispose(){ dead = true; clearTimeout(timer); aborts.forEach(a => a.abort()); if (raf) cancelAnimationFrame(raf); made.forEach(t => t.dispose()); blank.dispose(); credit.remove(); } };
 }

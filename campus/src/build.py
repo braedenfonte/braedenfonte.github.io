@@ -13,6 +13,7 @@ def lid(cx, cy):   # LiDAR record whose footprint centroid matches (tolerant to 
     for k in ((round(cx + dx), round(cy + dy)) for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
         m = LID.get(k)
         if m and abs(m['cx'] - cx) < 0.3 and abs(m['cy'] - cy) < 0.3: return m
+MOVE = {'Cadet Chapel': (3.5, -0.5)}   # OSM outline drawn off from the real building (metres east, north). Only where the LiDAR and the 2025 photo agree
 TOWERS = {'Taylor Hall', 'Cadet Chapel', 'Thayer Hotel', 'Bartlett Hall'}
 def ring(g): return [(g[i]/10, g[i+1]/10) for i in range(0, len(g), 2)]
 def area(p): return abs(sum(p[i][0]*p[(i+1)%len(p)][1] - p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p))))/2
@@ -50,6 +51,7 @@ for e in E:
             if not q or area(q) < 30: continue
             name = RENAME.get(t.get('name'), t.get('name')); a = area(q)
             if name in ('Johnson Stadium', 'Trophy Point Amphitheatre'): continue   # open stands / seating, not roofed buildings (LiDAR shows no roof)
+            if name in MOVE: q = [(u + MOVE[name][0], v + MOVE[name][1]) for u, v in q]
             h = HEIGHT.get(name) or (float(t['height']) if 'height' in t else float(t['building:levels'])*3.6 if 'building:levels' in t else 5.5 if a < 150 else 8 if a < 500 else 12 if a < 1800 else 16)
             if t['building'] == 'roof': h = 6
             b = {'h': h, 'p': flat(q)}

@@ -231,3 +231,28 @@ Where this differs from older notes above, this section wins.
   in `campus/trees.json` means evergreen.** Result: 36,287 trees, 745 evergreen, 0 crowns touching an outline, house roof or tower.
 - **Winter** swaps leafy trees for see-through bare branches. Other seasons use leaves. Evergreens stay all year.
 - **Light follows the real time of day, not the site's light/dark theme.** Only the base under the map follows the theme.
+
+## Update Dec 1, 2026 (later): real roofs (overrides older notes where they differ)
+- **Shapes:** `campus/src/lidar_roofs.py` splits each building into flat or sloped sections, each with its own walls and height (low wings,
+  courtyards, towers, rooftop rooms), in `campus/roofs.json`. It never uses 20% of the LiDAR points to build shapes, only to test them. Of 561
+  measured buildings, 451 use the new shapes. The rest keep the simple roof because the new one couldn't be built or didn't pass the checks.
+  - 160,151 test points at least 1.2 m inside the outline: within 0.5 m 29.8% -> 80.0%; typical miss 1.46 -> 0.09 m; more than 3 m off 34.4% -> 8.3%.
+  - Including wall and ground hits along the edges, 194,912 points: within 0.5 m 28.3% -> 75.1%.
+- **Color:** roofs use the same photos as the ground (`roof()` in `js/aerial.js`), including roofs that kept their simple shape. The 2025 photo still
+  isn't stored here. Buildings with no roof height from the 2022 LiDAR (like the Cyber Center) never use the 2019 photo.
+- **Lean (`campus/src/roof_lean.py`):** tall roofs look shifted in aerial photos. The script saves nothing unless its checks pass.
+  - 2025: two photos meet at about x = 315 m. Lean changes by 0.20 per km, which fits a camera about 5 km up. West E+0.12 N-0.08, east E-0.10 N-0.08
+    (at x = y = 0, per meter of height). 27 strong buildings were typically 0.5 m from the model on a 20 m roof.
+  - 2019: about E-0.42 N+0.06. A second, photo-to-photo method agreed to 0.014. 12 buildings where both methods agreed use their own lean.
+    The first limit for 2019 (55% of strong buildings close to one model) FAILED at 50%. That check was replaced with agreement between
+    the two methods, not just loosened. Why some buildings differ isn't proven.
+- **Order:** `build.py`, `lidar_heights.py`, `build.py` again, `lidar_trees.py`, `aerial_trees.py`, `lidar_roofs.py`, `roof_lean.py`
+  (`lidar_roofs.py` rewrites roofs.json, so always run `roof_lean.py` after it).
+- **Cadet Chapel** moved 3.5 m east and 0.5 m south (`MOVE` in build.py). The LiDAR and the 2025 photo both showed its outline was off. Some other
+  outlines may be a few meters off too. Don't move one unless both sources clearly agree.
+- **Stonework:** battlements, buttresses and the red outlines follow the real roof edges. Made-up corner towers are gone where LiDAR sections exist.
+  Pershing's north towers use LiDAR heights (northwest about 72.4 m, northeast parapet about 75.8 m).
+- **Barracks windows** use one set of rows per building because the party windows sit on them. **Keep it that way.** MacArthur's party window had
+  ended up underground, so party-window and arch floors are now counted from the first row above ground. Party windows stay unlabeled.
+- If roofs.json doesn't load, the simple roofs show. Neon always uses the simple roofs and never loads the file.
+- Trees after the Chapel move: 36,280, with 745 marked evergreen and 0 crowns touching an outline, house roof or tower.

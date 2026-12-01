@@ -2,7 +2,7 @@
    Built from real data in /campus/westpoint.json: true building footprints raised to height on the real terrain,
    with the painted map (roads, fields, the Plain) draped over the hills. Draws a frame only when something changes. */
 import * as THREE from "/vendor/three.module.min.js";
-import { aerialGround } from "/js/aerial.js?v=20261201c";
+import { aerialGround } from "/js/aerial.js?v=20261201f";
 
 export async function create(o){
   const { stage, canvas, map } = o, D = map.data, BB = map.bounds;
@@ -12,6 +12,9 @@ export async function create(o){
   const gy = (x, y) => Math.max(map.heightAt(x, y), 0.2)*S*VE; // ground height in world units
   const V = (x, y, h) => new THREE.Vector3(x*S, gy(x, y) + (h || 0)*S, -y*S);
   const dark = () => o.dark();
+
+  // real roof shapes from LiDAR (campus/src/lidar_roofs.py). If this fails to load, every building keeps its simple roof. Neon always keeps the simple ones
+  const RF = NEON ? {} : await fetch("/campus/roofs.json?v=20261201c").then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -90,6 +93,7 @@ export async function create(o){
   const ROOF = { barracks: [0.3, 0.33, 0.38], hall: [0.38, 0.4, 0.44], house: [0.42, 0.27, 0.22] };
   const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [], bareTwins = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
   const wp = [], wu = [], wc = [], wl = [], rp = [], rc = [], rl = [], hp = [], hu = [], hc = [], hl = [];   // hp..: house walls (siding texture)
+  const RS = {}, qp = [], qc = [], ql = [], qs = []; let curRoof = -1;   // q..: roofs colored by the aerial photo (position, plain color, landmark, lean). curRoof: whose roof is being drawn
   let curHouse = false;   // wl / rl: which landmark each triangle belongs to (-1 = none)
   const lmOf = {}; o.landmarks.forEach((l, i) => { if (l.bi != null) lmOf[l.bi] = i; });
   const tops = {};
@@ -109,8 +113,10 @@ export async function create(o){
       u += len; }
     if (noRoof) return;
     const faces = THREE.ShapeUtils.triangulateShape(P.map(p => new THREE.Vector2(p[0], p[1])), []);
-    faces.forEach(f => tri(rp, rc, rl, f.map(k => [P[k][0], topY, P[k][1]]), roofColor, lm));
+    faces.forEach(f => roofTri(f.map(k => [P[k][0], topY, P[k][1]]), roofColor, lm));
   }
+  function roofTri(v, color, lm){ const l = curRoof >= 0 && RF[curRoof] && RF[curRoof].l; if (!l){ tri(rp, rc, rl, v, color, lm); return; }   // v: [x, height in world units, y]
+    tri(qp, qc, ql, v, color, lm); v.forEach(p => { const h = Math.max(0, p[1]/S - map.heightAt(p[0], p[2])); qs.push(l[0]*h, l[1]*h, l[2] > 100 ? 1e6 : l[2]*h, l[3]*h); }); }
   const HROOF = [[0.27, 0.28, 0.3], [0.33, 0.26, 0.22], [0.36, 0.36, 0.37], [0.25, 0.3, 0.28], [0.4, 0.31, 0.26]];   // asphalt shingle / slate colours
   function gable(P, baseY, top, wcol, i, lm){   // pitched roof along the longest edge; LiDAR height (top) is mid-roof, so eaves sit below it and the ridge above
     let best = 0, ux = 1, uy = 0; P.forEach((a, k) => { const c = P[(k + 1) % P.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L > best){ best = L; ux = (c[0] - a[0])/L; uy = (c[1] - a[1])/L; } });
@@ -120,28 +126,65 @@ export async function create(o){
     const at = (a, d) => [a*ux + d*vx, a*uy + d*vy], rc = HROOF[i % HROOF.length];
     const c00 = at(a0 - o, d0 - o), c10 = at(a1 + o, d0 - o), c11 = at(a1 + o, d1 + o), c01 = at(a0 - o, d1 + o), r0 = at(a0 - o, dm), r1 = at(a1 + o, dm);
     const V = (p, y) => [p[0], y, p[1]];
-    tri(rp, rc_, rl, [V(c00, eave), V(c10, eave), V(r1, ridge)], rc, lm); tri(rp, rc_, rl, [V(c00, eave), V(r1, ridge), V(r0, ridge)], rc, lm);
-    tri(rp, rc_, rl, [V(c01, eave), V(r0, ridge), V(r1, ridge)], rc.map(v => v*0.9), lm); tri(rp, rc_, rl, [V(c01, eave), V(r1, ridge), V(c11, eave)], rc.map(v => v*0.9), lm);
+    roofTri([V(c00, eave), V(c10, eave), V(r1, ridge)], rc, lm); roofTri([V(c00, eave), V(r1, ridge), V(r0, ridge)], rc, lm);
+    roofTri([V(c01, eave), V(r0, ridge), V(r1, ridge)], rc.map(v => v*0.9), lm); roofTri([V(c01, eave), V(r1, ridge), V(c11, eave)], rc.map(v => v*0.9), lm);
     const g0 = at(a0, d0), g1 = at(a0, d1), gr = at(a0, dm), h0 = at(a1, d0), h1 = at(a1, d1), hr = at(a1, dm);   // gable-end triangles in the wall colour
     tri(rp, rc_, rl, [V(g0, eave), V(g1, eave), V(gr, ridge)], wcol.map(v => v*0.92), lm); tri(rp, rc_, rl, [V(h0, eave), V(h1, eave), V(hr, ridge)], wcol.map(v => v*0.92), lm);
   }
   const rc_ = rc;
   const boxy = P => { let A = 0, best = 0, ux = 1, uy = 0; P.forEach((a, k) => { const c = P[(k + 1) % P.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); A += a[0]*c[1] - c[0]*a[1]; if (L > best){ best = L; ux = (c[0] - a[0])/L; uy = (c[1] - a[1])/L; } });
     const s = P.map(p => p[0]*ux + p[1]*uy), t = P.map(p => p[1]*ux - p[0]*uy); return Math.abs(A)/2/((Math.max(...s) - Math.min(...s))*(Math.max(...t) - Math.min(...t))) >= 0.82; };   // close to a plain rectangle?
+  /* Real roof sections. Each one is a flat or sloped surface with its own outline: z(x, y) = height in m. Walls drop from each section's
+     edge to the ground (outside) or to the next section down (inside), so low wings, courtyards and rooftop rooms are all real. */
+  for (const bi in RF){ if (!RF[bi].s) continue; const { o: [ox, oy], s } = RF[bi]; RS[bi] = s.map(([[h, gx, gy2], ...rings]) => { const R2 = rings.map(r => { const a = []; for (let i = 0; i < r.length; i += 2) a.push([ox + r[i]/10, oy + r[i + 1]/10]); return a; });
+    const xs = R2[0].map(q => q[0]), ys = R2[0].map(q => q[1]); return { R: R2, flat: !gx && !gy2, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), z: (x, y) => h + gx*(x - ox) + gy2*(y - oy) }; }); }
+  const secAt = (bi, x, y, not) => (RS[bi] || []).find(t => { if (t === not || x < t.x0 || x > t.x1 || y < t.y0 || y > t.y1) return false; let on = false;
+    for (const r of t.R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0])*(y - r[i][1])/(r[j][1] - r[i][1]) + r[i][0]) on = !on; return on; });
+  // roof edge height (world units) beside a point on an outside wall running along (ux, uy). No new roof: the old height
+  const rimAt = (bi, x, y, ux, uy, old) => { if (!RS[bi]) return old; for (const d of [0.9, -0.9, 1.8, -1.8]){ const px = x - uy*d, py = y + ux*d, t = secAt(bi, px, py); if (t) return t.z(px, py)*S; } return old; };
+  function wallPiece(a, c, b0, b1, t0, t1, u1, u2, anchor, floors, col, lm, house){   // a to c. Bottom b0/b1 and top t0/t1 (world units). Window rows hang from anchor
+    const wp = house ? hp : WP0, wc = house ? hc : WC0, wl = house ? hl : WL0, wu = house ? hu : WU0, plain = [0.02, 0.02, 0.03, 0.02, 0.03, 0.03], low = Math.max(b0, b1), top = Math.min(t0, t1), yT = Math.min(top, anchor), yF = floors ? Math.max(low, anchor - floors*4.2*S) : yT;
+    const quad = (y0, y0b, y1, y1b, cl, uv) => { tri(wp, wc, wl, [[a[0], y0, a[1]], [c[0], y0b, c[1]], [c[0], y1b, c[1]]], cl, lm); tri(wp, wc, wl, [[a[0], y0, a[1]], [c[0], y1b, c[1]], [a[0], y1, a[1]]], cl, lm);
+      if (uv){ const vb = floors/4 - (anchor - y0)/(4.2*4*S), vt = floors/4 - (anchor - y1)/(4.2*4*S); wu.push(u1, vb, u2, vb, u2, vt, u1, vb, u2, vt, u1, vt); } else wu.push(...plain, ...plain); };
+    const fc = col.map(v => v*0.9);
+    if (floors && yT > yF + 0.6*S){ quad(yF, yF, yT, yT, col, true); if (yF > Math.min(b0, b1) + 1e-5) quad(b0, b1, yF, yF, fc, false); if (t0 > yT + 1e-5 || t1 > yT + 1e-5) quad(yT, yT, t0, t1, col, false); }
+    else quad(b0, b1, t0, t1, floors ? fc : col, false); }
+  function sections(b, T, wcol, rcol, lm){ const P = T.P, n = P.length, house = b.k === "house", base = T.lo - 2*S, cum = [0]; for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n]; cum.push(cum[i] + Math.hypot(q[0] - a[0], q[1] - a[1])); }
+    const along = (x, y) => { for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n], L = cum[i + 1] - cum[i]; if (L < 0.01) continue; const ux = (q[0] - a[0])/L, uy = (q[1] - a[1])/L, t = (x - a[0])*ux + (y - a[1])*uy;
+      if (t > -0.3 && t < L + 0.3 && Math.abs((y - a[1])*ux - (x - a[0])*uy) < 0.3) return i; } return -1; };
+    const uOn = (i, p) => { const a = P[i], q = P[(i + 1) % n], L = cum[i + 1] - cum[i]; return (cum[i] + ((p[0] - a[0])*(q[0] - a[0]) + (p[1] - a[1])*(q[1] - a[1]))/L)/22; };   // where along the whole outline: windows (and the party windows) keep their places
+    RS[b.i].forEach(t => { const y = p => t.z(p[0], p[1])*S, pts = t.R.flat();
+      let F; try{ F = THREE.ShapeUtils.triangulateShape(t.R[0].map(p => new THREE.Vector2(p[0], p[1])), t.R.slice(1).map(r => r.map(p => new THREE.Vector2(p[0], p[1])))); }catch(x){ F = []; }
+      F.forEach(f => { const v = f.map(k => pts[k]); if (v.some(p => !p)) return; roofTri(v.map(p => [p[0], y(p), p[1]]), rcol, lm); });
+      t.R.forEach(r => r.forEach((a, k) => { const c = r[(k + 1) % r.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) return;
+        const ux = (c[0] - a[0])/L, uy = (c[1] - a[1])/L, mx = (a[0] + c[0])/2, my = (a[1] + c[1])/2, ya = y(a), yc = y(c), lowTop = Math.min(ya, yc), e2 = along(mx, my);
+        if (e2 >= 0){ if (lowTop < base) return; const grid = b.k === "barracks", down = grid ? Math.max(0, Math.ceil((T.top - lowTop - 0.9*S)/(4.2*S) - 1e-6)) : 0, near = !grid && Math.abs(lowTop - T.top) < 0.4*S;
+          // Barracks keep one set of window rows for the whole building (the party windows sit on it). A row that doesn't fit under a lower roof becomes plain stone
+          const anchor = grid ? T.top - down*4.2*S : near ? T.top : lowTop, g0 = gy(mx, my);
+          const fl = grid ? Math.max(0, T.floors - down) : near && !house ? T.floors : Math.max(lowTop - g0 > 2.4*S ? 1 : 0, Math.floor((lowTop - g0)/S/(house ? 3.6 : 4.2) + 0.15));
+          let u1 = uOn(e2, a), u2 = uOn(e2, c); wallPiece(a, c, base, base, ya, yc, u1, u2, anchor, fl, wcol, lm, house); return; }
+        const nb = secAt(b.i, mx - uy*0.35, my + ux*0.35, t) || secAt(b.i, mx + uy*0.35, my - ux*0.35, t), za = nb ? nb.z(a[0], a[1])*S : ya, zc = nb ? nb.z(c[0], c[1])*S : yc;
+        if (!nb || (ya <= za + 0.02*S && yc <= zc + 0.02*S)) return;   // only the higher side draws the step
+        const drop = Math.min(ya - za, yc - zc), fl = !house && drop > 3.6*S && L > 3 ? Math.floor(drop/S/4.2 + 0.15) : 0;
+        wallPiece(a, c, Math.min(za, ya) - 0.05*S, Math.min(zc, yc) - 0.05*S, ya, yc, 0, L/22, lowTop, fl, wcol.map(v => v*0.96), lm, false); })); });
+  }
   D.buildings.forEach(b => {
     const P = map.pts(b.p); let lo = 1e9, hi = -1e9; P.forEach(p => { const h = gy(p[0], p[1]); if (h < lo) lo = h; if (h > hi) hi = h; });
     const F = 4.2, hh = { "Washington Hall": 16, "Pershing Barracks": 4*F, "Bradley Barracks": 6*F, "Eisenhower Barracks": 6*F, "MacArthur Barracks": 6*F, "Scott Barracks": 4*F, "Thayer Hall": 4*F }[b.n] || b.h;   // real floor counts
     const floors = Math.max(1, Math.round(hh/4.2)), top = b.r ? Math.max(b.r*S*VE, hi + 3*S) : hi + floors*4.2*S, lm = lmOf[b.i] != null ? lmOf[b.i] : -1; tops[b.i] = { P, lo, top, floors, yF: top - floors*4.2*S };   // roof at the 2022 LiDAR-measured height (b.r, m above sea level) when known, else N floors above the highest ground
     const jit = 0.94 + ((b.i*37) % 13)/100, wcol = (b.k === "house" ? HOUSE[b.i % HOUSE.length] : b.n && PLAIN_FRONT_RX.test(b.n) ? [0.8, 0.8, 0.77] : WALL[b.k]).map(v => v*jit);
     curB = b.n ? b.i : -1;
+    curRoof = b.i;
+    if (RS[b.i]){ sections(b, tops[b.i], wcol, b.k === "house" ? HROOF[b.i % HROOF.length] : ROOF[b.k].map(v => v*jit), lm); return; }
     if (b.k === "house" && P.length >= 4 && !boxy(P)){ curHouse = true; extrude(P, lo - 2*S, top, wcol, HROOF[b.i % HROOF.length], lm, false, Math.max(1, Math.round((top - lo)/S/3.2))); curHouse = false; return; }
     if (b.k === "house" && P.length >= 4){ gable(P, lo - 2*S, top, wcol, b.i, lm); return; }
     extrude(P, lo - 2*S, top, wcol, ROOF[b.k].map(v => v*jit), lm, false, floors);
     if (b.tw){ const [tx, ty, tw, td, tz] = b.tw, Q = map.pts([tx - tw/2, ty - td/2, tx + tw/2, ty - td/2, tx + tw/2, ty + td/2, tx - tw/2, ty + td/2]);   // tower measured in the 2022 LiDAR
       if (tz*S*VE > top + 2*S) extrude(Q, top - S, tz*S*VE, wcol.map(v => v*0.97), ROOF[b.k].map(v => v*jit*0.9), lm); }
-    if (b.k !== "house" && b.h >= 16 && P.length >= 4 && !(b.n && PLAIN_FRONT_RX.test(b.n))){ // a low parapet block so big halls don't look like plain boxes
+    if (!RF[b.i] && b.k !== "house" && b.h >= 16 && P.length >= 4 && !(b.n && PLAIN_FRONT_RX.test(b.n))){ // a low parapet block so big halls don't look like plain boxes
       const c = b.c, Q = P.map(p => [c[0] + (p[0] - c[0])*0.9, c[1] + (p[1] - c[1])*0.9]); extrude(Q, top, top + 1.6*S, wcol.map(v => v*0.93), ROOF[b.k].map(v => v*0.9), lm); }
   });
+  curRoof = -1;
   /* ---------- Military Gothic detail (Central Area barracks, Thayer Hall, Bartlett Hall, Washington Hall): granite battlements,
      square corner towers and stone buttresses, the way these buildings look from the Plain ---------- */
   const GOTHIC = /Barracks|Thayer Hall|Bartlett Hall/, PLAIN_FRONT = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/;
@@ -152,21 +195,21 @@ export async function create(o){
       tri(wp, wc, wl, [[a[0], y0, a[1]], [q[0], y1, q[1]], [a[0], y1, a[1]]], col, lm); wu.push(0.02, 0.02, 0.03, 0.03, 0.02, 0.03); }
     tri(rp, rc, rl, [[c[0][0], y1, c[0][1]], [c[1][0], y1, c[1][1]], [c[2][0], y1, c[2][1]]], col, lm); tri(rp, rc, rl, [[c[0][0], y1, c[0][1]], [c[2][0], y1, c[2][1]], [c[3][0], y1, c[3][1]]], col, lm);
   }
-  function battlements(P, y, col, lm, step){ const n = P.length;   // merlons along every edge
+  function battlements(P, y0, col, lm, step, bi){ const n = P.length;   // merlons along every edge. bi = follow that building's real roof edge
     for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n], L = Math.hypot(q[0] - a[0], q[1] - a[1]); if (L < 2) continue; const ux = (q[0] - a[0])/L, uy = (q[1] - a[1])/L;
-      for (let t = step/2; t < L; t += step) box(a[0] + ux*t, a[1] + uy*t, ux, uy, step*0.5, 0.9, y, y + 1.3*S, col, lm); } }
+      for (let t = step/2; t < L; t += step){ const x = a[0] + ux*t, yy = a[1] + uy*t, y = bi == null ? y0 : rimAt(bi, x, yy, ux, uy, y0); if (bi != null && y < gy(x, yy) + 4*S) continue; box(x, yy, ux, uy, step*0.5, 0.9, y, y + 1.3*S, col, lm); } } }
   D.buildings.forEach(b => { if (!b.n || !GOTHIC.test(b.n) || PLAIN_FRONT.test(b.n) || b.n === "Pershing Barracks") return; const T = tops[b.i]; if (!T) return;
     const P = T.P, n = P.length, lm = lmOf[b.i] != null ? lmOf[b.i] : -1, col = [0.66, 0.65, 0.62], dark2 = [0.58, 0.57, 0.55]; curB = b.i;
     let ar = 0; for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n]; ar += a[0]*q[1] - q[0]*a[1]; } const sg = Math.sign(ar) || 1;
-    battlements(P, T.top, col, lm, 3.2);
+    battlements(P, T.top, col, lm, 3.2, b.i);
     for (let i = 0; i < n; i++){ const a = P[(i + n - 1) % n], c = P[i], q = P[(i + 1) % n];
       const L1 = Math.hypot(c[0] - a[0], c[1] - a[1]), L2 = Math.hypot(q[0] - c[0], q[1] - c[1]), cr = (c[0] - a[0])*(q[1] - c[1]) - (c[1] - a[1])*(q[0] - c[0]);
-      if (cr*sg > 0 && L1 > 9 && L2 > 9){   // convex corner: a square tower that rises above the roof, with its own battlements
+      if (!RS[b.i] && cr*sg > 0 && L1 > 9 && L2 > 9){   // only without LiDAR sections (they already include the real towers). Convex corner: a square tower that rises above the roof, with its own battlements
         const ux = (q[0] - c[0])/L2, uy = (q[1] - c[1])/L2, w = 6.5, tcx = c[0] + ux*(w/2 - 1) - (c[0] - a[0])/L1*(w/2 - 1), tcy = c[1] + uy*(w/2 - 1) - (c[1] - a[1])/L1*(w/2 - 1);
         const ty = T.top + 6*S; box(tcx, tcy, ux, uy, w, w, T.lo, ty, dark2, lm);
         const hw = w/2, sq = [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]].map(([p1, p2]) => [tcx + ux*p1 - uy*p2, tcy + uy*p1 + ux*p2]); battlements(sq, ty, dark2, lm, 2.2); }
       if (L2 > 14) for (let t = 9; t < L2 - 5; t += 9){ const ux = (q[0] - c[0])/L2, uy = (q[1] - c[1])/L2, ox = uy*sg*0.45, oy = -ux*sg*0.45;   // buttresses stepping out from the wall
-        box(c[0] + ux*t + ox, c[1] + uy*t + oy, ux, uy, 1.3, 0.9, T.lo, T.top + 0.4*S, dark2, lm); } }
+        const rim = rimAt(b.i, c[0] + ux*t, c[1] + uy*t, ux, uy, T.top); if (rim > gy(c[0] + ux*t, c[1] + uy*t) + 4*S) box(c[0] + ux*t + ox, c[1] + uy*t + oy, ux, uy, 1.3, 0.9, T.lo, rim + 0.4*S, dark2, lm); } }
   });
   curB = -1;
   // The Thayer Hall footbridge (OSM: footway, bridge, layer 2) from Thayer Hall west to the Taylor / Bartlett level: a granite deck with
@@ -266,18 +309,20 @@ export async function create(o){
       let ar = 0; for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n]; ar += a[0]*q[1] - q[0]*a[1]; } const sg = ar > 0 ? 1 : -1;
       const top = T.top, lo = T.lo, m = v => v*S;
       // corbel band + outset parapet + battlements along every edge
-      function crown(Q, yTop, col){ for (let i = 0; i < Q.length; i++){ const a = Q[i], q = Q[(i + 1) % Q.length], L = Math.hypot(q[0] - a[0], q[1] - a[1]); if (L < 1.5) continue;
+      function crown(Q, yFlat, col, follow){ const at = (x, y, ux, uy) => follow ? Math.min(yFlat + m(2.5), rimAt(bi, x, y, ux, uy, yFlat)) : yFlat;   // follow = the real roof edge (LiDAR)
+        for (let i = 0; i < Q.length; i++){ const a = Q[i], q = Q[(i + 1) % Q.length], L = Math.hypot(q[0] - a[0], q[1] - a[1]); if (L < 1.5) continue;
           const ux = (q[0] - a[0])/L, uy = (q[1] - a[1])/L, nx = uy*sg, ny = -ux*sg;
-          for (let t = 0.7; t < L - 0.3; t += 1.3) box(a[0] + ux*t + nx*0.25, a[1] + uy*t + ny*0.25, ux, uy, 0.55, 0.5, yTop - m(0.9), yTop - m(0.1), dark, lm);   // corbels
-          box(a[0] + ux*L/2 + nx*0.4, a[1] + uy*L/2 + ny*0.4, ux, uy, L + 0.8, 0.6, yTop - m(0.1), yTop + m(1.3), col, lm);   // parapet
-          for (let t = 1.1; t < L - 0.5; t += 2.4) box(a[0] + ux*t + nx*0.4, a[1] + uy*t + ny*0.4, ux, uy, 1.2, 0.6, yTop + m(1.3), yTop + m(2.3), col, lm); } }   // merlons
-      crown(P, top, stone);
+          for (let t = 0.7; t < L - 0.3; t += 1.3){ const yTop = at(a[0] + ux*t, a[1] + uy*t, ux, uy); box(a[0] + ux*t + nx*0.25, a[1] + uy*t + ny*0.25, ux, uy, 0.55, 0.5, yTop - m(0.9), yTop - m(0.1), dark, lm); }   // corbels
+          { const N = follow && RS[bi] ? Math.ceil(L/2) : 1, w = L/N; for (let k = 0; k < N; k++){ const t = (k + 0.5)*w, yTop = at(a[0] + ux*t, a[1] + uy*t, ux, uy); box(a[0] + ux*t + nx*0.4, a[1] + uy*t + ny*0.4, ux, uy, N > 1 ? w + 0.05 : L + 0.8, 0.6, yTop - m(0.1), yTop + m(1.3), col, lm); } }   // parapet
+          for (let t = 1.1; t < L - 0.5; t += 2.4){ const yTop = at(a[0] + ux*t, a[1] + uy*t, ux, uy); box(a[0] + ux*t + nx*0.4, a[1] + uy*t + ny*0.4, ux, uy, 1.2, 0.6, yTop + m(1.3), yTop + m(2.3), col, lm); } } }   // merlons
+      crown(P, top, stone, true);
       const cyl = (x, y, r, y0, y1, mat) => { const k = new THREE.Mesh(keep(new THREE.CylinderGeometry(r*S, r*S, y1 - y0, 14)), mat); k.position.set(x*S, (y0 + y1)/2, -y*S); k.castShadow = true; k.userData.keep = true; scene.add(k);
         const c = new THREE.Mesh(keep(new THREE.ConeGeometry(r*S, m(1.6), 14)), mat); c.rotation.x = Math.PI; c.position.set(x*S, y0 - m(0.8), -y*S); c.userData.keep = true; scene.add(c);
         for (let a = 0; a < 6; a++){ const t = new THREE.Mesh(keep(new THREE.BoxGeometry(m(0.45), m(0.7), m(0.45))), mat); t.position.set((x + Math.cos(a*Math.PI/3)*r*0.82)*S, y1 + m(0.35), -(y + Math.sin(a*Math.PI/3)*r*0.82)*S); t.userData.keep = true; scene.add(t); } };
       const granite = keep(new THREE.MeshStandardMaterial({ color: 0xb9b6ae, roughness: 0.9 }));
       // the two north corner towers
-      [[260, 596, 269, 590], [293, 596, 301, 588]].forEach(([x0, y1, x1, y0]) => { const cx = (x0 + x1)/2, cy = (y0 + y1)/2, w = x1 - x0 + 0.6, d = y1 - y0 + 0.6, tt = top + m(8.5);
+      // tops measured in the 2022 LiDAR: 72.4 m (northwest) and 75.8 m (northeast, its stone parapet) above sea level
+      [[260, 596, 269, 590, 70.1], [293, 596, 301, 588, 74.4]].forEach(([x0, y1, x1, y0, zt]) => { const cx = (x0 + x1)/2, cy = (y0 + y1)/2, w = x1 - x0 + 0.6, d = y1 - y0 + 0.6, tt = RS[bi] ? zt*S : top + m(8.5);
         box(cx, cy, 1, 0, w, d, lo, tt, stone, lm); const Q = [[cx - w/2, cy - d/2], [cx + w/2, cy - d/2], [cx + w/2, cy + d/2], [cx - w/2, cy + d/2]]; crown(Q, tt, stone);
         Q.forEach(([qx, qy]) => cyl(qx, qy, 1.15, tt - m(3.5), tt + m(1.6), granite)); });
       // bartizans on the south corners
@@ -303,7 +348,8 @@ export async function create(o){
       let best = -1, bd = -9, u0 = 0, uAt = 0; for (let i = 0, u = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n], L = Math.hypot(q[0] - a[0], q[1] - a[1]); if (L > 8){ const nx = (q[1] - a[1])/L*sg, ny = -(q[0] - a[0])/L*sg, d = nx*toward[0] + ny*toward[1] - (pickT.score ? pickT.score(a, q) : 0); if (d > bd){ bd = d; best = i; uAt = u; } } u += L; }
       const a = P[best], q = P[(best + 1) % n], L = Math.hypot(q[0] - a[0], q[1] - a[1]), ux = (q[0] - a[0])/L, uy = (q[1] - a[1])/L, nx = uy*sg, ny = -ux*sg;
       let t = pickT(a, q, L); const k = Math.round((uAt + t - 2.75)/5.5); t = Math.min(L - 1, Math.max(1, k*5.5 + 2.75 - uAt));
-      return { x: a[0] + ux*t + nx*0.07, y: a[1] + uy*t + ny*0.07, wy: T.yF + (floor*4.2 + 1.9)*S, rot: Math.atan2(nx, -ny), a, q, L, ux, uy, nx, ny, lo: T.lo }; };
+      const g1 = gy(a[0] + ux*t + nx, a[1] + uy*t + ny), row0 = Math.max(0, Math.ceil((g1 - T.yF)/(4.2*S) - 0.3));   // the first window row above ground here. The lowest rows of the wall can be below it
+      return { x: a[0] + ux*t + nx*0.07, y: a[1] + uy*t + ny*0.07, wy: T.yF + (Math.min(T.floors - 1, row0 + floor)*4.2 + 1.9)*S, rot: Math.atan2(nx, -ny), a, q, L, ux, uy, nx, ny, lo: T.lo }; };
     const glowTex2 = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.3, "rgba(255,255,255,.45)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return keep(new THREE.CanvasTexture(c)); })();
     function party(w){ if (!w) return; const mat = new THREE.MeshBasicMaterial({ color: 0xff00aa, toneMapped: false }), pane = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.25*S, 2.5*S)), keep(mat));
       pane.position.set(w.x*S, w.wy, -w.y*S); pane.rotation.y = w.rot; pane.userData.keep = true; scene.add(pane);
@@ -400,6 +446,9 @@ export async function create(o){
   function meshOf(P, C, U, mat){ const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
     if (U) g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; }
   const walls = meshOf(wp, wc, wu, wallMat), roofs = meshOf(rp, rc, null, roofMat); walls.userData.lm = wl; roofs.userData.lm = rl;
+  let photoRoofs = null, photoRoofMat = null;
+  if (qp.length){ photoRoofMat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })); if (aerial) aerial.roof(photoRoofMat, S);
+    photoRoofs = meshOf(qp, qc, null, photoRoofMat); photoRoofs.geometry.setAttribute("aLean", new THREE.Float32BufferAttribute(qs, 4)); photoRoofs.userData.lm = ql; photoRoofs.userData.keep = true; }
   if (hp.length){ const hw = meshOf(hp, hc, hu, houseMat); hw.userData.lm = hl; }
   const edgeOf = T => { const pts = [], n = T.P.length; for (let k = 0; k < n; k++){ const a = T.P[k], b = T.P[(k + 1) % n]; pts.push(a[0]*S, T.top + 0.02, -a[1]*S, b[0]*S, T.top + 0.02, -b[1]*S, a[0]*S, T.lo, -a[1]*S, a[0]*S, T.top, -a[1]*S); } return pts; };
   if (NEON){ const groups = { barracks: [], hall: [], house: [] }; D.buildings.forEach(b => { const T = tops[b.i]; if (T) groups[b.k].push(...edgeOf(T)); });
@@ -488,7 +537,11 @@ export async function create(o){
   }
   const lineBase = keep(new THREE.LineBasicMaterial({ color: 0xe0243c })), outlines = {};
   o.landmarks.forEach((l, i) => { const t = l.bi != null && tops[l.bi]; if (!t) return; const pts = [], n = t.P.length;
-    for (let k = 0; k < n; k++){ const a = t.P[k], b = t.P[(k + 1) % n]; pts.push(a[0]*S, t.top + 0.02, -a[1]*S, b[0]*S, t.top + 0.02, -b[1]*S, a[0]*S, t.lo, -a[1]*S, a[0]*S, t.top, -a[1]*S); }
+    for (let k = 0; k < n; k++){ const a = t.P[k], b = t.P[(k + 1) % n];
+      if (RS[l.bi]){ const L = Math.hypot(b[0] - a[0], b[1] - a[1]), N = Math.max(1, Math.ceil(L/2)), ux = (b[0] - a[0])/(L || 1), uy = (b[1] - a[1])/(L || 1); let py = null;   // follow the real roof edge
+        for (let q = 0; q < N; q++){ const s0 = q*L/N, s1 = (q + 1)*L/N, sm = (s0 + s1)/2, y = rimAt(l.bi, a[0] + ux*sm, a[1] + uy*sm, ux, uy, t.top) + 0.02, X = v => (a[0] + ux*v)*S, Z = v => -(a[1] + uy*v)*S;
+          if (py != null && Math.abs(py - y) > 0.01) pts.push(X(s0), py, Z(s0), X(s0), y, Z(s0)); if (!q) pts.push(X(0), t.lo, Z(0), X(0), y, Z(0)); pts.push(X(s0), y, Z(s0), X(s1), y, Z(s1)); py = y; } continue; }
+      pts.push(a[0]*S, t.top + 0.02, -a[1]*S, b[0]*S, t.top + 0.02, -b[1]*S, a[0]*S, t.lo, -a[1]*S, a[0]*S, t.top, -a[1]*S); }
     const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); const ln = new THREE.LineSegments(g, lineBase); ln.visible = !!l.mine; scene.add(ln); outlines[l.id] = { ln, mine: !!l.mine }; });
 
   function retheme(){
@@ -551,7 +604,7 @@ export async function create(o){
   /* ---------- hover, click, drag ---------- */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let hot = null, drag = null, overName = null;
   function pickAt(ev){ const r = canvas.getBoundingClientRect(); ptr.set(((ev.clientX - r.left)/r.width)*2 - 1, -((ev.clientY - r.top)/r.height)*2 + 1); ray.setFromCamera(ptr, cam);
-    picks.forEach(p => { p.visible = true; }); const hit = ray.intersectObjects([walls, roofs].concat(picks), false)[0]; picks.forEach(p => { p.visible = false; });
+    picks.forEach(p => { p.visible = true; }); const hit = ray.intersectObjects([walls, roofs].concat(photoRoofs ? [photoRoofs] : [], picks), false)[0]; picks.forEach(p => { p.visible = false; });
     overName = null; if (!hit) return null; if (hit.object.userData.id) return hit.object.userData.id; const arr = hit.object.userData.lm, i = arr[hit.faceIndex], bi = arr.b[hit.faceIndex];
     if (i < 0 && bi >= 0) overName = D.buildings[bi].n; return i >= 0 ? o.landmarks[i].id : null; }
   function highlight(id){ if (id === hot) return; hot = id; for (const k in outlines) outlines[k].ln.visible = !tilesOn && (outlines[k].mine || k === id); invalidate(); }
@@ -659,7 +712,7 @@ export async function create(o){
     leaves.count = n; leaves.castShadow = trunks.castShadow = true; leaves.receiveShadow = true; scene.add(leaves, trunks); treeMeshes = [leaves, trunks];
     renderer.shadowMap.needsUpdate = true; invalidate();
   }
-  fetch("/campus/trees.json?v=20261201a").then(r => { if (!r.ok) throw new Error("trees"); return r.json(); }).then(T => { if (!dead) plantLidar(T); }).catch(() => {});   // the map works fine without trees
+  fetch("/campus/trees.json?v=20261201b").then(r => { if (!r.ok) throw new Error("trees"); return r.json(); }).then(T => { if (!dead) plantLidar(T); }).catch(() => {});   // the map works fine without trees
   async function startTiles(){
     const nc = navigator.connection; if (nc && nc.saveData) return;
     if (!/(^|\.)braedenfonte\.com$|^localhost$/.test(location.hostname)) return;   // the key only works there anyway
@@ -995,7 +1048,7 @@ export async function create(o){
       const tint = night ? 0x7380a0 : dusk ? 0xffd2b0 : kind === "rain" ? 0xb4b8bd : kind === "snow" ? 0xe9edf2 : kind === "fog" ? 0xd0d3d6 : 0xffffff;
       tintNow = tint; tileMats.forEach(m => m.color && m.color.set(tint));
       waterMat.color.set(night ? 0x46525c : dusk ? 0x73777c : kind === "clear" ? 0x3d5a62 : 0x46575a);   // the Hudson is gray-green, not bright blue
-      wallMat.color.set(night ? 0xb4bccb : 0xffffff); roofMat.color.set(night ? 0xa9b2c4 : 0xffffff); hemi.color.set(night ? 0x8ea6d6 : 0xffffff); hemi.groundColor.set(night ? 0x0a0d14 : 0x6f7a66);
+      wallMat.color.set(night ? 0xb4bccb : 0xffffff); roofMat.color.set(night ? 0xa9b2c4 : 0xffffff); if (photoRoofMat) photoRoofMat.color.copy(roofMat.color); hemi.color.set(night ? 0x8ea6d6 : 0xffffff); hemi.groundColor.set(night ? 0x0a0d14 : 0x6f7a66);
       hemi.intensity = night ? 0.9 : kind === "clear" ? 1.5 : 1.15; sun.intensity = night ? 0.25 : kind === "clear" ? (dusk ? 1.6 : 2.5) : 0.9; sun.color.set(dusk ? 0xffb37a : night ? 0x9fb4ff : 0xfff3df);
       wallMat.emissiveIntensity = night ? 0.9 : 0; lamps.visible = night || dusk; nightNow = night || dusk; applySeason(); if (NEON) neonize(night, dusk, kind); renderer.shadowMap.needsUpdate = true;
       panel.querySelectorAll("select[data-k]").forEach(q => { q.value = st[q.dataset.k]; }); invalidate();
