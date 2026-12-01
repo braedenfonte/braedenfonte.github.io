@@ -126,19 +126,28 @@ function drawMap(){
   if (!ready) return;
   const key = (tall.matches ? "t" : "w") + (isDark() ? "d" : "l");
   if (key !== fullKey){ full = document.createElement("canvas"); fullKey = key;
-    MAP.paint(full, { pxPerM: tall.matches ? 0.55 : 0.75, dark: isDark(), labels: true, hillshade: true, hot: LANDMARKS.filter(l => l.mine).map(l => l.bi), skip: LANDMARKS.map(l => l.name) }); }
+    MAP.paint(full, { pxPerM: tall.matches ? 0.8 : 1.15, dark: isDark(), labels: true, hillshade: true, hot: LANDMARKS.filter(l => l.mine).map(l => l.bi), skip: LANDMARKS.map(l => l.name) }); }
   place2D();
+}
+let picked = null;   // the place chosen in "Where is it?"
+const V2 = { x: 0, y: 0, z: 1, set: false, moved: false, s: 1 };   // 2D view: centre (map metres) + zoom
+function zoom2D(f, px, py){   // zoom toward a point on the screen (default: the middle)
+  const r = stage.getBoundingClientRect(), z = Math.min(8, Math.max(0.7, V2.z*f)), k = z/V2.z, dx = (px == null ? 0 : px - r.width/2)/V2.s, dy = (py == null ? 0 : py - r.height/2)/V2.s;
+  V2.x += dx*(1 - 1/k); V2.y -= dy*(1 - 1/k); V2.z = z; V2.moved = true; place2D();
 }
 function place2D(){
   if (!ready || !full || stage.dataset.state === "3d") return;
   const r = stage.getBoundingClientRect(); if (!r.width) return;
   const T = tall.matches, b = MAP.bounds, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (!V2.set){ V2.set = true; V2.x = T ? 400 : 480; V2.y = T ? 350 : 600; V2.z = 1; V2.moved = false; }
+  V2.x = Math.min(b.x1, Math.max(b.x0, V2.x)); V2.y = Math.min(b.y1, Math.max(b.y0, V2.y));
   // phones: most of the post. wide screens: the cadet area from Trophy Point to Michie Stadium, plus the whole Hudson out to the Garrison shore.
   // Places outside the view are pinned to the edge.
-  const cy = T ? 350 : 600, s = r.height/(T ? 2300 : 1450), cx = T ? 400 : 480, PX = x => (x - cx)*s + r.width/2, PY = y => (cy - y)*s + r.height/2;
+  const cy = V2.y, s = r.height/(T ? 2300 : 1450)*V2.z, cx = V2.x, PX = x => (x - cx)*s + r.width/2, PY = y => (cy - y)*s + r.height/2;
   cv2.width = Math.round(r.width*dpr); cv2.height = Math.round(r.height*dpr); cv2.style.width = r.width+"px"; cv2.style.height = r.height+"px";
   const x = cv2.getContext("2d"), pal = MAP.palette(isDark()); x.setTransform(dpr, 0, 0, dpr, 0, 0);
   x.fillStyle = pal.forest; x.fillRect(0, 0, r.width, r.height);   // the map now reaches past the far (Garrison) shore, so the edge is land
+  V2.s = s;
   x.imageSmoothingQuality = "high"; x.drawImage(full, PX(b.x0), PY(b.y1), (b.x1 - b.x0)*s, (b.y1 - b.y0)*s);
   const lw = T ? 132 : 176, lh = T ? 44 : 54, top = T ? 96 : 110;
   LANDMARKS.forEach(l => { l.px = PX(l.x); l.py = PY(l.y); l.sx = l.px; l.sy = l.py - 12; });
@@ -151,12 +160,23 @@ function place2D(){
   x.strokeStyle = pal.accent; x.fillStyle = pal.accent; x.lineWidth = 1.5;
   LANDMARKS.forEach(l => { const inside = l.px > 0 && l.px < r.width && l.py > 0 && l.py < r.height;
     if (inside){ x.beginPath(); x.moveTo(l.px, l.py); x.lineTo(l.sx, l.sy); x.stroke(); x.beginPath(); x.arc(l.px, l.py, 3.5, 0, 7); x.fill(); }
-    putLabel(l, l.sx, l.sy, !inside); });
+    putLabel(l, l.sx, l.sy, !inside); if (!inside && V2.moved) l.el.hidden = true; });
+  if (picked){ const px = PX(picked.x), py = PY(picked.y);   // "Where is it?" pin
+    x.save(); x.translate(px, py); x.fillStyle = pal.accent; x.strokeStyle = "#fff"; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(-5, -12, -14, -17, -14, -28); x.arc(0, -28, 14, Math.PI, 0); x.bezierCurveTo(14, -17, 5, -12, 0, 0); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(0, -28, 5, 0, 7); x.fill(); x.restore(); }
   MINORS.forEach(m => { m.el.hidden = true; });
 }
-map2d.addEventListener("click", e => { if (!ready) return; const r = stage.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  const near = LANDMARKS.map(l => [Math.hypot(l.px - mx, l.py - my), l]).sort((a, b) => a[0] - b[0])[0]; if (near && near[0] < 34) openLandmark(near[1]); });
-MAP.load().then(() => { resolveLandmarks(); drawMap(); paintChips(); }).catch(err => console.warn("Map data did not load.", err));
+{ const pts = new Map(); let moved = 0, raf2 = 0; const redraw = () => { if (!raf2) raf2 = requestAnimationFrame(() => { raf2 = 0; place2D(); }); };
+  const at = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const span = () => { const [a, c] = [...pts.values()]; return { d: Math.hypot(a[0] - c[0], a[1] - c[1]) || 1, x: (a[0] + c[0])/2, y: (a[1] + c[1])/2 }; };
+  map2d.addEventListener("pointerdown", e => { if (!ready || e.button) return; if (!pts.size) moved = 0; pts.set(e.pointerId, at(e)); try{ map2d.setPointerCapture(e.pointerId); }catch(x){} });
+  map2d.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p = at(e), q = pts.get(e.pointerId);
+    if (pts.size === 1){ moved += Math.hypot(p[0] - q[0], p[1] - q[1]); pts.set(e.pointerId, p); if (moved > 5){ V2.moved = true; V2.x -= (p[0] - q[0])/V2.s; V2.y += (p[1] - q[1])/V2.s; redraw(); } return; }
+    const A = span(); pts.set(e.pointerId, p); const Z = span(); moved = 99; V2.x -= (Z.x - A.x)/V2.s; V2.y += (Z.y - A.y)/V2.s; zoom2D(Z.d/A.d, Z.x, Z.y); });
+  const up = e => { if (!pts.delete(e.pointerId) || e.type !== "pointerup" || pts.size || moved > 5) return; const [mx, my] = at(e);
+    const near = LANDMARKS.filter(l => l.views.length).map(l => [Math.hypot(l.px - mx, l.py - my), l]).sort((m, n) => m[0] - n[0])[0]; if (near && near[0] < 24) openLandmark(near[1]); };
+  map2d.addEventListener("pointerup", up); map2d.addEventListener("pointercancel", up);
+  map2d.addEventListener("wheel", e => { if (!ready) return; e.preventDefault(); const [mx, my] = at(e); zoom2D(Math.exp(-Math.max(-120, Math.min(120, e.deltaY))*0.002), mx, my); }, { passive: false }); }
 (tall.addEventListener ? tall.addEventListener("change", drawMap) : tall.addListener(drawMap));
 if ("ResizeObserver" in window) new ResizeObserver(place2D).observe(stage); else addEventListener("resize", place2D);
 document.addEventListener("bf:theme", drawMap);
@@ -222,44 +242,47 @@ function toast(msg){ const t = document.createElement("div"); t.className = "toa
 const MODE = window.BF_MODE || {pref:"auto", lite:false, why:""};
 const zin = $("#campusIn"), zout = $("#campusOut");
 const modeBtn = $("#modeBtn"), modeLbl = $("#modeLbl"), modeChip = $("#campusMode"), resetBtn = $("#campusReset"), help = $("#campusHelp");
-let campus = null, loading = false;
+let campus = null, loading = false, want3D = false;   // the map always opens in 2D; want3D is only true after someone taps "3D view"
 function webglOK(){ try{ const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }catch(e){ return false; } }
 function paintMode(){
   const lite = MODE.lite;
   root.setAttribute("data-mode", lite ? "lite" : "3d");
   modeBtn.setAttribute("aria-pressed", lite ? "true" : "false");
-  modeBtn.setAttribute("aria-label", lite ? "Low-power mode is on. Switch to the 3D campus" : "Low-power mode is off. Switch to the fast flat 2D version");
+  modeBtn.setAttribute("aria-label", lite ? "Low-power mode is on. Turn it off" : "Low-power mode is off. Turn it on for less motion and no 3D");
   modeLbl.textContent = lite ? "Low power on" : "Low power";
-  modeChip.textContent = campus ? "3D campus" : "2D map";
-  modeChip.setAttribute("aria-label", campus ? "Currently 3D campus. Click to switch to 2D map" : "Currently 2D map. Click to switch to 3D campus");
-  resetBtn.hidden = !campus; zin.hidden = zout.hidden = !campus;
+  modeChip.textContent = campus ? "2D map" : want3D ? "Loading 3D…" : "3D view";
+  modeChip.setAttribute("aria-label", campus ? "Switch to the flat 2D map" : "Switch to the 3D view");
+  resetBtn.hidden = zin.hidden = zout.hidden = false;
   help.textContent = campus ? "Drag to move around, scroll to zoom where your mouse points, right-drag (or Shift-drag) to turn and tilt, arrow keys or WASD to move. Hover a labeled building for its status, click to fly there. Everything is also in the menu."
-    : "Pick a landmark to open that part of the site, or use the menu.";
+    : "Drag to move, scroll or pinch to zoom. Click a landmark to open that part of the site, or tap 3D view.";
 }
+/* A disposed WebGL canvas can't always be reused, so each 3D session gets a clean one. */
+function freshCanvas(){ const c = $("#campus3d"), n = c.cloneNode(false); c.replaceWith(n); }
 function to2D(){
-  if (campus){ try{ campus.dispose(); }catch(e){} campus = null; }
+  want3D = false;
+  if (campus){ try{ campus.dispose(); }catch(e){} campus = null; freshCanvas(); }
   stage.dataset.state = "2d"; stage.classList.remove("flying","playing"); $("#intro").hidden = true;
   place2D(); paintMode();
 }
 function setLite(lite, auto){
   MODE.lite = lite;
   if (!auto){ MODE.pref = lite ? "lite" : "3d"; store.set("bf-mode", MODE.pref); if (!lite) store.set("bf-slow", false); }
-  if (lite) to2D(); else { paintMode(); start3D(); }
+  if (lite) to2D(); else paintMode();
 }
 modeBtn.addEventListener("click", () => setLite(!MODE.lite, false));
-modeChip.addEventListener("click", () => setLite(!MODE.lite, false));
+modeChip.addEventListener("click", () => { if (campus || want3D) to2D(); else { want3D = true; paintMode(); start3D(); } });
 const rm = matchMedia("(prefers-reduced-motion: reduce)");
 (rm.addEventListener ? rm.addEventListener.bind(rm, "change") : rm.addListener.bind(rm))(() => { if (rm.matches && MODE.pref !== "3d") setLite(true, true); });
 
 async function start3D(){
-  if (campus || loading || MODE.lite) return;
-  if (!webglOK()){ MODE.lite = true; paintMode(); return; }
+  if (campus || loading || !want3D) return;
+  if (!webglOK()){ want3D = false; paintMode(); toast("3D isn't available in this browser."); return; }
   loading = true;
   try{
     await MAP.load(); resolveLandmarks();
-    const mod = await import("/js/westpoint3d.js?v=20261130a");
-    if (MODE.lite) { loading = false; return; }
-    campus = await mod.create({
+    const mod = await import("/js/westpoint3d.js?v=20261130c");
+    if (!want3D) { loading = false; return; }
+    const made = await mod.create({
       stage, canvas: $("#campus3d"),
       map: MAP, dark: isDark, minor: MINORS,
       landmarks: LANDMARKS.map(l => ({id: l.id, x: l.x, y: l.y, h: l.h, bi: l.bi, sign: l.sign, mine: l.mine})),
@@ -269,18 +292,20 @@ async function start3D(){
       place: (id, x, y, vis, off) => { const l = LANDMARKS.find(q => q.id === id); if (l) putLabel(l, x, y, off); },
       tip: (name, cx, cy) => { if (!name){ tipEl.hidden = true; return; } const r = stage.getBoundingClientRect(); tipEl.textContent = name; tipEl.hidden = false; tipEl.style.transform = "translate("+(cx - r.left + 14)+"px,"+(cy - r.top + 16)+"px)"; },
       watch: MODE.pref !== "3d",
-      onSlow: () => { store.set("bf-slow", true); setLite(true, true); toast("3D was running slowly, so I switched to the fast 2D map."); }
+      onSlow: () => { to2D(); toast("3D was running slowly, so I switched to the fast 2D map."); }
     });
-    stage.dataset.state = "3d";
-    campus.setActive(BF.view === "home" || !BF.view);
+    if (!want3D){ made.dispose(); freshCanvas(); loading = false; return; }   // they left the map while 3D was loading
+    campus = made; stage.dataset.state = "3d";
+    campus.setActive(BF.view === "map");
+    if (picked) campus.goTo(picked);
     paintMode();
-    if (!store.get("bf-intro", false) && (BF.view === "home" || !BF.view)) playIntro();
-  }catch(e){ console.warn("3D campus unavailable, staying on the 2D map.", e); campus = null; stage.dataset.state = "2d"; paintMode(); }
+    if (!picked && !store.get("bf-intro", false) && BF.view === "map") playIntro();
+  }catch(e){ console.warn("3D campus unavailable, staying on the 2D map.", e); campus = null; want3D = false; freshCanvas(); stage.dataset.state = "2d"; paintMode(); toast("3D couldn't load, so this is the 2D map."); }
   loading = false;
 }
-resetBtn.addEventListener("click", () => { if (campus) campus.flyHome(); });
-zin.addEventListener("click", () => { if (campus) campus.zoom(0.75); });
-zout.addEventListener("click", () => { if (campus) campus.zoom(1.33); });
+resetBtn.addEventListener("click", () => { if (campus) campus.flyHome(); else { V2.set = false; place2D(); } });
+zin.addEventListener("click", () => { if (campus) campus.zoom(0.75); else zoom2D(1.4); });
+zout.addEventListener("click", () => { if (campus) campus.zoom(1.33); else zoom2D(1/1.4); });
 
 /* ---------- first-visit intro (3D only, under 6 seconds, skippable, never replays) ---------- */
 let introEnd = null;
@@ -298,14 +323,97 @@ function playIntro(){
 /* ---------- opening a landmark ---------- */
 function openLandmark(l, view){
   if (!l || !l.views.length) return; view = view || l.views[0];
-  if (campus && BF.view === "home" && !stage.classList.contains("playing")){
+  if (campus && BF.view === "map" && !stage.classList.contains("playing")){
     Sound.whoosh(); stage.classList.add("flying");
     campus.focus(l.id, () => { stage.classList.remove("flying"); location.hash = "#"+view; });
   } else location.hash = "#"+view;
 }
 /* If a locked section asks for the password and it is cancelled, pull the camera back out. */
 const gate = $("#gate");
-if (gate && "MutationObserver" in window) new MutationObserver(() => { if (gate.hidden && campus && BF.view === "home") campus.flyHome(); }).observe(gate, {attributes:true, attributeFilter:["hidden"]});
+if (gate && "MutationObserver" in window) new MutationObserver(() => { if (gate.hidden && campus && BF.view === "map") campus.flyHome(); }).observe(gate, {attributes:true, attributeFilter:["hidden"]});
+
+/* ---------- "Where is it?": search buildings, fields, monuments, nicknames and offices (campus/places.json). Works in 2D and 3D. ---------- */
+const fIn = $("#findIn"), fList = $("#findList"), pCard = $("#placeCard");
+let FIND = null, hits = [], sel = -1;
+const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+let findJob = null;
+function loadFind(){
+  return findJob || (findJob = Promise.all([MAP.load(), fetch("/campus/places.json?v=20261130b").then(r => { if (!r.ok) throw new Error("places"); return r.json(); })]).then(([D, P]) => {
+    const list = [], seen = {}, add = (n, k, at, note, alias, src) => { const key = norm(n); if (!key || seen[key] || (P.hide || []).includes(n)) return; const p = MAP.locate(at); if (!p.x && !p.y) return;
+      seen[key] = 1; list.push({ n, k, note: note || "", src: src || "", x: p.x, y: p.y, h: p.h || 0, bi: p.bi, keys: [key].concat((alias || []).map(norm)) }); };
+    const al = n => (P.alias || {})[n];
+    (P.mine || []).concat(P.places || []).forEach(q => add(q.n, q.k || "Place", q.at || {}, q.note, q.alias, q.src));
+    D.buildings.forEach(b => { if (b.n) add(b.n, /Barracks/.test(b.n) ? "Barracks" : "Building", { b: b.n }, "", al(b.n)); });
+    D.areas.forEach(a => { if (a.n) add(a.n, a.k === "parking" ? "Parking" : /^pitch|stadium/.test(a.k) ? "Field" : "Place", { a: a.n }, "", al(a.n)); });
+    D.nodes.forEach(n => { if (n.n && !/^Hudson River/.test(n.n)) add(n.n, "Landmark", { n: n.n }, "", al(n.n)); });
+    return (FIND = list);
+  }).catch(e => { findJob = null; throw e; }));
+}
+function score(q, p){ let best = 0; const words = q.split(" ");
+  p.keys.forEach((k, i) => { const v = k === q ? 100 : k.startsWith(q) ? 80 : (" " + k).includes(" " + q) ? 60 : words.every(w => (" " + k).includes(" " + w)) ? 45 : q.length > 2 && k.includes(q) ? 25 : 0; best = Math.max(best, v ? v - (i ? 5 : 0) : 0); });
+  return best; }
+function closeFind(){ fList.hidden = true; fIn.setAttribute("aria-expanded", "false"); fIn.removeAttribute("aria-activedescendant"); sel = -1; }
+function mark(i){ sel = i; [...fList.children].forEach((li, j) => { const on = j === i; li.setAttribute("aria-selected", on ? "true" : "false"); if (on){ fIn.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); } }); }
+function runFind(){
+  const q = norm(fIn.value); if (!q || !FIND){ closeFind(); return; }
+  hits = FIND.map(p => [score(q, p), p]).filter(r => r[0]).sort((a, b) => b[0] - a[0] || a[1].n.length - b[1].n.length).slice(0, 7).map(r => r[1]);
+  fList.textContent = ""; fIn.removeAttribute("aria-activedescendant");
+  if (!hits.length){ const li = document.createElement("li"); li.className = "none"; li.textContent = "Nothing found. Try a building name or nickname."; fList.append(li); }
+  hits.forEach((p, i) => { const li = document.createElement("li"), b = document.createElement("b"), sm = document.createElement("small"); li.id = "find-" + i; li.setAttribute("role", "option");
+    b.textContent = p.n; sm.textContent = p.note ? p.k + " · " + p.note : p.k; li.append(b, sm);
+    li.addEventListener("pointerdown", e => e.preventDefault()); li.addEventListener("click", () => pick(p)); fList.append(li); });
+  fList.hidden = false; fIn.setAttribute("aria-expanded", "true"); sel = -1; if (hits.length) mark(0);
+}
+function clearPick(){ picked = null; pCard.hidden = true; if (campus) campus.goTo(null); }
+function pick(p){
+  closeFind(); fIn.value = p.n; fIn.blur(); picked = p;
+  pCard.textContent = ""; const x = document.createElement("button"), k = document.createElement("span"), b = document.createElement("b");
+  x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Close"); x.onclick = () => { clearPick(); fIn.value = ""; place2D(); };
+  k.className = "eyebrow"; k.textContent = p.k; b.textContent = p.n; pCard.append(x, k, b);
+  if (p.note){ const d = document.createElement("p"); d.textContent = p.note; pCard.append(d); }
+  if (p.src){ const f = document.createElement("small"); f.textContent = "Source: " + p.src + ". Offices are moving during renovations, so check before you go."; pCard.append(f); }
+  pCard.hidden = false;
+  if (campus) campus.goTo(p); else { V2.set = true; V2.moved = true; V2.x = p.x; V2.y = p.y; V2.z = Math.max(V2.z, tall.matches ? 3.6 : 2.6); place2D(); }
+}
+const startFind = () => loadFind().then(runFind).catch(() => { fList.innerHTML = '<li class="none">Search couldn\'t load. Check your connection.</li>'; fList.hidden = false; });
+fIn.addEventListener("focus", () => { if (fIn.value) fIn.select(); startFind(); });
+fIn.addEventListener("input", () => { if (FIND) runFind(); else startFind(); });
+fIn.addEventListener("blur", () => setTimeout(closeFind, 120));
+fIn.addEventListener("keydown", e => {
+  if (e.key === "Escape"){ if (!fList.hidden) closeFind(); else fIn.blur(); return; }
+  if (fList.hidden || !hits.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); mark((sel + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length); }
+  else if (e.key === "Enter"){ e.preventDefault(); pick(hits[Math.max(0, sel)]); }
+});
+
+/* ---------- Today (home page): date, clock and a button for every tab. Buttons come from the menu, so new tabs show up by themselves.
+   Public info only. Locked tabs show a lock and never preview what's inside. ---------- */
+const SKIP_TABS = ["home", "resume", "contact"], TAB_INFO = { football: "stadium", flights: "dock", place: "trophy" };
+function buildTabs(){
+  const box = $("#homeTabs"); if (!box) return; let g = null; box.textContent = "";
+  const group = t => { g = document.createElement("div"); g.className = "tdy-group"; const h3 = document.createElement("h3"); h3.textContent = t; const d = document.createElement("div"); d.className = "tdy-row"; g.append(h3, d); box.append(g); };
+  group("Everything");
+  const spare = $('#nav a[data-v="games"] svg');   // menu items without their own icon use the games one
+  [...$("#nav").children].forEach(n => {
+    if (n.tagName !== "A" || SKIP_TABS.includes(n.dataset.v)) return;
+    const a = document.createElement("a"); a.className = "tdy-tab"; a.href = n.getAttribute("href"); if (n.dataset.v) a.dataset.tab = n.dataset.v;
+    const svg = n.querySelector("svg") || spare, w = document.createElement("span"), b = document.createElement("b"), sm = document.createElement("small");
+    b.textContent = n.textContent.trim(); w.append(b, sm); if (svg) a.append(svg.cloneNode(true)); a.append(w); if (n.classList.contains("lk")) a.classList.add("tdy-lk");
+    g.querySelector(".tdy-row").append(a);
+  });
+  box.querySelectorAll(".tdy-group").forEach(q => { if (!q.querySelector(".tdy-tab")) q.remove(); });
+}
+function paintToday(){
+  const d = new Date(), hr = d.getHours(), set = (id, t) => { const e = $(id); if (e && e.textContent !== t) e.textContent = t; };
+  set("#tdHello", hr < 5 ? "Late night" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening");
+  set("#tdDate", d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
+  set("#tdClock", String(hr).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"));
+  const open = BF.unlocked(), wk = $(".tdy-week"); if (wk) wk.hidden = !/\d/.test($("#stWeek").textContent);
+  document.querySelectorAll("#homeTabs .tdy-tab").forEach(a => { const v = a.dataset.tab, locked = a.classList.contains("tdy-lk") && !open, sm = a.querySelector("small");
+    const t = locked ? "Locked" : v === "map" ? "Find anything on campus" : v === "daily" ? "3 new holes today" : TAB_INFO[v] ? chipFor(TAB_INFO[v]) : ""; a.classList.toggle("locked", locked); if (sm.textContent !== t) sm.textContent = t; sm.hidden = !t; });
+}
+buildTabs(); paintToday(); setInterval(paintToday, 5000);
+document.addEventListener("bf:data", paintToday); document.addEventListener("bf:auth", paintToday);
 
 /* ---------- lazy extras: KaTeX for Study, OR demos for Projects ---------- */
 const once = {};
@@ -316,9 +424,13 @@ function loadKatex(){
   loadScript("/vendor/katex/katex.min.js").then(() => { try{ BF.rerenderStudy && BF.rerenderStudy(); }catch(e){} }).catch(() => {});
 }
 function onView(v){
-  if (introEnd && v !== "home") introEnd();
-  if (campus) { campus.setActive(v === "home"); if (v === "home") campus.flyHome(true); }
-  if (v === "home") place2D();
+  if (v !== "map"){ if (introEnd) introEnd(); if (campus || want3D) to2D(); V2.set = false; clearPick(); $("#findIn").value = ""; closeFind(); }   // every visit to the map starts in 2D
+  else {
+    MAP.load().then(() => { resolveLandmarks(); drawMap(); paintChips(); }).catch(err => console.warn("Map data did not load.", err));
+    let again = false; try{ again = sessionStorage.getItem("bf-3d-once") === "1"; sessionStorage.removeItem("bf-3d-once"); }catch(e){}
+    if (again){ want3D = true; paintMode(); start3D(); }   // only after switching Style inside 3D, which reloads the page
+  }
+  if (v === "home") paintToday();
   if (v === "study" || v === "courses") loadKatex();
   if (v === "projects") loadScript("/js/demos.js?v=20261113").catch(() => { const m = $("#demoMount"); if (m) m.innerHTML = '<p class="fine">The demos could not load. Check your connection and reload.</p>'; });
 }
@@ -330,7 +442,4 @@ paintMode();
 if (BF.view) onView(BF.view);
 { const mm = $("#mapMenu"); if (mm) mm.addEventListener("click", () => document.body.classList.add("nav-open")); }   // phones: open the menu from the map
 window.BFShell = { sound: Sound, mode: MODE };
-/* The 3D world loads in the background after the page is usable. */
-const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 1500}) : f => setTimeout(f, 300);
-if (!MODE.lite) idle(start3D);
 })();

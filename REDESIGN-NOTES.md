@@ -194,3 +194,20 @@ Merges: Braeden wants tested PRs merged automatically, no confirmation.
   sidewalks + road paint in the painted map; all statues/monuments in 3D (OSM positions); walking legs, uniforms, vehicle types.
 - Phase 6 started: Pershing Barracks custom model (corbelled battlements, two north corner towers with turrets, south bartizans,
   round-arched sally port with lanterns on the north front). Next landmarks: Cadet Chapel, Thayer Hall, Taylor Hall, Bartlett.
+
+## Update Nov 30, 2026: Today home page, Map tab, accurate LiDAR alignment
+Where this differs from older notes above, this section wins.
+- **Home (`#home`) is now "Today"**: date, clock, Next up, countdowns, then a button for every tab. Buttons are built from the
+  sidebar menu (`buildTabs` in `js/shell.js`), so new tabs appear by themselves. Resume and Contact are left out on purpose.
+  No "Braeden Fonte" headline on the home page. Locked tabs show "Locked" and no preview. Dark unless the visitor picked Light.
+- **The map is its own tab (`#map`) and ALWAYS opens in 2D.** 3D loads only after tapping "3D view"; leaving the tab resets to 2D.
+  Switching Style reloads the page and comes back in 3D once (`sessionStorage bf-3d-once`). 2D supports drag, pinch, scroll and +/-.
+- **Where is it?**: `campus/places.json` (nicknames, offices, and a `mine` list for Braeden's own places). It is PUBLIC: no cadet
+  rooms or anything showing where someone lives. Only add offices confirmed by an official page; departments are moving.
+- **Map controls**: Scene / Events / Style icon bar, one menu open at a time.
+- **Scale: 110,574 m per degree of latitude, 111,320*cos(lat0) per degree of longitude.** Fitted to 742 OSM building corners (4 cm
+  median error). Using 111,319 for latitude is what put trees in buildings. Always use these numbers for new map data.
+- **Data**: terrain = USGS 1 m DEM (2022, 2018 for the east bank), heights + trees = 2022 LiDAR. Order: `dem_to_grid.py`,
+  `build.py`, `lidar_fetch.py`, `lidar_heights.py`, `build.py` again, `lidar_trees.py` (prints how many crowns touch a building; must be 0).
+  As of Nov 30, 2026 no finished newer survey was found. NYS lists "NYCDEP 2025", which covers West Point, as in progress.
+- Google photo tiles are off unless the URL has `?tiles=google`.

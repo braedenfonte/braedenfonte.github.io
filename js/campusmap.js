@@ -90,7 +90,7 @@ function paint(cv, o){
     const seen = {}; D.buildings.forEach(b => { if (!b.n || seen[b.n] || o.skip && o.skip.indexOf(b.n) >= 0) return; const big = b.k === "barracks" || MINOR.indexOf(b.n) >= 0; if (!big) return; seen[b.n] = 1;
       txt(b.n.replace(" Barracks", ""), X(b.c[0]), Y(b.c[1]), f*(b.k === "barracks" ? 0.92 : 0.86), b.n === MINE ? C.accent : null, b.k === "barracks"); });
     D.areas.forEach(a => { if (a.n === "The Plain" || a.n === "Lusk Reservoir" || a.n === "Buffalo Soldier Field" || a.n === "West Point Cemetery") txt(a.n, X(a.c[0]), Y(a.c[1]), f*0.9); });
-    x.save(); x.translate(X(B.x1 - 380), Y(500)); x.rotate(-Math.PI/2); txt("HUDSON RIVER", 0, 0, f*1.15, o.dark ? "#9fc3e0" : "#eaf4fb"); x.restore();
+    x.save(); x.translate(X(800), Y(500)); x.rotate(-Math.PI/2); txt("HUDSON RIVER", 0, 0, f*1.15, o.dark ? "#9fc3e0" : "#eaf4fb"); x.restore();
   }
   return { W, H, k };
 }
