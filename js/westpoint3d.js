@@ -2,6 +2,7 @@
    Built from real data in /campus/westpoint.json: true building footprints raised to height on the real terrain,
    with the painted map (roads, fields, the Plain) draped over the hills. Draws a frame only when something changes. */
 import * as THREE from "/vendor/three.module.min.js";
+import { aerialGround } from "/js/aerial.js?v=20261201c";
 
 export async function create(o){
   const { stage, canvas, map } = o, D = map.data, BB = map.bounds;
@@ -27,8 +28,8 @@ export async function create(o){
   /* ---------- terrain with the painted map on it ---------- */
   const e = D.elev, tcv = document.createElement("canvas");
   const tex = keep(new THREE.CanvasTexture(tcv)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  let onPhoto = false;   // true while the Google photo ground is showing (our ground texture is then painted in daylight)
-  function paintGround(){ map.paint(tcv, { pxPerM: 0.85, dark: NEON || (dark() && !onPhoto), footprintOnly: true });
+  let aerial = null;   // real aerial photos (js/aerial.js)
+  function paintGround(){ map.paint(tcv, { pxPerM: 0.85, dark: NEON, footprintOnly: true });
     if (NEON){ const x = tcv.getContext("2d"), k = tcv.width/(BB.x1 - BB.x0), X = v => (v - BB.x0)*k, Y = v => (BB.y1 - v)*k;
       x.fillStyle = "rgba(8,6,24,.78)"; x.fillRect(0, 0, tcv.width, tcv.height);
       x.strokeStyle = "rgba(140,90,255,.16)"; x.lineWidth = 1; for (let g = Math.ceil(BB.x0/50)*50; g < BB.x1; g += 50){ x.beginPath(); x.moveTo(X(g), 0); x.lineTo(X(g), tcv.height); x.stroke(); } for (let g = Math.ceil(BB.y0/50)*50; g < BB.y1; g += 50){ x.beginPath(); x.moveTo(0, Y(g)); x.lineTo(tcv.width, Y(g)); x.stroke(); }
@@ -41,7 +42,8 @@ export async function create(o){
     for (let j = 0; j < e.rows; j++) for (let i = 0; i < e.cols; i++){ const h = e.h[j*e.cols + i]; pos.push((e.x0 + i*e.step)*S, (h < 0.4 ? -4 : h)*S*VE, -(e.y0 + j*e.step)*S); uv.push(i/(e.cols - 1), j/(e.rows - 1)); }
     for (let j = 0; j < e.rows - 1; j++) for (let i = 0; i < e.cols - 1; i++){ const a = j*e.cols + i, b = a + 1, c = a + e.cols, d = c + 1; idx.push(a, b, d, a, d, c); }
     const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, keep(new THREE.MeshStandardMaterial({ map: tex, roughness: 1, side: THREE.DoubleSide }))); m.receiveShadow = true; scene.add(m); }
+    const gm = keep(new THREE.MeshStandardMaterial({ map: tex, roughness: 1, side: THREE.DoubleSide })), m = new THREE.Mesh(g, gm); m.receiveShadow = true; scene.add(m);
+    if (!NEON) aerial = aerialGround({ mat: gm, renderer, bounds: BB, lat0: D.lat0, lon0: D.lon0, phone: PHONE, stage, redraw: () => invalidate() }); }
   const w = BB.x1 - BB.x0, hgt = BB.y1 - BB.y0, cx = (BB.x0 + BB.x1)/2*S, cz = -(BB.y0 + BB.y1)/2*S;
   const rip = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), im = g.createImageData(128, 128);
     for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++){ const a = Math.sin(x*0.29 + Math.sin(y*0.17)*2) + Math.sin(y*0.23 + Math.sin(x*0.11)*3), b = Math.cos(x*0.21 - y*0.13) + Math.sin(y*0.31), q = (y*128 + x)*4;
@@ -86,7 +88,7 @@ export async function create(o){
   const syncHouse = () => { houseMat.color.copy(wallMat.color); houseMat.emissive.copy(wallMat.emissive); houseMat.emissiveIntensity = wallMat.emissiveIntensity; };   // houses follow the day/night/neon look of the other walls
   const WALL = { barracks: [0.70, 0.68, 0.64], hall: [0.74, 0.72, 0.67] }, HOUSE = [[0.9, 0.88, 0.83], [0.78, 0.72, 0.62], [0.62, 0.4, 0.33], [0.82, 0.8, 0.74]];
   const ROOF = { barracks: [0.3, 0.33, 0.38], hall: [0.38, 0.4, 0.44], house: [0.42, 0.27, 0.22] };
-  const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
+  const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [], bareTwins = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
   const wp = [], wu = [], wc = [], wl = [], rp = [], rc = [], rl = [], hp = [], hu = [], hc = [], hl = [];   // hp..: house walls (siding texture)
   let curHouse = false;   // wl / rl: which landmark each triangle belongs to (-1 = none)
   const lmOf = {}; o.landmarks.forEach((l, i) => { if (l.bi != null) lmOf[l.bi] = i; });
@@ -334,6 +336,7 @@ export async function create(o){
 
   /* ---------- trees placed by hand where the photo method misses them: the 8 on Pershing's Central Area side, the row between
      Pershing and Bartlett, the apron in front of Washington Hall / Eisenhower / MacArthur, and the big ones around the Plain ---------- */
+  let bareHand = null;
   { const T = [], gap = (x, y) => { let m = 99; D.buildings.forEach(b => { const P = map.pts(b.p); let inB = false;
       for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [ax, ay] = P[i], [bx, by] = P[j], wx = bx - ax, wy = by - ay, t = Math.min(1, Math.max(0, ((x - ax)*wx + (y - ay)*wy)/((wx*wx + wy*wy) || 1e-9)));
         m = Math.min(m, Math.hypot(x - ax - t*wx, y - ay - t*wy)); if ((ay > y) !== (by > y) && x < wx*(y - ay)/wy + ax) inB = !inB; }
@@ -347,8 +350,8 @@ export async function create(o){
     const crownG = new THREE.IcosahedronGeometry(1, 1); { const pa = crownG.attributes.position; for (let i = 0; i < pa.count; i++){ const f = 0.84 + ((i*7919) % 23)/23*0.32; pa.setXYZ(i, pa.getX(i)*f, pa.getY(i)*f*0.9, pa.getZ(i)*f); } crownG.computeVertexNormals(); }
     const crown = new THREE.InstancedMesh(keep(crownG), keep(new THREE.MeshStandardMaterial({ roughness: 0.95 })), T.length*2), d = new THREE.Object3D(), cc = new THREE.Color();
     T.forEach(([x, y, k], i) => { const g = gy(x, y), h = 13*k, r = 4.2*k; d.position.set(x*S, g + h*0.3*S, -y*S); d.rotation.set(0, 0, 0); d.scale.set(S*k, h*0.6*S, S*k); d.updateMatrix(); trunk.setMatrixAt(i, d.matrix);
-      for (let q = 0; q < 2; q++){ d.position.set((x + (q ? 1.5 : 0)*k)*S, g + (h - r*(q ? 1.3 : 0.85))*S, -(y + (q ? -1 : 0)*k)*S); d.rotation.set(i, i*2, 0); d.scale.setScalar(r*(q ? 0.75 : 1)*S); d.updateMatrix(); crown.setMatrixAt(i*2 + q, d.matrix); crown.setColorAt(i*2 + q, cc.setRGB(0.2 + (i % 5)*0.02, 0.38 + (i % 3)*0.03, 0.16)); } });
-    trunk.castShadow = crown.castShadow = true; trunk.userData.keep = crown.userData.keep = true; scene.add(trunk, crown); forest.push(crown); }
+      for (let q = 0; q < 2; q++){ d.position.set((x + (q ? 1.5 : 0)*k)*S, g + (h - r*(q ? 1.3 : 0.85))*S, -(y + (q ? -1 : 0)*k)*S); d.rotation.set(i, i*2, 0); d.scale.setScalar(r*(q ? 0.75 : 1)*S); d.updateMatrix(); crown.setMatrixAt(i*2 + q, d.matrix); crown.setColorAt(i*2 + q, cc.setRGB(0.085 + (i % 5)*0.01, 0.165 + (i % 3)*0.015, 0.055)); } });
+    trunk.castShadow = crown.castShadow = true; trunk.userData.keep = crown.userData.keep = true; scene.add(trunk, crown); forest.push(crown); bareHand = [crown, T.map(([x, y, k], i) => [x, y, 13*k, 4.2*k, (i*0.618) % 1])]; }
 
   /* ---------- Clinton Field (soccer): grandstand along the west sideline with the press box in the middle, bleachers on the east side;
      the soccer locker room across Cullum Road on the cliff side ---------- */
@@ -403,23 +406,56 @@ export async function create(o){
     [["barracks", 0x9a3f8e], ["hall", 0x3f8f9c], ["house", 0x8a6a3a]].forEach(([k, c]) => { const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(groups[k], 3));
       const l = new THREE.LineSegments(g, keep(new THREE.LineBasicMaterial({ color: c, toneMapped: false }))); l.userData.keep = true; scene.add(l); }); }
 
+  /* ---------- bare winter trees: crossed pictures of real-looking branches (3 side views + 1 from above), drawn once ---------- */
+  const bareMat = (() => { const C = 1024, H2 = C/2, c = document.createElement("canvas"); c.width = c.height = C; const x = c.getContext("2d"); let q = 11; const rnd = () => (q = (q*16807) % 2147483647)/2147483647;
+    x.fillStyle = "#000"; x.fillRect(0, 0, C, C); x.strokeStyle = "#fff"; x.lineCap = "round";
+    const limb = (px, py, a, len, w, n, up) => { let cx = px, cy = py; const seg = 4;   // a slightly crooked limb that splits into thinner ones
+      for (let i = 0; i < seg; i++){ a += (rnd() - 0.5)*0.26 + (up ? (-Math.PI/2 - a)*0.05 : 0); const nx = cx + Math.cos(a)*len/seg, ny = cy + Math.sin(a)*len/seg; x.lineWidth = Math.max(1, w*(1 - i/seg*0.35)); x.beginPath(); x.moveTo(cx, cy); x.lineTo(nx, ny); x.stroke(); cx = nx; cy = ny;
+        if (n > 1 && i > 0 && rnd() < 0.4) limb(cx, cy, a + (rnd() < 0.5 ? -1 : 1)*(0.4 + rnd()*0.55), len*(0.42 + rnd()*0.2), w*0.5, n - 2, up); }
+      if (n > 0){ const k = 2 + (rnd() < 0.45 ? 1 : 0); for (let i = 0; i < k; i++) limb(cx, cy, a + (i - (k - 1)/2)*(0.62 + rnd()*0.25) + (rnd() - 0.5)*0.22, len*(0.66 + rnd()*0.16), w*0.6, n - 1, up); } };
+    for (let t = 0; t < 4; t++){ const ox = (t % 2)*H2, oy = (t >> 1)*H2; x.save(); x.beginPath(); x.rect(ox + 5, oy + 5, H2 - 10, H2 - 4 - (t < 3 ? 1 : 6)); x.clip();
+      if (t < 3) limb(ox + H2/2, oy + H2 + 4, -Math.PI/2, H2*(0.27 + t*0.02), 18, 6, true); else for (let i = 0; i < 7; i++) limb(ox + H2/2, oy + H2/2, i*0.9 + rnd()*0.4, H2*0.16, 7, 3, false);
+      x.restore(); }
+    const t = keep(new THREE.CanvasTexture(c)); t.anisotropy = 4;
+    // Soft edges without sorting (alpha to coverage): far away, twigs blend into a see-through haze. The blend keeps the canvas itself solid, so the page can't show through
+    const soft = !NEON, m = keep(new THREE.MeshLambertMaterial({ alphaMap: t, alphaTest: soft ? 0.06 : 0.3, side: THREE.DoubleSide, alphaToCoverage: soft,
+      ...(soft ? { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor } : {}) }));
+    m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader
+      .replace("#include <alphamap_fragment>", "#include <alphamap_fragment>\n{ vec2 tc = vAlphaMapUv*1024.0, dx = dFdx(tc), dy = dFdy(tc); float lod = max(0.0, 0.5*log2(max(dot(dx, dx), dot(dy, dy)))); diffuseColor.a = min(1.0, diffuseColor.a*(1.0 + 0.22*min(lod, 3.0))); }")   // a small boost, so thin twigs don't disappear
+      .replace("#include <normal_fragment_begin>", "float faceDirection = 1.0;\nvec3 normal = normalize(vNormal);\nvec3 nonPerturbedNormal = normal;"); };   // light both sides the same
+    return m; })();
+  const bareGeo = (() => { const p = [], uv = [], ix = [], quad = (P, t) => { const b = p.length/3, u = (t % 2)*0.5, v = 1 - ((t >> 1) + 1)*0.5; P.forEach(a => p.push(...a)); uv.push(u, v, u + 0.5, v, u + 0.5, v + 0.5, u, v + 0.5); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); };
+    for (let i = 0; i < 3; i++){ const a = i*Math.PI/3, c = Math.cos(a), s = Math.sin(a); quad([[-c, 0, -s], [c, 0, s], [c, 1, s], [-c, 1, -s]], i); }
+    quad([[-0.71, 0.62, 0.71], [0.71, 0.62, 0.71], [0.71, 0.62, -0.71], [-0.71, 0.62, -0.71]], 3);   // 0.71: its corners stay inside the crown circle
+    const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("normal", new THREE.Float32BufferAttribute(p.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(ix); return g; })();
+  // list: [x, y, height, crown radius, 0-1 variation]. Same size as the summer tree, so it clears buildings too
+  function plantBare(list){ const m = new THREE.InstancedMesh(bareGeo, bareMat, list.length), d = new THREE.Object3D(), c = new THREE.Color();
+    list.forEach(([x, y, h, r, v], i) => { d.position.set(x*S, gy(x, y), -y*S); d.rotation.set(0, v*6.283, 0); d.scale.set(r*1.18*S, h*S, r*1.18*S); d.updateMatrix(); m.setMatrixAt(i, d.matrix);
+      const k = 0.8 + ((v*37) % 1)*0.45; m.setColorAt(i, NEON ? c.setRGB(0.07, 0.06, 0.1) : c.setRGB(0.128*k, 0.112*k, 0.098*k)); });
+    m.castShadow = !PHONE; m.receiveShadow = false; m.visible = false; m.userData.keep = true; scene.add(m); return m; }
+  const pineGeo = (() => { const p = [], N = 9;   // layered boughs that get shorter toward the top (height 1, radius 1)
+    for (let t = 0; t < 6; t++){ const y0 = 0.1 + t*0.135, top = Math.min(1, y0 + 0.3), r = 1 - t*0.155;
+      for (let i = 0; i < N; i++){ const q = k => { const a = (k % N)/N*6.283 + t*0.37, f = r*(0.8 + (((k % N)*7 + t*5) % 9)/9*0.34); return [Math.cos(a)*f, y0 - (((k % N)*5 + t*3) % 4)*0.012, Math.sin(a)*f]; }, a = q(i), b = q(i + 1); p.push(0, top, 0, ...b, ...a); } }
+    const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; })();
+
+  if (bareHand) bareTwins.push([bareHand[0], plantBare(bareHand[1])]);
   /* ---------- trees on the open hillsides ---------- */
   const plantLidar = T => { const step = PHONE ? 2 : 1, n = Math.ceil(T.length/4/step), d = new THREE.Object3D(), c = new THREE.Color();
     const crownG = new THREE.IcosahedronGeometry(1, PHONE ? 0 : 1); { const pa = crownG.attributes.position; for (let i = 0; i < pa.count; i++){ const f = 0.8 + ((i*7919) % 23)/23*0.4; pa.setXYZ(i, pa.getX(i)*f, pa.getY(i)*f*0.9, pa.getZ(i)*f); } crownG.computeVertexNormals(); }
     const leaves = new THREE.InstancedMesh(keep(crownG), keep(new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true })), n);
-    const pines = new THREE.InstancedMesh(keep(new THREE.ConeGeometry(1, 1, 6)), keep(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true })), n);
-    const trunks = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.18, 0.3, 1, 5)), keep(new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 1 })), n);
-    let nl = 0, np = 0, nt = 0;
-    for (let k = 0; k < n; k++){ const j = k*step*4, x = T[j]/10, y = T[j + 1]/10, h = T[j + 2]/10, cr = T[j + 3]/10; if (!(map.heightAt(x, y) >= 1.2)) continue;
+    const pines = new THREE.InstancedMesh(pineGeo, keep(new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true, side: THREE.DoubleSide })), n);
+    const trunks = new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(0.18, 0.3, 1, 5)), keep(new THREE.MeshStandardMaterial({ color: 0x5a5048, roughness: 1 })), n);
+    let nl = 0, np = 0, nt = 0; const bare = [];
+    for (let k = 0; k < n; k++){ const j = k*step*4, x = T[j]/10, y = T[j + 1]/10, h = T[j + 2]/10, cr = Math.abs(T[j + 3])/10; if (!(map.heightAt(x, y) >= 1.2)) continue;
       if (handTrees.some(t => Math.hypot(t[0] - x, t[1] - y) < 6)) continue;
-      const r1 = (((T[j]*73856093) ^ (T[j + 1]*19349663)) >>> 0) % 1000/1000, g = gy(x, y), pine = r1 < 0.14;
+      const r1 = (((T[j]*73856093) ^ (T[j + 1]*19349663)) >>> 0) % 1000/1000, g = gy(x, y), pine = T[j + 3] < 0;   // negative crown = a real evergreen, found in the infrared photo (campus/src/aerial_trees.py)
       d.rotation.set(0, r1*6.28, 0);
-      if (pine){ d.position.set(x*S, g + h*0.58*S, -y*S); d.scale.set(cr*0.85*S, h*0.84*S, cr*0.85*S); d.updateMatrix(); pines.setMatrixAt(np, d.matrix); pines.setColorAt(np++, c.setRGB(0.1 + r1*0.06, 0.24 + r1*0.08, 0.15)); }
-      else { const ch = Math.min(h*0.42, Math.max(cr, h*0.3));   // half the crown height: tall trees get a taller crown, never a wider one
-        d.position.set(x*S, g + (h - ch)*S, -y*S); d.scale.set(cr*S, ch*S, cr*S); d.updateMatrix(); leaves.setMatrixAt(nl, d.matrix); leaves.setColorAt(nl++, c.setRGB(0.17 + r1*0.12, 0.33 + r1*0.13, 0.13 + r1*0.05)); }
+      if (pine){ d.position.set(x*S, g, -y*S); d.scale.set(cr*S, h*S, cr*S); d.updateMatrix(); pines.setMatrixAt(np, d.matrix); pines.setColorAt(np++, c.setRGB(0.026 + r1*0.016, 0.058 + r1*0.026, 0.034 + r1*0.012)); }
+      else { bare.push([x, y, h, cr, r1]); const ch = Math.min(h*0.42, Math.max(cr, h*0.3));   // half the crown height: tall trees get a taller crown, never a wider one
+        d.position.set(x*S, g + (h - ch)*S, -y*S); d.scale.set(cr*S, ch*S, cr*S); d.updateMatrix(); leaves.setMatrixAt(nl, d.matrix); leaves.setColorAt(nl++, c.setRGB(0.075 + r1*0.055, 0.145 + r1*0.07, 0.045 + r1*0.025)); }
       if (!PHONE){ const th = h*0.5; d.position.set(x*S, g + th*0.5*S, -y*S); d.scale.set(S, th*S, S); d.updateMatrix(); trunks.setMatrixAt(nt++, d.matrix); } }
     leaves.count = nl; pines.count = np; trunks.count = nt;
-    [leaves, pines, trunks].forEach(m => { m.castShadow = !PHONE; m.receiveShadow = true; m.userData.keep = true; m.visible = !tilesOn; scene.add(m); }); pines.userData.evergreen = true; forest.push(leaves, pines);
+    [leaves, pines, trunks].forEach(m => { m.castShadow = !PHONE; m.receiveShadow = true; m.userData.keep = true; m.visible = !tilesOn; scene.add(m); }); pines.userData.evergreen = true; forest.push(leaves, pines); bareTwins.push([leaves, plantBare(bare)]);
     if (worldReady) world.apply(); renderer.shadowMap.needsUpdate = true; invalidate(); };
 
   /* ---------- extras: monuments, flagpole, South Dock, signposts, accent outlines ---------- */
@@ -456,12 +492,7 @@ export async function create(o){
     const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); const ln = new THREE.LineSegments(g, lineBase); ln.visible = !!l.mine; scene.add(ln); outlines[l.id] = { ln, mine: !!l.mine }; });
 
   function retheme(){
-    onPhoto = tilesOn; const dk = dark() && !tilesOn; paintGround();   // the Google ground is a daytime photo, so buildings use daylight on it
-    waterMat.color.set(dk ? 0x16324a : 0x3f80b3); slabMat.color.set(dk ? 0x0b0c10 : 0xcfd2d6);
-    wallMat.emissiveIntensity = dk ? 0.9 : 0; wallMat.color.set(dk ? 0xb4bccb : 0xffffff); roofMat.color.set(dk ? 0xa9b2c4 : 0xffffff);
-    hemi.color.set(dk ? 0x8ea6d6 : 0xffffff); hemi.groundColor.set(dk ? 0x0a0d14 : 0x6f7a66); hemi.intensity = dk ? 1.25 : 1.5;
-    sun.color.set(dk ? 0xb9c8ff : 0xfff3df); sun.intensity = dk ? 1.7 : 2.5;
-    
+    paintGround(); slabMat.color.set(dark() && !tilesOn ? 0x0b0c10 : 0xcfd2d6);   // only the base under the map follows the site theme; the light follows the real time of day (world.apply)
     renderer.shadowMap.needsUpdate = true; invalidate(); if (worldReady) world.apply();
   }
 
@@ -505,7 +536,7 @@ export async function create(o){
       if (o.watch && !watched && tween.frames > 34){ watched = true; if (tween.slowMs/(tween.frames - 5) > 45){ if (tween.done) tween.done(); tween = null; o.onSlow(); return; } }
       if (k >= 1){ const d = tween.done; tween = null; if (d) d(); } }
     lastT = tween ? now : 0;
-    applyCam(); if (tiles){ cam.updateMatrixWorld(); tiles.update(); } draw(); placeLabels();
+    applyCam(); if (aerial && !tween && !tilesOn) aerial.focus(cur.tx/S, -cur.tz/S, cur.dist); if (tiles){ cam.updateMatrixWorld(); tiles.update(); } draw(); placeLabels();
     if (tiles && tiles.stats.downloading + tiles.stats.parsing > 0) tilesAct = now;
     const busy = tiles && now - tilesAct < 2500;   // the tile loader only asks for the next, sharper pieces when update() runs, so keep running until it settles
     world.step(now); life.step(now); movers.step(now); sky.step(now); events.step(now); rip.offset.set(now*0.000011, now*0.000007);
@@ -576,7 +607,7 @@ export async function create(o){
   const own = scene.children.filter(c => (c.isMesh || c.isInstancedMesh) && !c.userData.keep && !picks.includes(c) && c !== walls && c !== roofs);   // Google has no 3D buildings here, so ours stay
   function showOwn(on){ own.forEach(c => { c.visible = on; }); renderer.shadowMap.needsUpdate = true; }
   function stopTiles(why){ if (!tiles) return; console.warn("Google 3D tiles off, using the built-in map:", why);
-    tiles.group.parent && tiles.group.parent.removeFromParent(); tiles.dispose(); tiles = null; tilesOn = false; tileMats.clear(); retheme();
+    tiles.group.parent && tiles.group.parent.removeFromParent(); tiles.dispose(); tiles = null; tilesOn = false; if (aerial) aerial.hide(false); tileMats.clear(); retheme();
     if (credit){ credit.remove(); credit = null; } treeMeshes.forEach(m => m.removeFromParent()); showOwn(true); for (const k in outlines) outlines[k].ln.visible = outlines[k].mine; if (atHome) fly(homeFor(), 600); invalidate(); }
   // Google's ground and our terrain come from different surveys: measure the height gap at ~150 open-ground points and shift the
   // tiles so the two agree. Then our buildings (built on our terrain) sit exactly on Google's ground. Re-run as sharper tiles arrive.
@@ -628,7 +659,7 @@ export async function create(o){
     leaves.count = n; leaves.castShadow = trunks.castShadow = true; leaves.receiveShadow = true; scene.add(leaves, trunks); treeMeshes = [leaves, trunks];
     renderer.shadowMap.needsUpdate = true; invalidate();
   }
-  fetch("/campus/trees.json?v=20261130a").then(r => { if (!r.ok) throw new Error("trees"); return r.json(); }).then(T => { if (!dead) plantLidar(T); }).catch(() => {});   // the map works fine without trees
+  fetch("/campus/trees.json?v=20261201a").then(r => { if (!r.ok) throw new Error("trees"); return r.json(); }).then(T => { if (!dead) plantLidar(T); }).catch(() => {});   // the map works fine without trees
   async function startTiles(){
     const nc = navigator.connection; if (nc && nc.saveData) return;
     if (!/(^|\.)braedenfonte\.com$|^localhost$/.test(location.hostname)) return;   // the key only works there anyway
@@ -648,7 +679,7 @@ export async function create(o){
     hold.add(t.group); scene.add(hold); hold.updateMatrixWorld(true);
     t.setCamera(cam); t.setResolutionFromRenderer(cam, renderer);
     t.addEventListener("load-model", ev => { if (!tiles) return; ev.scene.traverse(c => { if (c.material){ tileMats.add(c.material); c.material.clippingPlanes = CLIP; if (c.material.color) c.material.color.set(world.tint());  } });
-      if (!tilesOn){ tilesOn = true; showOwn(false); retheme(); for (const k in outlines) outlines[k].ln.visible = false; if (atHome && !tween) fly(homeFor(), 1100); credit = document.createElement("div"); credit.className = "tiles-credit"; stage.appendChild(credit); } invalidate(); });
+      if (!tilesOn){ tilesOn = true; if (aerial) aerial.hide(true); showOwn(false); retheme(); for (const k in outlines) outlines[k].ln.visible = false; if (atHome && !tween) fly(homeFor(), 1100); credit = document.createElement("div"); credit.className = "tiles-credit"; stage.appendChild(credit); } invalidate(); });
     ["load-model", "load-tile-set", "tiles-load-start"].forEach(n => t.addEventListener(n, () => { tilesAct = performance.now(); }));
     t.addEventListener("load-tile-set", () => { const phone = matchMedia("(pointer: coarse)").matches; t.errorTarget = phone ? 12 : 8;
       t.lruCache.minSize = phone ? 500 : 900; t.lruCache.maxSize = phone ? 800 : 1400; invalidate(); });   // cap memory (Google's suggested 6000-8000 tiles is far too heavy for a laptop or phone)   // much sharper than Google's default; only the first (root) request of a visit is billed   // keep asking for tiles while they stream in
@@ -946,11 +977,13 @@ export async function create(o){
       rainMat.color.set(0x5ff0ff); rainMat.opacity = 0.85; snowMat.size = 3.4; snowMat.color.set(0xe6f7ff); snowMat.blending = THREE.AdditiveBlending;
       forest.forEach(m => { if (!m.userData.neon){ m.userData.neon = true; m.material = keep(new THREE.MeshLambertMaterial({ color: 0x9a9aa4 })); } });
       renderer.toneMappingExposure = 1.15; }
-    function applySeason(){ const se = seasonNow(); forest.forEach(m => { if (!m.instanceColor || m.userData.evergreen) return; if (!base.has(m)) base.set(m, m.instanceColor.array.slice()); const b = base.get(m), a = m.instanceColor.array;
+    function applySeason(){ const se = seasonNow(); if (aerial && !tilesOn) aerial.set(se);
+      bareTwins.forEach(([leafy, bare]) => { const off = tilesOn && leafy !== (bareHand && bareHand[0]); leafy.visible = !off && se !== "winter"; bare.visible = !off && se === "winter"; });   // winter swaps leaves for bare branches
+      forest.forEach(m => { if (!m.instanceColor || m.userData.evergreen) return; if (!base.has(m)) base.set(m, m.instanceColor.array.slice()); const b = base.get(m), a = m.instanceColor.array;
       for (let i = 0; i < m.count; i++){ const k = i*3, h = (i*2654435761 >>> 0) % 100; cc.setRGB(b[k], b[k + 1], b[k + 2]);
         if (se === "fall" && h < 78) cc.lerp(new THREE.Color(FALL[h % FALL.length]), 0.75);
         else if (se === "winter" && h < 70) cc.setRGB(0.36, 0.31, 0.27);
-        else if (se === "spring") cc.lerp(new THREE.Color(0x8fcf5a), 0.35);
+        else if (se === "spring") cc.lerp(new THREE.Color(0x8fb54f), 0.22);
         a[k] = cc.r; a[k + 1] = cc.g; a[k + 2] = cc.b; } m.instanceColor.needsUpdate = true; }); }
     function apply(){
       kind = wxNow(); const tod = todNow(), night = tod === "night", dusk = tod === "sunset";
@@ -961,6 +994,8 @@ export async function create(o){
       scene.background = kind === "clear" || night ? skyTex(night ? ["#0c1424", "#1d2c4a", "#3a4d73"] : dusk ? ["#3b4f86", "#d98a63", "#ffd3a1"] : ["#3f7fd0", "#8fbbe8", "#e3eef7"]) : new THREE.Color(fogCol);
       const tint = night ? 0x7380a0 : dusk ? 0xffd2b0 : kind === "rain" ? 0xb4b8bd : kind === "snow" ? 0xe9edf2 : kind === "fog" ? 0xd0d3d6 : 0xffffff;
       tintNow = tint; tileMats.forEach(m => m.color && m.color.set(tint));
+      waterMat.color.set(night ? 0x46525c : dusk ? 0x73777c : kind === "clear" ? 0x3d5a62 : 0x46575a);   // the Hudson is gray-green, not bright blue
+      wallMat.color.set(night ? 0xb4bccb : 0xffffff); roofMat.color.set(night ? 0xa9b2c4 : 0xffffff); hemi.color.set(night ? 0x8ea6d6 : 0xffffff); hemi.groundColor.set(night ? 0x0a0d14 : 0x6f7a66);
       hemi.intensity = night ? 0.9 : kind === "clear" ? 1.5 : 1.15; sun.intensity = night ? 0.25 : kind === "clear" ? (dusk ? 1.6 : 2.5) : 0.9; sun.color.set(dusk ? 0xffb37a : night ? 0x9fb4ff : 0xfff3df);
       wallMat.emissiveIntensity = night ? 0.9 : 0; lamps.visible = night || dusk; nightNow = night || dusk; applySeason(); if (NEON) neonize(night, dusk, kind); renderer.shadowMap.needsUpdate = true;
       panel.querySelectorAll("select[data-k]").forEach(q => { q.value = st[q.dataset.k]; }); invalidate();
@@ -1025,6 +1060,6 @@ export async function create(o){
     focus(id, done){ const l = o.landmarks.find(q => q.id === id); if (!l){ if (done) done(); return; } atHome = false; const p = V(l.x, l.y, (l.h || 0)/2);
       fly(tilesOn ? { tx: p.x, ty: p.y, tz: p.z, az: HOME3D.az + 0.35, pol: 1.22, dist: 9 } : { tx: p.x, ty: p.y, tz: p.z, az: HOME.az + 0.4, pol: 1.08, dist: 17 }, 650, done); },
     playIntro(done){ const to = homeFor(), p = V(650, 1250, 0); atHome = true; Object.assign(cur, { tx: p.x, ty: 0, tz: p.z, az: 0.15, pol: 1.44, dist: 200 }); fly(to, 4600, done); },
-    dispose(){ dead = true; world.panel.remove(); if (card) card.remove(); stage.querySelectorAll(".legend-banner").forEach(q => q.remove()); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
+    dispose(){ dead = true; if (aerial) aerial.dispose(); world.panel.remove(); if (card) card.remove(); stage.querySelectorAll(".legend-banner").forEach(q => q.remove()); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
   };
 }
