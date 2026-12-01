@@ -1,5 +1,5 @@
 {
- "source": "Canvas SS388 (course 12510) calendar, section H1, and lesson pages; read 2026-11-09",
+ "source": "Canvas SS388 (course 12510) calendar, section H1, and lesson pages; read 2026-11-09. Corrected by Braeden 2026-12-01, and these win over Canvas, which still shows the old dates: WPR 2 is Fri 2026-12-04; Quiz 6 is Wed 2026-12-09 in class. Ch 16 was moved to 2026-12-02 to fill the open slot (assumed, not confirmed)",
  "lessons": {
   "2026-08-17": {
    "lesson": 1,
@@ -164,12 +164,6 @@
    ]
   },
   "2026-12-02": {
-   "lesson": 28,
-   "title": "WPR 2",
-   "reading": "Chapters 9-15",
-   "objectives": []
-  },
-  "2026-12-04": {
    "lesson": 29,
    "title": "CH 16: International Trade",
    "reading": "Williamson Ch. 16, pp. 562-581",
@@ -177,6 +171,12 @@
     "Construct the first two-period small open economy model",
     "Show how the first two-period SOE model explains the determinants of the current account balance"
    ]
+  },
+  "2026-12-04": {
+   "lesson": 28,
+   "title": "WPR 2",
+   "reading": "Chapters 9-15",
+   "objectives": []
   },
   "2026-12-07": {
    "lesson": 30,
