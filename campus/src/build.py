@@ -13,7 +13,7 @@ def lid(cx, cy):   # LiDAR record whose footprint centroid matches (tolerant to 
     for k in ((round(cx + dx), round(cy + dy)) for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
         m = LID.get(k)
         if m and abs(m['cx'] - cx) < 0.3 and abs(m['cy'] - cy) < 0.3: return m
-TOWERS = {'Taylor Hall', 'Cadet Chapel', 'Thayer Hotel', 'Bartlett Hall', 'Holy Innocents Church'}
+TOWERS = {'Taylor Hall', 'Cadet Chapel', 'Thayer Hotel', 'Bartlett Hall'}
 def ring(g): return [(g[i]/10, g[i+1]/10) for i in range(0, len(g), 2)]
 def area(p): return abs(sum(p[i][0]*p[(i+1)%len(p)][1] - p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p))))/2
 def cen(p): return (sum(q[0] for q in p)/len(p), sum(q[1] for q in p)/len(p))
@@ -113,12 +113,9 @@ EXT = 0
 h2 = []
 for j in range(rows): h2 += [(-3.0 if water[j*cols + i] else max(h[j*cols + i], 1.3)) for i in range(cols)] + [-3.0]*EXT
 print('river level', LEVEL, 'water share', round(sum(water)/len(water), 3)); h = h2; ev = dict(ev, cols=cols + EXT)
-try: TR = json.load(open(__file__.replace('build.py', 'lidar-trees.json')))   # lidar_trees.py: real canopy positions + heights
-except FileNotFoundError: TR = []
-TR = [round(v) for v in TR]
 out = {'src': 'Map data (c) OpenStreetMap contributors, ODbL. Terrain and building/tree heights: USGS 3DEP 1 m DEM and 2022 LiDAR.', 'lat0': d['lat0'], 'lon0': d['lon0'],
        'elev': {'cols': ev['cols'], 'rows': ev['rows'], 'x0': ev['x0'], 'y0': ev['y0'], 'step': ev['step'], 'h': [round(v, 1) for v in h]},
-       'buildings': B, 'roads': R, 'areas': A, 'nodes': N, 'trees': TR}
+       'buildings': B, 'roads': R, 'areas': A, 'nodes': N}
 s = json.dumps(out, separators=(',', ':')); open(sys.argv[1], 'w').write(s)
 print(len(s), 'bytes |', len(B), 'buildings', len(R), 'roads', len(A), 'areas', len(N), 'nodes | gz', len(gzip.compress(s.encode())))
 for n in ['Pershing Barracks','Bradley Barracks','Davis Barracks','Eisenhower Barracks','Ridgway Barracks','MacArthur Barracks','Scott Barracks','Sherman Barracks','Grant Barracks','Washington Hall','Jefferson Hall Library','Thayer Hall','Taylor Hall','Cadet Chapel','Thayer Gate','Thayer Hotel','Eisenhower Hall','Arvin Gymnasium']:

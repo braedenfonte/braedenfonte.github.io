@@ -7,7 +7,7 @@ from PIL import Image
 EAST, NORTH = (int(sys.argv[1]) if len(sys.argv) > 1 else 1200), (int(sys.argv[2]) if len(sys.argv) > 2 else 800)
 src = __file__.replace('widen.py', '')
 d = json.load(gzip.open(src + 'westpoint-raw.json.gz')); ev = d['elev']; lat0, lon0 = d['lat0'], d['lon0']
-Z, R = 14, 6378137.0; MY = math.pi/180*R; MX = MY*math.cos(math.radians(lat0))
+Z, R = 14, 6378137.0; MY = 110574.0; MX = 111320.0*math.cos(math.radians(lat0))   # the map's own scale (fitted to 742 OSM corners, 4 cm error). Do NOT use 111319: it stretches everything north-south by 0.67%
 cache = {}
 def tile(x, y):
     if (x, y) not in cache:

@@ -38,6 +38,7 @@ for b in d['buildings']:
             f = float(((pz[k] > gmed + 2.5) & (pc[k] != 2)).mean())
             if f > best[0] + 0.02 or (abs(f - best[0]) <= 0.02 and dx*dx + dy*dy < best[1]**2 + best[2]**2): best = (f, dx, dy)
     roof = pz[ins & (pc != 2) & (pz > gmed + 2.5)]
+    if b['k'] == 'house': roof = roof[roof < gmed + 13]   # taller returns over a house are trees hanging over it
     if len(roof) < 10 or best[0] < 0: continue
     main = float(np.median(roof)) - g; top = float(np.percentile(roof, 97)) - g
     cov0 = float(((pz[ins] > gmed + 2.5) & (pc[ins] != 2)).mean())
