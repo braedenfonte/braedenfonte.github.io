@@ -280,7 +280,7 @@ async function start3D(){
   loading = true;
   try{
     await MAP.load(); resolveLandmarks();
-    const mod = await import("/js/westpoint3d.js?v=20261201k");
+    const mod = await import("/js/westpoint3d.js?v=20261202c");
     if (!want3D) { loading = false; return; }
     const made = await mod.create({
       stage, canvas: $("#campus3d"),

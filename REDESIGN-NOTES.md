@@ -256,3 +256,12 @@ Where this differs from older notes above, this section wins.
   ended up underground, so party-window and arch floors are now counted from the first row above ground. Party windows stay unlabeled.
 - If roofs.json doesn't load, the simple roofs show. Neon always uses the simple roofs and never loads the file.
 - Trees after the Chapel move: 36,280, with 745 marked evergreen and 0 crowns touching an outline, house roof or tower.
+
+## Update Dec 2, 2026: landmark walls
+- `WALL_STYLE` in js/westpoint3d.js gives the Cadet Chapel ("chapel") and Thayer, Taylor and Washington Halls ("gothic") their own wall pictures,
+  drawn in code by `facade()` and based on public-domain and U.S. government photos on Wikimedia Commons. The grid is the same as the shared
+  pattern (5.5 m bays, 4.2 m floors), so window rows and the party windows keep their places.
+- Chapel: dark rough granite, tall pointed windows with tracery, small square windows below, stepped 3D buttresses at each bay line and pinnacles on
+  the tower. Its windows glow like stained glass at night.
+- The rest of a building, like Washington Hall's hand-drawn Plain front, is unchanged. Neon still uses the shared pattern. Add a building to
+  WALL_STYLE to give it a style.

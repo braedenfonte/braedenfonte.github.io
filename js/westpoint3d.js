@@ -88,7 +88,46 @@ export async function create(o){
   const wallMat = keep(new THREE.MeshStandardMaterial({ map: wT, emissiveMap: gT, emissive: 0xffffff, vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }));
   const roofMat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide }));
   const houseMat = keep(new THREE.MeshStandardMaterial({ map: hT, emissiveMap: hgT, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }));
-  const syncHouse = () => { houseMat.color.copy(wallMat.color); houseMat.emissive.copy(wallMat.emissive); houseMat.emissiveIntensity = wallMat.emissiveIntensity; };   // houses follow the day/night/neon look of the other walls
+  /* Landmark walls, drawn from public photos (Wikimedia Commons): each has its own stone and windows instead of the barracks pattern.
+     One picture = 4 bays (5.5 m each) x 4 floors (4.2 m each), the same layout as the other walls, so window rows line up the same way.
+     chapel: Cadet Chapel. Dark rough granite, tall pointed windows with stone tracery over small square ones, light dressed-stone trim.
+     gothic: Thayer, Taylor and Washington Halls. Lighter rock-faced granite, limestone trim, stone piers between bays, three-light windows,
+     pointed leaded windows on the lowest row. At night, the Chapel's windows glow like stained glass. */
+  const WALL_STYLE = { "Cadet Chapel": "chapel", "Thayer Hall": "gothic", "Taylor Hall": "gothic", "Washington Hall": "gothic" };
+  function facade(kind){ const N = PHONE ? 512 : 1024, k = N/1024, a = document.createElement("canvas"), g = document.createElement("canvas"); a.width = a.height = g.width = g.height = N;
+    const x = a.getContext("2d"), y = g.getContext("2d"); x.scale(k, k); y.scale(k, k); y.fillStyle = "#000"; y.fillRect(0, 0, 1024, 1024); let sd = kind === "chapel" ? 17 : 29; const r = () => (sd = (sd*16807) % 2147483647)/2147483647;
+    const dark = kind === "chapel", base = dark ? 98 : 134, spread = dark ? 34 : 30, trim = dark ? "#b9b6ad" : "#d6d1c4", glass = "#26303a", mort = dark ? "#8d8b84" : "#b4b1a8";
+    x.fillStyle = mort; x.fillRect(0, 0, 1024, 1024);
+    for (let yy = 0; yy < 1024;){ const h = 14 + r()*16; for (let xx = -r()*40; xx < 1024;){ const w = (dark ? 22 : 30) + r()*(dark ? 34 : 46), v = base + (r() - 0.5)*spread, t = r()*6;   // random rough blocks with light joints
+        const gr = x.createLinearGradient(0, yy, 0, yy + h); gr.addColorStop(0, `rgb(${v + 10},${v + 10},${v + 7 - t})`); gr.addColorStop(1, `rgb(${v - 12},${v - 12},${v - 14 - t})`); x.fillStyle = gr; x.fillRect(xx + 1.5, yy + 1.5, w - 3, h - 3); xx += w; } yy += h; }
+    const frame = (X, Y, W, H) => { x.fillStyle = trim; x.fillRect(X - 9, Y - 9, W + 18, H + 18); x.fillStyle = "#a9a59c"; x.fillRect(X - 13, Y + H + 7, W + 26, 7); };   // dressed stone surround + sill
+    const lancet = (X, Y, W, H, lights, col) => { x.fillStyle = trim; x.beginPath(); x.moveTo(X - 10, Y + H + 8); x.lineTo(X - 10, Y + W*0.5); x.quadraticCurveTo(X + W/2, Y - W*0.55, X + W + 10, Y + W*0.5); x.lineTo(X + W + 10, Y + H + 8); x.fill();
+      x.fillStyle = glass; x.beginPath(); x.moveTo(X, Y + H); x.lineTo(X, Y + W*0.55); x.quadraticCurveTo(X + W/2, Y - W*0.38, X + W, Y + W*0.55); x.lineTo(X + W, Y + H); x.fill();
+      x.strokeStyle = trim; x.lineWidth = 4; for (let i = 1; i < lights; i++){ const xi = X + W*i/lights; x.beginPath(); x.moveTo(xi, Y + H); x.lineTo(xi, Y + W*0.35); x.stroke(); }   // stone mullions
+      x.beginPath(); x.arc(X + W/2, Y + W*0.32, W*0.17, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.moveTo(X, Y + H*0.55); x.lineTo(X + W, Y + H*0.55); x.stroke();   // round tracery in the head, a transom
+      if (col){ const C = ["#3a6bd6", "#c2312f", "#e2a83a", "#2f8f5a", "#7a4bc4"]; for (let i = 0; i < lights; i++) for (let j = 0; j < 6; j++){ y.fillStyle = C[(i*3 + j*2 + (X|0)) % C.length]; y.fillRect(X + W*i/lights + 4, Y + W*0.5 + j*(H - W*0.5)/6 + 3, W/lights - 8, (H - W*0.5)/6 - 6); } } };
+    for (let b = 0; b < 4; b++){ const X0 = b*256;
+      if (dark){   // pier edges: light quoins at each bay line (the 3D buttresses stand in front of these)
+        for (let yy = 0; yy < 1024; yy += 34){ x.fillStyle = "rgba(185,182,173,.35)"; x.fillRect(X0 - 14 + ((yy/34) % 2)*6, yy + 2, 28 - ((yy/34) % 2)*6, 30); }
+        lancet(X0 + 78, 70, 100, 400, 3, true);   // top two rows: one tall pointed window with tracery
+        x.fillStyle = trim; x.fillRect(X0, 500, 256, 12);   // string course
+        for (const q of [0, 1]){ frame(X0 + 88 + q*50, 640, 32, 62); x.fillStyle = glass; x.fillRect(X0 + 88 + q*50, 640, 32, 62); if (r() < 0.6){ y.fillStyle = "#ffd89a"; y.fillRect(X0 + 88 + q*50, 640, 32, 62); } }
+        x.fillStyle = trim; x.fillRect(X0, 1010, 256, 14);
+        lancet(X0 + 98, 780, 60, 190, 1, true); }
+      else {
+        x.fillStyle = "rgba(0,0,0,.10)"; x.fillRect(X0 + 16, 0, 5, 1024); x.fillRect(X0 - 21, 0, 5, 1024); x.fillStyle = "rgba(214,209,196,.55)"; for (let yy = 0; yy < 1024; yy += 46) x.fillRect(X0 - 16 + ((yy/46) % 2)*6, yy + 3, 30 - ((yy/46) % 2)*12, 18);   // stone pier between bays: shadowed edges, light quoins
+        for (let row = 0; row < 3; row++){ const Y = row*256 + 64; frame(X0 + 58, Y, 140, 132); x.fillStyle = glass; x.fillRect(X0 + 58, Y, 140, 132);   // three-light window with stone mullions
+          x.fillStyle = trim; x.fillRect(X0 + 58 + 44, Y, 8, 132); x.fillRect(X0 + 58 + 88, Y, 8, 132); x.fillRect(X0 + 58, Y + 44, 140, 5);
+          x.fillStyle = trim; x.fillRect(X0, row*256 + 228, 256, 10);   // string course under each floor
+          for (let q = 0; q < 3; q++) if (r() < 0.42){ y.fillStyle = r() < 0.85 ? "#ffd89a" : "#cfe4ff"; y.fillRect(X0 + 58 + q*48, Y + 50, 40, 82); } }
+        const Y = 3*256 + 40; lancet(X0 + 60, Y, 136, 180, 4, false);   // lowest row: pointed leaded window
+        x.strokeStyle = "rgba(200,200,190,.35)"; x.lineWidth = 1.5; for (let d = -180; d < 180; d += 14){ x.beginPath(); x.moveTo(X0 + 60 + d, Y + 70); x.lineTo(X0 + 60 + d + 136, Y + 180); x.stroke(); x.beginPath(); x.moveTo(X0 + 60 + d + 136, Y + 70); x.lineTo(X0 + 60 + d, Y + 180); x.stroke(); }   // leaded diamonds
+        if (r() < 0.5){ y.fillStyle = "#ffd89a"; y.fillRect(X0 + 66, Y + 70, 124, 108); } } }
+    const t = keep(new THREE.CanvasTexture(a)), tg = keep(new THREE.CanvasTexture(g)); [t, tg].forEach(q => { q.wrapS = q.wrapT = THREE.RepeatWrapping; q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; }); return [t, tg]; }
+  const styleSets = {}, styleSet = kind => styleSets[kind] || (styleSets[kind] = { p: [], u: [], c: [], l: [], kind });
+  let curStyle = null;   // the landmark wall set being built (null = the shared wall pattern)
+  const syncHouse = () => { houseMat.color.copy(wallMat.color); houseMat.emissive.copy(wallMat.emissive); houseMat.emissiveIntensity = wallMat.emissiveIntensity;
+    for (const k in styleSets){ const m = styleSets[k].mat; if (m){ m.color.copy(wallMat.color); m.emissiveIntensity = wallMat.emissiveIntensity*(k === "chapel" ? 1.25 : 1); } } };   // houses follow the day/night/neon look of the other walls
   const WALL = { barracks: [0.70, 0.68, 0.64], hall: [0.74, 0.72, 0.67] }, HOUSE = [[0.9, 0.88, 0.83], [0.78, 0.72, 0.62], [0.62, 0.4, 0.33], [0.82, 0.8, 0.74]];
   const ROOF = { barracks: [0.3, 0.33, 0.38], hall: [0.38, 0.4, 0.44], house: [0.42, 0.27, 0.22] };
   const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [], bareTwins = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
@@ -102,7 +141,7 @@ export async function create(o){
   // floors: when given, exactly that many rows of windows sit at the top of the wall (4.2 m each); below them is plain stone foundation
   const WP0 = wp, WC0 = wc, WL0 = wl, WU0 = wu;
   function extrude(P, baseY, topY, wallColor, roofColor, lm, noRoof, floors){
-    const wp = curHouse ? hp : WP0, wc = curHouse ? hc : WC0, wl = curHouse ? hl : WL0, wu = curHouse ? hu : WU0;
+    const st = !curHouse && curStyle, wp = curHouse ? hp : st ? st.p : WP0, wc = curHouse ? hc : st ? st.c : WC0, wl = curHouse ? hl : st ? st.l : WL0, wu = curHouse ? hu : st ? st.u : WU0;
     let u = 0; const n = P.length, yF = floors ? Math.max(baseY, topY - floors*4.2*S) : baseY, vh = floors ? floors/4 : (topY - baseY)/S/(4.2*4);
     for (let i = 0; i < n; i++){ const a = P[i], c = P[(i + 1) % n], len = Math.hypot(c[0] - a[0], c[1] - a[1]), u1 = u/(5.5*4), u2 = (u + len)/(5.5*4);
       tri(wp, wc, wl, [[a[0], yF, a[1]], [c[0], yF, c[1]], [c[0], topY, c[1]]], wallColor, lm); wu.push(u1, 0, u2, 0, u2, vh);
@@ -143,7 +182,7 @@ export async function create(o){
   // roof edge height (world units) beside a point on an outside wall running along (ux, uy). No new roof: the old height
   const rimAt = (bi, x, y, ux, uy, old) => { if (!RS[bi]) return old; for (const d of [0.9, -0.9, 1.8, -1.8]){ const px = x - uy*d, py = y + ux*d, t = secAt(bi, px, py); if (t) return t.z(px, py)*S; } return old; };
   function wallPiece(a, c, b0, b1, t0, t1, u1, u2, anchor, floors, col, lm, house){   // a to c. Bottom b0/b1 and top t0/t1 (world units). Window rows hang from anchor
-    const wp = house ? hp : WP0, wc = house ? hc : WC0, wl = house ? hl : WL0, wu = house ? hu : WU0, plain = [0.02, 0.02, 0.03, 0.02, 0.03, 0.03], low = Math.max(b0, b1), top = Math.min(t0, t1), yT = Math.min(top, anchor), yF = floors ? Math.max(low, anchor - floors*4.2*S) : yT;
+    const st = !house && curStyle, wp = house ? hp : st ? st.p : WP0, wc = house ? hc : st ? st.c : WC0, wl = house ? hl : st ? st.l : WL0, wu = house ? hu : st ? st.u : WU0, plain = [0.02, 0.02, 0.03, 0.02, 0.03, 0.03], low = Math.max(b0, b1), top = Math.min(t0, t1), yT = Math.min(top, anchor), yF = floors ? Math.max(low, anchor - floors*4.2*S) : yT;
     const quad = (y0, y0b, y1, y1b, cl, uv) => { tri(wp, wc, wl, [[a[0], y0, a[1]], [c[0], y0b, c[1]], [c[0], y1b, c[1]]], cl, lm); tri(wp, wc, wl, [[a[0], y0, a[1]], [c[0], y1b, c[1]], [a[0], y1, a[1]]], cl, lm);
       if (uv){ const vb = floors/4 - (anchor - y0)/(4.2*4*S), vt = floors/4 - (anchor - y1)/(4.2*4*S); wu.push(u1, vb, u2, vb, u2, vt, u1, vb, u2, vt, u1, vt); } else wu.push(...plain, ...plain); };
     const fc = col.map(v => v*0.9);
@@ -172,8 +211,8 @@ export async function create(o){
     const P = map.pts(b.p); let lo = 1e9, hi = -1e9; P.forEach(p => { const h = gy(p[0], p[1]); if (h < lo) lo = h; if (h > hi) hi = h; });
     const F = 4.2, hh = { "Washington Hall": 16, "Pershing Barracks": 4*F, "Bradley Barracks": 6*F, "Eisenhower Barracks": 6*F, "MacArthur Barracks": 6*F, "Scott Barracks": 4*F, "Thayer Hall": 4*F }[b.n] || b.h;   // real floor counts
     const floors = Math.max(1, Math.round(hh/4.2)), top = b.r ? Math.max(b.r*S*VE, hi + 3*S) : hi + floors*4.2*S, lm = lmOf[b.i] != null ? lmOf[b.i] : -1; tops[b.i] = { P, lo, top, floors, yF: top - floors*4.2*S };   // roof at the 2022 LiDAR-measured height (b.r, m above sea level) when known, else N floors above the highest ground
-    const jit = 0.94 + ((b.i*37) % 13)/100, wcol = (b.k === "house" ? HOUSE[b.i % HOUSE.length] : b.n && PLAIN_FRONT_RX.test(b.n) ? [0.8, 0.8, 0.77] : WALL[b.k]).map(v => v*jit);
-    curB = b.n ? b.i : -1;
+    const jit = 0.94 + ((b.i*37) % 13)/100; let wcol = (b.k === "house" ? HOUSE[b.i % HOUSE.length] : b.n && PLAIN_FRONT_RX.test(b.n) ? [0.8, 0.8, 0.77] : WALL[b.k]).map(v => v*jit);
+    curB = b.n ? b.i : -1; curStyle = !NEON && WALL_STYLE[b.n] ? styleSet(WALL_STYLE[b.n]) : null; if (curStyle) wcol = [1, 1, 1].map(v => v*(0.97 + ((b.i*13) % 7)/100));   // the picture carries the stone color
     curRoof = b.i;
     if (RS[b.i]){ sections(b, tops[b.i], wcol, b.k === "house" ? HROOF[b.i % HROOF.length] : ROOF[b.k].map(v => v*jit), lm); return; }
     if (b.k === "house" && P.length >= 4 && !boxy(P)){ curHouse = true; extrude(P, lo - 2*S, top, wcol, HROOF[b.i % HROOF.length], lm, false, Math.max(1, Math.round((top - lo)/S/3.2))); curHouse = false; return; }
@@ -184,7 +223,7 @@ export async function create(o){
     if (!RF[b.i] && b.k !== "house" && b.h >= 16 && P.length >= 4 && !(b.n && PLAIN_FRONT_RX.test(b.n))){ // a low parapet block so big halls don't look like plain boxes
       const c = b.c, Q = P.map(p => [c[0] + (p[0] - c[0])*0.9, c[1] + (p[1] - c[1])*0.9]); extrude(Q, top, top + 1.6*S, wcol.map(v => v*0.93), ROOF[b.k].map(v => v*0.9), lm); }
   });
-  curRoof = -1;
+  curRoof = -1; curStyle = null;
   /* ---------- Military Gothic detail (Central Area barracks, Thayer Hall, Bartlett Hall, Washington Hall): granite battlements,
      square corner towers and stone buttresses, the way these buildings look from the Plain ---------- */
   const GOTHIC = /Barracks|Thayer Hall|Bartlett Hall/, PLAIN_FRONT = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/;
@@ -209,7 +248,7 @@ export async function create(o){
         const ty = T.top + 6*S; box(tcx, tcy, ux, uy, w, w, T.lo, ty, dark2, lm);
         const hw = w/2, sq = [[-hw, -hw], [hw, -hw], [hw, hw], [-hw, hw]].map(([p1, p2]) => [tcx + ux*p1 - uy*p2, tcy + uy*p1 + ux*p2]); battlements(sq, ty, dark2, lm, 2.2); }
       if (L2 > 14) for (let t = 9; t < L2 - 5; t += 9){ const ux = (q[0] - c[0])/L2, uy = (q[1] - c[1])/L2, ox = uy*sg*0.45, oy = -ux*sg*0.45;   // buttresses stepping out from the wall
-        const rim = rimAt(b.i, c[0] + ux*t, c[1] + uy*t, ux, uy, T.top); if (rim > gy(c[0] + ux*t, c[1] + uy*t) + 4*S) box(c[0] + ux*t + ox, c[1] + uy*t + oy, ux, uy, 1.3, 0.9, T.lo, rim + 0.4*S, dark2, lm); } }
+        const rim = rimAt(b.i, c[0] + ux*t, c[1] + uy*t, ux, uy, T.top); if (rim > gy(c[0] + ux*t, c[1] + uy*t) + 4*S) box(c[0] + ux*t + ox, c[1] + uy*t + oy, ux, uy, 1.3, 0.9, T.lo, rim + 0.4*S, WALL_STYLE[b.n] ? [0.4, 0.4, 0.38] : dark2, lm); } }   // landmark walls: piers in their own darker granite
   });
   curB = -1;
   // The Thayer Hall footbridge (OSM: footway, bridge, layer 2) from Thayer Hall west to the Taylor / Bartlett level: a granite deck with
@@ -445,7 +484,23 @@ export async function create(o){
     turf.rotation.x = -Math.PI/2; turf.position.set(MFX*S, MG + 0.25*S, -MFY*S); turf.userData.keep = true; turf.receiveShadow = true; scene.add(turf); }
   function meshOf(P, C, U, mat){ const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
     if (U) g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; }
+  // Chapel: stepped stone buttresses at every bay line (where the picture draws the quoins), and pinnacles on the tower
+  { const bi = D.buildings.findIndex(b => b.n === "Cadet Chapel"), T = bi >= 0 && tops[bi];
+    if (T && !NEON){ const P = T.P, n = P.length, lm = lmOf[bi] != null ? lmOf[bi] : -1, st = [0.3, 0.3, 0.29], cap = [0.62, 0.61, 0.58]; curB = bi; let ar = 0, u = 0;
+      for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n]; ar += a[0]*q[1] - q[0]*a[1]; } const sg = ar > 0 ? 1 : -1;
+      for (let i = 0; i < n; i++){ const a = P[i], q = P[(i + 1) % n], L = Math.hypot(q[0] - a[0], q[1] - a[1]), ux = (q[0] - a[0])/L, uy = (q[1] - a[1])/L, nx = uy*sg, ny = -ux*sg;
+        if (L > 7) for (let t = (5.5 - u % 5.5) % 5.5; t < L - 0.8; t += 5.5){ if (t < 0.8) continue; const px = a[0] + ux*t, py = a[1] + uy*t, rim = rimAt(bi, px, py, ux, uy, T.top), g0 = gy(px, py); if (rim < g0 + 6*S) continue;
+          const h1 = g0 + (rim - g0)*0.55, h2 = rim - 1.2*S;   // two steps, each with a light sloped cap
+          box(px + nx*0.95, py + ny*0.95, ux, uy, 1.5, 1.9, T.lo, h1, st, lm); box(px + nx*1.05, py + ny*1.05, ux, uy, 1.7, 2.1, h1, h1 + 0.5*S, cap, lm);
+          box(px + nx*0.55, py + ny*0.55, ux, uy, 1.2, 1.1, h1, h2, st, lm); box(px + nx*0.6, py + ny*0.6, ux, uy, 1.4, 1.3, h2, h2 + 0.6*S, cap, lm); }
+        u += L; }
+      const tw = (RS[bi] || []).reduce((m, t) => !m || t.z(t.x0, t.y0) > m.z(m.x0, m.y0) ? t : m, null);   // the tower: the highest roof section
+      if (tw){ const zt = tw.z((tw.x0 + tw.x1)/2, (tw.y0 + tw.y1)/2)*S; [[tw.x0, tw.y0], [tw.x1, tw.y0], [tw.x1, tw.y1], [tw.x0, tw.y1]].forEach(([px, py]) => { const cx = px + (px === tw.x0 ? 0.9 : -0.9), cy = py + (py === tw.y0 ? 0.9 : -0.9);
+        box(cx, cy, 1, 0, 1.4, 1.4, zt - 1*S, zt + 3.2*S, cap, lm); box(cx, cy, 1, 0, 0.8, 0.8, zt + 3.2*S, zt + 5*S, cap, lm); }); }
+      curB = -1; } }
   const walls = meshOf(wp, wc, wu, wallMat), roofs = meshOf(rp, rc, null, roofMat); walls.userData.lm = wl; roofs.userData.lm = rl;
+  const styleWalls = Object.values(styleSets).filter(s => s.p.length).map(s => { const [t, tg] = facade(s.kind); s.mat = keep(new THREE.MeshStandardMaterial({ map: t, emissiveMap: tg, emissive: 0xffffff, emissiveIntensity: 0, vertexColors: true, roughness: 0.92, side: THREE.DoubleSide }));
+    const m = meshOf(s.p, s.c, s.u, s.mat); m.userData.lm = s.l; m.userData.keep = true; return m; });
   let photoRoofs = null, photoRoofMat = null;
   if (qp.length){ photoRoofMat = keep(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide })); if (aerial) aerial.roof(photoRoofMat, S);
     photoRoofs = meshOf(qp, qc, null, photoRoofMat); photoRoofs.geometry.setAttribute("aLean", new THREE.Float32BufferAttribute(qs, 4)); photoRoofs.userData.lm = ql; photoRoofs.userData.keep = true; }
@@ -604,7 +659,7 @@ export async function create(o){
   /* ---------- hover, click, drag ---------- */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let hot = null, drag = null, overName = null;
   function pickAt(ev){ const r = canvas.getBoundingClientRect(); ptr.set(((ev.clientX - r.left)/r.width)*2 - 1, -((ev.clientY - r.top)/r.height)*2 + 1); ray.setFromCamera(ptr, cam);
-    picks.forEach(p => { p.visible = true; }); const hit = ray.intersectObjects([walls, roofs].concat(photoRoofs ? [photoRoofs] : [], picks), false)[0]; picks.forEach(p => { p.visible = false; });
+    picks.forEach(p => { p.visible = true; }); const hit = ray.intersectObjects([walls, roofs].concat(styleWalls, photoRoofs ? [photoRoofs] : [], picks), false)[0]; picks.forEach(p => { p.visible = false; });
     overName = null; if (!hit) return null; if (hit.object.userData.id) return hit.object.userData.id; const arr = hit.object.userData.lm, i = arr[hit.faceIndex], bi = arr.b[hit.faceIndex];
     if (i < 0 && bi >= 0) overName = D.buildings[bi].n; return i >= 0 ? o.landmarks[i].id : null; }
   function highlight(id){ if (id === hot) return; hot = id; for (const k in outlines) outlines[k].ln.visible = !tilesOn && (outlines[k].mine || k === id); invalidate(); }
