@@ -92,10 +92,14 @@ export async function create(o){
      One picture = 4 bays (5.5 m each) x 4 floors (4.2 m each), the same layout as the other walls, so window rows line up the same way.
      chapel: Cadet Chapel. Dark rough granite, tall pointed windows with stone tracery over small square ones, light dressed-stone trim.
      gothic: Thayer, Taylor and Washington Halls. Lighter rock-faced granite, limestone trim, stone piers between bays, three-light windows,
-     pointed leaded windows on the lowest row. At night, the Chapel's windows glow like stained glass. */
+     pointed leaded windows on the lowest row. At night, the windows glow warm like the other buildings. */
   const WALL_STYLE = { "Cadet Chapel": "chapel", "Thayer Hall": "gothic", "Taylor Hall": "gothic", "Washington Hall": "gothic" };
+  // barracks: gray granite, one tall window per bay in a light stone surround, stone piers between bays. Windows sit exactly where the shared
+  // pattern had them (bay center, 1.9 m up each floor), so the party windows still land on a real window
+  D.buildings.forEach(b => { if (b.k === "barracks" && b.n) WALL_STYLE[b.n] = "barracks"; });
   function facade(kind){ const N = PHONE ? 512 : 1024, k = N/1024, a = document.createElement("canvas"), g = document.createElement("canvas"); a.width = a.height = g.width = g.height = N;
     const x = a.getContext("2d"), y = g.getContext("2d"); x.scale(k, k); y.scale(k, k); y.fillStyle = "#000"; y.fillRect(0, 0, 1024, 1024); let sd = kind === "chapel" ? 17 : 29; const r = () => (sd = (sd*16807) % 2147483647)/2147483647;
+    if (kind === "barracks") return barracksFacade(N, k, a, g, x, y);
     const dark = kind === "chapel", base = dark ? 98 : 134, spread = dark ? 34 : 30, trim = dark ? "#b9b6ad" : "#d6d1c4", glass = "#26303a", mort = dark ? "#8d8b84" : "#b4b1a8";
     x.fillStyle = mort; x.fillRect(0, 0, 1024, 1024);
     for (let yy = 0; yy < 1024;){ const h = 14 + r()*16; for (let xx = -r()*40; xx < 1024;){ const w = (dark ? 22 : 30) + r()*(dark ? 34 : 46), v = base + (r() - 0.5)*spread, t = r()*6;   // random rough blocks with light joints
@@ -105,7 +109,7 @@ export async function create(o){
       x.fillStyle = glass; x.beginPath(); x.moveTo(X, Y + H); x.lineTo(X, Y + W*0.55); x.quadraticCurveTo(X + W/2, Y - W*0.38, X + W, Y + W*0.55); x.lineTo(X + W, Y + H); x.fill();
       x.strokeStyle = trim; x.lineWidth = 4; for (let i = 1; i < lights; i++){ const xi = X + W*i/lights; x.beginPath(); x.moveTo(xi, Y + H); x.lineTo(xi, Y + W*0.35); x.stroke(); }   // stone mullions
       x.beginPath(); x.arc(X + W/2, Y + W*0.32, W*0.17, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.moveTo(X, Y + H*0.55); x.lineTo(X + W, Y + H*0.55); x.stroke();   // round tracery in the head, a transom
-      if (col){ const C = ["#3a6bd6", "#c2312f", "#e2a83a", "#2f8f5a", "#7a4bc4"]; for (let i = 0; i < lights; i++) for (let j = 0; j < 6; j++){ y.fillStyle = C[(i*3 + j*2 + (X|0)) % C.length]; y.fillRect(X + W*i/lights + 4, Y + W*0.5 + j*(H - W*0.5)/6 + 3, W/lights - 8, (H - W*0.5)/6 - 6); } } };
+      if (col && r() < 0.5){ y.fillStyle = "#ffd89a"; y.fillRect(X + 3, Y + W*0.55, W - 6, H - W*0.55 - 3); } };   // lit from inside: the same warm light as the other buildings
     for (let b = 0; b < 4; b++){ const X0 = b*256;
       if (dark){   // pier edges: light quoins at each bay line (the 3D buttresses stand in front of these)
         for (let yy = 0; yy < 1024; yy += 34){ x.fillStyle = "rgba(185,182,173,.35)"; x.fillRect(X0 - 14 + ((yy/34) % 2)*6, yy + 2, 28 - ((yy/34) % 2)*6, 30); }
@@ -124,10 +128,23 @@ export async function create(o){
         x.strokeStyle = "rgba(200,200,190,.35)"; x.lineWidth = 1.5; for (let d = -180; d < 180; d += 14){ x.beginPath(); x.moveTo(X0 + 60 + d, Y + 70); x.lineTo(X0 + 60 + d + 136, Y + 180); x.stroke(); x.beginPath(); x.moveTo(X0 + 60 + d + 136, Y + 70); x.lineTo(X0 + 60 + d, Y + 180); x.stroke(); }   // leaded diamonds
         if (r() < 0.5){ y.fillStyle = "#ffd89a"; y.fillRect(X0 + 66, Y + 70, 124, 108); } } }
     const t = keep(new THREE.CanvasTexture(a)), tg = keep(new THREE.CanvasTexture(g)); [t, tg].forEach(q => { q.wrapS = q.wrapT = THREE.RepeatWrapping; q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; }); return [t, tg]; }
+  function barracksFacade(N, k, a, g, x, y){ let sd = 41; const r = () => (sd = (sd*16807) % 2147483647)/2147483647, trim = "#cfcbc0", glass = "#2a323c";
+    x.fillStyle = "#9e9c95"; x.fillRect(0, 0, 1024, 1024);
+    for (let yy = 0; yy < 1024;){ const h = 16 + r()*14; for (let xx = -r()*40; xx < 1024;){ const w = 28 + r()*44, v = 146 + (r() - 0.5)*30, t = r()*5;   // squared granite blocks
+        const gr = x.createLinearGradient(0, yy, 0, yy + h); gr.addColorStop(0, `rgb(${v + 9},${v + 9},${v + 6 - t})`); gr.addColorStop(1, `rgb(${v - 10},${v - 10},${v - 13 - t})`); x.fillStyle = gr; x.fillRect(xx + 1.5, yy + 1.5, w - 3, h - 3); xx += w; } yy += h; }
+    for (let b = 0; b < 4; b++){ const X0 = b*256;
+      x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(X0 + 22, 0, 5, 1024); x.fillRect(X0 - 27, 0, 5, 1024);   // pier between bays: shadowed edges
+      x.fillStyle = "rgba(207,203,192,.5)"; for (let yy = 0; yy < 1024; yy += 40) x.fillRect(X0 - 22 + ((yy/40) % 2)*6, yy + 3, 44 - ((yy/40) % 2)*12, 16);   // and light quoins
+      for (let f = 0; f < 4; f++){ const Y = f*256 + 64, X = X0 + 99;   // one window per bay: 58 x 152 px (1.25 x 2.5 m), centered 1.9 m above the floor
+        x.fillStyle = trim; x.fillRect(X - 10, Y - 14, 78, 176); x.fillStyle = "#b3afa4"; x.fillRect(X - 14, Y + 152, 86, 9);   // stone surround + sill
+        x.fillStyle = "#c4c0b5"; x.beginPath(); x.moveTo(X - 12, Y - 12); x.lineTo(X + 29, Y - 30); x.lineTo(X + 70, Y - 12); x.fill();   // drip-mould point over the head
+        x.fillStyle = glass; x.fillRect(X, Y, 58, 152); x.fillStyle = trim; x.fillRect(X + 26, Y, 6, 152); x.fillRect(X, Y + 50, 58, 5);   // mullion and transom
+        if (r() < 0.4){ y.fillStyle = r() < 0.85 ? "#ffd89a" : "#cfe4ff"; y.fillRect(X, Y, 58, 152); } } }
+    const t = keep(new THREE.CanvasTexture(a)), tg = keep(new THREE.CanvasTexture(g)); [t, tg].forEach(q => { q.wrapS = q.wrapT = THREE.RepeatWrapping; q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; }); return [t, tg]; }
   const styleSets = {}, styleSet = kind => styleSets[kind] || (styleSets[kind] = { p: [], u: [], c: [], l: [], kind });
   let curStyle = null;   // the landmark wall set being built (null = the shared wall pattern)
   const syncHouse = () => { houseMat.color.copy(wallMat.color); houseMat.emissive.copy(wallMat.emissive); houseMat.emissiveIntensity = wallMat.emissiveIntensity;
-    for (const k in styleSets){ const m = styleSets[k].mat; if (m){ m.color.copy(wallMat.color); m.emissiveIntensity = wallMat.emissiveIntensity*(k === "chapel" ? 1.25 : 1); } } };   // houses follow the day/night/neon look of the other walls
+    for (const k in styleSets){ const m = styleSets[k].mat; if (m){ m.color.copy(wallMat.color); m.emissiveIntensity = wallMat.emissiveIntensity; } } };   // houses follow the day/night/neon look of the other walls
   const WALL = { barracks: [0.70, 0.68, 0.64], hall: [0.74, 0.72, 0.67] }, HOUSE = [[0.9, 0.88, 0.83], [0.78, 0.72, 0.62], [0.62, 0.4, 0.33], [0.82, 0.8, 0.74]];
   const ROOF = { barracks: [0.3, 0.33, 0.38], hall: [0.38, 0.4, 0.44], house: [0.42, 0.27, 0.22] };
   const PLAIN_FRONT_RX = /^(Washington Hall|MacArthur Barracks|Eisenhower Barracks)$/; let shelfY = null, nightNow = false; const forest = [], handTrees = [], bareTwins = [];   // forest: tree meshes recolored by season. shelfY: Davis shelf deck height (people on it walk at this height)
@@ -251,14 +268,32 @@ export async function create(o){
         const rim = rimAt(b.i, c[0] + ux*t, c[1] + uy*t, ux, uy, T.top); if (rim > gy(c[0] + ux*t, c[1] + uy*t) + 4*S) box(c[0] + ux*t + ox, c[1] + uy*t + oy, ux, uy, 1.3, 0.9, T.lo, rim + 0.4*S, WALL_STYLE[b.n] ? [0.4, 0.4, 0.38] : dark2, lm); } }   // landmark walls: piers in their own darker granite
   });
   curB = -1;
-  // The Thayer Hall footbridge (OSM: footway, bridge, layer 2) from Thayer Hall west to the Taylor / Bartlett level: a granite deck with
-  // battlemented parapets on two stone piers, at the height of the upper (Plain-side) end.
-  { const A = [398, 498], B2 = [362, 499], L = Math.hypot(B2[0] - A[0], B2[1] - A[1]), ux = (B2[0] - A[0])/L, uy = (B2[1] - A[1])/L, mx = (A[0] + B2[0])/2, my = (A[1] + B2[1])/2;
-    const top = Math.max(gy(A[0], A[1]), gy(B2[0], B2[1])) + 0.6*S, g = [0.64, 0.63, 0.6], g2 = [0.56, 0.55, 0.53];
-    box(mx, my, ux, uy, L + 2, 4.2, top - 1.1*S, top, g, -1);   // deck
-    for (const sd of [-1, 1]){ const ox = -uy*sd*1.9, oy = ux*sd*1.9; box(mx + ox, my + oy, ux, uy, L + 2, 0.5, top, top + 1.1*S, g, -1);   // parapets
-      for (let t = -L/2 + 1.5; t < L/2; t += 2.6) box(mx + ox + ux*t, my + oy + uy*t, ux, uy, 1.2, 0.55, top + 1.1*S, top + 1.7*S, g, -1); }
-    for (const f of [-0.17, 0.17]){ const px = mx + ux*L*f, py = my + uy*L*f; box(px, py, ux, uy, 2.2, 4.6, gy(px, py) - 1*S, top - 1.1*S, g2, -1); } }
+  /* ---------- Bridges at Thayer Hall, at the heights measured in the 2022 LiDAR (m above sea level). The map's ground is a 10 m grid, so
+     it sags into the gaps these cross; each deck is built at its real height with piers down to the ground below.
+     - Footbridge (OSM footway, bridge, layer 2): Brewerton Road west of Cullum Road to Thayer Hall, deck 45.7 m, over Cullum Road and the service road
+     - Cullum Road (OSM bridge, layer 1): a raised road at 40-41 m over the lower road to Thayer (about 33 m)
+     - Pedestrian bridge (OSM, layer 1): from Cullum Road (46.3 m) down to Thayer Hall's west side (45.0 m)
+     - Roof entrance (OSM service bridge, layer 1): the drive onto Thayer Hall's roof parking, 47.8 m rising to 49.4 m ---------- */
+  { const g = [0.64, 0.63, 0.6], g2 = [0.56, 0.55, 0.53], asph = [0.36, 0.37, 0.39], M = v => v*S;
+    // deck from (x0,y0,z0) to (x1,y1,z1), width w; parapets; piers every `pier` m where the ground is well below; solid fill where it's within 2.5 m
+    function deck(x0, y0, z0, x1, y1, z1, w, top, rail, pier){ const L = Math.hypot(x1 - x0, y1 - y0); if (L < 0.2) return; const ux = (x1 - x0)/L, uy = (y1 - y0)/L, mx = (x0 + x1)/2, my = (y0 + y1)/2, zm = (z0 + z1)/2;
+      const g0 = Math.min(gy(x0, y0), gy(x1, y1), gy(mx, my)), solid = zm*S - g0 < 2.5*S;
+      box(mx, my, ux, uy, L + 0.06, w, solid ? g0 - M(1) : zm*S - M(0.9), zm*S, top, -1);
+      if (rail) for (const sd of [-1, 1]) box(mx - uy*sd*(w/2 - 0.2), my + ux*sd*(w/2 - 0.2), ux, uy, L + 0.06, 0.4, zm*S, zm*S + M(rail), g, -1);
+      if (!solid && pier) for (let t = pier/2; t < L; t += pier){ const px = x0 + ux*t, py = y0 + uy*t, gp = gy(px, py); if (zm*S - gp > 3*S) box(px, py, ux, uy, 1.6, w*0.6, gp - M(1), zm*S - M(0.9), g2, -1); } }
+    const line = (P, w, top, rail, pier) => { for (let i = 0; i + 5 < P.length; i += 3) deck(P[i], P[i + 1], P[i + 2], P[i + 3], P[i + 4], P[i + 5], w, top, rail, pier); };
+    // footbridge: granite deck with battlemented parapets
+    { const A = [398, 498], B2 = [362, 499], Z = 45.7, L = Math.hypot(B2[0] - A[0], B2[1] - A[1]), ux = (B2[0] - A[0])/L, uy = (B2[1] - A[1])/L, mx = (A[0] + B2[0])/2, my = (A[1] + B2[1])/2, top = Z*S;
+      box(mx, my, ux, uy, L + 2, 4.2, top - M(1.1), top, g, -1);
+      for (const sd of [-1, 1]){ const ox = -uy*sd*1.9, oy = ux*sd*1.9; box(mx + ox, my + oy, ux, uy, L + 2, 0.5, top, top + M(1.1), g, -1);
+        for (let t = -L/2 + 1.5; t < L/2; t += 2.6) box(mx + ox + ux*t, my + oy + uy*t, ux, uy, 1.2, 0.55, top + M(1.1), top + M(1.7), g, -1); }
+      for (const f of [-0.3, 0.05, 0.36]){ const px = mx + ux*L*f, py = my + uy*L*f; box(px, py, ux, uy, 2.2, 4.6, gy(px, py) - M(1), top - M(1.1), g2, -1); } }   // piers between the two roads below
+    // Cullum Road: every 3 m, the road surface measured in the LiDAR. Only drawn where it is above the map's ground
+    { const C = [364.0,419.0,39.93,365.5,421.6,40.04,367.0,424.2,40.19,368.5,426.8,40.31,370.0,429.4,40.42,371.4,432.0,40.52,372.9,434.6,40.63,374.4,437.2,40.72,375.9,439.8,40.77,376.0,440.0,40.8,376.9,442.8,40.85,377.9,445.7,40.9,378.8,448.5,40.93,379.8,451.4,40.94,380.0,452.0,40.95,380.8,454.9,40.95,381.7,457.8,40.94,382.5,460.6,40.91,383.4,463.5,40.87,384.2,466.4,40.82,385.1,469.3,40.76,385.9,472.2,40.69,386.8,475.0,40.62,387.6,477.9,40.56,388.4,480.8,40.5,389.3,483.7,40.43,390.1,486.5,40.34,391.0,489.4,40.26,391.8,492.3,40.19,392.7,495.2,40.15,393.5,498.1,40.1,394.3,500.9,40.05,395.2,503.8,39.99,396.0,506.7,40.0,396.9,509.6,40.01,397.0,510.0,40.03,398.2,512.8,40.07,399.4,515.5,40.12,400.5,518.3,40.19,401.7,521.0,40.3,402.9,523.8,40.43,404.1,526.5,40.59,405.3,529.3,40.75,406.5,532.1,40.93,407.6,534.8,41.15,408.8,537.6,41.3,409.0,538.0,41.48,410.3,540.7,41.68,411.7,543.4,41.95,413.0,546.0,42.22,414.4,548.7,42.52,415.7,551.4,42.82,417.0,554.1,43.11,418.0,556.0,43.34,419.1,558.8,43.57,420.2,561.6,43.79,421.3,564.4,44.04,422.5,567.1,44.24,423.6,569.9,44.45,424.7,572.7,44.64,425.8,575.5,44.76,426.0,576.0,44.91,426.1,579.0,45.05,426.3,582.0,45.24,426.4,585.0,45.44,426.6,588.0,45.67,426.7,591.0,45.91,426.9,594.0,46.13,427.0,597.0,46.33,427.2,600.0,46.51,427.3,603.0,46.7,427.5,606.0,46.89,427.6,609.0,47.06,427.8,612.0,47.22,427.9,615.0,47.33,428.0,616.0,47.44,428.6,618.9,47.53,429.2,621.9,47.61,429.8,624.8,47.65];
+      for (let i = 0; i + 5 < C.length; i += 3){ const [x0, y0, z0, x1, y1, z1] = C.slice(i, i + 6); if (Math.max(z0*S - gy(x0, y0), z1*S - gy(x1, y1)) > 0.8*S) deck(x0, y0, z0, x1, y1, z1, 8, asph, 1.0, 9); } }
+    line([430, 596, 46.3, 437, 593.5, 45.9, 441, 592, 45.0, 451.5, 588.3, 45.0], 4.5, g, 1.2, 8);   // pedestrian bridge to Thayer Hall
+    line([438, 624, 47.8, 450, 620, 48.4, 458, 617.5, 48.95, 466, 615, 49.4], 8, asph, 1.0, 9);   // roof entrance drive
+  }
 
   /* ---------- Washington Hall: the Plain-side front, measured from photos (Wikimedia Commons, "West Point Washington Hall 03/04").
      Front = NE end of the OSM footprint, facing the Washington statue (OSM node at 188, 697). Pavilion 27.7 m wide (pylons 7.1 m,
