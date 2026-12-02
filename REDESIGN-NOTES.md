@@ -262,6 +262,12 @@ Where this differs from older notes above, this section wins.
   drawn in code by `facade()` and based on public-domain and U.S. government photos on Wikimedia Commons. The grid is the same as the shared
   pattern (5.5 m bays, 4.2 m floors), so window rows and the party windows keep their places.
 - Chapel: dark rough granite, tall pointed windows with tracery, small square windows below, stepped 3D buttresses at each bay line and pinnacles on
-  the tower. Its windows glow like stained glass at night.
+  the tower. At night its windows glow warm like the other buildings (Braeden didn't want stained glass).
 - The rest of a building, like Washington Hall's hand-drawn Plain front, is unchanged. Neon still uses the shared pattern. Add a building to
   WALL_STYLE to give it a style.
+
+## Update Dec 2, 2026 (later): Thayer bridges, barracks walls
+- Thayer bridges are built at their 2022 LiDAR heights. The map's 10 m ground sags into the gaps below them, so they can't be draped on it:
+  footbridge 45.7 m; Cullum Road raised deck about 40-41 m over the lower road to Thayer (about 33 m), from 3 m samples in the code;
+  pedestrian bridge from Cullum Road to Thayer 46.3 -> 45.0 m; roof parking entrance 47.8 -> 49.4 m.
+- All 10 named barracks use the "barracks" wall style: gray granite, one window per bay. The window grid is unchanged, so the party windows still line up.
