@@ -1,17 +1,22 @@
 {
- "date": "2026-12-01",
- "updated": "2026-12-01T06:39:56-05:00",
- "dayCode": "2-36",
+ "date": "2026-12-02",
+ "updated": "2026-12-02T07:02:00-05:00",
+ "dayCode": "1-36",
  "classes": [
-  "MA486 0740",
-  "MA481X 0845",
-  "MS300 1035"
+  "MA376 0740",
+  "SS388 0905",
+  "EM481 1410"
  ],
  "due": [
   {
    "course": "MA376",
    "title": "Project Final Presentation",
    "due": "2026-12-02T23:59"
+  },
+  {
+   "course": "MA486",
+   "title": "WPR 2 corrections",
+   "due": "2026-12-09T23:59"
   }
  ],
  "tests": [
@@ -32,7 +37,7 @@
   },
   {
    "course": "MA481X",
-   "title": "WPR II / Professional License II",
+   "title": "WPR II / Professional License II (confirm in class)",
    "date": "2026-12-08"
   },
   {
@@ -44,7 +49,7 @@
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-1, next at NE Sun Dec 6 4:25 PM",
-  "S&P 500 +0.65% Mon"
+  "S&P 500 +0.81% Tue"
  ],
  "alerts": []
 }

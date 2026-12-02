@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:39:56-05:00",
+ "updated": "2026-12-02T06:55:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -610,93 +610,93 @@
   "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Okavango Delta",
-  "wiki": "Okavango_Delta",
-  "country": "Botswana",
-  "region": "North-West District, Kalahari Basin",
-  "lat": -19.4,
-  "lon": 22.9,
-  "tagline": "A river that never reaches the sea, flooding the Kalahari into Africa's great inland oasis",
-  "intro": "The Okavango River rises in the highlands of Angola, crosses Namibia and then fans out across the flat Kalahari sands of northern Botswana instead of reaching the ocean. Summer rain in Angola takes about a month to travel 1,200 km downstream, so the delta floods at its peak between June and August, in Botswana's dry winter, drawing huge herds of wildlife. In 2014 it became the 1,000th site on UNESCO's World Heritage List.",
+  "name": "Wadi Rum",
+  "wiki": "Wadi_Rum",
+  "country": "Jordan",
+  "region": "Aqaba Governorate, southern Jordan",
+  "lat": 29.593,
+  "lon": 35.42,
+  "tagline": "Jordan's Valley of the Moon, red sandstone desert where Hollywood films Mars",
+  "intro": "Wadi Rum is a 720 km² valley cut into sandstone and granite in southern Jordan, about 60 km east of Aqaba near the Saudi border. Its red sand, sheer rock towers and canyons hold petroglyphs and Nabataean and Thamudic inscriptions. T. E. Lawrence passed through it during the Arab Revolt of 1917-18, and today it is a UNESCO World Heritage Site.",
   "stats": [
    {
-    "label": "Peak flood area",
-    "value": "Up to about 15,000 km²"
+    "label": "Area",
+    "value": "About 720 km²"
    },
    {
-    "label": "Bird species",
-    "value": "Over 400"
+    "label": "Jabal Ram",
+    "value": "1,734 m (Jordan's 2nd-highest peak)"
    },
    {
-    "label": "Water lost to evaporation",
-    "value": "About 96-98%"
+    "label": "Average rainfall",
+    "value": "About 74 mm a year"
    },
    {
     "label": "UNESCO listing",
-    "value": "2014 (1,000th site)"
+    "value": "2011 (natural and cultural)"
    }
   ],
   "facts": [
-   "It is one of the few large inland deltas: the river ends in the desert and almost all of its water evaporates or soaks into the ground.",
-   "The flood peaks in the middle of the dry season, because the rain that feeds it fell months earlier and 1,200 km away in Angola.",
-   "Red lechwe, a water-loving antelope, is the most abundant large mammal, with about 88,000 animals.",
-   "All of the Big Five live here, along with 71 fish species and 1,068 plant species.",
-   "At peak flood the delta swells to about three times its permanent size."
+   "It is the largest wadi (desert valley) in Jordan.",
+   "The Martian, Prometheus, Rogue One, Dune and Dune: Part Two all used it as an alien world.",
+   "David Lean shot much of Lawrence of Arabia (1962) here, which helped kick-start Jordan's tourism industry.",
+   "A rock formation was renamed \"The Seven Pillars of Wisdom\" after Lawrence's book in the 1980s, even though the book's title has nothing to do with Rum.",
+   "In 2025, archaeologists announced a royal inscription bearing two cartouches of the Egyptian pharaoh Ramesses III."
   ],
-  "bestTime": "June to September: the flood is high, the weather is dry and mild, and animals crowd onto the islands. October is the hardest month for visitors because of the heat.",
-  "gettingThere": "No direct flights from New York: fly to Johannesburg (United flies nonstop from Newark), then about 2 hours to Maun, the gateway town. Most camps are reached by light aircraft from Maun.",
-  "tip": "Do at least one mokoro trip: a dugout canoe poled silently through the channels gets you close to elephants and hippos without an engine."
+  "bestTime": "March to May and September to November: warm days and cool nights. Summer highs average about 35 °C in July, and winter nights can drop near freezing.",
+  "gettingThere": "Royal Jordanian flies nonstop from JFK to Amman (about 11-12 hours). From Amman it is about a 4-hour drive south on the Desert Highway; Aqaba's airport is about an hour away.",
+  "tip": "Spend at least one night in a Bedouin camp: jeep tours by day, then one of the darkest, starriest skies you'll ever see."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Mon Nov 30 close",
-  "story": "Tech stocks led a gain to start the week, with chipmakers Broadcom and Micron driving the Nasdaq up 1.4%. The S&P 500 still ended November down 3.0% for the month.",
+  "asOf": "Tue Dec 1 close",
+  "story": "Tech and AI stocks kept recovering from their recent sell-off, led by Nvidia, and the Nasdaq rose 1.3%. Stronger-than-expected U.S. economic data and a jump in oil prices pushed bond yields up and held back broader gains.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,345",
-    "chg": 0.65
+    "value": "7,404",
+    "chg": 0.81
    }
   ],
   "movers": [
    {
-    "sym": "GOOGL",
-    "move": "+7.4%",
+    "sym": "NVDA",
+    "move": "+3%",
     "dir": 1,
-    "why": "Led individual gains as tech rallied"
+    "why": "Rose as CEO Jensen Huang appeared before Congress and it launched new Nemotron models"
    },
    {
-    "sym": "TSLA",
-    "move": "+3.4%",
+    "sym": "AMD",
+    "move": "+7%",
     "dir": 1,
-    "why": "Rose with megacap tech"
+    "why": "Rallied with AI-buildout stocks to start December"
    },
    {
-    "sym": "AMZN",
-    "move": "+1.8%",
+    "sym": "GTLB",
+    "move": "+20%",
     "dir": 1,
-    "why": "Rose with megacap tech"
+    "why": "Beat Q3 estimates and raised full-year guidance"
    },
    {
-    "sym": "MSFT",
-    "move": "−1.2%",
+    "sym": "OKTA",
+    "move": "−8%",
     "dir": -1,
-    "why": "Slipped as chip stocks led the rally"
+    "why": "Weak Q4 profit guidance outweighed a Q3 beat"
    },
    {
-    "sym": "AAPL",
-    "move": "−1.3%",
+    "sym": "CAH",
+    "move": "−4.8%",
     "dir": -1,
-    "why": "Lagged the tech rally"
+    "why": "Said earnings growth will moderate for the rest of the fiscal year"
    }
   ],
   "lines": [
    {
     "game": "Buffalo Bills @ New England Patriots",
     "kick": "2026-12-06T21:25:00Z",
-    "spread": "BUF −10.5",
-    "total": "43.5",
-    "ml": "BUF −559 / NE +421",
+    "spread": "BUF −9.5",
+    "total": "42.5",
+    "ml": "BUF −488 / NE +376",
     "bills": true
    },
    {
@@ -741,6 +741,6 @@
     "p": 67
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Nov 30); movers: MarketAlleys closing tape (Nov 30); odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
+  "sources": "S&P 500 close and story: AP via WTOP (Dec 1); movers: CNBC (Dec 1); Bills odds: DraftKings via SI (Dec 1); college odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
  }
 }
