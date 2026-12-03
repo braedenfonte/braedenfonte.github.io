@@ -1,22 +1,22 @@
 {
- "date": "2026-12-02",
- "updated": "2026-12-02T07:02:00-05:00",
- "dayCode": "1-36",
+ "date": "2026-12-03",
+ "updated": "2026-12-03T07:00:00-05:00",
+ "dayCode": "2-37",
  "classes": [
-  "MA376 0740",
-  "SS388 0905",
-  "EM481 1410"
+  "MA486 0740",
+  "MA481X 0845",
+  "MS300 1035"
  ],
  "due": [
   {
-   "course": "MA376",
-   "title": "Project Final Presentation",
-   "due": "2026-12-02T23:59"
+   "course": "MA486",
+   "title": "WPR2 Corrections (optional points back)",
+   "due": "2026-12-09T17:00"
   },
   {
    "course": "MA486",
-   "title": "WPR 2 corrections",
-   "due": "2026-12-09T23:59"
+   "title": "Homework 5",
+   "due": "2026-12-10T23:59"
   }
  ],
  "tests": [
@@ -27,7 +27,7 @@
   },
   {
    "course": "EM481",
-   "title": "WPR 2 (lessons 11-31)",
+   "title": "WPR #2 (lessons 11-31)",
    "date": "2026-12-04"
   },
   {
@@ -37,19 +37,34 @@
   },
   {
    "course": "MA481X",
-   "title": "WPR II / Professional License II (confirm in class)",
+   "title": "WPR II / Professional License II (in class)",
    "date": "2026-12-08"
   },
   {
    "course": "SS388",
-   "title": "Quiz 6",
+   "title": "Quiz 6 (in class)",
    "date": "2026-12-09"
+  },
+  {
+   "course": "EM481",
+   "title": "Project 2C in-class project",
+   "date": "2026-12-09"
+  },
+  {
+   "course": "MA481X",
+   "title": "Project presentations (BA2748 TSG)",
+   "date": "2026-12-10"
+  },
+  {
+   "course": "MA481X",
+   "title": "Project lightning-talk presentations (L40)",
+   "date": "2026-12-14"
   }
  ],
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-1, next at NE Sun Dec 6 4:25 PM",
-  "S&P 500 +0.81% Tue"
+  "S&P 500 −0.04% Wed"
  ],
  "alerts": []
 }
