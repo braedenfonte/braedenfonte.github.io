@@ -1,11 +1,11 @@
 {
- "date": "2026-12-03",
- "updated": "2026-12-03T07:00:00-05:00",
- "dayCode": "2-37",
+ "date": "2026-12-04",
+ "updated": "2026-12-04T07:00:00-05:00",
+ "dayCode": "1-37",
  "classes": [
-  "MA486 0740",
-  "MA481X 0845",
-  "MS300 1035"
+  "MA376 0740",
+  "SS388 0905",
+  "EM481 1410"
  ],
  "due": [
   {
@@ -59,12 +59,17 @@
    "course": "MA481X",
    "title": "Project lightning-talk presentations (L40)",
    "date": "2026-12-14"
+  },
+  {
+   "course": "MA376",
+   "title": "TEE week begins (exact day TBD)",
+   "date": "2026-12-15"
   }
  ],
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-1, next at NE Sun Dec 6 4:25 PM",
-  "S&P 500 −0.04% Wed"
+  "S&P 500 +0.06% Thu"
  ],
  "alerts": []
 }

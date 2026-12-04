@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T06:55:00-05:00",
+ "updated": "2026-12-04T06:50:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -140,20 +140,20 @@
  },
  "news": [
   {
-   "h": "Bills 10-1, best start since 1991",
-   "b": "Tyler Bass's 57-yard field goal at the buzzer beat Kansas City 13-10 on Thanksgiving for Buffalo's seventh straight win. The Bills lead the AFC East by four games."
+   "h": "James Cook misses Thursday practice (illness)",
+   "b": "RB James Cook III sat out Thursday's practice with an illness, not an injury. Friday's report will show whether it affects his status for Sunday; Ray Davis and Ty Johnson would see more work."
   },
   {
-   "h": "All 53 Bills practice Wednesday",
-   "b": "Every Bills player practiced Wednesday. CB Christian Benford (groin) and DT T.J. Sanders (shoulder) were limited; TE Dalton Kincaid and G O'Cyrus Torrence were full."
+   "h": "Everyone else practiced Thursday",
+   "b": "CB Christian Benford (groin) and DT T.J. Sanders (shoulder) were limited again, while TE Dalton Kincaid and G O'Cyrus Torrence were full participants."
   },
   {
-   "h": "Patriots QB Drake Maye still out of practice",
-   "b": "Maye (fractured fibula) did not practice Wednesday for New England, along with T Will Campbell, DT Christian Barmore, CB Carlton Davis III and LB Christian Elliss."
+   "h": "Patriots still without Drake Maye",
+   "b": "Maye (fractured fibula), DT Christian Barmore and LB Christian Elliss did not practice Thursday. T Will Campbell and CB Carlton Davis III returned to practice."
   },
   {
    "h": "Next up: at New England Sunday",
-   "b": "Buffalo plays at the 6-5 Patriots on Sunday, Dec. 6 at 4:25 p.m. on CBS. Sportsbooks have the Bills favored by 9.5 with a total near 42.5."
+   "b": "The 10-1 Bills play the 6-5 Patriots on Sunday, Dec. 6 at 4:25 p.m. on CBS. Buffalo is favored by 9.5 with a total near 42.5."
   }
  ],
  "schedule": [
@@ -200,5 +200,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP (Nov 26); AFC East records from ESPN (Nov 30); Wednesday injury report from patriots.com (Dec 2); odds via Bangthebook/DraftKings (Dec 2)."
+ "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP (Nov 26); AFC East records from ESPN (Nov 30); Thursday injury news from NBC Sports/PFT, Buffalo Rumblings and Heavy (Dec 3); odds via SI/DraftKings (Dec 3)."
 }

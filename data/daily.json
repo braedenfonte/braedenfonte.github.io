@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T06:55:00-05:00",
+ "updated": "2026-12-04T07:02:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -610,84 +610,84 @@
   "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Hallstatt",
-  "wiki": "Hallstatt",
-  "country": "Austria",
-  "region": "Gmunden District, Upper Austria (Salzkammergut)",
-  "lat": 47.562,
-  "lon": 13.649,
-  "tagline": "A 741-person Alpine lake village built on prehistoric salt",
-  "intro": "Hallstatt is a tiny village squeezed between the Hallstätter See and the steep Dachstein massif in Austria's Salzkammergut lake district. Its salt mine has been worked since prehistory, and the village gave its name to a whole era of the European Iron Age. Today it is part of a UNESCO World Heritage cultural landscape and one of the most photographed towns in the Alps.",
+  "name": "Caño Cristales",
+  "wiki": "Caño_Cristales",
+  "country": "Colombia",
+  "region": "Serranía de la Macarena, Meta Department",
+  "lat": 2.2642,
+  "lon": -73.7944,
+  "tagline": "The \"River of Five Colors\" that blushes red for a few months a year",
+  "intro": "Caño Cristales is a fast, crystal-clear river in the isolated Serranía de la Macarena range of central Colombia. For part of each year its bed turns yellow, green, blue, black and, above all, bright red, earning it the nickname \"Liquid Rainbow.\" It flows over ancient quartzite into the Guayabero River, part of the Orinoco basin.",
   "stats": [
    {
-    "label": "Population",
-    "value": "741 (Jan 2026)"
+    "label": "Length",
+    "value": "About 100 km (62 mi)"
    },
    {
-    "label": "Elevation",
-    "value": "511 m"
+    "label": "Color season",
+    "value": "Roughly late July to November"
    },
    {
-    "label": "Salt mine levels",
-    "value": "21, from about 514 m to 1,267 m"
+    "label": "Rock age",
+    "value": "About 1.2 billion years"
    },
    {
-    "label": "UNESCO listing",
-    "value": "1997 (Hallstatt-Dachstein/Salzkammergut)"
+    "label": "Bird species nearby",
+    "value": "About 420"
    }
   ],
   "facts": [
-   "Its salt mine is described as the oldest working salt mine in the world, and salt there preserved prehistoric textiles, wood and leather.",
-   "Archaeologists named the Hallstatt culture (about 800-450 BC), linked to early Celtic peoples, after finds from the village.",
-   "The bone house in St. Michael's Chapel holds more than 1,200 skulls, about 600 of them painted with names, dates and symbols, because the tiny churchyard ran out of room.",
-   "A Chinese mining company built a full-scale replica of the village in Huizhou, Guangdong, in 2012; the two towns are now twinned.",
-   "The first road into the village was not built until 1890; before that it was reached mainly by boat or on foot."
+   "The red comes from an aquatic plant, Rhyncholacis clavigera, that starts green, turns yellow and then deepens to shades of red.",
+   "That plant grows only in Caño Cristales and a few nearby streams, such as Caño Siete Machos.",
+   "Its quartzite tableland is a western extension of the Guiana Shield, formed about 1.2 billion years ago.",
+   "Spinning pebbles have drilled round \"giant's kettles\" into the riverbed.",
+   "Cattle farmers came upon the river in 1969; by 2016 it drew more than 16,000 visitors a year."
   ],
-  "bestTime": "May to June or September to early October for milder crowds and good weather. December brings snow and Advent markets; July highs average about 24 °C.",
-  "gettingThere": "Fly nonstop from JFK or EWR to Vienna or Munich, then take the train toward the Salzkammergut. Hallstatt's station is across the lake, and a short ferry takes you into the village. By car it is about 1.5 hours from Salzburg.",
-  "tip": "Stay overnight: day-trip buses are capped and leave by late afternoon, so early mornings and evenings on the lakefront are quiet. Ride the funicular up to the Skywalk, 360 m above town."
+  "bestTime": "June to November, when water levels and sun bring out the colors. December to April is usually the wrong time, as the plants fade in the dry season.",
+  "gettingThere": "Fly from JFK to Bogotá, then take a small SATENA flight to La Macarena (or connect through Villavicencio). From town, a boat up the Guayabero River and a hike lead to the river. Driving in takes about 8 hours and is not recommended.",
+  "tip": "Visits are regulated, with entry times assigned by the environmental authorities, so book through a local operator and confirm the season is open. Pack light: the small planes limit bags to about 15 kg."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Wed Dec 2 close",
-  "story": "The S&P 500 ended nearly flat as a renewed drop in Nvidia offset gains in about two of every three stocks in the index. Money rotated out of chip and AI stocks into utilities and healthcare while Treasury yields rose again with oil prices.",
+  "asOf": "Thu Dec 3 close",
+  "story": "The S&P 500 finished barely higher after swinging from an early 0.8% loss. A federal warning that AI discoveries could threaten today's encryption sent cybersecurity stocks soaring, while a roughly 11% plunge in bitcoin dragged crypto-linked names.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,401",
-    "chg": -0.04
+    "value": "7,406",
+    "chg": 0.06
    }
   ],
   "movers": [
    {
-    "sym": "NVDA",
-    "move": "−2.3%",
-    "dir": -1,
-    "why": "Fell after lawmakers criticized its CEO's testimony and a report of DOJ subpoenas in a chip-smuggling probe"
+    "sym": "PANW",
+    "move": "+14%",
+    "dir": 1,
+    "why": "Security stocks rallied after the NSA and two other agencies urged faster encryption upgrades"
    },
    {
-    "sym": "MDB",
+    "sym": "BIIB",
+    "move": "+19%",
+    "dir": 1,
+    "why": "Its lupus drug litifilimab cut skin disease activity in Phase 3 trials"
+   },
+   {
+    "sym": "MSTR",
+    "move": "−15%",
+    "dir": -1,
+    "why": "Fell with bitcoin, which hit its lowest level in more than two years"
+   },
+   {
+    "sym": "DXCM",
     "move": "−16%",
     "dir": -1,
-    "why": "Sold off with tech even though quarterly earnings beat expectations"
+    "why": "A proposed Medicare cut to glucose-monitor coverage and a Baird downgrade"
    },
    {
-    "sym": "M",
-    "move": "−13%",
+    "sym": "CRM",
+    "move": "−5%",
     "dir": -1,
-    "why": "Disappointing third-quarter results and outlook raised consumer-spending worries"
-   },
-   {
-    "sym": "F",
-    "move": "−3%",
-    "dir": -1,
-    "why": "Recalled 704,152 SUVs over a carbon monoxide defect"
-   },
-   {
-    "sym": "LLY",
-    "move": "+2%",
-    "dir": 1,
-    "why": "Led a healthcare rally after raising its full-year guidance"
+    "why": "Fourth-quarter earnings guidance came in below expectations"
    }
   ],
   "lines": [
@@ -741,6 +741,6 @@
     "p": 67
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Dec 2); movers: Motley Fool and Yahoo Finance (Dec 2); Bills odds: Bangthebook/DraftKings (Dec 2); college odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
+  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 3); movers: Swingfolio US close (Dec 3); Bills odds: SI/DraftKings (Dec 3); college odds: DraftKings via ESPN (Nov 30) and bet365 (Nov 30); win probabilities: ESPN FPI (Nov 30)."
  }
 }
