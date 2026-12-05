@@ -1,16 +1,12 @@
 {
- "date": "2026-12-04",
- "updated": "2026-12-04T07:00:00-05:00",
- "dayCode": "1-37",
- "classes": [
-  "MA376 0740",
-  "SS388 0905",
-  "EM481 1410"
- ],
+ "date": "2026-12-05",
+ "updated": "2026-12-05T06:38:00-05:00",
+ "dayCode": "N/A",
+ "classes": [],
  "due": [
   {
    "course": "MA486",
-   "title": "WPR2 Corrections (optional points back)",
+   "title": "WPR2 Corrections (optional)",
    "due": "2026-12-09T17:00"
   },
   {
@@ -21,55 +17,50 @@
  ],
  "tests": [
   {
-   "course": "SS388",
-   "title": "WPR 2 (Ch 9-15)",
-   "date": "2026-12-04"
-  },
-  {
-   "course": "EM481",
-   "title": "WPR #2 (lessons 11-31)",
-   "date": "2026-12-04"
-  },
-  {
    "course": "MA376",
-   "title": "Capstone final presentations (Dec 4 or 7)",
-   "date": "2026-12-04"
+   "title": "Capstone presentations (L38, second slot) / TEE review",
+   "date": "2026-12-07"
   },
   {
    "course": "MA481X",
-   "title": "WPR II / Professional License II (in class)",
+   "title": "WPR II (Professional Licensing Examination II)",
    "date": "2026-12-08"
   },
   {
-   "course": "SS388",
-   "title": "Quiz 6 (in class)",
+   "course": "EM481",
+   "title": "Project 2C (in-class, group)",
    "date": "2026-12-09"
   },
   {
-   "course": "EM481",
-   "title": "Project 2C in-class project",
+   "course": "SS388",
+   "title": "Quiz 6",
    "date": "2026-12-09"
   },
   {
    "course": "MA481X",
-   "title": "Project presentations (BA2748 TSG)",
+   "title": "Project II presentations (BA2748)",
    "date": "2026-12-10"
   },
   {
    "course": "MA481X",
-   "title": "Project lightning-talk presentations (L40)",
+   "title": "Project lightning-talk overview (L40, graded in place of Tech Cert 4)",
    "date": "2026-12-14"
   },
   {
    "course": "MA376",
-   "title": "TEE week begins (exact day TBD)",
+   "title": "Written TEE (window 15-19 Dec, exact slot TBD)",
+   "date": "2026-12-15"
+  },
+  {
+   "course": "MA486",
+   "title": "TEE (TEE week 15-18 Dec, exact slot TBD)",
    "date": "2026-12-15"
   }
  ],
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-1, next at NE Sun Dec 6 4:25 PM",
-  "S&P 500 +0.06% Thu"
+  "S&P 500 −1.47% Fri"
  ],
  "alerts": []
 }

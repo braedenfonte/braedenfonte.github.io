@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T07:02:00-05:00",
+ "updated": "2026-12-05T06:38:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,69 +453,68 @@
   }
  ],
  "football": {
-  "label": "Week 14 recap",
+  "label": "Championship week (Fri) recap",
   "results": [
    {
-    "away": "Auburn",
-    "home": "Alabama",
-    "as": 30,
-    "hs": 23,
-    "homeRank": 6,
-    "blurb": "Auburn won the Iron Bowl and likely knocked Alabama out of the College Football Playoff.",
-    "stats": [
-     "Byrum Brown (AUB): 8/11, 134 yds, TD, INT; 27 car, 127 yds, 2 TD",
-     "Daniel Hill (ALA): 14 car, 141 yds, TD",
-     "Keelon Russell (ALA): 19/31, 216 yds, TD, INT"
-    ]
-   },
-   {
-    "away": "Michigan",
-    "home": "Ohio State",
-    "as": 0,
-    "hs": 45,
-    "homeRank": 25,
-    "blurb": "Ohio State shut out Michigan as Jeremiah Smith set a Big Ten touchdown record.",
-    "stats": [
-     "Jeremiah Smith: 8 rec, 90 yds, 3 TD",
-     "Bo Jackson: 24 car, 170 yds, 3 TD",
-     "Luke Fahey: 18/36, 253 yds, 3 TD"
-    ]
-   },
-   {
-    "away": "Washington",
-    "home": "Oregon",
-    "as": 33,
-    "hs": 27,
-    "homeRank": 14,
-    "blurb": "Washington won in double overtime at Autzen and kept Oregon out of the Big Ten title game.",
-    "stats": [
-     "Demond Williams Jr.: 28/39, 270 yds, 3 TD, plus a rushing TD",
-     "Chris Lawson: 7 rec, 147 yds, TD",
-     "Dylan Raiola (ORE): 21/35, 214 yds, TD"
-    ]
-   },
-   {
-    "away": "Georgia Tech",
-    "home": "Georgia",
-    "as": 0,
-    "hs": 63,
-    "homeRank": 1,
-    "blurb": "Georgia scored on its first four drives in the biggest rout in the rivalry's history.",
-    "stats": [
-     "Gunner Stockton: 20/26, 233 yds, 4 TD, plus a rushing TD"
-    ]
-   },
-   {
-    "away": "West Virginia",
+    "away": "Texas Tech",
     "home": "Utah",
-    "as": 28,
-    "hs": 52,
+    "as": 33,
+    "hs": 34,
+    "awayRank": 8,
     "homeRank": 2,
-    "blurb": "Unbeaten Utah rolled West Virginia behind a near-perfect night from Devon Dampier.",
+    "blurb": "Utah rallied from 33-14 down late in the third quarter and won the Big 12 title on a touchdown with 3 seconds left to stay unbeaten.",
     "stats": [
-     "Devon Dampier: 17/21, 393 yds, 5 TD",
-     "Braden Pegan: 5 rec, 134 yds, 2 TD",
-     "Scotty Fox Jr. (WVU): 15/27, 253 yds, 2 TD"
+     "Devon Dampier: 23/40, 401 yds, 4 TD, INT; 25 car, 94 yds, TD",
+     "Braden Pegan: 10 rec, 244 yds, 2 TD",
+     "Thomas Castellanos (TTU): 17/33, 206 yds, 3 TD"
+    ]
+   },
+   {
+    "away": "San Diego State",
+    "home": "Boise State",
+    "as": 17,
+    "hs": 28,
+    "homeRank": 23,
+    "blurb": "Boise State avenged a November loss to San Diego State to win the Pac-12 title and likely clinch a playoff spot.",
+    "stats": [
+     "Sire Gaines: 26 car, 105 yds, 3 TD",
+     "Maddux Madsen: 15/29, 183 yds, INT",
+     "Javion Kinnard (SDSU): 13 car, 117 yds, TD"
+    ]
+   },
+   {
+    "away": "Jacksonville State",
+    "home": "Liberty",
+    "as": 20,
+    "hs": 17,
+    "homeRank": 22,
+    "blurb": "Jacksonville State rallied from 17-3 down and won the CUSA title on a last-second 37-yard field goal in Lynchburg.",
+    "stats": [
+     "Caden Creel: 24/33, 192 yds; 17 car, 52 yds, TD",
+     "Garrison Rippa: 2/2 FG, including the 37-yard winner",
+     "Kam Davis (LIB): 14 car, 102 yds, 2 TD"
+    ]
+   },
+   {
+    "away": "North Dakota State",
+    "home": "New Mexico",
+    "as": 27,
+    "hs": 30,
+    "blurb": "New Mexico won the Mountain West title after a go-ahead field goal with 2:55 left and a missed NDSU kick late.",
+    "stats": [
+     "Luke Moga: 23/44, 232 yds, TD, INT",
+     "Mekhi Collins (NDSU): 6 rec, 158 yds, TD"
+    ]
+   },
+   {
+    "away": "Louisiana Tech",
+    "home": "Georgia Southern",
+    "as": 17,
+    "hs": 41,
+    "blurb": "Georgia Southern beat Louisiana Tech for the second time in six days to win the Sun Belt title.",
+    "stats": [
+     "Max Johnson: 19/31, 309 yds, 2 TD, INT",
+     "Alex Taylor: 5 rec, 91 yds, 2 TD"
     ]
    },
    {
@@ -554,28 +553,6 @@
   ],
   "upcoming": [
    {
-    "away": "Jacksonville State",
-    "home": "Liberty",
-    "kick": "2026-12-04T23:00:00Z",
-    "note": "CBSSN · Conference USA Championship, Williams Stadium",
-    "homeRank": 22
-   },
-   {
-    "away": "Texas Tech",
-    "home": "Utah",
-    "kick": "2026-12-05T01:00:00Z",
-    "note": "ABC · Big 12 Championship, AT&T Stadium (Arlington)",
-    "awayRank": 8,
-    "homeRank": 2
-   },
-   {
-    "away": "San Diego State",
-    "home": "Boise State",
-    "kick": "2026-12-05T01:00:00Z",
-    "note": "CBS · Pac-12 Championship, Albertsons Stadium",
-    "homeRank": 23
-   },
-   {
     "away": "Wake Forest",
     "home": "Miami",
     "kick": "2026-12-05T17:00:00Z",
@@ -592,12 +569,12 @@
     "homeRank": 1
    },
    {
-    "away": "Indiana",
-    "home": "UCLA",
+    "away": "UCLA",
+    "home": "Indiana",
     "kick": "2026-12-06T01:00:00Z",
     "note": "Fox · Big Ten Championship, Lucas Oil Stadium (Indianapolis)",
-    "awayRank": 10,
-    "homeRank": 15
+    "awayRank": 15,
+    "homeRank": 10
    },
    {
     "away": "Navy",
@@ -610,84 +587,84 @@
   "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Caño Cristales",
-  "wiki": "Caño_Cristales",
-  "country": "Colombia",
-  "region": "Serranía de la Macarena, Meta Department",
-  "lat": 2.2642,
-  "lon": -73.7944,
-  "tagline": "The \"River of Five Colors\" that blushes red for a few months a year",
-  "intro": "Caño Cristales is a fast, crystal-clear river in the isolated Serranía de la Macarena range of central Colombia. For part of each year its bed turns yellow, green, blue, black and, above all, bright red, earning it the nickname \"Liquid Rainbow.\" It flows over ancient quartzite into the Guayabero River, part of the Orinoco basin.",
+  "name": "Borobudur",
+  "wiki": "Borobudur",
+  "country": "Indonesia",
+  "region": "Magelang Regency, Central Java",
+  "lat": -7.608,
+  "lon": 110.204,
+  "tagline": "The world's largest Buddhist temple, a stone mandala rising from the volcanic plains of Java",
+  "intro": "Borobudur is a 9th-century Mahayana Buddhist temple built by the Sailendra dynasty on a hill in Central Java, about 40 km northwest of Yogyakarta. Its nine stacked platforms, six square and three circular, are carved with thousands of relief panels and crowned by a great central stupa ringed by 72 smaller ones. Pilgrims walk its galleries upward, a path meant to trace the journey toward enlightenment.",
   "stats": [
    {
-    "label": "Length",
-    "value": "About 100 km (62 mi)"
+    "label": "Built",
+    "value": "8th to 9th century"
    },
    {
-    "label": "Color season",
-    "value": "Roughly late July to November"
+    "label": "Height",
+    "value": "35 m (115 ft) to the top of the main stupa"
    },
    {
-    "label": "Rock age",
-    "value": "About 1.2 billion years"
+    "label": "Relief panels",
+    "value": "About 2,670"
    },
    {
-    "label": "Bird species nearby",
-    "value": "About 420"
+    "label": "Stone used",
+    "value": "About 55,000 cubic metres of andesite"
    }
   ],
   "facts": [
-   "The red comes from an aquatic plant, Rhyncholacis clavigera, that starts green, turns yellow and then deepens to shades of red.",
-   "That plant grows only in Caño Cristales and a few nearby streams, such as Caño Siete Machos.",
-   "Its quartzite tableland is a western extension of the Guiana Shield, formed about 1.2 billion years ago.",
-   "Spinning pebbles have drilled round \"giant's kettles\" into the riverbed.",
-   "Cattle farmers came upon the river in 1969; by 2016 it drew more than 16,000 visitors a year."
+   "The stones were cut and fitted without any mortar, held together by knobs, indentations and dovetail joints.",
+   "It lay half-buried under volcanic ash and jungle for centuries until 1814, when Stamford Raffles, then running British-held Java, heard of it and sent an engineer with 200 men to clear it.",
+   "A hidden base with 160 carved panels was found by accident in 1885; it was photographed and then covered again, and most of it is still out of sight today.",
+   "During the 1975-1983 UNESCO-backed restoration, more than one million stones were taken apart, cleaned and catalogued like a giant jigsaw puzzle before being put back.",
+   "In 1896 the King of Siam was allowed to carry home eight cartloads of Borobudur's sculptures as souvenirs."
   ],
-  "bestTime": "June to November, when water levels and sun bring out the colors. December to April is usually the wrong time, as the plants fade in the dry season.",
-  "gettingThere": "Fly from JFK to Bogotá, then take a small SATENA flight to La Macarena (or connect through Villavicencio). From town, a boat up the Guayabero River and a hike lead to the river. Driving in takes about 8 hours and is not recommended.",
-  "tip": "Visits are regulated, with entry times assigned by the environmental authorities, so book through a local operator and confirm the season is open. Pack light: the small planes limit bags to about 15 kg."
+  "bestTime": "May to September, the dry season, gives the clearest skies. Come at sunrise for mist over the Kedu Plain and views of the Merapi and Merbabu volcanoes. Expect large crowds around Vesak, the Buddhist festival held at the full moon in May or June.",
+  "gettingThere": "There are no nonstop flights from New York to Indonesia. Fly from JFK to Jakarta or Bali with one stop (often via Singapore, Doha, Dubai or Tokyo), then take a short domestic flight to Yogyakarta International Airport. From there it is about a 1.5-hour drive to Borobudur, or about an hour from central Yogyakarta.",
+  "tip": "Access to the upper terraces is limited to a daily quota with guided time slots, and visitors wear provided bamboo sandals to protect the worn stone steps. Book the climbing ticket in advance, not just grounds entry, and pair the visit with the small Mendut and Pawon temples nearby, which line up with Borobudur on an east-west axis."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Thu Dec 3 close",
-  "story": "The S&P 500 finished barely higher after swinging from an early 0.8% loss. A federal warning that AI discoveries could threaten today's encryption sent cybersecurity stocks soaring, while a roughly 11% plunge in bitcoin dragged crypto-linked names.",
+  "asOf": "Fri Dec 4 close",
+  "story": "The S&P 500 fell 1.5%, erasing its gains for the week, as Nvidia said it would delay its quarterly SEC filing and a report that OpenAI's revenue was lagging its targets revived doubts about AI spending. A weak jobs report, showing employers cut 6,000 jobs in November, pulled Treasury yields lower.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,406",
-    "chg": 0.06
+    "value": "7,297",
+    "chg": -1.47
    }
   ],
   "movers": [
    {
-    "sym": "PANW",
-    "move": "+14%",
+    "sym": "NVDA",
+    "move": "−8%",
+    "dir": -1,
+    "why": "Said it will miss its quarterly SEC filing deadline; was the heaviest weight on the market"
+   },
+   {
+    "sym": "AMD",
+    "move": "−8%",
+    "dir": -1,
+    "why": "Fell with other AI chip stocks on doubts about AI profitability"
+   },
+   {
+    "sym": "CRWV",
+    "move": "−12%",
+    "dir": -1,
+    "why": "The AI cloud provider slid in the AI sell-off"
+   },
+   {
+    "sym": "ULTA",
+    "move": "+6%",
     "dir": 1,
-    "why": "Security stocks rallied after the NSA and two other agencies urged faster encryption upgrades"
+    "why": "Beat profit and revenue forecasts and raised its full-year outlook"
    },
    {
-    "sym": "BIIB",
-    "move": "+19%",
+    "sym": "KR",
+    "move": "+4%",
     "dir": 1,
-    "why": "Its lupus drug litifilimab cut skin disease activity in Phase 3 trials"
-   },
-   {
-    "sym": "MSTR",
-    "move": "−15%",
-    "dir": -1,
-    "why": "Fell with bitcoin, which hit its lowest level in more than two years"
-   },
-   {
-    "sym": "DXCM",
-    "move": "−16%",
-    "dir": -1,
-    "why": "A proposed Medicare cut to glucose-monitor coverage and a Baird downgrade"
-   },
-   {
-    "sym": "CRM",
-    "move": "−5%",
-    "dir": -1,
-    "why": "Fourth-quarter earnings guidance came in below expectations"
+    "why": "Beat expectations and raised its full-year profit forecast"
    }
   ],
   "lines": [
@@ -702,26 +679,21 @@
    {
     "game": "Texas @ Georgia",
     "kick": "2026-12-05T21:00:00Z",
-    "spread": "UGA −9.5",
-    "total": "44.5",
-    "ml": "UGA −340 / TEX +270"
+    "spread": "UGA −7.5",
+    "total": "43.5",
+    "ml": "UGA −345 / TEX +275"
    },
    {
-    "game": "Texas Tech @ Utah",
-    "kick": "2026-12-05T01:00:00Z",
-    "spread": "UTAH −2.5",
-    "total": "61.5",
-    "ml": "UTAH −142 / TTU +120"
+    "game": "UCLA @ Indiana",
+    "kick": "2026-12-06T01:00:00Z",
+    "spread": "IND −14",
+    "total": "38.5",
+    "ml": "IND −650 / UCLA +470"
    }
   ],
   "probs": [
    {
-    "game": "San Diego State @ Boise State",
-    "fav": "Boise State",
-    "p": 91
-   },
-   {
-    "game": "Indiana @ UCLA",
+    "game": "UCLA @ Indiana",
     "fav": "Indiana",
     "p": 83
    },
@@ -731,16 +703,21 @@
     "p": 82
    },
    {
-    "game": "Jacksonville State @ Liberty",
-    "fav": "Liberty",
-    "p": 81
+    "game": "Buffalo @ Toledo",
+    "fav": "Toledo",
+    "p": 72
    },
    {
     "game": "Texas @ Georgia",
     "fav": "Georgia",
     "p": 67
+   },
+   {
+    "game": "Wake Forest @ Miami",
+    "fav": "Miami",
+    "p": 58
    }
   ],
-  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 3); movers: Swingfolio US close (Dec 3); Bills odds: SI/DraftKings (Dec 3); college odds: DraftKings via ESPN (Nov 30) and bet365 (Nov 30); win probabilities: ESPN FPI (Nov 30)."
+  "sources": "S&P 500 close, story and movers: AP (Stan Choe) via Yahoo Finance (Dec 4); Bills odds: SI/DraftKings (Dec 1); college odds: DraftKings via Fox Sports (Dec 4); win probabilities: ESPN FPI via ESPN and Yahoo Sports (Dec 3)."
  }
 }
