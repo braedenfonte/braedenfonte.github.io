@@ -102,10 +102,10 @@ export async function create(o){
   const WALL_STYLE = { "Cadet Chapel": "chapel", "Thayer Hall": "gothic", "Taylor Hall": "gothic", "Washington Hall": "gothic" };
   // barracks: gray granite, one tall window per bay in a light stone surround, stone piers between bays. Windows sit exactly where the shared
   // pattern had them (bay center, 1.9 m up each floor), so the party windows still land on a real window
-  D.buildings.forEach(b => { if (b.k === "barracks" && b.n) WALL_STYLE[b.n] = "barracks"; });
+  D.buildings.forEach(b => { if (b.k === "barracks" && b.n) WALL_STYLE[b.n] = "barracks"; }); WALL_STYLE["Pershing Barracks"] = "pershing";
   function facade(kind){ const N = PHONE ? 512 : 1024, k = N/1024, a = document.createElement("canvas"), g = document.createElement("canvas"); a.width = a.height = g.width = g.height = N;
     const x = a.getContext("2d"), y = g.getContext("2d"); x.scale(k, k); y.scale(k, k); y.fillStyle = "#000"; y.fillRect(0, 0, 1024, 1024); let sd = kind === "chapel" ? 17 : 29; const r = () => (sd = (sd*16807) % 2147483647)/2147483647;
-    if (kind === "barracks") return barracksFacade(N, k, a, g, x, y);
+    if (kind === "barracks" || kind === "pershing") return barracksFacade(N, k, a, g, x, y, kind);
     const dark = kind === "chapel", base = dark ? 98 : 134, spread = dark ? 34 : 30, trim = dark ? "#b9b6ad" : "#d6d1c4", glass = "#26303a", mort = dark ? "#8d8b84" : "#b4b1a8";
     x.fillStyle = mort; x.fillRect(0, 0, 1024, 1024);
     for (let yy = 0; yy < 1024;){ const h = 14 + r()*16; for (let xx = -r()*40; xx < 1024;){ const w = (dark ? 22 : 30) + r()*(dark ? 34 : 46), v = base + (r() - 0.5)*spread, t = r()*6;   // random rough blocks with light joints
@@ -134,18 +134,23 @@ export async function create(o){
         x.strokeStyle = "rgba(200,200,190,.35)"; x.lineWidth = 1.5; for (let d = -180; d < 180; d += 14){ x.beginPath(); x.moveTo(X0 + 60 + d, Y + 70); x.lineTo(X0 + 60 + d + 136, Y + 180); x.stroke(); x.beginPath(); x.moveTo(X0 + 60 + d + 136, Y + 70); x.lineTo(X0 + 60 + d, Y + 180); x.stroke(); }   // leaded diamonds
         if (r() < 0.5){ y.fillStyle = "#ffd89a"; y.fillRect(X0 + 66, Y + 70, 124, 108); } } }
     const t = keep(new THREE.CanvasTexture(a)), tg = keep(new THREE.CanvasTexture(g)); [t, tg].forEach(q => { q.wrapS = q.wrapT = THREE.RepeatWrapping; q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; }); return [t, tg]; }
-  function barracksFacade(N, k, a, g, x, y){ let sd = 41; const r = () => (sd = (sd*16807) % 2147483647)/2147483647, trim = "#cfcbc0", glass = "#2a323c";
-    x.fillStyle = "#9e9c95"; x.fillRect(0, 0, 1024, 1024);
-    for (let yy = 0; yy < 1024;){ const h = 16 + r()*14; for (let xx = -r()*40; xx < 1024;){ const w = 28 + r()*44, v = 146 + (r() - 0.5)*30, t = r()*5;   // squared granite blocks
-        const gr = x.createLinearGradient(0, yy, 0, yy + h); gr.addColorStop(0, `rgb(${v + 9},${v + 9},${v + 6 - t})`); gr.addColorStop(1, `rgb(${v - 10},${v - 10},${v - 13 - t})`); x.fillStyle = gr; x.fillRect(xx + 1.5, yy + 1.5, w - 3, h - 3); xx += w; } yy += h; }
+  // From Braeden's photos (Dec 2026). Bradley and the newer barracks: dark mottled gray granite, flat-topped bays split by stone piers,
+  // a three-light window in a tan frame in each bay (no pointed heads). Pershing (1895): lighter rock-faced granite, a two-light window per bay.
+  // The middle light always covers the bay center, 1.9 m above the floor, so the party windows still land on glass.
+  function barracksFacade(N, k, a, g, x, y, kind){ let sd = 41; const r = () => (sd = (sd*16807) % 2147483647)/2147483647, P = kind === "pershing", trim = P ? "#d3cfc4" : "#b9ad94", glass = "#2a323c";
+    x.fillStyle = P ? "#aaa79f" : "#7f7e7a"; x.fillRect(0, 0, 1024, 1024);
+    for (let yy = 0; yy < 1024;){ const h = 16 + r()*16; for (let xx = -r()*40; xx < 1024;){ const w = 30 + r()*50, v = (P ? 160 : 118) + (r() - 0.5)*(P ? 26 : 38), t = r()*5;   // squared granite blocks
+        const gr = x.createLinearGradient(0, yy, 0, yy + h); gr.addColorStop(0, `rgb(${v + 9},${v + 9},${v + 8 - t})`); gr.addColorStop(1, `rgb(${v - 10},${v - 10},${v - 9 - t})`); x.fillStyle = gr; x.fillRect(xx + 1.5, yy + 1.5, w - 3, h - 3);
+        if (!P && r() < 0.35){ x.strokeStyle = "rgba(225,225,220,.22)"; x.lineWidth = 2; x.beginPath(); x.moveTo(xx + 4 + r()*w*0.5, yy + 3 + r()*h*0.4); x.lineTo(xx + w*0.5 + r()*w*0.4, yy + h*0.6 + r()*h*0.3); x.stroke(); }   // the light veins in Bradley's stone
+        xx += w; } yy += h; }
     for (let b = 0; b < 4; b++){ const X0 = b*256;
-      x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(X0 + 22, 0, 5, 1024); x.fillRect(X0 - 27, 0, 5, 1024);   // pier between bays: shadowed edges
-      x.fillStyle = "rgba(207,203,192,.5)"; for (let yy = 0; yy < 1024; yy += 40) x.fillRect(X0 - 22 + ((yy/40) % 2)*6, yy + 3, 44 - ((yy/40) % 2)*12, 16);   // and light quoins
-      for (let f = 0; f < 4; f++){ const Y = f*256 + 64, X = X0 + 99;   // one window per bay: 58 x 152 px (1.25 x 2.5 m), centered 1.9 m above the floor
-        x.fillStyle = trim; x.fillRect(X - 10, Y - 14, 78, 176); x.fillStyle = "#b3afa4"; x.fillRect(X - 14, Y + 152, 86, 9);   // stone surround + sill
-        x.fillStyle = "#c4c0b5"; x.beginPath(); x.moveTo(X - 12, Y - 12); x.lineTo(X + 29, Y - 30); x.lineTo(X + 70, Y - 12); x.fill();   // drip-mould point over the head
-        x.fillStyle = glass; x.fillRect(X, Y, 58, 152); x.fillStyle = trim; x.fillRect(X + 26, Y, 6, 152); x.fillRect(X, Y + 50, 58, 5);   // mullion and transom
-        if (r() < 0.4){ y.fillStyle = r() < 0.85 ? "#ffd89a" : "#cfe4ff"; y.fillRect(X, Y, 58, 152); } } }
+      x.fillStyle = "rgba(0,0,0,.16)"; x.fillRect(X0 + 24, 0, 6, 1024); x.fillRect(X0 - 30, 0, 6, 1024);   // pier between bays: shadowed edges
+      x.fillStyle = P ? "rgba(214,210,200,.45)" : "rgba(150,148,142,.55)"; for (let yy = 0; yy < 1024; yy += 40) x.fillRect(X0 - 24 + ((yy/40) % 2)*6, yy + 3, 48 - ((yy/40) % 2)*12, 16);   // pier stones
+      for (let f = 0; f < 4; f++){ const Y = f*256 + 64, n = P ? 2 : 3, lw = P ? 46 : 40, gap = 7, W = n*lw + (n - 1)*gap, X = X0 + 128 - W/2, H = P ? 140 : 152;
+        x.fillStyle = trim; x.fillRect(X - 9, Y - 9, W + 18, H + 18); x.fillStyle = P ? "#b8b4aa" : "#a39883"; x.fillRect(X - 13, Y + H + 7, W + 26, 8);   // frame + sill
+        for (let i = 0; i < n; i++){ const xi = X + i*(lw + gap); x.fillStyle = glass; x.fillRect(xi, Y, lw, H); x.fillStyle = "rgba(170,190,210,.18)"; x.fillRect(xi + 3, Y + 3, lw*0.4, H*0.45);   // sky in the glass
+          x.fillStyle = trim; x.fillRect(xi, Y + H*0.48, lw, 4);   // sash rail
+          if (r() < 0.38){ y.fillStyle = r() < 0.85 ? "#ffd89a" : "#cfe4ff"; y.fillRect(xi, Y, lw, H); } } } }
     const t = keep(new THREE.CanvasTexture(a)), tg = keep(new THREE.CanvasTexture(g)); [t, tg].forEach(q => { q.wrapS = q.wrapT = THREE.RepeatWrapping; q.colorSpace = THREE.SRGBColorSpace; q.anisotropy = 8; }); return [t, tg]; }
   const styleSets = {}, styleSet = kind => styleSets[kind] || (styleSets[kind] = { p: [], u: [], c: [], l: [], kind });
   let curStyle = null;   // the landmark wall set being built (null = the shared wall pattern)
