@@ -9,7 +9,7 @@ export async function create(o){
   const S = 0.05, VE = 1.0;
   const NEON = (() => { const q = location.search; if (/style=real/.test(q)) return false; if (/style=neon/.test(q)) return true; try{ return localStorage.getItem("bf-style") === "neon"; }catch(x){ return false; } })();
   const PHONE = matchMedia("(pointer: coarse)").matches;                                   // world units per meter, vertical stretch
-  const gy = (x, y) => Math.max(map.heightAt(x, y), 0.2)*S*VE; // ground height in world units
+  const gy = (x, y) => Math.max(map.topAt ? map.topAt(x, y) : map.heightAt(x, y), 0.2)*S*VE; // height you'd stand on, in world units (bridge decks count)
   const V = (x, y, h) => new THREE.Vector3(x*S, gy(x, y) + (h || 0)*S, -y*S);
   const dark = () => o.dark();
 
@@ -42,10 +42,16 @@ export async function create(o){
       D.areas.forEach(a => { if (!/pitch|plain|stadium/.test(a.k)) return; x.strokeStyle = "rgba(255,225,77,.55)"; x.lineWidth = 1.2; x.beginPath(); for (let i = 0; i < a.p.length; i += 2) i ? x.lineTo(X(a.p[i]), Y(a.p[i + 1])) : x.moveTo(X(a.p[0]), Y(a.p[1])); x.closePath(); x.stroke(); }); }
     tex.needsUpdate = true; }
   { const pos = [], uv = [], idx = [];
-    for (let j = 0; j < e.rows; j++) for (let i = 0; i < e.cols; i++){ const h = e.h[j*e.cols + i]; pos.push((e.x0 + i*e.step)*S, (h < 0.4 ? -4 : h)*S*VE, -(e.y0 + j*e.step)*S); uv.push(i/(e.cols - 1), j/(e.rows - 1)); }
+    const F = !NEON && D.fine, inF = (x, y) => F && x > F.x0 + 0.5 && x < F.x0 + (F.cols - 1)*F.step - 0.5 && y > F.y0 + 0.5 && y < F.y0 + (F.rows - 1)*F.step - 0.5;   // the detailed patch replaces the 10 m ground there
+    for (let j = 0; j < e.rows; j++) for (let i = 0; i < e.cols; i++){ const h = inF(e.x0 + i*e.step, e.y0 + j*e.step) ? -25 : e.h[j*e.cols + i]; pos.push((e.x0 + i*e.step)*S, (h < 0.4 ? -4 : h)*S*VE, -(e.y0 + j*e.step)*S); uv.push(i/(e.cols - 1), j/(e.rows - 1)); }
     for (let j = 0; j < e.rows - 1; j++) for (let i = 0; i < e.cols - 1; i++){ const a = j*e.cols + i, b = a + 1, c = a + e.cols, d = c + 1; idx.push(a, b, d, a, d, c); }
     const g = keep(new THREE.BufferGeometry()); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const gm = keep(new THREE.MeshStandardMaterial({ map: tex, roughness: 1, side: THREE.DoubleSide })), m = new THREE.Mesh(g, gm); m.receiveShadow = true; scene.add(m);
+    if (F){ const P2 = [], U2 = [], I2 = [], c = F.cols, sk = PHONE ? 2 : 1, cc = Math.floor((c - 1)/sk) + 1, rr = Math.floor((F.rows - 1)/sk) + 1, X1 = e.x0 + (e.cols - 1)*e.step, Y1 = e.y0 + (e.rows - 1)*e.step;
+      for (let j = 0; j < rr; j++) for (let i = 0; i < cc; i++){ const x = F.x0 + i*sk*F.step, y = F.y0 + j*sk*F.step; P2.push(x*S, F.g[j*sk*c + i*sk]/10*S*VE, -y*S); U2.push((x - e.x0)/(X1 - e.x0), (y - e.y0)/(Y1 - e.y0)); }
+      for (let j = 0; j < rr - 1; j++) for (let i = 0; i < cc - 1; i++){ const a = j*cc + i; I2.push(a, a + 1, a + cc + 1, a, a + cc + 1, a + cc); }
+      const g2 = keep(new THREE.BufferGeometry()); g2.setAttribute("position", new THREE.Float32BufferAttribute(P2, 3)); g2.setAttribute("uv", new THREE.Float32BufferAttribute(U2, 2)); g2.setIndex(I2); g2.computeVertexNormals();
+      const pm = new THREE.Mesh(g2, gm); pm.receiveShadow = true; pm.userData.keep = true; scene.add(pm); }
     if (!NEON) aerial = aerialGround({ mat: gm, renderer, bounds: BB, lat0: D.lat0, lon0: D.lon0, phone: PHONE, stage, redraw: () => invalidate() }); }
   const w = BB.x1 - BB.x0, hgt = BB.y1 - BB.y0, cx = (BB.x0 + BB.x1)/2*S, cz = -(BB.y0 + BB.y1)/2*S;
   const rip = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), im = g.createImageData(128, 128);
@@ -287,12 +293,26 @@ export async function create(o){
       box(mx, my, ux, uy, L + 2, 4.2, top - M(1.1), top, g, -1);
       for (const sd of [-1, 1]){ const ox = -uy*sd*1.9, oy = ux*sd*1.9; box(mx + ox, my + oy, ux, uy, L + 2, 0.5, top, top + M(1.1), g, -1);
         for (let t = -L/2 + 1.5; t < L/2; t += 2.6) box(mx + ox + ux*t, my + oy + uy*t, ux, uy, 1.2, 0.55, top + M(1.1), top + M(1.7), g, -1); }
-      for (const f of [-0.3, 0.05, 0.36]){ const px = mx + ux*L*f, py = my + uy*L*f; box(px, py, ux, uy, 2.2, 4.6, gy(px, py) - M(1), top - M(1.1), g2, -1); } }   // piers between the two roads below
-    // Cullum Road: every 3 m, the road surface measured in the LiDAR. Only drawn where it is above the map's ground
-    { const C = [364.0,419.0,39.93,365.5,421.6,40.04,367.0,424.2,40.19,368.5,426.8,40.31,370.0,429.4,40.42,371.4,432.0,40.52,372.9,434.6,40.63,374.4,437.2,40.72,375.9,439.8,40.77,376.0,440.0,40.8,376.9,442.8,40.85,377.9,445.7,40.9,378.8,448.5,40.93,379.8,451.4,40.94,380.0,452.0,40.95,380.8,454.9,40.95,381.7,457.8,40.94,382.5,460.6,40.91,383.4,463.5,40.87,384.2,466.4,40.82,385.1,469.3,40.76,385.9,472.2,40.69,386.8,475.0,40.62,387.6,477.9,40.56,388.4,480.8,40.5,389.3,483.7,40.43,390.1,486.5,40.34,391.0,489.4,40.26,391.8,492.3,40.19,392.7,495.2,40.15,393.5,498.1,40.1,394.3,500.9,40.05,395.2,503.8,39.99,396.0,506.7,40.0,396.9,509.6,40.01,397.0,510.0,40.03,398.2,512.8,40.07,399.4,515.5,40.12,400.5,518.3,40.19,401.7,521.0,40.3,402.9,523.8,40.43,404.1,526.5,40.59,405.3,529.3,40.75,406.5,532.1,40.93,407.6,534.8,41.15,408.8,537.6,41.3,409.0,538.0,41.48,410.3,540.7,41.68,411.7,543.4,41.95,413.0,546.0,42.22,414.4,548.7,42.52,415.7,551.4,42.82,417.0,554.1,43.11,418.0,556.0,43.34,419.1,558.8,43.57,420.2,561.6,43.79,421.3,564.4,44.04,422.5,567.1,44.24,423.6,569.9,44.45,424.7,572.7,44.64,425.8,575.5,44.76,426.0,576.0,44.91,426.1,579.0,45.05,426.3,582.0,45.24,426.4,585.0,45.44,426.6,588.0,45.67,426.7,591.0,45.91,426.9,594.0,46.13,427.0,597.0,46.33,427.2,600.0,46.51,427.3,603.0,46.7,427.5,606.0,46.89,427.6,609.0,47.06,427.8,612.0,47.22,427.9,615.0,47.33,428.0,616.0,47.44,428.6,618.9,47.53,429.2,621.9,47.61,429.8,624.8,47.65];
-      for (let i = 0; i + 5 < C.length; i += 3){ const [x0, y0, z0, x1, y1, z1] = C.slice(i, i + 6); if (Math.max(z0*S - gy(x0, y0), z1*S - gy(x1, y1)) > 0.8*S) deck(x0, y0, z0, x1, y1, z1, 8, asph, 1.0, 9); } }
-    line([430, 596, 46.3, 437, 593.5, 45.9, 441, 592, 45.0, 451.5, 588.3, 45.0], 4.5, g, 1.2, 8);   // pedestrian bridge to Thayer Hall
-    line([438, 624, 47.8, 450, 620, 48.4, 458, 617.5, 48.95, 466, 615, 49.4], 8, asph, 1.0, 9);   // roof entrance drive
+    }   // it spans the roads below without piers on them
+    // Bridge decks measured in the LiDAR (campus/terrain-fine.json): Cullum Road over the road to South Dock, the walk beside it, the pedestrian
+    // bridge and the roof-parking entrance at Thayer. 1 m cells at the deck's real height, colored by the aerial photo, with a stone edge down 1 m
+    const F = !NEON && D.fine;
+    if (F) (F.r || []).forEach(([w, ...q]) => { const P = []; for (let i = 0; i < q.length; i += 3) P.push(q.slice(i, i + 3)); const n = P.length, half = w/2;   // smooth deck along each bridge
+      const side = P.map((p, i) => { const a = P[Math.max(0, i - 1)], c = P[Math.min(n - 1, i + 1)], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [-(c[1] - a[1])/L, (c[0] - a[0])/L]; });
+      const at = (i, sd, dz) => [P[i][0] + side[i][0]*half*sd, P[i][2]*S + (dz || 0), P[i][1] + side[i][1]*half*sd];
+      for (let i = 0; i < n - 1; i++){ const L0 = at(i, 1), R0 = at(i, -1), L1 = at(i + 1, 1), R1 = at(i + 1, -1);
+        tri(qp, qc, ql, [L0, R0, R1], asph, -1); tri(qp, qc, ql, [L0, R1, L1], asph, -1); for (let k = 0; k < 6; k++) qs.push(0, 0, 0, 0);
+        for (const sd of [1, -1]){ const A = at(i, sd), B = at(i + 1, sd), Ad = at(i, sd, -M(1.1)), Bd = at(i + 1, sd, -M(1.1)), Au = at(i, sd, M(1.05)), Bu = at(i + 1, sd, M(1.05));
+          tri(rp, rc, rl, [Ad, Bd, B], g2, -1); tri(rp, rc, rl, [Ad, B, A], g2, -1);   // stone edge under the deck
+          tri(rp, rc, rl, [A, B, Bu], g, -1); tri(rp, rc, rl, [A, Bu, Au], g, -1); } } });   // parapet
+    // doorways where the bridges reach Thayer Hall: a stone arch with dark doors, at the deck's level
+    const doorway = (x, y, ux, uy, z) => { const nx = -uy, ny = ux; box(x, y, nx, ny, 3.4, 0.5, z*S - M(0.2), z*S + M(3.6), [0.72, 0.71, 0.67], -1);
+      const cv = document.createElement("canvas"); cv.width = 128; cv.height = 160; const g = cv.getContext("2d"); g.fillStyle = "#bdb9b0"; g.fillRect(0, 0, 128, 160);
+      g.fillStyle = "#3a2a20"; g.beginPath(); g.moveTo(24, 160); g.lineTo(24, 64); g.arc(64, 64, 40, Math.PI, 0); g.lineTo(104, 160); g.fill(); g.fillStyle = "#1b1410"; g.fillRect(62, 60, 4, 100);
+      const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; const dm = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.8*S, 3.6*S)), keep(new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 })));
+      dm.position.set((x - ux*0.27)*S, z*S + M(1.75), -(y - uy*0.27)*S); dm.rotation.y = Math.atan2(-ux, uy); dm.userData.keep = true; scene.add(dm); };
+    doorway(399.4, 498.4, 1, -0.03, 45.7);   // footbridge from Brewerton Road
+    doorway(452.6, 588.1, 0.94, -0.34, 45.0);   // pedestrian bridge from Cullum Road
   }
 
   /* ---------- Washington Hall: the Plain-side front, measured from photos (Wikimedia Commons, "West Point Washington Hall 03/04").

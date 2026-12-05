@@ -9,10 +9,18 @@ const pts = p => { const o = []; for (let i = 0; i < p.length; i += 2) o.push([p
 function centroid(p){ let x = 0, y = 0; for (let i = 0; i < p.length; i += 2){ x += p[i]; y += p[i + 1]; } const n = p.length/2; return [x/n, y/n]; }
 function load(){
   return loading || (loading = fetch("/campus/westpoint.json?v=20261201a").then(r => { if (!r.ok) throw new Error("map data"); return r.json(); }).then(j => {
-    D = j; B.x1 = j.elev.x0 + (j.elev.cols - 1)*j.elev.step; B.y1 = j.elev.y0 + (j.elev.rows - 1)*j.elev.step; D.buildings.forEach((b, i) => { b.i = i; b.c = centroid(b.p); }); D.areas.forEach(a => { a.c = centroid(a.p); }); return D; }));
+    D = j; B.x1 = j.elev.x0 + (j.elev.cols - 1)*j.elev.step; B.y1 = j.elev.y0 + (j.elev.rows - 1)*j.elev.step; D.buildings.forEach((b, i) => { b.i = i; b.c = centroid(b.p); }); D.areas.forEach(a => { a.c = centroid(a.p); });
+    // detailed 1 m ground around Thayer Hall (campus/src/fine_terrain.py). Optional: without it the 10 m ground is used
+    return fetch("/campus/terrain-fine.json?v=20261205b").then(r => r.ok ? r.json() : null).catch(() => null).then(F => { if (F){ F.deck = new Map(); for (let i = 0; i < F.d.length; i += 2) F.deck.set(F.d[i], F.d[i + 1]/10); D.fine = F; } return D; }); }));
 }
 /* ground height (m) at any point, from the terrain grid */
-function heightAt(x, y){
+function fineAt(x, y){ const F = D && D.fine; if (!F) return null; const fx = (x - F.x0)/F.step, fy = (y - F.y0)/F.step;
+  if (fx < 0 || fy < 0 || fx > F.cols - 1.001 || fy > F.rows - 1.001) return null; const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, g = F.g, c = F.cols;
+  return ((g[j*c + i]*(1 - u) + g[j*c + i + 1]*u)*(1 - v) + (g[(j + 1)*c + i]*(1 - u) + g[(j + 1)*c + i + 1]*u)*v)/10; }
+/* the surface you'd stand on: a bridge deck where there is one, else the ground */
+function topAt(x, y){ const F = D && D.fine, h = heightAt(x, y); if (!F) return h; const i = Math.round((x - F.x0)/F.step), j = Math.round((y - F.y0)/F.step);
+  if (i < 0 || j < 0 || i >= F.cols || j >= F.rows) return h; const dk = F.deck.get(j*F.cols + i); return dk ? Math.max(dk, h) : h; }
+function heightAt(x, y){ const f = fineAt(x, y); if (f != null) return f;
   const e = D.elev, fx = Math.min(e.cols - 1.001, Math.max(0, (x - e.x0)/e.step)), fy = Math.min(e.rows - 1.001, Math.max(0, (y - e.y0)/e.step));
   const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, h = e.h, c = e.cols;
   return (h[j*c + i]*(1 - u) + h[j*c + i + 1]*u)*(1 - v) + (h[(j + 1)*c + i]*(1 - u) + h[(j + 1)*c + i + 1]*u)*v;
@@ -108,5 +116,5 @@ function busyGrid(){
 }
 const MINE = "Pershing Barracks";
 const MINOR = ["Washington Hall", "Cadet Chapel", "Eisenhower Hall", "Arvin Gymnasium", "Mahan Hall", "Bartlett Hall", "Cullum Hall", "Lincoln Hall", "Thayer Hotel", "Holleder Center", "Grant Barracks", "Old Central Barracks", "Jefferson Hall Library", "Thayer Hall", "Taylor Hall"];
-window.BFMap = { load, paint, heightAt, locate, palette, busyGrid, pts, bounds: B, MINE, MINOR, get data(){ return D; } };
+window.BFMap = { load, paint, heightAt, topAt, locate, palette, busyGrid, pts, bounds: B, MINE, MINOR, get data(){ return D; } };
 })();
