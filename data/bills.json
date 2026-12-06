@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:45:00-05:00",
+ "updated": "2026-12-06T06:55:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -140,16 +140,16 @@
  },
  "news": [
   {
-   "h": "James Cook cleared for Sunday",
-   "b": "RB James Cook III (illness) missed Thursday's practice but was a full participant Friday and carries no game designation, so he is available at New England."
+   "h": "No Bills ruled out",
+   "b": "Buffalo's final injury report lists no players out. RB James Cook III (illness) was a full participant Friday and has no game designation."
   },
   {
    "h": "Benford, Sanders questionable",
    "b": "CB Christian Benford (groin) and DT T.J. Sanders (shoulder) were limited all week and are the Bills' only players listed questionable. TE Dalton Kincaid and G O'Cyrus Torrence were full all week and are available."
   },
   {
-   "h": "Patriots rule out Drake Maye",
-   "b": "QB Drake Maye (fibula), CB Carlton Davis III and DT Christian Barmore (both knee) are out. Tommy DeVito makes his first start at Gillette Stadium; LB Christian Elliss, LT Will Campbell and WR Romeo Doubs are among six questionable."
+   "h": "Patriots without Maye, add Doubs",
+   "b": "QB Drake Maye (fibula), CB Carlton Davis III and DT Christian Barmore (knee) are out for New England, so Tommy DeVito starts. WR Romeo Doubs was activated from injured reserve and is questionable."
   },
   {
    "h": "Next up: at New England Sunday",
@@ -200,5 +200,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Friday injury reports from Buffalo Wdown, NBC Sports, FantasyPros and Patriots.com (Dec 4); AFC East records unchanged (Thursday night was Chiefs-Rams, Dec 3); odds via SI/DraftKings and ESPN FPI (Dec 1-4)."
+ "source": "Final injury reports from Bills, Patriots.com, Boston.com and Pats Pulpit (Dec 4-5); AFC East records unchanged (no division games since Thursday); odds via SI/DraftKings and ESPN FPI (Dec 1-4)."
 }

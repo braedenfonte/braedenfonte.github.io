@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:38:00-05:00",
+ "updated": "2026-12-06T06:55:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,49 @@
   }
  ],
  "football": {
-  "label": "Championship week (Fri) recap",
+  "label": "Championship Saturday recap",
   "results": [
+   {
+    "away": "Texas",
+    "home": "Georgia",
+    "as": 17,
+    "hs": 34,
+    "awayRank": 5,
+    "homeRank": 1,
+    "blurb": "Georgia built a 24-3 lead, held off a Texas rally and won its third straight SEC title in the last SEC Championship Game.",
+    "stats": [
+     "Gunner Stockton: 20/25, 255 yds, TD; 43 rush yds, TD",
+     "Arch Manning (TEX): 20/36, 194 yds, TD, INT; rushing TD"
+    ]
+   },
+   {
+    "away": "Wake Forest",
+    "home": "Miami",
+    "as": 34,
+    "hs": 31,
+    "awayRank": 7,
+    "homeRank": 4,
+    "blurb": "Wake Forest stopped a Miami fake field goal at 31-31, kicked the go-ahead 45-yarder with 1:49 left and won its first ACC title since 2006.",
+    "stats": [
+     "Gio Lopez (MVP): 206 pass yds, 2 TD; 82 rush yds, TD",
+     "Malachi Toney (MIA): 16 rec, 152 yds",
+     "Darian Mensah (MIA): 222 yds, 2 TD"
+    ]
+   },
+   {
+    "away": "UCLA",
+    "home": "Indiana",
+    "as": 21,
+    "hs": 31,
+    "awayRank": 15,
+    "homeRank": 10,
+    "blurb": "Indiana won back-to-back Big Ten titles, sealing it on Josh Hoover's 43-yard touchdown pass after UCLA closed to 24-21.",
+    "stats": [
+     "Josh Hoover: 8 completions, 115 yds, 2 TD",
+     "Wayne Knight (UCLA): 15 car, 116 yds, TD",
+     "Ty Dieffenbach (UCLA): 23/44, 169 yds, TD, INT"
+    ]
+   },
    {
     "away": "Texas Tech",
     "home": "Utah",
@@ -470,52 +511,12 @@
     ]
    },
    {
-    "away": "San Diego State",
-    "home": "Boise State",
-    "as": 17,
-    "hs": 28,
-    "homeRank": 23,
-    "blurb": "Boise State avenged a November loss to San Diego State to win the Pac-12 title and likely clinch a playoff spot.",
-    "stats": [
-     "Sire Gaines: 26 car, 105 yds, 3 TD",
-     "Maddux Madsen: 15/29, 183 yds, INT",
-     "Javion Kinnard (SDSU): 13 car, 117 yds, TD"
-    ]
-   },
-   {
-    "away": "Jacksonville State",
-    "home": "Liberty",
-    "as": 20,
-    "hs": 17,
-    "homeRank": 22,
-    "blurb": "Jacksonville State rallied from 17-3 down and won the CUSA title on a last-second 37-yard field goal in Lynchburg.",
-    "stats": [
-     "Caden Creel: 24/33, 192 yds; 17 car, 52 yds, TD",
-     "Garrison Rippa: 2/2 FG, including the 37-yard winner",
-     "Kam Davis (LIB): 14 car, 102 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "North Dakota State",
-    "home": "New Mexico",
-    "as": 27,
-    "hs": 30,
-    "blurb": "New Mexico won the Mountain West title after a go-ahead field goal with 2:55 left and a missed NDSU kick late.",
-    "stats": [
-     "Luke Moga: 23/44, 232 yds, TD, INT",
-     "Mekhi Collins (NDSU): 6 rec, 158 yds, TD"
-    ]
-   },
-   {
-    "away": "Louisiana Tech",
-    "home": "Georgia Southern",
-    "as": 17,
-    "hs": 41,
-    "blurb": "Georgia Southern beat Louisiana Tech for the second time in six days to win the Sun Belt title.",
-    "stats": [
-     "Max Johnson: 19/31, 309 yds, 2 TD, INT",
-     "Alex Taylor: 5 rec, 91 yds, 2 TD"
-    ]
+    "away": "North Texas",
+    "home": "UTSA",
+    "as": 38,
+    "hs": 39,
+    "blurb": "UTSA won the American title by one point in overtime.",
+    "stats": []
    },
    {
     "away": "Army",
@@ -553,76 +554,52 @@
   ],
   "upcoming": [
    {
-    "away": "Wake Forest",
-    "home": "Miami",
-    "kick": "2026-12-05T17:00:00Z",
-    "note": "ABC · ACC Championship, Bank of America Stadium (Charlotte)",
-    "awayRank": 7,
-    "homeRank": 4
-   },
-   {
-    "away": "Texas",
-    "home": "Georgia",
-    "kick": "2026-12-05T21:00:00Z",
-    "note": "ABC · SEC Championship, Mercedes-Benz Stadium (Atlanta)",
-    "awayRank": 5,
-    "homeRank": 1
-   },
-   {
-    "away": "UCLA",
-    "home": "Indiana",
-    "kick": "2026-12-06T01:00:00Z",
-    "note": "Fox · Big Ten Championship, Lucas Oil Stadium (Indianapolis)",
-    "awayRank": 15,
-    "homeRank": 10
-   },
-   {
     "away": "Navy",
     "home": "Army",
     "kick": "2026-12-12T20:00:00Z",
-    "note": "Home (designated) at MetLife Stadium · CBS · Sat Dec 12 (Army's next game)",
+    "note": "Home (designated) at MetLife Stadium \u00b7 CBS \u00b7 Sat Dec 12 (Army's next game)",
     "army": true
    }
   ],
   "poll": "AP Top 25, Week 14 (Nov 29)"
  },
  "location": {
-  "name": "Borobudur",
-  "wiki": "Borobudur",
-  "country": "Indonesia",
-  "region": "Magelang Regency, Central Java",
-  "lat": -7.608,
-  "lon": 110.204,
-  "tagline": "The world's largest Buddhist temple, a stone mandala rising from the volcanic plains of Java",
-  "intro": "Borobudur is a 9th-century Mahayana Buddhist temple built by the Sailendra dynasty on a hill in Central Java, about 40 km northwest of Yogyakarta. Its nine stacked platforms, six square and three circular, are carved with thousands of relief panels and crowned by a great central stupa ringed by 72 smaller ones. Pilgrims walk its galleries upward, a path meant to trace the journey toward enlightenment.",
+  "name": "Cliffs of Moher",
+  "wiki": "Cliffs_of_Moher",
+  "country": "Ireland",
+  "region": "County Clare",
+  "lat": 52.9718,
+  "lon": -9.4263,
+  "tagline": "Ireland's great Atlantic wall, sheer sea cliffs on the edge of the Burren",
+  "intro": "The Cliffs of Moher run for about 14 km along the Atlantic coast of County Clare, rising from 120 m at Hag's Head in the south to 214 m just north of O'Brien's Tower. Layers of shale and sandstone laid down at an ancient river delta form the cliff face, and in summer it is packed with nesting seabirds. With around 1.5 million visits a year, it is one of Ireland's most visited natural sights.",
   "stats": [
    {
-    "label": "Built",
-    "value": "8th to 9th century"
+    "label": "Highest point",
+    "value": "214 m (702 ft)"
    },
    {
-    "label": "Height",
-    "value": "35 m (115 ft) to the top of the main stupa"
+    "label": "Length",
+    "value": "About 14 km (9 mi)"
    },
    {
-    "label": "Relief panels",
-    "value": "About 2,670"
+    "label": "Rock age",
+    "value": "About 313-326 million years"
    },
    {
-    "label": "Stone used",
-    "value": "About 55,000 cubic metres of andesite"
+    "label": "Seabirds",
+    "value": "About 30,000 pairs at peak season"
    }
   ],
   "facts": [
-   "The stones were cut and fitted without any mortar, held together by knobs, indentations and dovetail joints.",
-   "It lay half-buried under volcanic ash and jungle for centuries until 1814, when Stamford Raffles, then running British-held Java, heard of it and sent an engineer with 200 men to clear it.",
-   "A hidden base with 160 carved panels was found by accident in 1885; it was photographed and then covered again, and most of it is still out of sight today.",
-   "During the 1975-1983 UNESCO-backed restoration, more than one million stones were taken apart, cleaned and catalogued like a giant jigsaw puzzle before being put back.",
-   "In 1896 the King of Siam was allowed to carry home eight cartloads of Borobudur's sculptures as souvenirs."
+   "The cliffs are named for Mothar, an old promontory fort on Hag's Head that was torn down in 1808 to build a lookout tower against a feared French invasion.",
+   "O'Brien's Tower, the round stone viewpoint near the highest point, was built in 1835 by Sir Cornelius O'Brien for visitors.",
+   "They played the Cliffs of Insanity in The Princess Bride (1987) and appear in Harry Potter and the Half-Blood Prince (2009).",
+   "Branaunmore, a 67 m sea stack below O'Brien's Tower, was once part of the cliffs until erosion cut it off from the mainland.",
+   "Atlantic puffins nest here among more than 20 seabird species, and the cliffs are an Important Bird Area."
   ],
-  "bestTime": "May to September, the dry season, gives the clearest skies. Come at sunrise for mist over the Kedu Plain and views of the Merapi and Merbabu volcanoes. Expect large crowds around Vesak, the Buddhist festival held at the full moon in May or June.",
-  "gettingThere": "There are no nonstop flights from New York to Indonesia. Fly from JFK to Jakarta or Bali with one stop (often via Singapore, Doha, Dubai or Tokyo), then take a short domestic flight to Yogyakarta International Airport. From there it is about a 1.5-hour drive to Borobudur, or about an hour from central Yogyakarta.",
-  "tip": "Access to the upper terraces is limited to a daily quota with guided time slots, and visitors wear provided bamboo sandals to protect the worn stone steps. Book the climbing ticket in advance, not just grounds entry, and pair the visit with the small Mendut and Pawon temples nearby, which line up with Borobudur on an east-west axis."
+  "bestTime": "April to July for puffins and long daylight; late afternoon and sunset light up the cliff face. Mornings and evenings beat the midday tour-bus crowds.",
+  "gettingThere": "Fly from JFK to Shannon (Aer Lingus has flown nonstop) or to Dublin. From Shannon it is about a 1-hour drive; from Dublin about 3.5 hours, or take a bus or day tour via Galway.",
+  "tip": "The visitor centre is built into the hillside, and the ticket covers parking. Check before going: the cliff-edge coastal walking trail was closed for safety in 2025, so stick to the paved paths near O'Brien's Tower."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -638,19 +615,19 @@
   "movers": [
    {
     "sym": "NVDA",
-    "move": "−8%",
+    "move": "\u22128%",
     "dir": -1,
     "why": "Said it will miss its quarterly SEC filing deadline; was the heaviest weight on the market"
    },
    {
     "sym": "AMD",
-    "move": "−8%",
+    "move": "\u22128%",
     "dir": -1,
     "why": "Fell with other AI chip stocks on doubts about AI profitability"
    },
    {
     "sym": "CRWV",
-    "move": "−12%",
+    "move": "\u221212%",
     "dir": -1,
     "why": "The AI cloud provider slid in the AI sell-off"
    },
@@ -671,53 +648,31 @@
    {
     "game": "Buffalo Bills @ New England Patriots",
     "kick": "2026-12-06T21:25:00Z",
-    "spread": "BUF −9.5",
+    "spread": "BUF \u22129.5",
     "total": "42.5",
-    "ml": "BUF −488 / NE +376",
+    "ml": "BUF \u2212488 / NE +376",
     "bills": true
    },
    {
-    "game": "Texas @ Georgia",
-    "kick": "2026-12-05T21:00:00Z",
-    "spread": "UGA −7.5",
-    "total": "43.5",
-    "ml": "UGA −345 / TEX +275"
-   },
-   {
-    "game": "UCLA @ Indiana",
-    "kick": "2026-12-06T01:00:00Z",
-    "spread": "IND −14",
+    "game": "Navy @ Army",
+    "kick": "2026-12-12T20:00:00Z",
+    "spread": "ARMY \u22121.5",
     "total": "38.5",
-    "ml": "IND −650 / UCLA +470"
+    "ml": "ARMY \u2212110 / NAVY \u2212105"
    }
   ],
   "probs": [
-   {
-    "game": "UCLA @ Indiana",
-    "fav": "Indiana",
-    "p": 83
-   },
    {
     "game": "Bills @ Patriots",
     "fav": "Bills",
     "p": 82
    },
    {
-    "game": "Buffalo @ Toledo",
-    "fav": "Toledo",
-    "p": 72
-   },
-   {
-    "game": "Texas @ Georgia",
-    "fav": "Georgia",
-    "p": 67
-   },
-   {
-    "game": "Wake Forest @ Miami",
-    "fav": "Miami",
-    "p": 58
+    "game": "Navy @ Army",
+    "fav": "Army",
+    "p": 52
    }
   ],
-  "sources": "S&P 500 close, story and movers: AP (Stan Choe) via Yahoo Finance (Dec 4); Bills odds: SI/DraftKings (Dec 1); college odds: DraftKings via Fox Sports (Dec 4); win probabilities: ESPN FPI via ESPN and Yahoo Sports (Dec 3)."
+  "sources": "S&P 500 close, story and movers: AP via Yahoo Finance (Dec 4); Bills odds: SI/DraftKings, ESPN FPI (Dec 1-4); Army-Navy: OddsCrowd (DraftKings/theScore Bet/Caesars, Dec 6), Kalshi via Blue Chip Analytics."
  }
 }
