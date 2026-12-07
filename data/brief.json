@@ -1,8 +1,12 @@
 {
- "date": "2026-12-06",
- "updated": "2026-12-06T06:55:00-05:00",
- "dayCode": "N/A",
- "classes": [],
+ "date": "2026-12-07",
+ "updated": "2026-12-07T06:58:00-05:00",
+ "dayCode": "1-38",
+ "classes": [
+  "MA376 0740",
+  "SS388 0905",
+  "EM481 1410"
+ ],
  "due": [
   {
    "course": "MA486",
@@ -59,8 +63,8 @@
  ],
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
-  "Bills 10-1, at NE today 4:25 PM (CBS)",
-  "Georgia, Wake Forest, Indiana win titles",
+  "Bills 10-2 after 26-24 loss at NE; at GB Sun 8:20 PM (NBC)",
+  "CFP: Georgia, Utah, Notre Dame, Wake Forest get byes",
   "S&P 500 −1.47% Fri"
  ],
  "alerts": []

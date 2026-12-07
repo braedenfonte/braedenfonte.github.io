@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:55:00-05:00",
+ "updated": "2026-12-07T06:58:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,7 +453,7 @@
   }
  ],
  "football": {
-  "label": "Championship Saturday recap",
+  "label": "Championship weekend recap",
   "results": [
    {
     "away": "Texas",
@@ -541,14 +541,14 @@
     ]
    },
    {
-    "away": "Air Force",
+    "away": "North Dakota State",
     "home": "New Mexico",
-    "as": 19,
-    "hs": 42,
-    "blurb": "Air Force fell at New Mexico on Friday in Albuquerque.",
+    "as": 27,
+    "hs": 30,
+    "blurb": "Mountain West Championship (Fri Dec 4, Albuquerque): Nick Romero's 34-yard field goal with 2:55 left gave New Mexico its first MWC title; NDSU missed a 48-yarder wide left at the end.",
     "stats": [
-     "Evan Medders: 11/22, 193 yds, INT; 22 car, 57 yds, 2 TD",
-     "Kiefer Sibley (UNM): 16 car, 115 yds, 2 TD"
+     "Luke Moga: 232 pass yds, TD",
+     "Nathan Hayes: 16/36, 214 yds, TD, INT"
     ]
    }
   ],
@@ -561,45 +561,45 @@
     "army": true
    }
   ],
-  "poll": "AP Top 25, Week 14 (Nov 29)"
+  "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Cliffs of Moher",
-  "wiki": "Cliffs_of_Moher",
-  "country": "Ireland",
-  "region": "County Clare",
-  "lat": 52.9718,
-  "lon": -9.4263,
-  "tagline": "Ireland's great Atlantic wall, sheer sea cliffs on the edge of the Burren",
-  "intro": "The Cliffs of Moher run for about 14 km along the Atlantic coast of County Clare, rising from 120 m at Hag's Head in the south to 214 m just north of O'Brien's Tower. Layers of shale and sandstone laid down at an ancient river delta form the cliff face, and in summer it is packed with nesting seabirds. With around 1.5 million visits a year, it is one of Ireland's most visited natural sights.",
+  "name": "Bay of Fundy",
+  "wiki": "Bay_of_Fundy",
+  "country": "Canada",
+  "region": "New Brunswick and Nova Scotia",
+  "lat": 45.0,
+  "lon": -65.75,
+  "tagline": "The bay with the highest tides on Earth.",
+  "intro": "The Bay of Fundy sits between New Brunswick and Nova Scotia on Canada's Atlantic coast. Twice a day its water rises and falls by about 16 meters, the biggest tides in the world. At low tide you can walk on the sea floor where boats floated hours before.",
   "stats": [
    {
-    "label": "Highest point",
-    "value": "214 m (702 ft)"
+    "label": "Average tidal range",
+    "value": "About 16 m (52 ft)"
+   },
+   {
+    "label": "Water per tide",
+    "value": "About 100 billion tonnes"
    },
    {
     "label": "Length",
-    "value": "About 14 km (9 mi)"
+    "value": "Up to 151 km (94 mi)"
    },
    {
-    "label": "Rock age",
-    "value": "About 313-326 million years"
-   },
-   {
-    "label": "Seabirds",
-    "value": "About 30,000 pairs at peak season"
+    "label": "Record water level",
+    "value": "21.6 m (71 ft), 1869"
    }
   ],
   "facts": [
-   "The cliffs are named for Mothar, an old promontory fort on Hag's Head that was torn down in 1808 to build a lookout tower against a feared French invasion.",
-   "O'Brien's Tower, the round stone viewpoint near the highest point, was built in 1835 by Sir Cornelius O'Brien for visitors.",
-   "They played the Cliffs of Insanity in The Princess Bride (1987) and appear in Harry Potter and the Half-Blood Prince (2009).",
-   "Branaunmore, a 67 m sea stack below O'Brien's Tower, was once part of the cliffs until erosion cut it off from the mainland.",
-   "Atlantic puffins nest here among more than 20 seabird species, and the cliffs are an Important Bird Area."
+   "About 100 billion tonnes of water flow in and out in one tide cycle. That is roughly twice the combined flow of all the world's rivers.",
+   "At Hopewell Rocks, sea-carved 'flowerpot' rocks stand 12 to 21 meters tall. Their bases are covered by water twice a day.",
+   "The Joggins Fossil Cliffs, a UNESCO World Heritage Site since 2008, hold 310-million-year-old fossils. They include Hylonomus, the earliest known reptile.",
+   "In 2013, surfers rode the Petitcodiac River's tidal bore for a record 29 km (18 mi).",
+   "Critically endangered North Atlantic right whales feed in the bay. In 2003, Canada moved shipping lanes to help protect them."
   ],
-  "bestTime": "April to July for puffins and long daylight; late afternoon and sunset light up the cliff face. Mornings and evenings beat the midday tour-bus crowds.",
-  "gettingThere": "Fly from JFK to Shannon (Aer Lingus has flown nonstop) or to Dublin. From Shannon it is about a 1-hour drive; from Dublin about 3.5 hours, or take a bus or day tour via Galway.",
-  "tip": "The visitor centre is built into the hillside, and the ticket covers parking. Check before going: the cliff-edge coastal walking trail was closed for safety in 2025, so stick to the paved paths near O'Brien's Tower."
+  "bestTime": "Mid-May to mid-October, when Hopewell Rocks Provincial Park is open. July and August are best for whale watching and warm weather.",
+  "gettingThere": "Fly nonstop from Newark (EWR) to Halifax (YHZ) in about 2 hours, then drive about 3 hours to Hopewell Rocks. Or connect to Moncton (YQM), about 40 minutes from the rocks.",
+  "tip": "Check the tide table before you go. Your Hopewell Rocks ticket is good for two days, so you can see both high and low tide."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -646,33 +646,48 @@
   ],
   "lines": [
    {
-    "game": "Buffalo Bills @ New England Patriots",
-    "kick": "2026-12-06T21:25:00Z",
-    "spread": "BUF \u22129.5",
-    "total": "42.5",
-    "ml": "BUF \u2212488 / NE +376",
+    "game": "Buffalo Bills @ Green Bay Packers",
+    "kick": "2026-12-14T01:20:00Z",
+    "spread": "BUF \u22122.5",
+    "total": "49.5",
+    "ml": "BUF \u2212150 / GB +125",
     "bills": true
    },
    {
     "game": "Navy @ Army",
     "kick": "2026-12-12T20:00:00Z",
     "spread": "ARMY \u22121.5",
-    "total": "38.5",
-    "ml": "ARMY \u2212110 / NAVY \u2212105"
+    "total": "37.5",
+    "ml": "ARMY \u2212112 / NAVY \u2212108"
    }
   ],
   "probs": [
    {
-    "game": "Bills @ Patriots",
+    "game": "Bears @ Dolphins",
+    "fav": "Bears",
+    "p": 89
+   },
+   {
+    "game": "Titans @ Lions",
+    "fav": "Lions",
+    "p": 86
+   },
+   {
+    "game": "Giants @ Seahawks",
+    "fav": "Seahawks",
+    "p": 75
+   },
+   {
+    "game": "Bills @ Packers",
     "fav": "Bills",
-    "p": 82
+    "p": 60
    },
    {
     "game": "Navy @ Army",
     "fav": "Army",
-    "p": 52
+    "p": 54
    }
   ],
-  "sources": "S&P 500 close, story and movers: AP via Yahoo Finance (Dec 4); Bills odds: SI/DraftKings, ESPN FPI (Dec 1-4); Army-Navy: OddsCrowd (DraftKings/theScore Bet/Caesars, Dec 6), Kalshi via Blue Chip Analytics."
+  "sources": "S&P 500 close, story and movers: AP via Yahoo Finance (Dec 4); Bills-Packers: Fox Sports/bet365 (Dec 6); Navy-Army: DraftKings via ESPN/Covers; win probabilities: ESPN Matchup Predictor/FPI (Dec 7)."
  }
 }

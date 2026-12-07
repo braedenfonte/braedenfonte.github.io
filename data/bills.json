@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T06:55:00-05:00",
+ "updated": "2026-12-07T06:58:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
-  "l": 1
+  "l": 2
  },
- "standing": "Leads the AFC East by 4 games",
- "pf": 326,
- "pa": 218,
+ "standing": "Leads the AFC East by 3 games",
+ "pf": 350,
+ "pa": 244,
  "results": [
   {
    "wk": 1,
@@ -103,18 +103,27 @@
    "os": 10,
    "res": "W",
    "note": "Thanksgiving night, 57-yard FG at the buzzer"
+  },
+  {
+   "wk": 12,
+   "date": "Dec 6",
+   "opp": "at New England",
+   "bs": 24,
+   "os": 26,
+   "res": "L",
+   "note": "Allen stopped on 4th-down QB sneak at the 1 in the final two minutes; Patriots complete season sweep"
   }
  ],
  "afcEast": [
   {
    "team": "Buffalo Bills",
    "w": 10,
-   "l": 1,
+   "l": 2,
    "me": true
   },
   {
    "team": "New England Patriots",
-   "w": 6,
+   "w": 7,
    "l": 5
   },
   {
@@ -125,45 +134,38 @@
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 10
+   "l": 11
   }
  ],
  "lastGame": {
-  "title": "Bills 13, Chiefs 10",
+  "title": "Patriots 26, Bills 24",
   "stats": [
-   "Tyler Bass: 54-yard FG to tie it 10-10, then a 57-yard game-winner as time expired (28.8% make probability per Next Gen Stats)",
-   "James Cook III: 32 carries, 117 yards, 5-yard TD; career-high 108 yards after contact",
-   "Josh Allen: 10-of-21, 81 yards, 2 INT (18.3 passer rating, second-lowest of his career); 7 carries for 43 yards",
-   "Greg Dortch: 17-yard punt return to the KC 39 with 4 seconds left set up the winning kick",
-   "Defense: Patrick Mahomes held to 16-of-29 for 174 yards; Greg Rousseau's 11th sack of the season; Harrison Butker missed from 46"
+   "Josh Allen: 18/31, 217 yds, 2 TD, 1 INT; 8 rush, 70 yds",
+   "James Cook III: 15 rush, 53 yds, 1 TD",
+   "Khalil Shakir: 5 rec, 90 yds, 1 TD (61-yd TD)",
+   "Dalton Kincaid: 4 rec, 41 yds, 1 TD",
+   "Defense: 6 sacks (Ed Oliver 1.5, TJ Parker 1.5)"
   ]
  },
  "news": [
   {
-   "h": "No Bills ruled out",
-   "b": "Buffalo's final injury report lists no players out. RB James Cook III (illness) was a full participant Friday and has no game designation."
+   "h": "Brady stands by fourth-down sneak",
+   "b": "Joe Brady said 'I'd do it again and call the same play again' after Allen was stuffed at the 1 late. 'We just didn't finish and didn't execute it.'"
   },
   {
-   "h": "Benford, Sanders questionable",
-   "b": "CB Christian Benford (groin) and DT T.J. Sanders (shoulder) were limited all week and are the Bills' only players listed questionable. TE Dalton Kincaid and G O'Cyrus Torrence were full all week and are available."
+   "h": "Allen: 'Not good enough in any phase'",
+   "b": "Allen said he 'felt like I was in' on the sneak but admitted 'we weren't good enough tonight in any of the phases.'"
   },
   {
-   "h": "Patriots without Maye, add Doubs",
-   "b": "QB Drake Maye (fibula), CB Carlton Davis III and DT Christian Barmore (knee) are out for New England, so Tommy DeVito starts. WR Romeo Doubs was activated from injured reserve and is questionable."
+   "h": "Rousseau dealing with knee injury",
+   "b": "Greg Rousseau said he 'banged up my knee a little bit' and is expected to undergo tests; his status for Green Bay is uncertain. Keon Coleman was inactive for a disciplinary reason."
   },
   {
-   "h": "Next up: at New England Sunday",
-   "b": "The 10-1 Bills visit the 6-5 Patriots Sunday at 4:25 p.m. on CBS. DraftKings lists Buffalo −9.5 with a 42.5 total, and ESPN's FPI gives the Bills an 82.3% chance to win."
+   "h": "No. 1 seed odds dip; Packers next",
+   "b": "NFL.com says Buffalo's odds of the AFC's No. 1 seed fell from 74% to 60%. The Bills (−2.5) visit Green Bay on Sunday Night Football."
   }
  ],
  "schedule": [
-  {
-   "kick": "2026-12-06T16:25-05:00",
-   "opp": "New England Patriots",
-   "home": false,
-   "venue": "Gillette Stadium",
-   "note": "CBS"
-  },
   {
    "kick": "2026-12-13T20:20-05:00",
    "opp": "Green Bay Packers",
@@ -200,5 +202,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Final injury reports from Bills, Patriots.com, Boston.com and Pats Pulpit (Dec 4-5); AFC East records unchanged (no division games since Thursday); odds via SI/DraftKings and ESPN FPI (Dec 1-4)."
+ "source": "buffalobills.com, CBS Sports box score, NFL.com, Patriots.com postgame quotes, SI, ESPN; Dec 7, 2026"
 }
