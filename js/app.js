@@ -1094,11 +1094,11 @@ async function loadTrip(){
     $("#sjTrip").hidden = false;
   }catch(e){}
 }
-/* data/sched.enc, then data/sched2.enc: schedule fixes applied on top of the locked schedule (sealed; written by tools/sealjson.py).
+/* data/sched.enc, then data/sched2.enc, then data/sched3.enc: schedule fixes applied on top of the locked schedule (sealed; written by tools/sealjson.py).
    They can't be read back without the key, so newer fixes go in sched2 and sched.enc is left alone. */
 async function loadSchedFix(){
   if (!finKey || !SCHED || !SCHED.events) return;
-  for (const file of ["sched", "sched2"]) try{   // one bad or missing file doesn't stop the other
+  for (const file of ["sched", "sched2", "sched3"]) try{   // one bad or missing file doesn't stop the other
     const r = await fetch("/data/"+file+".enc", {cache: "no-store"}); if (!r.ok) continue;
     const F = await openFin(await r.json()); if (!F) continue;
     const hit = (e, w) => new RegExp(w.re, "i").test(e.t) && (!w.and || new RegExp(w.and, "i").test(e.t) || (w.dates||[]).includes(e.start)) && (!w.date || e.start === w.date || (e.end && e.start <= w.date && e.end >= w.date));
