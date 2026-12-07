@@ -1,4 +1,3 @@
-2026-10-27T21:55-04:00 | nightly-prep | OK | MA376 L26, SS388 L20, EM481 L22 for Day 1 2026-10-28 |
 2026-10-28T07:50-04:00 | morning-update | FAIL | Nothing updated; all data files left unchanged | Web sources blocked (espn.com, cnbc.com, wikipedia.org not allowed; WebSearch returned only old-season results), so football/bills/place/markets/study not verifiable; Era finance returned no accounts (plan tier Basic hides them); flights skipped (no Chrome)
 2026-10-28T07:45-04:00 | health-check | FAIL | Checked morning-update: it failed today (FAIL line, daily.json still from 2026-10-27) | Could not retry: list_triggers/fire_trigger tools not available in this session; morning-update also blocked by proxy on web sources
 2026-10-28T07:48-04:00 | health-check | FAIL | Checked morning-update: failed today (FAIL line, daily.json still from 2026-10-27) | Health check can't re-run tasks: add the Claude Code Remote connector to this check task (Edit > Connectors); morning-update itself blocked on web sources (espn.com, cnbc.com, wikipedia.org): fix: set Routines environment network access to Full
@@ -198,3 +197,4 @@
 2026-12-07T06:36-05:00 | morning-update | OK | Football championship weekend + AP Week 15 poll (CFP byes: Georgia, Utah, Notre Dame, Wake Forest), Bills 26-24 loss at NE (10-2) + news/odds for GB, place Bay of Fundy, markets kept (no trading since Fri Dec 4), lines/probs refreshed, study decks kept (same lessons: MA376 L38, SS388 L30, EM481 L32, MA486 L38, MA481X L38), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
 2026-12-07T07:05-05:00 | morning-text | OK | sent (2 due, 0 alerts) |
 2026-12-07T07:10-05:00 | text-inbox | OK | 1 text handled (vague schedule request; asked for items, no to-dos changed) |
+2026-12-07T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:36, daily.json updated today |
