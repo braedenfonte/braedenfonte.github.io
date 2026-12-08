@@ -124,7 +124,7 @@ SJU → BWI on Sat Jan 2, 2027. He tracks the round trip on Google Flights (emai
    Include the tracked and best totals (385 + price) in the final summary.
 
 ## 7c) Brief for the morning text (data/brief.json, PUBLIC: no balances, no grades, no San Juan prices)
-Write it every run, even if other parts failed (the 7:04 AM text reads it):
+Write it every run, even if other parts failed (the 6:34 AM text reads it):
 {"date":"YYYY-MM-DD","updated":"<now ISO>","dayCode":"1-30 (from routines/day-codes.json)",
  "classes":["MA376 0740", ...] (copy "classes" from `node tools/classes.js <today>`, which applies the Friday drop rule:
    SS388, MS300, EM481 are dropped on a Friday after meeting twice that week; [] if N/A),

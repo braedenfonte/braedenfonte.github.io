@@ -1,0 +1,89 @@
+/* Daily brief engine: shared look for every presentation in /present/.
+   Each day's page only adds its own slides, colours and visuals. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/vendor/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("/vendor/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2")}
+:root{color-scheme:dark;--bg:#050506;--bg2:#0b0b0d;--panel:#121316;--panel2:#17181c;--line:#25272d;--ink:#f3f4f6;--soft:#c8cbd2;--mute:#8d919b;
+  --a:#7dd3fc;--b:#fbbf24;--c:#a78bfa;--good:#34d399;--bad:#f87171;--r:18px;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;font-weight:750}
+h1{font-size:clamp(40px,9vw,104px)} h2{font-size:clamp(30px,6.2vw,64px)} h3{font-size:clamp(19px,2.6vw,26px);letter-spacing:-.02em;font-weight:650}
+p{margin:0} button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.kick{font:600 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lead{font-size:clamp(17px,2.2vw,22px);color:var(--soft);max-width:60ch}
+.mute{color:var(--mute)} .small{font-size:14px;color:var(--mute)} .mono{font-family:var(--mono)}
+.num{font:700 clamp(34px,7vw,76px)/1 Inter,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* slides */
+.slide{position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;
+  padding:max(70px,9svh) max(22px,6vw) max(150px,17svh);overflow:hidden}
+.slide.alt{background:var(--bg2)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.4svh,26px);position:relative;z-index:1}
+.bgcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+.fig{position:relative;width:100%;height:min(46svh,460px);min-height:230px}
+.fig>canvas,.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* reveal: elements with .rv fade up when the slide (or its cue) arrives */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*110ms)}
+.in .rv:not([data-cue]),.rv.shown{opacity:1;transform:none}
+
+/* chips, sliders */
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;transition:all .2s}
+.chip.on{background:var(--ink);color:#000;border-color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+
+/* top bar + progress */
+#dkTop{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px max(16px,3vw);
+  font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);pointer-events:none;background:linear-gradient(var(--bg),transparent)}
+#dkTop a{pointer-events:auto;color:var(--mute);text-decoration:none}
+#dkBar{position:fixed;top:0;left:0;height:2px;background:var(--ink);z-index:41;width:0;transition:width .4s}
+
+/* captions + control dock (brief mode) */
+#dkDock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(760px,calc(100% - 20px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#dkCap{pointer-events:none;align-self:center;max-width:100%;padding:10px 16px;border-radius:14px;background:rgba(10,10,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.07);font:600 clamp(15px,2.2vw,19px)/1.4 Inter,sans-serif;text-align:center;color:rgba(255,255,255,.42);opacity:0;transition:opacity .3s}
+#dkCap.on{opacity:1} #dkCap b{font-weight:600;color:#fff;transition:color .12s} #dkCap b.now{color:var(--b)}
+#dkCtl{pointer-events:auto;align-self:center;display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;background:rgba(18,19,22,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+#dkCtl button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}
+#dkCtl button:hover{background:var(--panel2);color:#fff}
+#dkCtl button.txt{width:auto;padding:0 12px;border-radius:999px;font:600 12px/1 var(--mono);letter-spacing:.06em}
+#dkCtl svg{width:20px;height:20px}
+#dkCtl .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+body.silent #dkCap{display:none}
+/* silent-mode notes: what the briefer would have said */
+.dkNote{position:absolute;left:50%;bottom:max(78px,10svh);transform:translateX(-50%);z-index:2;width:min(760px,calc(100% - 28px));display:none}
+body.silent .dkNote{display:block}
+.dkNote button{display:flex;gap:8px;align-items:center;margin:0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(18,19,22,.9);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dkNote p{display:none;margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(14,14,17,.94);border:1px solid var(--line);color:var(--soft);font-size:15.5px}
+.dkNote.open p{display:block}
+
+/* opening screen */
+#dkGate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;padding:28px max(24px,7vw);background:radial-gradient(120% 80% at 80% 0%,#15161b 0%,#050506 60%);transition:opacity .6s,visibility .6s}
+#dkGate.gone{opacity:0;visibility:hidden}
+#dkGate .who{font:600 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#dkGate h1{margin:14px 0 12px;font-size:clamp(40px,10vw,96px);max-width:12ch}
+#dkGate .sub{color:var(--soft);font-size:clamp(16px,2.3vw,21px);max-width:46ch}
+#dkGate .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+#dkGate .go{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 26px 0 20px;border-radius:999px;background:#fff;color:#000;font-weight:700;font-size:17px}
+#dkGate .go i{width:34px;height:34px;border-radius:50%;background:#000;display:grid;place-items:center}
+#dkGate .go i svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+#dkGate .read{min-height:58px;padding:0 24px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:16px;color:var(--soft)}
+#dkGate .meta{margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;font:500 12.5px/1.4 var(--mono);color:var(--mute)}
+#dkGate .wave{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:34px}
+#dkGate .wave span{width:4px;border-radius:3px;background:#2b2d33;animation:wv 1.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.09s)}
+@keyframes wv{0%,100%{height:5px}50%{height:26px;background:#4b4e57}}
+
+/* end card */
+.dkEnd{position:absolute;right:max(16px,4vw);bottom:max(18px,3svh);z-index:3;display:flex;gap:8px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{transition:none}}
