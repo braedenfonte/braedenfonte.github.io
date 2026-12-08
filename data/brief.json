@@ -1,11 +1,11 @@
 {
- "date": "2026-12-07",
- "updated": "2026-12-07T06:58:00-05:00",
- "dayCode": "1-38",
+ "date": "2026-12-08",
+ "updated": "2026-12-08T06:38:20-05:00",
+ "dayCode": "2-38",
  "classes": [
-  "MA376 0740",
-  "SS388 0905",
-  "EM481 1410"
+  "MA486 0740",
+  "MA481X 0845",
+  "MS300 1035"
  ],
  "due": [
   {
@@ -21,13 +21,8 @@
  ],
  "tests": [
   {
-   "course": "MA376",
-   "title": "Capstone presentations (L38, second slot) / TEE review",
-   "date": "2026-12-07"
-  },
-  {
    "course": "MA481X",
-   "title": "WPR II (Professional Licensing Examination II)",
+   "title": "WPR II (Professional License)",
    "date": "2026-12-08"
   },
   {
@@ -37,35 +32,34 @@
   },
   {
    "course": "SS388",
-   "title": "Quiz 6",
+   "title": "Quiz 6 (in class)",
    "date": "2026-12-09"
   },
   {
    "course": "MA481X",
-   "title": "Project II presentations (BA2748)",
+   "title": "Project II presentations (BA2748 TSG)",
    "date": "2026-12-10"
   },
   {
    "course": "MA481X",
-   "title": "Project lightning-talk overview (L40, graded in place of Tech Cert 4)",
+   "title": "Project II lightning talk (L40)",
    "date": "2026-12-14"
   },
   {
    "course": "MA376",
-   "title": "Written TEE (window 15-19 Dec, exact slot TBD)",
+   "title": "Written TEE (window 15-19 Dec)",
    "date": "2026-12-15"
   },
   {
    "course": "MA486",
-   "title": "TEE (TEE week 15-18 Dec, exact slot TBD)",
+   "title": "TEE week (15-18 Dec)",
    "date": "2026-12-15"
   }
  ],
  "headlines": [
-  "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
-  "Bills 10-2 after 26-24 loss at NE; at GB Sun 8:20 PM (NBC)",
-  "CFP: Georgia, Utah, Notre Dame, Wake Forest get byes",
-  "S&P 500 −1.47% Fri"
+  "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife; Navy now −2.5",
+  "Bills 10-2; at GB Sun 8:20 PM (NBC)",
+  "S&P 500 −1.02% Mon"
  ],
  "alerts": []
 }

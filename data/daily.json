@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:58:00-05:00",
+ "updated": "2026-12-08T06:38:20-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -557,108 +557,115 @@
     "away": "Navy",
     "home": "Army",
     "kick": "2026-12-12T20:00:00Z",
-    "note": "Home (designated) at MetLife Stadium \u00b7 CBS \u00b7 Sat Dec 12 (Army's next game)",
+    "note": "Home (designated) at MetLife Stadium · CBS · Sat Dec 12 (Army's next game)",
     "army": true
    }
   ],
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Bay of Fundy",
-  "wiki": "Bay_of_Fundy",
-  "country": "Canada",
-  "region": "New Brunswick and Nova Scotia",
-  "lat": 45.0,
-  "lon": -65.75,
-  "tagline": "The bay with the highest tides on Earth.",
-  "intro": "The Bay of Fundy sits between New Brunswick and Nova Scotia on Canada's Atlantic coast. Twice a day its water rises and falls by about 16 meters, the biggest tides in the world. At low tide you can walk on the sea floor where boats floated hours before.",
+  "name": "Samarkand",
+  "wiki": "Samarkand",
+  "country": "Uzbekistan",
+  "region": "Central Asia",
+  "lat": 39.6547,
+  "lon": 66.9758,
+  "tagline": "The turquoise-domed jewel of the Silk Road.",
+  "intro": "Samarkand is one of the oldest cities in Central Asia, settled around 2,700 years ago. Timur made it his capital in 1370 and filled it with tiled mosques, madrasas and mausoleums. Today its historic core is a UNESCO World Heritage Site called a crossroads of cultures.",
   "stats": [
    {
-    "label": "Average tidal range",
-    "value": "About 16 m (52 ft)"
+    "label": "Founded",
+    "value": "c. 700 BC"
    },
    {
-    "label": "Water per tide",
-    "value": "About 100 billion tonnes"
+    "label": "Population",
+    "value": "about 882,000"
    },
    {
-    "label": "Length",
-    "value": "Up to 151 km (94 mi)"
+    "label": "Elevation",
+    "value": "705 m (2,313 ft)"
    },
    {
-    "label": "Record water level",
-    "value": "21.6 m (71 ft), 1869"
+    "label": "UNESCO listed",
+    "value": "2001"
    }
   ],
   "facts": [
-   "About 100 billion tonnes of water flow in and out in one tide cycle. That is roughly twice the combined flow of all the world's rivers.",
-   "At Hopewell Rocks, sea-carved 'flowerpot' rocks stand 12 to 21 meters tall. Their bases are covered by water twice a day.",
-   "The Joggins Fossil Cliffs, a UNESCO World Heritage Site since 2008, hold 310-million-year-old fossils. They include Hylonomus, the earliest known reptile.",
-   "In 2013, surfers rode the Petitcodiac River's tidal bore for a record 29 km (18 mi).",
-   "Critically endangered North Atlantic right whales feed in the bay. In 2003, Canada moved shipping lanes to help protect them."
+   "Alexander the Great captured the city, then called Marakanda, in 329 BC.",
+   "Timur's grave in the Gur-e-Amir is topped by a dark green jade block that once served as a khan's throne.",
+   "The Gur-e-Amir mausoleum influenced later Mughal tombs, including the Taj Mahal.",
+   "Ulugh Beg's 1428 observatory had a huge sextant with a radius of about 40 meters.",
+   "The Bibi-Khanym Mosque's 450 marble columns were reportedly raised with help from 95 elephants brought from India."
   ],
-  "bestTime": "Mid-May to mid-October, when Hopewell Rocks Provincial Park is open. July and August are best for whale watching and warm weather.",
-  "gettingThere": "Fly nonstop from Newark (EWR) to Halifax (YHZ) in about 2 hours, then drive about 3 hours to Hopewell Rocks. Or connect to Moncton (YQM), about 40 minutes from the rocks.",
-  "tip": "Check the tide table before you go. Your Hopewell Rocks ticket is good for two days, so you can see both high and low tide."
+  "bestTime": "April to May and September to October, when days are mild and the summer heat has passed.",
+  "gettingThere": "Uzbekistan Airways flies nonstop from New York JFK to Tashkent in about 12 hours. From Tashkent, the Afrosiyob high-speed train reaches Samarkand in about 2 hours 10 minutes.",
+  "tip": "Visit the Registan and the Shah-i-Zinda necropolis early in the morning for soft light on the tiles and fewer crowds."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Fri Dec 4 close",
-  "story": "The S&P 500 fell 1.5%, erasing its gains for the week, as Nvidia said it would delay its quarterly SEC filing and a report that OpenAI's revenue was lagging its targets revived doubts about AI spending. A weak jobs report, showing employers cut 6,000 jobs in November, pulled Treasury yields lower.",
+  "asOf": "Mon Dec 7 close",
+  "story": "The S&P 500 fell 1% for a second straight loss as big tech stocks dragged. Nvidia was the biggest weight after delaying its quarterly report, and Tesla was next after it ended merger talks with SpaceX.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,297",
-    "chg": -1.47
+    "value": "7,223",
+    "chg": -1.02
    }
   ],
   "movers": [
    {
+    "sym": "TSLA",
+    "move": "−10%",
+    "dir": -1,
+    "why": "Ended merger talks with SpaceX after the two sides couldn't agree on terms"
+   },
+   {
     "sym": "NVDA",
-    "move": "\u22128%",
+    "move": "−5%",
     "dir": -1,
-    "why": "Said it will miss its quarterly SEC filing deadline; was the heaviest weight on the market"
+    "why": "Biggest drag on the S&P 500 after delaying its quarterly filing"
    },
    {
-    "sym": "AMD",
-    "move": "\u22128%",
-    "dir": -1,
-    "why": "Fell with other AI chip stocks on doubts about AI profitability"
-   },
-   {
-    "sym": "CRWV",
-    "move": "\u221212%",
-    "dir": -1,
-    "why": "The AI cloud provider slid in the AI sell-off"
-   },
-   {
-    "sym": "ULTA",
-    "move": "+6%",
+    "sym": "AD",
+    "move": "+9%",
     "dir": 1,
-    "why": "Beat profit and revenue forecasts and raised its full-year outlook"
+    "why": "Array Digital Infrastructure agreed to be bought by Verizon in a $1.5 billion deal"
    },
    {
-    "sym": "KR",
+    "sym": "BBWI",
+    "move": "−6%",
+    "dir": -1,
+    "why": "Bath & Body Works was downgraded to underweight by JPMorgan, which also cut its price target"
+   },
+   {
+    "sym": "META",
     "move": "+4%",
     "dir": 1,
-    "why": "Beat expectations and raised its full-year profit forecast"
+    "why": "Morgan Stanley reiterated its overweight rating and $720 price target"
    }
   ],
   "lines": [
    {
     "game": "Buffalo Bills @ Green Bay Packers",
     "kick": "2026-12-14T01:20:00Z",
-    "spread": "BUF \u22122.5",
+    "spread": "BUF −2.5",
     "total": "49.5",
-    "ml": "BUF \u2212150 / GB +125",
+    "ml": "BUF −145 / GB +122",
     "bills": true
    },
    {
     "game": "Navy @ Army",
     "kick": "2026-12-12T20:00:00Z",
-    "spread": "ARMY \u22121.5",
+    "spread": "NAVY −2.5",
     "total": "37.5",
-    "ml": "ARMY \u2212112 / NAVY \u2212108"
+    "ml": "NAVY −122 / ARMY +102"
+   },
+   {
+    "game": "Kansas City Chiefs @ Cincinnati Bengals",
+    "kick": "2026-12-13T18:00:00Z",
+    "spread": "KC −3",
+    "total": "47.5",
+    "ml": "KC −146 / CIN +123"
    }
   ],
   "probs": [
@@ -675,19 +682,19 @@
    {
     "game": "Giants @ Seahawks",
     "fav": "Seahawks",
-    "p": 75
+    "p": 78
    },
    {
-    "game": "Bills @ Packers",
-    "fav": "Bills",
-    "p": 60
+    "game": "Saints @ Panthers",
+    "fav": "Panthers",
+    "p": 72
    },
    {
-    "game": "Navy @ Army",
-    "fav": "Army",
-    "p": 54
+    "game": "Broncos @ Jets",
+    "fav": "Broncos",
+    "p": 70
    }
   ],
-  "sources": "S&P 500 close, story and movers: AP via Yahoo Finance (Dec 4); Bills-Packers: Fox Sports/bet365 (Dec 6); Navy-Army: DraftKings via ESPN/Covers; win probabilities: ESPN Matchup Predictor/FPI (Dec 7)."
+  "sources": "S&P 500 close: AP (Dec 7); story and movers: AP and CNBC (Dec 7); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

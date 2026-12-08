@@ -1,4 +1,3 @@
-2026-10-28T07:48-04:00 | health-check | FAIL | Checked morning-update: failed today (FAIL line, daily.json still from 2026-10-27) | Health check can't re-run tasks: add the Claude Code Remote connector to this check task (Edit > Connectors); morning-update itself blocked on web sources (espn.com, cnbc.com, wikipedia.org): fix: set Routines environment network access to Full
 2026-10-28T09:20-04:00 | morning-update | FAIL | Place of day (Socotra) updated; Canvas OK | Not refreshed: football/bills/markets (no verifiable current sources: WebSearch returns stale results, cnbc.com 403, stooq/yahoo blocked; Bills on bye, kept 10/27 data), study decks (SS388 L20 page has only reading list, no notes/slides reachable), finance skipped (Era Basic plan hides accounts), flights skipped (no Chrome)
 2026-10-28T18:05-04:00 | nightly-prep | OK | Day 2: MA486 L26, MA481X L26 (no L26 files posted on Canvas yet, used syllabus) |
 2026-10-28T18:34-04:00 | health-check | OK | Checked nightly-prep: OK line at 18:05 today |
@@ -198,3 +197,4 @@
 2026-12-07T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:36, daily.json updated today |
 2026-12-07T18:20-05:00 | nightly-prep | OK | Day 2: MA486 L38, MA481X L38 (WPR II) built and archived; MS300 no prep skill; WPR2 scope not posted so built from syllabus + practice file; MA486 L38 notes not posted (built from objectives + L37 notes) |
 2026-12-07T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 18:20 |
+2026-12-08T06:38-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy Sat), Bills 10-2 news/odds refreshed, place Samarkand, markets Mon Dec 7 close + lines/probs, study decks MA376 L39 + EM481 L33 (MA486/MA481X L38 kept; SS388 no lesson in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
