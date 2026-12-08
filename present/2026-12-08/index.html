@@ -35,7 +35,8 @@
 .ticker{display:flex;gap:26px;flex-wrap:wrap}
 .ticker .num{font-size:clamp(30px,6vw,58px)}
 /* result callout */
-.callout{position:absolute;pointer-events:none;transform:translate(-50%,-100%);text-align:center;opacity:0;transition:opacity .5s}
+.pkrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.callout{flex:none;opacity:0;transition:opacity .5s}
 .callout.on{opacity:1}
 .callout .num{font-size:clamp(36px,7vw,68px)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font:500 13px/1.3 var(--mono);color:var(--mute)}
@@ -46,40 +47,22 @@
 .gauge span{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .gauge em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;left:37%;opacity:.5}
 .adj .shown .gauge span{width:var(--w)}
-/* tool */
-#tool .wrap{max-width:1180px}
-@media (min-width:980px){#tool .tbox{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:26px;align-items:start}#tool .tbox>.live{grid-column:2;grid-row:1/span 2;border-top:0;border-left:1px dashed var(--line);padding:0 0 0 24px}#tool .ans .big{font-size:clamp(22px,2.3vw,30px)}}
-.tbox{position:relative;background:linear-gradient(180deg,#121317,#0d0e11);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:18px}
-.tq{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg .chip{min-height:40px;font-size:14.5px;padding:8px 14px}
-.seg .chip.on{background:var(--leap);border-color:var(--leap);color:#140e00}
-.ans{border-radius:18px;padding:20px;background:#0a0a0c;border:1px solid #2a2c33;position:relative;overflow:hidden}
-.ans .big{font-size:clamp(24px,4.4vw,40px);font-weight:750;letter-spacing:-.03em;line-height:1.12}
-.strip{display:flex;gap:2px;height:30px;margin:16px 0 8px}
-.strip i{flex:1;border-radius:3px;background:#24262c;transition:background .35s}
-.strip i.l{background:rgba(125,211,252,.55)} .strip i.k{background:var(--leap)}
-.odds{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
-.odds .num{font-size:clamp(30px,5vw,46px)}
-.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.vrow output{font:700 22px/1 var(--mono);color:#fff}
-.live{border-top:1px dashed var(--line);padding-top:18px}
-.lv-state{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.pill{font:700 12px/1 var(--mono);letter-spacing:.1em;padding:8px 12px;border-radius:999px;background:rgba(125,211,252,.14);color:var(--look)}
-.pill.lp{background:rgba(251,191,36,.16);color:var(--leap)}
-.lv-in{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px;align-items:center}
-.lv-in input[type=text]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0c0d10;color:#fff;padding:0 14px;font:inherit}
-.btn{min-height:46px;padding:0 18px;border-radius:12px;background:#fff;color:#000;font-weight:700}
-.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
-.rate{display:flex;align-items:center;gap:12px;margin-top:6px}
-.rate output{font:700 28px/1 var(--mono);width:2.2ch;text-align:right}
-.hist{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:190px;overflow:auto}
-.hist div{display:grid;grid-template-columns:2.4em 1fr 3em;gap:10px;align-items:center;font-size:14.5px;padding:8px 10px;border-radius:10px;background:#101114}
-.hist div.top{outline:1px solid rgba(125,211,252,.45)} .hist div.take{outline:2px solid var(--leap)}
-.hist em{font-style:normal;font:600 12px/1 var(--mono);color:var(--mute)}
-#takeIt{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(251,191,36,.25),rgba(10,10,12,.96) 70%);opacity:0;pointer-events:none;transition:opacity .4s;z-index:3;text-align:center}
-#takeIt.on{opacity:1;pointer-events:auto}
-#takeIt h2{color:var(--leap);font-size:clamp(46px,11vw,96px)}
+.e1{font-size:clamp(54px,11vw,120px)!important}
+@media (max-width:720px) and (max-height:700px){#s09 .wrap>p.small{display:none}}
+@media (max-width:720px){.e1{font-size:46px!important}#s07 .fig{height:24svh;min-height:130px}#s09 .card h3{font-size:16px}.tease{padding:14px 16px}.open{min-height:56px}}
+/* tool teaser */
+.tease{border-radius:20px;padding:18px 20px;background:#0a0a0c;border:1px solid #2a2c33;display:flex;flex-direction:column;gap:8px}
+.tbig{font-size:clamp(20px,3.6vw,32px);font-weight:750;letter-spacing:-.025em;line-height:1.15}
+.tstrip{display:flex;gap:2px;height:22px}
+.tstrip i{flex:1;border-radius:3px;background:#24262c;transition:background .3s}
+.tstrip i.l{background:rgba(125,211,252,.6)} .tstrip i.k{background:var(--leap);box-shadow:0 0 14px rgba(251,191,36,.6)}
+.tlive{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px/1.3 var(--mono);color:var(--soft)}
+.pill2{font:700 11px/1 var(--mono);letter-spacing:.1em;padding:7px 10px;border-radius:999px;background:rgba(251,191,36,.16);color:var(--leap)}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:0 10px 0 24px;border-radius:999px;background:var(--leap);color:#140e00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.25)}
+.open i{width:46px;height:46px;border-radius:50%;background:#140e00;color:var(--leap);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.55);transform:scale(1.02)}}
 /* bottom line */
 .bl{display:flex;flex-direction:column;gap:12px}
 .bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
@@ -151,9 +134,8 @@
 <div class="wrap">
  <p class="kick rv">Result 1</p>
  <h2 class="rv" style="--d:1">The peak is at <span class="leap glow">37%.</span></h2>
- <div class="fig rv" style="--d:2;height:min(50svh,480px)"><canvas id="cvRes"></canvas>
-  <div class="callout" id="pk"><p class="num leap" id="pkN">0%</p><p class="small">chance of the very best</p></div></div>
- <p class="small rv" style="--d:3">x: share of options you only look at · y: chance you end with the single best · 100 options</p>
+ <div class="fig rv" style="--d:2"><canvas id="cvRes"></canvas></div>
+ <div class="pkrow rv" style="--d:3"><div class="callout" id="pk"><p class="num leap" id="pkN">0%</p><p class="small">chance of the very best</p></div><p class="small">x: share of options you only look at<br>y: chance you end with the single best · 100 options</p></div>
 </div>
 </section>
 
@@ -165,7 +147,7 @@
  <div class="g2" style="align-items:center">
   <div class="fig rv" style="--d:2"><canvas id="cvSz"></canvas></div>
   <div class="rv" data-cue="e" style="display:flex;flex-direction:column;gap:10px">
-   <p class="num leap glow" style="font-size:clamp(54px,11vw,120px)">1/e</p>
+   <p class="num leap glow e1">1/e</p>
    <p class="lead">= 0.368. The best cutoff and your odds of winning both settle here as the search grows.</p>
    <div class="legend" id="szLeg"></div>
   </div>
@@ -195,48 +177,16 @@
  <p class="kick rv">Real-world adjustments</p>
  <h2 class="rv" style="--d:1">Adjust the 37% for real life.</h2>
  <div class="g3">
-  <div class="card rv" data-cue="no"><h3>They can say no</h3><p class="mute">Landlords, jobs, a deal that sells out. If about half say no, start leaping near <b class="leap">25%</b>.</p><div class="gauge" style="--w:25%"><span style="background:var(--leap)"></span><em></em></div></div>
-  <div class="card rv" data-cue="back"><h3>You can go back</h3><p class="mute">If a passed option is often still there later, look longer: around <b class="look">60%</b>.</p><div class="gauge" style="--w:61%"><span style="background:var(--look)"></span><em></em></div></div>
-  <div class="card rv" data-cue="cost"><h3>Searching costs you</h3><p class="mute">Gas, fees, days without a place. Every extra look has a price, so leap <b class="leap">sooner</b>.</p><div class="gauge" style="--w:22%"><span style="background:var(--leap)"></span><em></em></div></div>
+  <div class="card rv" data-cue="no"><h3>They can say no</h3><p class="mute">Landlords, jobs, deals that sell out. If half say no, leap near <b class="leap">25%</b>.</p><div class="gauge" style="--w:25%"><span style="background:var(--leap)"></span><em></em></div></div>
+  <div class="card rv" data-cue="back"><h3>You can go back</h3><p class="mute">If passed options are often still there, look longer: about <b class="look">60%</b>.</p><div class="gauge" style="--w:61%"><span style="background:var(--look)"></span><em></em></div></div>
+  <div class="card rv" data-cue="cost"><h3>Searching costs you</h3><p class="mute">Gas, fees, time. Every extra look has a price, so leap <b class="leap">sooner</b>.</p><div class="gauge" style="--w:22%"><span style="background:var(--leap)"></span><em></em></div></div>
  </div>
  <p class="small rv" style="--d:4">White tick = the plain 37% rule.</p>
 </div>
 </section>
 
-<section class="slide alt" id="tool" data-name="Your tool"
- data-say="So I built you a tool, sir. [[pick]] Pick what you're searching for, then tell it how many options you'll realistically see, or how many days you'll search. Choose whether you need the best or just something great. [[answer]] It tells you exactly when to stop looking and start leaping. [[live]] Then switch on live mode as you search: rate each option as you see it, and it'll tell you to keep looking or to take it.">
-<div class="wrap">
- <p class="kick rv">Your tool · Stopping coach</p>
- <h2 class="rv" style="--d:1">Know the moment to commit.</h2>
- <div class="tbox rv" style="--d:2">
-  <div data-cue="pick" class="rv shown" style="display:flex;flex-direction:column;gap:16px">
-   <div><p class="tq">What are you searching for?</p><div class="seg" id="tWhat"></div></div>
-   <div class="g2">
-    <div><p class="tq">Count it by</p><div class="seg" id="tBy"><button class="chip on" data-b="n" type="button">Options</button><button class="chip" data-b="d" type="button">Days</button></div></div>
-    <div><p class="tq">I need</p><div class="seg" id="tGoal"><button class="chip on" data-g="1" type="button">The best</button><button class="chip" data-g="10" type="button">Top 10%</button><button class="chip" data-g="25" type="button">Top 25%</button></div></div>
-   </div>
-   <div><div class="vrow"><p class="tq" id="tVl" style="margin:0">How many will you see?</p><output id="tVo">20</output></div><input type="range" id="tV" min="3" max="120" value="20"></div>
-  </div>
-  <div class="ans" id="tAns">
-   <p class="tq" style="margin-bottom:8px">The plan</p>
-   <p class="big" id="tBig"></p>
-   <div class="strip" id="tStrip"></div>
-   <div class="odds"><div><p class="num best" id="tOdds">0%</p><p class="small" id="tOddsL">chance you end with the best</p></div><div><p class="small" id="tVs"></p></div></div>
-  </div>
-  <div class="live">
-   <div class="lv-state"><div><p class="tq" style="margin-bottom:6px">Live mode</p><p class="small">Rate each one as you see it. Saved on this phone.</p></div><span class="pill" id="lvPill">LOOKING · 0 of 7</span></div>
-   <div class="lv-in"><input type="text" id="lvName" maxlength="40" placeholder="Name it (optional): 112 Main St"><button class="btn" id="lvAdd" type="button">Log it</button></div>
-   <div class="rate"><span class="small">Score</span><input type="range" id="lvR" min="1" max="10" step=".5" value="6"><output id="lvRo">6</output></div>
-   <div class="hist" id="lvHist"></div>
-   <div class="row" style="margin-top:10px"><button class="btn ghost" id="lvReset" type="button">Start over</button><button class="btn ghost" id="lvShare" type="button">Share my plan</button></div>
-  </div>
-  <div id="takeIt"><div><p class="kick" style="color:var(--leap)">It beats everything you looked at</p><h2>Take it.</h2><p class="lead" id="takeWhat" style="margin:8px auto 18px"></p><button class="btn" id="takeOk" type="button">Got it</button></div></div>
- </div>
-</div>
-</section>
-
-<section class="slide" id="s11" data-name="Bottom line"
- data-say="Bottom line, sir. [[b1]] Look at the first thirty-seven percent, then take the first option that beats all of them. [[b2]] If great is good enough, leap sooner. [[b3]] And if the option might walk away, don't wait. That concludes today's brief.">
+<section class="slide alt" id="s11" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Look at the first thirty-seven percent, then take the first option that beats all of them. [[b2]] If great is good enough, leap sooner. [[b3]] And if the option might walk away, don't wait.">
 <canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
 <div class="wrap">
  <p class="kick rv">Bottom line</p>
@@ -246,7 +196,24 @@
   <p class="rv" data-cue="b2"><span>02</span>Need great, not perfect? Look at 8–15% instead.</p>
   <p class="rv" data-cue="b3"><span>03</span>If it can walk away, leap sooner.</p>
  </div>
- <p class="small rv" style="--d:5">Sources: Ferguson, "Who Solved the Secretary Problem?" (Statistical Science, 1989); Christian &amp; Griffiths, <i>Algorithms to Live By</i> (2016). Odds above from the exact formula and an in-page simulation.</p>
+ <p class="small rv" style="--d:5;font-size:12px">Sources: Ferguson, "Who Solved the Secretary Problem?" (Statistical Science, 1989); Christian &amp; Griffiths, <i>Algorithms to Live By</i> (2016). Odds above from the exact formula and an in-page simulation.</p>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing, sir. [[pick]] I built you a tool for this. Tell it what you're searching for and how many options or days you have, and it tells you exactly when to stop looking and start leaping. [[live]] Its live mode lets you rate each option as you go, and it tells you to keep looking or to take it. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">The Stopping <span class="leap">Coach.</span></h2>
+ <div class="tease rv" data-cue="pick">
+  <p class="small">Apartment hunt · 20 places · need the best</p>
+  <p class="tbig">Look at the first <span class="look">7</span>. Then take the first one better than all of them.</p>
+  <div class="tstrip" id="tsStrip"></div>
+  <p class="small"><b class="best" id="tsOdds">38%</b> chance you end with the very best · random pick: 5%</p>
+ </div>
+ <div class="tlive rv" data-cue="live"><span class="pill2">LIVE MODE</span><span id="tsLive">#8 · scored 8.5 · bar is 8 → </span><b class="leap" id="tsTake">TAKE IT</b></div>
+ <a class="open rv" data-cue="btn" href="/present/tools/stopping-coach/"><span>Open the Stopping Coach</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small rv" data-cue="btn">Saves your settings, has a Share button, and lives under Tools on the presentations page.</p>
 </div>
 </section>
 
@@ -276,8 +243,8 @@ function simCurve(n,q,T){const top=Math.max(1,Math.round(n*q)),out=new Float64Ar
  loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const gx=w*.37,cw=Math.max(14,w/38);
   g.strokeStyle="rgba(251,191,36,.35)";g.setLineDash([4,8]);g.beginPath();g.moveTo(gx,h*.12);g.lineTo(gx,h*.92);g.stroke();g.setLineDash([]);
   g.fillStyle="rgba(251,191,36,.6)";g.font="600 11px JetBrains Mono";g.fillText("37%",gx+8,h*.12+12);
-  cards.forEach((k,i)=>{const x=((k.x+t*k.sp*(reduce?0:1))%1.1-.05)*w,bh=k.h*h*.38,y=h*.9-bh-(k.y*h*.04);
-   const pass=x<gx;g.globalAlpha=(pass?.12:.3)*(w<700?.6:1);g.fillStyle=k.h>.93?COL.best:pass?COL.look:"#e5e7eb";
+  cards.forEach((k,i)=>{const x=((k.x+t*k.sp*(reduce?0:1))%1.1-.05)*w,bh=k.h*h*.3,y=h*.9-bh-(k.y*h*.04);
+   const pass=x<gx;g.globalAlpha=(pass?.09:.2)*(w<700?.7:1);g.fillStyle=k.h>.93?COL.best:pass?COL.look:"#e5e7eb";
    g.beginPath();g.roundRect?g.roundRect(x,y,cw,bh,4):g.rect(x,y,cw,bh);g.fill()});g.globalAlpha=1})})();
 
 /* ---------- problem: ten cards flip one at a time ---------- */
@@ -330,7 +297,7 @@ Deck.on("s05",{enter(){$("#mcN").textContent="0";$("#mcW").textContent="0"},cue:
    g.strokeStyle=grad;g.lineWidth=4;g.lineCap="round";g.shadowColor=COL.leap;g.shadowBlur=12;g.stroke();g.shadowBlur=0;
    const kk=Math.max(1,Math.floor(upto));g.fillStyle="#fff";g.beginPath();g.arc(X(kk),Y(P[kk]),6,0,7);g.fill()}
   if(st.peak>=0){const a=cl((now-st.peak)/600);g.globalAlpha=a;g.strokeStyle=COL.leap;g.setLineDash([4,6]);g.beginPath();g.moveTo(X(37),Y(P[37]));g.lineTo(X(37),h-m.b);g.stroke();g.setLineDash([]);g.globalAlpha=1;
-   const pk=$("#pk");pk.style.left=(X(37)/w*100)+"%";pk.style.top=(Y(P[37])-14)+"px"}})})();
+   }})})();
 
 /* ---------- result 2: curves for different sizes ---------- */
 (function(){const c=$("#cvSz"),s=c.closest(".slide"),NS=[5,10,25,100,1000],CC=["#475569","#64748b","#7dd3fc","#38bdf8","#fbbf24"];
@@ -357,54 +324,10 @@ const GC={};const getG=g=>GC[g]||(GC[g]=g===1?Float64Array.from({length:100},(_,
   g.strokeStyle=COL.best;g.lineWidth=3.5;g.shadowColor=COL.best;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
   g.fillStyle=COL.look;g.beginPath();g.arc(X(bk),Y(bv),7,0,7);g.fill();g.fillStyle=COL.lab;g.fillText("look at x% first →",w-150,h-6)})})();
 
-/* ---------- the tool ---------- */
-const WHAT=[["apartment","Apartment","apartments","places",30,"n"],["parking","Parking spot","spots","spots",15,"n"],["flight","Flight deal","fare checks","deals",21,"d"],["job","Job / internship","offers","offers",8,"n"],["food","Restaurant","restaurants","places",12,"n"],["other","Something else","options","options",20,"n"]];
-const FR={1:.368,10:.15,25:.08};
-const T={what:"apartment",by:"n",goal:1,v:20};Object.assign(T,(()=>{try{return JSON.parse(localStorage.getItem("stop-coach"))||{}}catch(e){return{}}})());
-const L=(()=>{try{return JSON.parse(localStorage.getItem("stop-live"))||[]}catch(e){return[]}})();
-$("#tWhat").innerHTML=WHAT.map(w=>`<button class="chip" type="button" data-w="${w[0]}">${w[1]}</button>`).join("");
-function plan(){const W=WHAT.find(w=>w[0]===T.what)||WHAT[5];
- let n,k,odds;
- if(T.by==="n"){n=T.v;if(T.goal===1){k=1;for(let j=1;j<n;j++)if(pBest(n,j)>pBest(n,k))k=j;odds=pBest(n,k)}else{const cv=simCurve(n,T.goal/100,1500);k=1;for(let j=1;j<n;j++)if(cv[j]>cv[k])k=j;odds=cv[k]}}
- else{n=T.v;k=Math.max(1,Math.round(n*FR[T.goal]));odds={1:.37,10:.82,25:.92}[T.goal]}
- return{W,n,k,odds}}
-function dayStr(d){const x=new Date();x.setDate(x.getDate()+d);return x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
-let lastOdds=0;
-function renderTool(){try{localStorage.setItem("stop-coach",JSON.stringify({what:T.what,by:T.by,goal:T.goal,v:T.v}))}catch(e){}
- $$("#tWhat .chip").forEach(b=>b.classList.toggle("on",b.dataset.w===T.what));$$("#tBy .chip").forEach(b=>b.classList.toggle("on",b.dataset.b===T.by));$$("#tGoal .chip").forEach(b=>b.classList.toggle("on",+b.dataset.g===T.goal));
- const r=$("#tV");r.max=T.by==="n"?120:90;r.min=T.by==="n"?3:2;if(+r.value!==T.v)r.value=T.v;r.style.setProperty("--p",((T.v-r.min)/(r.max-r.min)*100)+"%");
- const{W,n,k,odds}=plan();$("#tVo").textContent=T.by==="n"?n:n+" d";$("#tVl").textContent=T.by==="n"?"How many "+W[2]+" will you see?":"How many days will you search?";
- const goalTxt=T.goal===1?"all of them":"all of them";
- $("#tBig").innerHTML=T.by==="n"?`Look at the first <span class="look">${k} ${k===1?W[2].replace(/s$/,""):W[2]}</span>. Then take the first one better than ${goalTxt}.`
-  :`Look until <span class="look">${dayStr(k)}</span> (day ${k}). After that, take the first ${W[3].replace(/s$/,"")} better than anything you saw.`;
- const cells=Math.min(n,60),kc=Math.round(k/n*cells);$("#tStrip").innerHTML=Array.from({length:cells},(_,i)=>`<i class="${i<kc?"l":""}"></i>`).join("");
- setTimeout(()=>$$("#tStrip i").forEach((x,i)=>{if(i===kc)x.classList.add("k")}),250);
- count($("#tOdds"),Math.round(odds*100),{from:lastOdds,suf:"%",dur:700});lastOdds=Math.round(odds*100);
- $("#tOddsL").textContent=T.goal===1?"chance you end with the very best":"chance you end in the top "+T.goal+"%";
- $("#tVs").textContent="Picking at random: "+Math.round((T.goal===1?1/n:T.goal/100)*100)+"%";
- renderLive()}
-$$("#tWhat .chip").forEach(b=>b.onclick=()=>{T.what=b.dataset.w;const W=WHAT.find(w=>w[0]===T.what);T.by=W[5];T.v=W[4];renderTool()});
-$$("#tBy .chip").forEach(b=>b.onclick=()=>{T.by=b.dataset.b;T.v=T.by==="n"?20:14;renderTool()});
-$$("#tGoal .chip").forEach(b=>b.onclick=()=>{T.goal=+b.dataset.g;renderTool()});
-let rt=null;$("#tV").oninput=e=>{T.v=+e.target.value;clearTimeout(rt);rt=setTimeout(renderTool,60);e.target.style.setProperty("--p",((T.v-e.target.min)/(e.target.max-e.target.min)*100)+"%");$("#tVo").textContent=T.by==="n"?T.v:T.v+" d"};
-/* live mode */
-const saveL=()=>{try{localStorage.setItem("stop-live",JSON.stringify(L))}catch(e){}};
-function renderLive(){const{W,k}=plan();const lookN=T.by==="n"?k:k;const looking=L.length<lookN;const bar=L.slice(0,lookN).reduce((a,x)=>Math.max(a,x.r),0);
- $("#lvPill").textContent=looking?`LOOKING · ${L.length} of ${lookN}`:`LEAPING · BAR ${bar}`;$("#lvPill").classList.toggle("lp",!looking);
- $("#lvName").placeholder=T.by==="n"?`Name it (optional): ${W[1]} #${L.length+1}`:`Name it (optional): ${dayStr(0)}`;
- const topI=L.slice(0,lookN).reduce((a,x,i)=>x.r>=(L[a]?L[a].r:-1)?i:a,-1);
- $("#lvHist").innerHTML=L.map((x,i)=>`<div class="${i===topI&&!looking?"top":""} ${x.take?"take":""}"><em>#${i+1}</em><span>${x.name.replace(/[<>&]/g,"")}</span><b class="mono ${x.take?"leap":""}">${x.r}</b></div>`).reverse().join("")||'<p class="small">Nothing logged yet.</p>'}
-$("#lvR").oninput=e=>{$("#lvRo").textContent=e.target.value;e.target.style.setProperty("--p",((e.target.value-1)/9*100)+"%")};$("#lvR").style.setProperty("--p","55.5%");
-$("#lvAdd").onclick=()=>{const{W,k}=plan();const r=+$("#lvR").value,name=$("#lvName").value.trim()||(W[1]+" #"+(L.length+1));const lookN=k;
- const bar=L.slice(0,lookN).reduce((a,x)=>Math.max(a,x.r),0);const take=L.length>=lookN&&r>bar&&!L.some(x=>x.take);
- L.push({name,r,take});saveL();$("#lvName").value="";renderLive();
- if(take){$("#takeWhat").textContent=name+" scored "+r+", above your bar of "+bar+".";$("#takeIt").classList.add("on")}};
-$("#takeOk").onclick=()=>$("#takeIt").classList.remove("on");
-$("#lvReset").onclick=()=>{L.length=0;saveL();renderLive()};
-$("#lvShare").onclick=async()=>{const{W,n,k,odds}=plan();const txt=`My stopping plan: ${T.by==="n"?`look at the first ${k} of ${n} ${W[2]}`:`look until day ${k} of ${n}`}, then take the first one better than all of them (${Math.round(odds*100)}% odds). The 37% rule: ${location.href}`;
- try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#lvShare").textContent="Copied"}catch(e){}};
-Deck.on("tool",{replay:false,enter(){renderTool()},cue:{answer(){$("#tAns").animate([{transform:"scale(1)"},{transform:"scale(1.025)"},{transform:"scale(1)"}],{duration:700})},live(){$(".live").animate([{opacity:.4},{opacity:1}],{duration:900})}}});
-renderTool();
+/* ---------- tool teaser: the strip fills look-then-leap ---------- */
+(function(){const st=$("#tsStrip");st.innerHTML=Array.from({length:20},()=>"<i></i>").join("");const cells=[...st.children];let T=[];
+ const play=()=>{T.forEach(clearTimeout);T=[];cells.forEach(c=>c.className="");cells.forEach((c,i)=>T.push(setTimeout(()=>{c.className=i<7?"l":i===7?"k":""},reduce?0:200+i*90)));count($("#tsOdds"),38,{suf:"%",dur:1400})};
+ Deck.on("tool",{enter(){},cue:{pick:play}})})();
 
 /* ---------- end backdrop ---------- */
 (function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:.2+Math.random()*.6}));

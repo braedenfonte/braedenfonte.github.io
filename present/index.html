@@ -14,7 +14,7 @@ body{padding:max(28px,5svh) max(20px,6vw) 60px}
 .top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .hero{display:block;text-decoration:none;color:inherit;border-radius:26px;padding:clamp(22px,4vw,40px);background:radial-gradient(120% 120% at 90% 0%,#1b1c22,#0c0c0f 60%);border:1px solid var(--line);position:relative;overflow:hidden}
 .hero h1{font-size:clamp(36px,8vw,76px);margin:12px 0 10px;max-width:14ch}
-.hero .go{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:52px;padding:0 22px 0 16px;border-radius:999px;background:#fff;color:#000;font-weight:700}
+.hero .go{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:52px;padding:0 22px 0 16px;border-radius:999px;background:#fff;color:#000;font-weight:700}
 .hero .go i{width:28px;height:28px;border-radius:50%;background:#000;display:grid;place-items:center}
 .hero .go svg{width:11px;height:11px;fill:#fff;margin-left:2px}
 .tool{margin-top:14px;font-size:14.5px;color:var(--b)}
@@ -24,11 +24,17 @@ h2.list{font-size:20px;letter-spacing:-.01em;margin:44px 0 14px;color:var(--soft
 .past a:hover{border-color:#40434b;transform:translateY(-2px)}
 .past b{font-size:18px;letter-spacing:-.01em}
 .empty{color:var(--mute)}
+.tools a{border-color:rgba(251,191,36,.28);background:linear-gradient(180deg,#16140c,#111214)}
+.tools b{color:var(--b)}
+.hero .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .tl{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(251,191,36,.45);color:var(--b);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="top"><a href="/">← braedenfonte.com</a><span class="kick">Daily presentations</span></div>
 <div id="hero"></div>
+<h2 class="list" id="toolsH" hidden>Tools</h2>
+<div class="past tools" id="tools"></div>
 <h2 class="list" id="pastH" hidden>Earlier briefs</h2>
 <div class="past" id="past"></div>
 <script>
@@ -37,7 +43,8 @@ const day=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short"
 fetch("/present/list.json",{cache:"no-store"}).then(r=>r.json()).then(L=>{
   if(!L.length){document.getElementById("hero").innerHTML='<p class="empty">No briefs yet.</p>';return}
   const t=L[0];
-  document.getElementById("hero").innerHTML=`<a class="hero" href="${esc(t.url)}"><p class="kick">Latest · ${day(t.date)} · ${t.minutes||5} min</p><h1>${esc(t.title)}</h1><p class="lead">${esc(t.blurb)}</p>${t.tool?`<p class="tool">Tool inside: ${esc(t.tool)}</p>`:""}<span class="go"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></i>Open the brief</span></a>`;
+  document.getElementById("hero").innerHTML=`<div class="hero"><p class="kick">Latest · ${day(t.date)} · ${t.minutes||5} min</p><h1>${esc(t.title)}</h1><p class="lead">${esc(t.blurb)}</p><div class="row2"><a class="go" href="${esc(t.url)}"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></i>Open the brief</a>${t.toolUrl?`<a class="tl" href="${esc(t.toolUrl)}">Open the tool: ${esc(t.tool)}</a>`:""}</div></div>`;
+  const T=L.filter(x=>x.toolUrl);if(T.length){document.getElementById("toolsH").hidden=false;document.getElementById("tools").innerHTML=T.map(x=>`<a href="${esc(x.toolUrl)}"><span class="kick">${day(x.date)}</span><b>${esc(x.tool)}</b><span class="small">${esc(x.toolBlurb||x.title)}</span></a>`).join("")}
   if(L.length>1){document.getElementById("pastH").hidden=false;document.getElementById("past").innerHTML=L.slice(1).map(x=>`<a href="${esc(x.url)}"><span class="kick">${day(x.date)}</span><b>${esc(x.title)}</b><span class="small">${esc(x.topic)}</span></a>`).join("")}
 }).catch(()=>{document.getElementById("hero").innerHTML='<p class="empty">Could not load the list.</p>'});
 </script>

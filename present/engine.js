@@ -77,7 +77,11 @@ function srcFor(i){return (C.audio||"audio/")+slides[i].id+".mp3"}
 
 /* ---------- slide tracking ---------- */
 let lockUntil=0;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.55){const i=slides.indexOf(e.target);if(i!==cur||!e.target.classList.contains("in"))activate(i,performance.now()<lockUntil)}})},{threshold:[.55,.8]});
+/* the active slide is the one under the middle of the screen (works for any slide height) */
+function whichSlide(){const mid=innerHeight*.5;for(let i=0;i<slides.length;i++){const r=slides[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)return i}return cur}
+let spy=false;
+function onScroll(){if(spy)return;spy=true;requestAnimationFrame(()=>{spy=false;const i=whichSlide();if(i!==cur||!slides[i].classList.contains("in"))activate(i,performance.now()<lockUntil)})}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
 function activate(i,byDeck){
   const prev=cur;cur=i;const s=slides[i];
   $("#dkBar").style.width=((i+1)/slides.length*100)+"%";
@@ -216,5 +220,5 @@ function canvas(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.c
 function loop(slide,fn){let alive=true,t0=performance.now();const f=n=>{if(!alive)return;const r=slide.getBoundingClientRect();if(r.bottom>-50&&r.top<innerHeight+50)fn((n-t0)/1000);requestAnimationFrame(f)};requestAnimationFrame(f);return()=>{alive=false}}
 window.Deck={on:(id,h)=>{hooks[id]=h},count,canvas,loop,ease,reduce,go,get mode(){return mode},get cur(){return cur},slides};
 
-slides.forEach(s=>io.observe(s));
+onScroll();setTimeout(onScroll,300);
 })();

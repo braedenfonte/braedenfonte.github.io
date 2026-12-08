@@ -17,7 +17,7 @@ p{margin:0} button{font:inherit;color:inherit;cursor:pointer;border:0;background
 
 /* slides */
 .slide{position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;
-  padding:max(70px,9svh) max(22px,6vw) max(150px,17svh);overflow:hidden}
+  padding:max(62px,8svh) max(22px,6vw) max(118px,14svh);overflow:hidden}
 .slide.alt{background:var(--bg2)}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.4svh,26px);position:relative;z-index:1}
 .bgcv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -86,4 +86,14 @@ body.silent .dkNote{display:block}
 /* end card */
 .dkEnd{position:absolute;right:max(16px,4vw);bottom:max(18px,3svh);z-index:3;display:flex;gap:8px}
 
+/* phones: every slide must fit on one screen (checked by tools/brief_check.py) */
+@media (max-width:720px){
+  .slide{padding:max(46px,6svh) 18px 124px}
+  h1{font-size:clamp(34px,10.5vw,52px)} h2{font-size:clamp(25px,7.3vw,34px)} h3{font-size:17px}
+  .wrap{gap:12px} .lead{font-size:16px} .card{padding:13px 15px} .g2,.g3{gap:9px}
+  .fig{height:min(32svh,320px);min-height:170px}
+  .num{font-size:clamp(28px,9vw,44px)} .small{font-size:13px}
+}
+@media (max-width:720px) and (max-height:700px){.fig{height:27svh;min-height:140px} .card p{font-size:14px;line-height:1.45} .lead{font-size:15px}}
+@media (min-width:721px) and (max-height:800px){.fig{height:40svh} .wrap{gap:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{transition:none}}

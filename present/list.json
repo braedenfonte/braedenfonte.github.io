@@ -1,3 +1,13 @@
 [
- {"date":"2026-12-08","title":"When to stop looking","topic":"Optimal stopping: the 37% rule","blurb":"Apartments, parking spots, flight deals: the math of the perfect moment to commit.","tool":"Stopping coach: tells you when to stop looking, with a live mode","minutes":5,"url":"/present/2026-12-08/"}
+ {
+  "date": "2026-12-08",
+  "title": "When to stop looking",
+  "topic": "Optimal stopping: the 37% rule",
+  "blurb": "Apartments, parking spots, flight deals: the math of the perfect moment to commit.",
+  "tool": "Stopping Coach",
+  "minutes": 4,
+  "url": "/present/2026-12-08/",
+  "toolBlurb": "Tells you exactly when to stop looking and commit, then coaches you live.",
+  "toolUrl": "/present/tools/stopping-coach/"
+ }
 ]
