@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:38:20-05:00",
+ "updated": "2026-12-09T06:58:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -564,84 +564,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Samarkand",
-  "wiki": "Samarkand",
-  "country": "Uzbekistan",
-  "region": "Central Asia",
-  "lat": 39.6547,
-  "lon": 66.9758,
-  "tagline": "The turquoise-domed jewel of the Silk Road.",
-  "intro": "Samarkand is one of the oldest cities in Central Asia, settled around 2,700 years ago. Timur made it his capital in 1370 and filled it with tiled mosques, madrasas and mausoleums. Today its historic core is a UNESCO World Heritage Site called a crossroads of cultures.",
+  "name": "Mount Kilimanjaro",
+  "wiki": "Mount_Kilimanjaro",
+  "country": "Tanzania",
+  "region": "East Africa",
+  "lat": -3.0758,
+  "lon": 37.3533,
+  "tagline": "Africa's snow-capped roof, rising alone above the savanna.",
+  "intro": "Mount Kilimanjaro is a dormant volcano in northern Tanzania and the highest mountain in Africa. It rises about 4,900 meters above the plains around it, so it stands alone rather than as part of a range. Climbers can reach the top without ropes, walking from farmland and rainforest up to an icy summit crater.",
   "stats": [
    {
-    "label": "Founded",
-    "value": "c. 700 BC"
+    "label": "Summit (Uhuru Peak)",
+    "value": "5,895 m (19,341 ft)"
    },
    {
-    "label": "Population",
-    "value": "about 882,000"
+    "label": "First recorded ascent",
+    "value": "Oct 6, 1889"
    },
    {
-    "label": "Elevation",
-    "value": "705 m (2,313 ft)"
+    "label": "National park since",
+    "value": "1973"
    },
    {
-    "label": "UNESCO listed",
-    "value": "2001"
+    "label": "Climbers per year",
+    "value": "about 50,000"
    }
   ],
   "facts": [
-   "Alexander the Great captured the city, then called Marakanda, in 329 BC.",
-   "Timur's grave in the Gur-e-Amir is topped by a dark green jade block that once served as a khan's throne.",
-   "The Gur-e-Amir mausoleum influenced later Mughal tombs, including the Taj Mahal.",
-   "Ulugh Beg's 1428 observatory had a huge sextant with a radius of about 40 meters.",
-   "The Bibi-Khanym Mosque's 450 marble columns were reportedly raised with help from 95 elephants brought from India."
+   "It is the tallest free-standing mountain on Earth, rising about 4,900 m (16,100 ft) above its base plateau.",
+   "It is made of three volcanic cones: Kibo, which holds the summit, plus Mawenzi and Shira.",
+   "About 85% of its ice cover disappeared between 1912 and 2011, and scientists expect the glaciers could be gone by about 2060.",
+   "Hans Meyer and Ludwig Purtscheller made the first recorded climb to the summit on October 6, 1889.",
+   "A climb passes through five climate zones, from bushland and rainforest to moorland, alpine desert and an arctic summit."
   ],
-  "bestTime": "April to May and September to October, when days are mild and the summer heat has passed.",
-  "gettingThere": "Uzbekistan Airways flies nonstop from New York JFK to Tashkent in about 12 hours. From Tashkent, the Afrosiyob high-speed train reaches Samarkand in about 2 hours 10 minutes.",
-  "tip": "Visit the Registan and the Shah-i-Zinda necropolis early in the morning for soft light on the tiles and fewer crowds."
+  "bestTime": "January to early March and June to October, the dry seasons between the long rains of March to May and the short rains around November.",
+  "gettingThere": "There is no nonstop flight from New York. Connect through Amsterdam on KLM or Doha on Qatar Airways to Kilimanjaro International Airport (JRO), about 20 hours in total.",
+  "tip": "Pick a route of 7 days or more. The extra days help your body adjust to the altitude, and longer climbs reach the summit far more often."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Mon Dec 7 close",
-  "story": "The S&P 500 fell 1% for a second straight loss as big tech stocks dragged. Nvidia was the biggest weight after delaying its quarterly report, and Tesla was next after it ended merger talks with SpaceX.",
+  "asOf": "Tue Dec 8 close",
+  "story": "The S&P 500 rose 0.5%, snapping a two-day slide as software and tech stocks led by Microsoft rebounded, while traders waited on the Fed's two-day meeting, where a quarter-point rate hike is widely expected Wednesday.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,223",
-    "chg": -1.02
+    "value": "7,257",
+    "chg": 0.48
    }
   ],
   "movers": [
    {
-    "sym": "TSLA",
-    "move": "−10%",
-    "dir": -1,
-    "why": "Ended merger talks with SpaceX after the two sides couldn't agree on terms"
-   },
-   {
-    "sym": "NVDA",
-    "move": "−5%",
-    "dir": -1,
-    "why": "Biggest drag on the S&P 500 after delaying its quarterly filing"
-   },
-   {
-    "sym": "AD",
-    "move": "+9%",
-    "dir": 1,
-    "why": "Array Digital Infrastructure agreed to be bought by Verizon in a $1.5 billion deal"
-   },
-   {
-    "sym": "BBWI",
-    "move": "−6%",
-    "dir": -1,
-    "why": "Bath & Body Works was downgraded to underweight by JPMorgan, which also cut its price target"
-   },
-   {
-    "sym": "META",
+    "sym": "MSFT",
     "move": "+4%",
     "dir": 1,
-    "why": "Morgan Stanley reiterated its overweight rating and $720 price target"
+    "why": "Led a rebound in software-linked tech stocks"
+   },
+   {
+    "sym": "CRWD",
+    "move": "+5%",
+    "dir": 1,
+    "why": "Rose nearly 5% in the same software rally"
+   },
+   {
+    "sym": "PLTR",
+    "move": "+4%",
+    "dir": 1,
+    "why": "Gained almost 4% as tech bounced back"
+   },
+   {
+    "sym": "TOL",
+    "move": "−5%",
+    "dir": -1,
+    "why": "Toll Brothers' fourth-quarter EPS of $4.11 missed the $4.86 estimate"
+   },
+   {
+    "sym": "THO",
+    "move": "−10%",
+    "dir": -1,
+    "why": "Thor Industries' first-quarter results missed expectations"
    }
   ],
   "lines": [
@@ -695,6 +695,6 @@
     "p": 70
    }
   ],
-  "sources": "S&P 500 close: AP (Dec 7); story and movers: AP and CNBC (Dec 7); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close: AP (Dec 8); story and movers: AP and CNBC (Dec 8); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

@@ -1,11 +1,11 @@
 {
- "date": "2026-12-08",
- "updated": "2026-12-08T06:38:20-05:00",
- "dayCode": "2-38",
+ "date": "2026-12-09",
+ "updated": "2026-12-09T06:55:00-05:00",
+ "dayCode": "1-39",
  "classes": [
-  "MA486 0740",
-  "MA481X 0845",
-  "MS300 1035"
+  "MA376 0740",
+  "SS388 0905",
+  "EM481 1410"
  ],
  "due": [
   {
@@ -20,11 +20,6 @@
   }
  ],
  "tests": [
-  {
-   "course": "MA481X",
-   "title": "WPR II (Professional License)",
-   "date": "2026-12-08"
-  },
   {
    "course": "EM481",
    "title": "Project 2C (in-class, group)",
@@ -57,9 +52,9 @@
   }
  ],
  "headlines": [
-  "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife; Navy now −2.5",
+  "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-2; at GB Sun 8:20 PM (NBC)",
-  "S&P 500 −1.02% Mon"
+  "S&P 500 +0.48% Tue"
  ],
  "alerts": []
 }
