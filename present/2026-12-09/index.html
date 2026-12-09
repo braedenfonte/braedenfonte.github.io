@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>How Much to Bet · Daily Brief</title>
+<meta name="description" content="The Kelly criterion: when the odds are on your side, the math of how much to risk, with a tool you can use.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the Kelly bet, sky = cautious / half Kelly, red = ruin, green = money growing */
+:root{--kel:#fbbf24;--safe:#7dd3fc;--ruin:#f87171;--grow:#34d399}
+.kel{color:var(--kel)} .safe{color:var(--safe)} .ruin{color:var(--ruin)} .grow{color:var(--grow)}
+.glow{text-shadow:0 0 30px currentColor}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:500 13px/1.3 var(--mono);color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* s02: the 61 players */
+.exp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+.dots{display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(5px,1vw,10px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:#2a2c33;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.3),background .5s,box-shadow .5s}
+.dots i.up{transform:scale(1)} .dots i.b{background:var(--ruin);box-shadow:0 0 12px rgba(248,113,113,.5)} .dots i.c{background:var(--grow);box-shadow:0 0 12px rgba(52,211,153,.5)}
+.stats{display:flex;flex-direction:column;gap:14px}
+.stats .num{font-size:clamp(38px,6vw,66px)}
+@media (max-width:720px){.exp{grid-template-columns:1fr;gap:12px}.dots{grid-template-columns:repeat(16,1fr);gap:5px}.stats{flex-direction:row;gap:24px}}
+/* s03: asymmetry bars */
+.asym{display:flex;align-items:flex-end;gap:clamp(14px,4vw,48px);height:min(40svh,360px);padding-top:30px}
+.bar{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.bar .col{width:100%;border-radius:12px 12px 4px 4px;background:#2a2c33;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1),background .5s}
+.bar b{font:700 clamp(18px,3vw,28px)/1 var(--mono)}
+.bar span{font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center}
+.arrow{align-self:center;font:700 clamp(15px,2.4vw,22px)/1 var(--mono);opacity:0;transition:opacity .5s}
+.arrow.on{opacity:1}
+@media (max-width:720px){.asym{height:26svh;min-height:150px;padding-top:24px}}
+/* method */
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.ticker{display:flex;gap:26px;flex-wrap:wrap}
+.ticker .num{font-size:clamp(30px,6vw,58px)}
+/* results */
+.pkrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.callout{opacity:0;transition:opacity .5s}.callout.on{opacity:1}
+.callout .num{font-size:clamp(34px,6vw,60px)}
+.ends{display:flex;gap:22px;flex-wrap:wrap}
+.ends div{opacity:.25;transition:opacity .5s}.ends div.on{opacity:1}
+.ends .num{font-size:clamp(26px,5vw,48px)}
+/* s06b stacked outcome bars */
+.race3{display:flex;flex-direction:column;gap:clamp(12px,2.6svh,22px)}
+.rl{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.2 var(--mono);color:var(--soft);margin-bottom:8px}
+.rl b{font:700 clamp(20px,3.4vw,30px)/1 var(--mono);color:var(--grow)}
+.stk{display:flex;height:clamp(22px,4svh,38px);border-radius:8px;overflow:hidden;background:#1d1f24}
+.stk i{display:block;height:100%;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.stk .c{background:var(--grow)} .stk .m{background:#3a3d45} .stk .b{background:var(--ruin)}
+.stk.go .c{width:calc(var(--c)*1%)} .stk.go .m{width:calc((100 - var(--c) - var(--b))*1%);transition-delay:.3s} .stk.go .b{width:calc(var(--b)*1%);transition-delay:.6s}
+/* half kelly comparison */
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.meter{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.meter div{display:grid;grid-template-columns:4.6em 1fr 3.2em;gap:10px;align-items:center;font:600 13px/1 var(--mono);color:var(--mute)}
+.meter .tr{height:14px;border-radius:9px;background:#1d1f24;overflow:hidden}
+.meter .tr span{display:block;height:100%;width:0;border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meter b{color:#fff;text-align:right}
+@media (max-width:720px){.cmp{grid-template-columns:1fr;gap:9px}}
+/* caveats */
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+/* bottom line */
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+/* tool teaser: a betting slip */
+.slip{border-radius:6px;padding:16px 18px;background:#f4efe3;color:#17130a;display:flex;flex-direction:column;gap:6px;max-width:520px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.slip .sl{display:flex;justify-content:space-between;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6b6250}
+.slip .stake{font:800 clamp(30px,6vw,48px)/1 var(--mono);letter-spacing:-.03em}
+.slip hr{border:0;border-top:1.5px dashed #b9ae94;margin:4px 0;width:100%}
+.slip canvas{width:100%;height:56px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:0 10px 0 24px;border-radius:999px;background:var(--kel);color:#140e00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.25)}
+.open i{width:46px;height:46px;border-radius:50%;background:#140e00;color:var(--kel);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.55);transform:scale(1.02)}}
+@media (max-width:720px){.open{min-height:56px}.slip{padding:12px 14px}.slip canvas{height:40px}}
+@media (max-width:720px) and (max-height:700px){#s09 .card p{font-size:13px}#s09 .mini{height:30px}#tool .lead{display:none}#s02 .lead{font-size:14px}}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"How much to bet.",sub:"When the odds are on your side, there's an exact answer to how much you should risk. Most smart people get it badly wrong. Plus a tool you can use today.",date:"Wed 9 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today's brief is about a question that sounds simple: when the odds are on your side, how much should you bet? Sports bets, investments, any risk with an edge. There's an exact answer, and most smart people get it badly wrong.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · The Kelly criterion</p>
+ <h1 class="rv" style="--d:1">How much to <span class="kel glow">bet.</span></h1>
+ <p class="lead rv" style="--d:2">Having the edge is half of it. Sizing the bet is the other half, and it's where people go broke.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The coin game"
+ data-say="In twenty sixteen, researchers gave sixty-one people, mostly finance students and young professionals, twenty-five dollars and a coin that lands heads sixty percent of the time. [[grid]] They had thirty minutes to bet however they liked, up to a two hundred fifty dollar cap. [[bust]] Twenty-eight percent went completely broke. [[cap]] Only twenty-one percent reached the cap. They had a guaranteed edge, and most still blew it.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · a real experiment</p>
+ <h2 class="rv" style="--d:1">A coin that's <span class="grow">rigged in your favour.</span></h2>
+ <div class="exp">
+  <div class="dots rv" style="--d:2" id="dots"></div>
+  <div class="stats">
+   <div class="rv" data-cue="bust"><p class="num ruin" id="nBust">0%</p><p class="small">went broke</p></div>
+   <div class="rv" data-cue="cap"><p class="num grow" id="nCap">0%</p><p class="small">reached the $250 cap</p></div>
+  </div>
+ </div>
+ <p class="lead rv" style="--d:3">61 players · $25 each · heads 60% of the time · 30 minutes.</p>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Why? Because losses hurt more than gains help. [[up]] Win fifty percent, and a hundred dollars becomes a hundred fifty. [[down]] Then lose fifty percent, and you're down to seventy-five. [[drag]] Same size swing, but you're behind. Bet too big, and even a winning coin drags you down. Bet too small, and you leave money on the table.">
+<div class="wrap">
+ <p class="kick rv">The intuition</p>
+ <h2 class="rv" style="--d:1">Losses hurt more <span class="mute">than gains help.</span></h2>
+ <div class="asym rv" style="--d:2">
+  <div class="bar"><b>$100</b><div class="col" id="b1" style="background:#5b606b"></div><span>start</span></div>
+  <p class="arrow grow" id="a1">+50%</p>
+  <div class="bar"><b id="b2t">$150</b><div class="col" id="b2"></div><span>win</span></div>
+  <p class="arrow ruin" id="a2">−50%</p>
+  <div class="bar"><b id="b3t">$75</b><div class="col" id="b3"></div><span>lose</span></div>
+ </div>
+ <p class="lead rv" data-cue="drag">One win and one loss of the same size leaves you <b class="ruin">25% behind.</b> The bigger the bet, the bigger that drag.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Methodology"
+ data-say="To find the sweet spot, I ran a simulation. [[bets]] Pick a bet size, from one percent of your money up to sixty percent. [[flips]] Give ten thousand players that same sixty percent coin and three hundred flips each, about what fits in thirty minutes. [[score]] Then score each bet size by the typical player's final bankroll, and by how often they lose half along the way. That's one hundred eighty million coin flips.">
+<canvas class="bgcv" id="cvMC" style="opacity:.5"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · Monte Carlo</p>
+ <h2 class="rv" style="--d:1">180 million practice flips.</h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="bets"><b>1</b><div><h3>Pick a bet size</h3><p class="mute">A fixed share of whatever you have: 1%, 2%, … up to 60%.</p></div></div>
+  <div class="card step rv" data-cue="flips"><b>2</b><div><h3>Play it out</h3><p class="mute">10,000 players, the same 60% coin, 300 flips each.</p></div></div>
+  <div class="card step rv" data-cue="score"><b>3</b><div><h3>Score it</h3><p class="mute">Typical final bankroll, and how often you fall to half.</p></div></div>
+ </div>
+ <div class="ticker rv" data-cue="score"><div><p class="num" id="mcN">0</p><p class="small">coin flips simulated</p></div></div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Result: 20%"
+ data-say="Here's the answer. [[curve]] The typical player grows faster as bets get bigger, [[peak]] peaks at exactly twenty percent of your money per flip, [[fall]] and then falls. Past about thirty-nine percent, you lose money with a winning coin. That twenty percent is the Kelly bet: your edge divided by the payout.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · bottom line first</p>
+ <h2 class="rv" style="--d:1">Bet <span class="kel glow">20%</span> of what you have.</h2>
+ <div class="fig rv" style="--d:2"><canvas id="cvG"></canvas></div>
+ <div class="pkrow rv" style="--d:3"><div class="callout" id="pk"><p class="num kel" id="pkN">0%</p><p class="small">growth per flip, typical player</p></div><p class="small">x: share of your money bet each flip<br>y: typical growth per flip · 60% coin, even money</p></div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Three players"
+ data-say="Now watch three players flip the same coin three hundred times. [[safe]] The cautious one bets ten percent, and turns twenty-five dollars into about two thousand. [[kelly]] The Kelly player bets twenty percent, and typically ends near ten thousand. [[bold]] The bold one bets forty percent, and typically ends with twelve dollars. Twice the right bet, and the edge is gone.">
+<div class="wrap">
+ <p class="kick rv">Result 2</p>
+ <h2 class="rv" style="--d:1">Same coin. <span class="mute">Three bet sizes.</span></h2>
+ <div class="fig rv" style="--d:2"><canvas id="cvRace"></canvas></div>
+ <div class="ends rv" style="--d:3">
+  <div id="eS"><p class="num safe" id="vS">$0</p><p class="small">bets 10%</p></div>
+  <div id="eK"><p class="num kel" id="vK">$0</p><p class="small">bets 20% (Kelly)</p></div>
+  <div id="eB"><p class="num ruin" id="vB">$0</p><p class="small">bets 40%</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s06b" data-name="The coin game, replayed"
+ data-say="So what should those coin players have done? [[real]] The real players reached the cap only twenty-one percent of the time. [[kelly]] I replayed their game with the Kelly bet, twenty percent of whatever you have on every flip. It reaches the two hundred fifty dollar cap ninety-three percent of the time, and almost never goes broke. [[allin]] Betting everything on each flip goes broke eighty-seven percent of the time.">
+<div class="wrap">
+ <p class="kick rv">Result 2b · the coin game, replayed 10,000 times</p>
+ <h2 class="rv" style="--d:1">Kelly hits the cap <span class="kel glow">93%</span> of the time.</h2>
+ <div class="race3">
+  <div class="rv" data-cue="real"><p class="rl"><span>Real players, 2016</span><b id="r1">0%</b></p><div class="stk" data-c="21" data-b="28"><i class="c"></i><i class="m"></i><i class="b"></i></div></div>
+  <div class="rv" data-cue="kelly"><p class="rl"><span class="kel">Kelly · bet 20% each flip</span><b id="r2">0%</b></p><div class="stk" data-c="93" data-b="0"><i class="c"></i><i class="m"></i><i class="b"></i></div></div>
+  <div class="rv" data-cue="allin"><p class="rl"><span class="ruin">All in · every flip</span><b id="r3">0%</b></p><div class="stk" data-c="13" data-b="87"><i class="c"></i><i class="m"></i><i class="b"></i></div></div>
+ </div>
+ <div class="legend rv" style="--d:3"><span><i style="background:var(--grow)"></i>reached $250</span><span><i style="background:#3a3d45"></i>in between</span><span><i style="background:var(--ruin)"></i>went broke</span></div>
+</div>
+</section>
+
+<section class="slide alt" id="s07" data-name="Half Kelly"
+ data-say="But the full Kelly bet is a rough ride, sir. [[full]] Nearly half of Kelly players drop to half their money at some point. [[half]] Bet half as much, ten percent, and only one in ten ever does. [[keep]] Yet you keep three quarters of the growth. That's why many professionals bet half Kelly or less.">
+<div class="wrap">
+ <p class="kick rv">Result 3</p>
+ <h2 class="rv" style="--d:1"><span class="safe">Half</span> the bet, <span class="mute">a fraction of the pain.</span></h2>
+ <div class="cmp">
+  <div class="card rv" data-cue="full"><h3 class="kel">Full Kelly · 20%</h3>
+   <div class="meter"><div>growth<p class="tr"><span id="mKg" style="background:var(--kel)"></span></p><b id="tKg">0%</b></div><div>hits ½<p class="tr"><span id="mKr" style="background:var(--ruin)"></span></p><b id="tKr">0%</b></div></div></div>
+  <div class="card rv" data-cue="half"><h3 class="safe">Half Kelly · 10%</h3>
+   <div class="meter"><div>growth<p class="tr"><span id="mHg" style="background:var(--safe)"></span></p><b id="tHg">0%</b></div><div>hits ½<p class="tr"><span id="mHr" style="background:var(--ruin)"></span></p><b id="tHr">0%</b></div></div></div>
+ </div>
+ <p class="lead rv" data-cue="keep">Growth shown as a share of the best possible. "Hits ½" = drops to half its money at some point in 300 flips.</p>
+</div>
+</section>
+
+<section class="slide" id="s08" data-name="Sports bets"
+ data-say="In real life, the payout usually isn't even money. [[vig]] A standard sports bet pays ten dollars for every eleven you risk, so you need to win fifty-two point four percent just to break even. [[edge]] If you truly win fifty-five percent, Kelly says bet five and a half percent of your bankroll. [[slip]] But if you're really a fifty-three percent bettor, that same bet slowly loses money. Half Kelly roughly breaks even.">
+<div class="wrap">
+ <p class="kick rv">Real world · a −110 sports bet</p>
+ <h2 class="rv" style="--d:1">The edge is thin. <span class="kel">Size it thin.</span></h2>
+ <div class="fig rv" style="--d:2"><canvas id="cvSp"></canvas></div>
+ <div class="legend rv" style="--d:3"><span><i style="background:var(--grow)"></i>you win 55%</span><span><i style="background:var(--ruin)"></i>you really win 53%</span><span><i style="background:var(--kel)"></i>Kelly bet: 5.5%</span></div>
+</div>
+</section>
+
+<section class="slide alt" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[guess]] Your edge is an estimate, and people tend to overrate their edge, so shrink the bet. [[once]] Kelly is about the long run. A big bet you'll only make once is a different question. [[cap]] And Kelly maximizes growth, not comfort. If a fifty percent drop would make you quit, bet less.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">Where Kelly bites.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="guess"><h3>Your edge is a guess</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Overrate it by a little and the "right" bet is <b class="ruin">too big.</b></p></div>
+  <div class="card rv" data-cue="once"><h3>It's a long-run rule</h3><canvas class="mini" id="mn2"></canvas><p class="mute">It pays off over many bets, not on one.</p></div>
+  <div class="card rv" data-cue="cap"><h3>Growth, not comfort</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Full Kelly swings hard. If that would shake you, <b class="safe">bet less.</b></p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Bet your edge divided by the payout, never more. [[b2]] Then cut it in half, because your edge is a guess. [[b3]] And remember: betting twice the right amount can turn a winning edge into a losing one.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(40px,8vw,88px)">Edge ÷ payout, <span class="safe glow">then halve it.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>Kelly bet = your edge ÷ the payout. Never more.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Bet half of that. Your edge is a guess.</p>
+  <p class="rv" data-cue="b3"><span>03</span>Twice the Kelly bet turns a winning edge into a loss.</p>
+ </div>
+ <p class="small rv" style="--d:5;font-size:12px">Sources: Haghani &amp; Dewey, "Rational Decision-Making under Uncertainty: Observed Betting Patterns on a Biased Coin" (2016, arXiv 1701.01427); Kelly, "A New Interpretation of Information Rate" (Bell System Technical Journal, 1956). Other numbers from a 180-million-flip simulation and the exact growth formula.</p>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="One more thing. [[pick]] I built you a tool for this. Enter the odds and how often you think you'll win, and it tells you exactly how much of your bankroll to put down. [[sim]] It also plays out a thousand simulated seasons, so you can see the swings before you live them. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">The Bet <span class="kel">Sizer.</span></h2>
+ <div class="slip rv" data-cue="pick">
+  <div class="sl"><span>Bills −3.5 · −110</span><span>you: 55%</span></div>
+  <div class="sl"><span>Bankroll $500 · half Kelly</span><span>edge 5.0%</span></div>
+  <hr>
+  <div class="sl" style="align-items:flex-end"><span>Stake</span><span class="stake" id="tsStake">$0</span></div>
+  <canvas id="tsFan"></canvas>
+ </div>
+ <a class="open rv" data-cue="btn" href="/present/tools/bet-sizer/"><span>Open the Bet Sizer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small rv" data-cue="btn">Presets, sliders, saved settings and a Share button. Also under Tools on the presentations page.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={kel:"#fbbf24",safe:"#7dd3fc",ruin:"#f87171",grow:"#34d399",grid:"rgba(255,255,255,.07)",lab:"#8d919b"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+/* exact typical growth per flip (log growth) for a 60% even-money coin */
+const G=(f,p=.6)=>p*Math.log1p(f)+(1-p)*Math.log1p(-f);
+/* growth per bet at -110 odds */
+const GS=(f,p)=>p*Math.log1p(f*100/110)+(1-p)*Math.log1p(-f);
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+
+/* ---------- title: bankroll paths climbing on a log scale ---------- */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const P=[];for(let i=0;i<26;i++){const f=[.1,.2,.2,.4][i%4];let b=0;const pts=[0];for(let k=0;k<160;k++){b+=Math.log(rnd()<.6?1+f:1-f);pts.push(b)}P.push({f,pts})}
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const n=reduce?160:Math.min(160,Math.floor(t*28)%220);
+  P.forEach(p=>{g.beginPath();for(let k=0;k<=Math.min(n,160);k++){const x=k/160*w,y=h*.62-p.pts[k]*h*.05;k?g.lineTo(x,y):g.moveTo(x,y)}
+   g.strokeStyle=p.f===.2?"rgba(251,191,36,.32)":p.f===.1?"rgba(125,211,252,.2)":"rgba(248,113,113,.2)";g.lineWidth=p.f===.2?1.6:1;g.stroke()})})})();
+
+/* ---------- s02: 61 players ---------- */
+(function(){const n=61,bust=17,capN=13;$("#dots").innerHTML=Array.from({length:n},()=>"<i></i>").join("");const D=$$("#dots i");
+ const order=[...Array(n).keys()].sort((a,b)=>((a*37)%61)-((b*37)%61));let T=[];
+ const clr=()=>{T.forEach(clearTimeout);T=[]};
+ Deck.on("s02",{enter(){clr();D.forEach(d=>d.className="");$("#nBust").textContent="0%";$("#nCap").textContent="0%";D.forEach((d,i)=>T.push(setTimeout(()=>d.classList.add("up"),reduce?0:100+i*18)))},
+  cue:{grid(){D.forEach(d=>d.classList.add("up"))},
+   bust(){count($("#nBust"),28,{suf:"%",dur:1200});order.slice(0,bust).forEach((k,i)=>T.push(setTimeout(()=>D[k].classList.add("up","b"),reduce?0:i*60)))},
+   cap(){count($("#nCap"),21,{suf:"%",dur:1200});order.slice(bust,bust+capN).forEach((k,i)=>T.push(setTimeout(()=>D[k].classList.add("up","c"),reduce?0:i*70)))}}})})();
+
+/* ---------- s03: the asymmetry ---------- */
+(function(){const H=v=>(v/160*100)+"%";
+ Deck.on("s03",{enter(){$("#b1").style.height=H(100);$("#b2").style.height="0";$("#b3").style.height="0";$("#a1").classList.remove("on");$("#a2").classList.remove("on");$("#b2").style.background="#2a2c33";$("#b3").style.background="#2a2c33"},
+  cue:{up(){$("#a1").classList.add("on");$("#b2").style.background=COL.grow;$("#b2").style.height=H(150)},down(){$("#a2").classList.add("on");$("#b3").style.background=COL.ruin;$("#b3").style.height=H(75)},drag(){$("#b1").style.height=H(100);if(!$("#b3").style.height||$("#b3").style.height==="0px"){$("#a1").classList.add("on");$("#a2").classList.add("on");$("#b2").style.background=COL.grow;$("#b2").style.height=H(150);$("#b3").style.background=COL.ruin;$("#b3").style.height=H(75)}}}})})();
+
+/* ---------- s04: coins flipping backdrop + counter ---------- */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");const rows=22,cols=56;let grid=Array.from({length:rows},()=>Array.from({length:cols},()=>rnd()<.6));let last=0;
+ loop(s,t=>{const{g,w,h}=canvas(c);if(t-last>.08&&!reduce){last=t;const r=Math.floor(Math.random()*rows);grid[r]=grid[r].map(()=>Math.random()<.6)}g.clearRect(0,0,w,h);const cw=w/cols,rh=h/rows,rad=Math.min(cw,rh)*.32;
+  grid.forEach((row,r)=>row.forEach((v,ci)=>{g.globalAlpha=v?.28:.14;g.fillStyle=v?COL.grow:COL.ruin;g.beginPath();g.arc(ci*cw+cw/2,r*rh+rh/2,rad,0,7);g.fill()}));g.globalAlpha=1})})();
+Deck.on("s04",{enter(){$("#mcN").textContent="0"},cue:{score(){count($("#mcN"),180000000,{dur:2600})}}});
+
+/* ---------- s05: growth curve ---------- */
+(function(){const c=$("#cvG"),s=c.closest(".slide");const F=[];for(let i=0;i<=60;i++)F.push(i/100);
+ let st={curve:-1,peak:-1,fall:-1};
+ Deck.on("s05",{enter(){st={curve:-1,peak:-1,fall:-1};$("#pk").classList.remove("on");$("#pkN").textContent="0%"},cue:{curve(){st.curve=performance.now()},peak(){st.peak=performance.now();$("#pk").classList.add("on");count($("#pkN"),2.0,{suf:"%",dec:1,dur:1300})},fall(){st.fall=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:44,r:12,t:16,b:28},X=f=>m.l+f/.6*(w-m.l-m.r),Y=v=>m.t+(1-(v+.03)/.055)*(h-m.t-m.b),now=performance.now();
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;g.lineWidth=1;
+  [-.02,0,.02].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText((v*100>0?"+":"")+(v*100)+"%",2,Y(v)+4)});
+  [0,.2,.4,.6].forEach(f=>g.fillText(Math.round(f*100)+"%",X(f)-10,h-8));
+  g.strokeStyle="rgba(255,255,255,.3)";g.beginPath();g.moveTo(m.l,Y(0));g.lineTo(w-m.r,Y(0));g.stroke();
+  let upto=0;if(st.curve>=0)upto=.2*ease.inOut(cl((now-st.curve)/2000));if(st.peak>=0)upto=Math.max(upto,.2);if(st.fall>=0)upto=.2+.4*ease.inOut(cl((now-st.fall)/2000));
+  if(st.fall>=0&&upto>.389){const a=cl((now-st.fall-900)/600);g.fillStyle="rgba(248,113,113,"+(.1*a)+")";g.fillRect(X(.389),m.t,X(.6)-X(.389),h-m.t-m.b);g.fillStyle="rgba(248,113,113,"+a+")";g.fillText("LOSING",X(.389)+6,m.t+12)}
+  if(upto>0){g.beginPath();let first=true;for(let f=.005;f<=upto+1e-9;f+=.005){const v=G(f),y=Y(Math.max(-.03,v));first?g.moveTo(X(f),y):g.lineTo(X(f),y);first=false}
+   const gr=g.createLinearGradient(X(0),0,X(.6),0);gr.addColorStop(0,COL.safe);gr.addColorStop(.33,COL.kel);gr.addColorStop(.65,COL.ruin);gr.addColorStop(1,COL.ruin);
+   g.strokeStyle=gr;g.lineWidth=4;g.lineCap="round";g.shadowColor=COL.kel;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+   g.fillStyle="#fff";g.beginPath();g.arc(X(upto),Y(Math.max(-.03,G(upto))),5.5,0,7);g.fill()}
+  if(st.peak>=0){const a=cl((now-st.peak)/600);g.globalAlpha=a;g.strokeStyle=COL.kel;g.setLineDash([4,6]);g.beginPath();g.moveTo(X(.2),Y(G(.2)));g.lineTo(X(.2),h-m.b);g.stroke();g.setLineDash([]);
+   g.fillStyle=COL.kel;g.beginPath();g.arc(X(.2),Y(G(.2)),8+2*Math.sin(now/260),0,7);g.fill();g.font="700 12px JetBrains Mono";g.fillText("KELLY",X(.2)+12,Y(G(.2))-8);g.globalAlpha=1}})})();
+
+/* ---------- s06: three players race (same flips, log scale) ---------- */
+(function(){const c=$("#cvRace"),s=c.closest(".slide"),N=300,K=12;const flips=[];let sd=5;const r2=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+ for(let j=0;j<K;j++){const a=[];for(let i=0;i<N;i++)a.push(r2()<.6);flips.push(a)}
+ const S=[{f:.1,col:COL.safe,key:"safe",el:"vS",box:"eS",end:2279},{f:.2,col:COL.kel,key:"kelly",el:"vK",box:"eK",end:10504},{f:.4,col:COL.ruin,key:"bold",el:"vB",box:"eB",end:12}];
+ S.forEach(o=>{o.paths=flips.map(a=>{let b=Math.log10(25);const p=[b];a.forEach(x=>{b+=Math.log10(x?1+o.f:1-o.f);p.push(b)});return p});o.t0=-1});
+ Deck.on("s06",{enter(){S.forEach(o=>{o.t0=-1;$("#"+o.el).textContent="$0";$("#"+o.box).classList.remove("on")})},
+  cue:{safe(){go(0)},kelly(){go(1)},bold(){go(2)}}});
+ function go(i){const o=S[i];if(o.t0>=0)return;o.t0=performance.now();$("#"+o.box).classList.add("on");count($("#"+o.el),o.end,{pre:"$",dur:2200})}
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:52,r:10,t:10,b:24},lo=-.5,hi=5,X=i=>m.l+i/N*(w-m.l-m.r),Y=v=>m.t+(1-(cl(v,lo,hi)-lo)/(hi-lo))*(h-m.t-m.b),now=performance.now();
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;[0,1,2,3,4,5].forEach(e=>{if(e>hi)return;g.beginPath();g.moveTo(m.l,Y(e));g.lineTo(w-m.r,Y(e));g.stroke();g.fillText(["$1","$10","$100","$1k","$10k","$100k"][e],4,Y(e)+4)});
+  g.fillText("flip 300 →",w-m.r-80,h-6);
+  g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([3,5]);g.beginPath();g.moveTo(m.l,Y(Math.log10(25)));g.lineTo(w-m.r,Y(Math.log10(25)));g.stroke();g.setLineDash([]);
+  S.forEach(o=>{if(o.t0<0)return;const k=reduce?1:ease.inOut(cl((now-o.t0)/2200)),n=Math.max(1,Math.floor(N*k));
+   o.paths.forEach(p=>{g.beginPath();for(let i=0;i<=n;i+=2){i?g.lineTo(X(i),Y(p[i])):g.moveTo(X(i),Y(p[i]))}g.strokeStyle=o.col;g.globalAlpha=.16;g.lineWidth=1;g.stroke()});g.globalAlpha=1;
+   const gr=G(o.f);g.beginPath();for(let i=0;i<=n;i++){const v=Math.log10(25)+i*gr/Math.LN10;i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))}g.strokeStyle=o.col;g.lineWidth=3.5;g.shadowColor=o.col;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+   const v=Math.log10(25)+n*gr/Math.LN10;g.fillStyle=o.col;g.beginPath();g.arc(X(n),Y(v),5,0,7);g.fill()})})})();
+
+/* ---------- s06b: the coin game replayed ---------- */
+(function(){const bars=$$("#s06b .stk");bars.forEach(b=>{b.style.setProperty("--c",b.dataset.c);b.style.setProperty("--b",b.dataset.b)});
+ const go=i=>{bars[i].classList.add("go");count($("#r"+(i+1)),+bars[i].dataset.c,{suf:"%",dur:1300})};
+ Deck.on("s06b",{enter(){bars.forEach(b=>b.classList.remove("go"));["#r1","#r2","#r3"].forEach(x=>$(x).textContent="0%")},cue:{real(){go(0)},kelly(){go(1)},allin(){go(2)}}})})();
+
+/* ---------- s07: half kelly meters ---------- */
+(function(){const set=(bar,txt,v)=>{$(bar).style.width=v+"%";count($(txt),v,{suf:"%",dur:1200})};
+ Deck.on("s07",{enter(){["#mKg","#mKr","#mHg","#mHr"].forEach(x=>$(x).style.width="0");["#tKg","#tKr","#tHg","#tHr"].forEach(x=>$(x).textContent="0%")},
+  cue:{full(){set("#mKg","#tKg",100);set("#mKr","#tKr",45)},half(){set("#mHg","#tHg",75);set("#mHr","#tHr",10)},keep(){if($("#mHg").style.width==="0px"||!$("#mHg").style.width){set("#mKg","#tKg",100);set("#mKr","#tKr",45);set("#mHg","#tHg",75);set("#mHr","#tHr",10)}}}})})();
+
+/* ---------- s08: sports bet growth curves ---------- */
+(function(){const c=$("#cvSp"),s=c.closest(".slide");let st={vig:-1,edge:-1,slip:-1};
+ Deck.on("s08",{enter(){st={vig:-1,edge:-1,slip:-1}},cue:{vig(){st.vig=performance.now()},edge(){st.edge=performance.now()},slip(){st.slip=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:54,r:12,t:16,b:28},fx=.12,lo=-.004,hi=.002,X=f=>m.l+f/fx*(w-m.l-m.r),Y=v=>m.t+(1-(cl(v,lo,hi)-lo)/(hi-lo))*(h-m.t-m.b),now=performance.now();
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;
+  [-.004,-.002,0,.002].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText((v>0?"+":"")+(v*100).toFixed(1)+"%",2,Y(v)+4)});
+  [0,.04,.08,.12].forEach(f=>g.fillText(Math.round(f*100)+"%",X(f)-10,h-8));
+  g.strokeStyle="rgba(255,255,255,.35)";g.beginPath();g.moveTo(m.l,Y(0));g.lineTo(w-m.r,Y(0));g.stroke();
+  const draw=(p,col,t0)=>{if(t0<0)return;const k=reduce?1:ease.inOut(cl((now-t0)/1600));g.beginPath();for(let f=0;f<=fx*k+1e-9;f+=.001){const y=Y(GS(f,p));f?g.lineTo(X(f),y):g.moveTo(X(f),y)}g.strokeStyle=col;g.lineWidth=3.5;g.shadowColor=col;g.shadowBlur=8;g.stroke();g.shadowBlur=0};
+  if(st.vig>=0){const a=cl((now-st.vig)/700);g.globalAlpha=a;g.fillStyle="#fff";g.font="600 12px JetBrains Mono";g.fillText("break-even: win 52.4%",X(.004),Y(-.0013));g.globalAlpha=1}
+  draw(.55,COL.grow,st.edge);draw(.53,COL.ruin,st.slip);
+  if(st.edge>=0){const a=cl((now-st.edge-900)/500);g.globalAlpha=a;g.strokeStyle=COL.kel;g.setLineDash([4,6]);g.beginPath();g.moveTo(X(.055),m.t);g.lineTo(X(.055),h-m.b);g.stroke();g.setLineDash([]);g.fillStyle=COL.kel;g.beginPath();g.arc(X(.055),Y(GS(.055,.55)),7,0,7);g.fill();g.globalAlpha=1}
+  if(st.slip>=0){const a=cl((now-st.slip-1000)/500);g.globalAlpha=a;g.fillStyle=COL.ruin;g.beginPath();g.arc(X(.055),Y(GS(.055,.53)),6,0,7);g.fill();g.fillStyle=COL.safe;g.beginPath();g.arc(X(.0275),Y(GS(.0275,.53)),6,0,7);g.fill();g.font="600 11px JetBrains Mono";g.fillText("half Kelly",X(.0275)-30,Y(GS(.0275,.53))-12);g.globalAlpha=1}})})();
+
+/* ---------- s09: mini visuals in each caveat ---------- */
+(function(){const s=$("#s09");loop(s,t=>{
+  {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const mu=.5+.12*Math.sin(t*1.3);for(let i=0;i<60;i++){const x=i/59,y=Math.exp(-Math.pow((x-mu)/.13,2));g.fillStyle=x>.62?COL.ruin:COL.safe;g.globalAlpha=.75;g.fillRect(x*w,h-y*h*.9,w/62,y*h*.9)}g.globalAlpha=1;g.fillStyle="#fff";g.fillRect(.5*w,0,2,h)}
+  {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);let v=0;g.beginPath();const ph=Math.floor(t*4);for(let i=0;i<=80;i++){const r=Math.sin(i*12.9898+ph*.3)*43758.5453%1;v+=(Math.abs(r)<.6?1:-1.1);const y=h*.7-v*h*.012;i?g.lineTo(i/80*w,y):g.moveTo(0,y)}g.strokeStyle=COL.grow;g.lineWidth=2;g.stroke();g.fillStyle=COL.ruin;g.beginPath();g.arc(w*.06,h*.75,4,0,7);g.fill()}
+  {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);[[COL.kel,1],[COL.safe,.45]].forEach(([c,a])=>{g.beginPath();for(let i=0;i<=100;i++){const x=i/100*w,y=h/2-Math.sin(i*.25+t*3)*a*h*.38*(1+.5*Math.sin(i*.05));i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=c;g.lineWidth=2;g.stroke()})}
+})})();
+
+/* ---------- tool teaser: stake + a fan of seasons ---------- */
+(function(){const c=$("#tsFan"),s=c.closest(".slide");let t0=-1;const P=[];for(let j=0;j<24;j++){let b=0;const p=[0];for(let i=0;i<120;i++){b+=Math.log(rnd()<.55?1+.0275*100/110:1-.0275);p.push(b)}P.push(p)}
+ Deck.on("tool",{enter(){t0=-1;$("#tsStake").textContent="$0"},cue:{pick(){count($("#tsStake"),13.75,{pre:"$",dec:2,dur:1400})},sim(){t0=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.strokeStyle="#b9ae94";g.setLineDash([3,4]);g.beginPath();g.moveTo(0,h*.6);g.lineTo(w,h*.6);g.stroke();g.setLineDash([]);
+  if(t0<0)return;const k=reduce?1:ease.inOut(cl((performance.now()-t0)/2000)),n=Math.floor(120*k);
+  P.forEach((p,j)=>{g.beginPath();for(let i=0;i<=n;i++){const y=h*.6-p[i]*h*1.6;i?g.lineTo(i/120*w,y):g.moveTo(0,y)}g.strokeStyle=p[n]>=0?"rgba(22,120,80,.55)":"rgba(190,50,50,.5)";g.lineWidth=1.2;g.stroke()})})})();
+
+/* ---------- end backdrop ---------- */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:.2+Math.random()*.6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=(p.x+t*.01*p.s*(reduce?0:1))%1*w,y=(p.y*h+Math.sin(t*p.s+i)*8);g.globalAlpha=.25+.3*Math.sin(t+i);g.fillStyle=i%3===0?COL.kel:i%3===1?COL.safe:"#e5e7eb";g.beginPath();g.arc(x,y,p.r,0,7);g.fill()});g.globalAlpha=1})})();
+})();
+</script>
+</body>
+</html>

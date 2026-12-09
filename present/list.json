@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-09",
+  "title": "How much to bet",
+  "topic": "The Kelly criterion: sizing a bet when the odds favour you",
+  "blurb": "Even with a rigged coin, most people go broke. The math of exactly how much to risk.",
+  "tool": "Bet Sizer",
+  "minutes": 4,
+  "url": "/present/2026-12-09/",
+  "toolBlurb": "Enter the odds and your win chance; get the exact stake and a thousand simulated seasons.",
+  "toolUrl": "/present/tools/bet-sizer/"
+ },
+ {
   "date": "2026-12-08",
   "title": "When to stop looking",
   "topic": "Optimal stopping: the 37% rule",

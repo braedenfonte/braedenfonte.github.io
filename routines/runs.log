@@ -1,4 +1,3 @@
-2026-10-29T07:48-04:00 | health-check | OK | Checked morning-update: OK line at 07:10 today, daily.json updated today |
 2026-10-29T17:55-04:00 | nightly-prep | FAIL | Day 2: MA486 L27 (built from calendar + L26 base; L27 notes not posted yet) | MA481X not built: Canvas syllabus empty, no lesson schedule readable, couldn't confirm Oct 30 lesson
 2026-10-29T18:46-04:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: MA481X not built (Canvas syllabus empty, Oct 30 lesson unconfirmed) |
 2026-10-29T18:46-04:00 | health-check | FAIL | Checked nightly-prep: FAIL line at 17:55 today (MA481X not built) | Re-run blocked: permission denied for the API trigger call; re-run nightly-prep manually
@@ -198,3 +197,4 @@
 2026-12-08T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:38, daily.json updated today; daily presentation for today present in list.json (no daily-presentation log line: brief was built by hand last night, routine skips when it exists) |
 2026-12-08T17:49-05:00 | nightly-prep | OK | Day 1: MA376 L39 (Last lesson, TEE bridge), EM481 L33 (Presentations II & Course Review, Project 2C) built and archived; SS388 skipped (not on ss388-schedule for 12-09; brief lists Quiz 6) ; no L39/L33 lesson pages on Canvas, built from calendars + announcements |
 2026-12-08T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
+2026-12-09T03:51-05:00 | daily-presentation | OK | How much to bet: Kelly criterion (12 slides, voice ok, tool: Bet Sizer) |

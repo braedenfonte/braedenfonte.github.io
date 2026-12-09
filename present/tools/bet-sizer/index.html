@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Bet Sizer · how much to bet</title>
+<meta name="description" content="The Kelly criterion as a tool: enter the odds and your win chance, get the exact stake, and see a thousand simulated seasons.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--kel:#fbbf24;--safe:#7dd3fc;--ruin:#f87171;--grow:#34d399;--paper:#f4efe3;--ink2:#17130a;--rule:#cfc4a8;--pm:#6b6250}
+.kel{color:var(--kel)} .safe{color:var(--safe)} .ruin{color:var(--ruin)} .grow{color:var(--grow)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:22px auto 0;color:var(--mute);font-size:14.5px}
+.how b{color:var(--soft)}
+#app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:900px){#app{grid-template-columns:1fr}}
+/* the slip */
+.slip{background:var(--paper);color:var(--ink2);border-radius:4px;padding:22px 20px 26px;position:relative;font-family:var(--mono);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.slip::before,.slip::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 6px 0,transparent 5px,var(--paper) 5.5px) repeat-x;background-size:12px 10px}
+.slip::before{top:-9px;transform:scaleY(-1)} .slip::after{bottom:-9px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pm)}
+.sh strong{font-size:15px;letter-spacing:.04em;color:var(--ink2)}
+.rule{border:0;border-top:1.5px dashed var(--rule);margin:14px 0}
+.lbl{font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pm);margin:0 0 8px}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.pre button{font:600 12.5px/1 var(--mono);padding:9px 10px;border:1.5px solid var(--ink2);border-radius:3px;color:var(--ink2);background:transparent;min-height:36px}
+.pre button.on{background:var(--ink2);color:var(--paper)}
+.fld{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:14px}
+.fld output,.fld .val{font:800 22px/1 var(--mono);color:var(--ink2)}
+.odds{display:flex;align-items:center;gap:6px}
+.odds button{width:40px;height:40px;border:1.5px solid var(--ink2);border-radius:3px;font:700 18px/1 var(--mono);color:var(--ink2)}
+.odds input,.bank input{width:6.2ch;height:40px;border:0;border-bottom:2px solid var(--ink2);background:transparent;font:800 22px/1 var(--mono);color:var(--ink2);text-align:center;border-radius:0}
+.bank input{width:8ch;text-align:right}
+.hint{font:500 12px/1.4 var(--mono);color:var(--pm);margin-top:6px}
+.slip input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ink2) var(--p,50%),var(--rule) var(--p,50%))}
+.slip input[type=range]::-webkit-slider-thumb{background:var(--ink2);box-shadow:none;border:3px solid var(--paper);outline:1.5px solid var(--ink2)}
+.slip input[type=range]::-moz-range-thumb{background:var(--ink2)}
+.sty{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink2);border-radius:3px;overflow:hidden}
+.sty button{font:700 12.5px/1 var(--mono);padding:11px 4px;color:var(--ink2);min-height:40px}
+.sty button+button{border-left:1.5px solid var(--ink2)}
+.sty button.on{background:var(--ink2);color:var(--paper)}
+.stake{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.stake .big{font:800 clamp(40px,10vw,58px)/.9 var(--mono);letter-spacing:-.04em}
+.stake .pct{font:700 14px/1.3 var(--mono);color:var(--pm);text-align:right}
+.verdict{font:600 13.5px/1.45 var(--mono);margin-top:10px;padding:10px 12px;border-left:4px solid var(--ink2);background:rgba(23,19,10,.06)}
+.verdict.no{border-color:#b42318;color:#7a1810;background:rgba(180,35,24,.08)}
+.stamp{position:absolute;right:16px;top:64px;transform:rotate(-12deg);font:900 22px/1 var(--mono);letter-spacing:.1em;color:#b42318;border:3px solid #b42318;padding:6px 10px;border-radius:4px;opacity:0;transition:opacity .3s}
+.stamp.on{opacity:.8}
+/* the board (dark side) */
+.board{border-left:1px solid var(--line);padding-left:26px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:900px){.board{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bh h2{font-size:clamp(22px,3.4vw,32px)}
+.plot{position:relative;height:min(46svh,380px);min-height:240px}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kp div{padding:14px 12px 12px 0}
+.kp div+div{padding-left:14px;border-left:1px solid var(--line)}
+.kp .num{font-size:clamp(24px,4vw,38px)}
+@media (max-width:520px){.kp{grid-template-columns:1fr 1fr}.kp div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.wrong{font-size:15px;color:var(--soft)}
+.wrong b{font-family:var(--mono)}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar2 .lab{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bar2 output{font:700 16px/1 var(--mono)}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-09/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Wed 9 Dec 2026</p><h1>Bet <span class="kel">Sizer</span></h1><p class="lead">Put in the odds and how often you honestly think you'll win. It writes your stake, then plays a thousand seasons so you see the swings first.</p></div>
+
+<div id="app">
+ <div class="slip" id="slip">
+  <div class="sh"><span>Bet slip</span><strong id="slipName">NFL spread</strong></div>
+  <hr class="rule">
+  <p class="lbl">Start from</p>
+  <div class="pre" id="pre"></div>
+  <hr class="rule">
+  <div class="fld"><div><p class="lbl" style="margin:0">Odds (American)</p><p class="hint" id="oddsHint"></p></div>
+   <div class="odds"><button type="button" id="oDn" aria-label="Lower odds">−</button><input id="oIn" inputmode="numeric" aria-label="American odds" value="-110"><button type="button" id="oUp" aria-label="Raise odds">+</button></div></div>
+  <div class="fld" style="grid-template-columns:1fr auto"><p class="lbl" style="margin:0">You win this often</p><output id="pOut">55%</output></div>
+  <input type="range" id="pIn" min="1" max="95" step="0.5" value="55" aria-label="Win chance">
+  <div class="fld"><p class="lbl" style="margin:0">Bankroll</p><div class="bank"><span class="val">$</span><input id="bIn" inputmode="decimal" aria-label="Bankroll" value="500"></div></div>
+  <hr class="rule">
+  <p class="lbl">How bold</p>
+  <div class="sty" id="sty"><button type="button" data-s="1">Full</button><button type="button" data-s="0.5">Half</button><button type="button" data-s="0.25">Quarter</button></div>
+  <hr class="rule">
+  <div class="stake"><div><p class="lbl">Stake</p><p class="big" id="stake">$0</p></div><p class="pct" id="stakePct"></p></div>
+  <p class="verdict" id="verdict"></p>
+  <div class="stamp" id="stamp">NO BET</div>
+ </div>
+
+ <div class="board">
+  <div class="bh"><h2>A thousand seasons</h2><div class="bar2"><span class="lab">Bets</span><input type="range" id="nIn" min="20" max="500" step="10" value="100" style="width:150px" aria-label="Bets per season"><output id="nOut">100</output></div></div>
+  <div class="plot"><canvas id="plot"></canvas></div>
+  <div class="kp">
+   <div><p class="small">typical season ends at</p><p class="num" id="kMed">$0</p></div>
+   <div><p class="small">seasons that finish down</p><p class="num ruin" id="kDown">0%</p></div>
+   <div><p class="small">ever fall to half</p><p class="num safe" id="kHalf">0%</p></div>
+  </div>
+  <p class="wrong" id="wrong"></p>
+  <div class="row"><button class="btn" id="reroll" type="button">Play again</button><button class="btn ghost" id="share" type="button">Share this bet</button></div>
+ </div>
+</div>
+<p class="how"><b>How it works.</b> The Kelly bet is the share of your bankroll that grows your money fastest over many bets: your edge divided by the payout, or (b·p − q) ÷ b, where b is profit per dollar risked, p your win chance and q = 1 − p. Half and quarter Kelly give up a little growth for a much smoother ride, and they protect you if you've overrated your chance. The chart replays 1,000 seasons with your numbers, re-staking the same share of whatever you have before every bet; the bands hold the middle 80% and the middle half of seasons. Settings are saved on this device only.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ease=t=>1-Math.pow(1-t,3);
+const fmt=v=>v>=1e6?"$"+(v/1e6).toFixed(1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"k":"$"+(v>=100?Math.round(v).toLocaleString("en-US"):v.toFixed(2));
+function count(el,to,o={}){const from=o.from||0,dur=o.dur||700,t0=performance.now(),f=o.f||(v=>Math.round(v)+(o.suf||""));const st=n=>{const k=Math.min(1,(n-t0)/dur);el.textContent=f(from+(to-from)*ease(k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+const PRE=[["nfl","NFL spread",-110,55],["dog","Underdog",150,45],["fav","Big favourite",-250,75],["coin","60/40 coin",100,60],["long","Long shot",600,16],["mine","My own",-110,55]];
+const S={pre:"nfl",o:-110,p:55,b:500,s:.5,n:100};
+try{Object.assign(S,JSON.parse(localStorage.getItem("bet-sizer"))||{})}catch(e){}
+const q=new URLSearchParams(location.search);if(q.has("o")){S.o=+q.get("o")||-110;S.p=+q.get("p")||55;S.b=+q.get("b")||500;S.s=+q.get("s")||.5;S.pre="mine"}
+const save=()=>{try{localStorage.setItem("bet-sizer",JSON.stringify(S))}catch(e){}};
+const profit=o=>o>0?o/100:100/Math.abs(o);           // profit per $1 risked
+const clampOdds=o=>{o=Math.round(o);if(o>-100&&o<100)o=o<0?-100:100;return Math.max(-2000,Math.min(2000,o))};
+function calc(p=S.p/100){const b=profit(S.o),k=(b*p-(1-p))/b,f=Math.max(0,k)*S.s;return{b,k,f,ev:b*p-(1-p),be:1/(1+b)}}
+const growth=(f,p,b)=>p*Math.log1p(b*f)+(1-p)*Math.log1p(-f);
+
+$("#pre").innerHTML=PRE.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join("");
+$$("#pre button").forEach(bt=>bt.onclick=()=>{const x=PRE.find(y=>y[0]===bt.dataset.k);S.pre=x[0];if(x[0]!=="mine"){S.o=x[2];S.p=x[3]}render(true)});
+$("#oUp").onclick=()=>{S.o=clampOdds(S.o===-100?105:S.o+(S.o<0?5:10));S.pre="mine";render(true)};
+$("#oDn").onclick=()=>{S.o=clampOdds(S.o===100?-105:S.o-(S.o<0?5:10));S.pre="mine";render(true)};
+$("#oIn").onchange=e=>{const v=parseFloat(e.target.value);if(isFinite(v)){S.o=clampOdds(v);S.pre="mine"}render(true)};
+$("#pIn").oninput=e=>{S.p=+e.target.value;S.pre="mine";render(false)};$("#pIn").onchange=()=>render(true);
+$("#bIn").onchange=e=>{const v=parseFloat(String(e.target.value).replace(/[$,]/g,""));if(isFinite(v)&&v>0)S.b=Math.min(1e7,v);render(true)};
+$$("#sty button").forEach(bt=>bt.onclick=()=>{S.s=+bt.dataset.s;render(true)});
+$("#nIn").oninput=e=>{S.n=+e.target.value;$("#nOut").textContent=S.n;setP(e.target)};$("#nIn").onchange=()=>render(true);
+$("#reroll").onclick=()=>simulate();
+const setP=r=>r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%");
+
+let lastStake=0;
+function render(resim){save();
+ $$("#pre button").forEach(b=>b.classList.toggle("on",b.dataset.k===S.pre));$$("#sty button").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.s));
+ $("#slipName").textContent=(PRE.find(x=>x[0]===S.pre)||PRE[5])[1];
+ $("#oIn").value=(S.o>0?"+":"")+S.o;$("#pIn").value=S.p;setP($("#pIn"));$("#pOut").textContent=S.p+"%";$("#bIn").value=S.b.toLocaleString("en-US");$("#nIn").value=S.n;$("#nOut").textContent=S.n;setP($("#nIn"));
+ const c=calc(),stake=S.b*c.f;
+ $("#oddsHint").textContent=`Pays $${(c.b*100).toFixed(0)} per $100 · break-even ${(c.be*100).toFixed(1)}%`;
+ count($("#stake"),stake,{from:lastStake,f:v=>fmt(v)});lastStake=stake;
+ $("#stakePct").innerHTML=c.k>0?`${(c.f*100).toFixed(2)}% of bankroll<br>full Kelly ${(c.k*100).toFixed(2)}%`:"0% of bankroll";
+ const v=$("#verdict"),no=c.k<=0;v.classList.toggle("no",no);$("#stamp").classList.toggle("on",no);
+ v.textContent=no?`No edge. At these odds you need to win more than ${(c.be*100).toFixed(1)}% just to break even. Pass.`
+  :`Edge ${(c.ev*100).toFixed(1)}¢ per $1. Re-size every bet to this share of what you have now, not what you started with.`;
+ const pw=Math.max(.01,S.p/100-.02),gw=growth(c.f,pw,c.b),gr=growth(c.f,S.p/100,c.b);
+ $("#wrong").innerHTML=no?"":`If you're really winning <b>${(pw*100).toFixed(1)}%</b>, not ${S.p}%, this stake ${Math.abs(gw)<gr*.05?`roughly breaks even.`:gw>0?`still grows, but ${Math.round(gw/gr*100)}% as fast.`:`<b class="ruin">loses money over time.</b> ${S.s>.25?"Try a smaller fraction.":"Your edge is too thin to bet."}`}`;
+ if(resim)simulate()}
+
+/* ---------- simulation ---------- */
+let SIM=null,t0=0;
+function simulate(){const c=calc(),N=S.n,M=1000,p=S.p/100,lg=new Float32Array((N+1)*M),half=Math.log(.5);let down=0,hf=0;
+ for(let m=0;m<M;m++){let v=0,low=0;lg[m]=0;for(let i=1;i<=N;i++){v+=Math.random()<p?Math.log1p(c.b*c.f):Math.log1p(-c.f);if(v<low)low=v;lg[i*M+m]=v}if(v<0)down++;if(low<=half)hf++}
+ const Q=[.1,.25,.5,.75,.9].map(()=>new Float32Array(N+1)),col=new Float32Array(M);
+ for(let i=0;i<=N;i++){for(let m=0;m<M;m++)col[m]=lg[i*M+m];col.sort();[.1,.25,.5,.75,.9].forEach((qq,j)=>Q[j][i]=col[Math.floor(qq*(M-1))])}
+ /* smooth the even/odd zigzag of the discrete outcomes */
+ Q.forEach((a,j)=>{const b=Float32Array.from(a);for(let i=1;i<N;i++){const L=Math.max(0,i-2),R=Math.min(N,i+2);let t=0;for(let j=L;j<=R;j++)t+=b[j];a[i]=t/(R-L+1)}a[N]=(b[N-1]+b[N])/2;Q[j]=a});
+ const few=[];for(let m=0;m<26;m++){const a=new Float32Array(N+1);for(let i=0;i<=N;i++)a[i]=lg[i*M+m];few.push(a)}
+ SIM={N,Q,few,f:c.f};t0=performance.now();
+ count($("#kMed"),S.b*Math.exp(Q[2][N]),{f:v=>fmt(v),dur:900});count($("#kDown"),c.f?down/M*100:0,{suf:"%",dur:900});count($("#kHalf"),hf/M*100,{suf:"%",dur:900})}
+function draw(){requestAnimationFrame(draw);if(!SIM)return;const cv=$("#plot"),r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const{N,Q,few}=SIM,k=Math.min(1,(performance.now()-t0)/1400),n=Math.max(1,Math.floor(N*ease(k)));
+ let lo=Math.log(.8),hi=Math.log(1.25);for(let i=0;i<=N;i++){lo=Math.min(lo,Q[0][i]);hi=Math.max(hi,Q[4][i])}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const m={l:58,r:10,t:10,b:24},X=i=>m.l+i/N*(w-m.l-m.r),Y=v=>m.t+(1-(v-lo)/(hi-lo))*(h-m.t-m.b);
+ g.font="11px JetBrains Mono";g.fillStyle="#8d919b";g.strokeStyle="rgba(255,255,255,.07)";
+ const all=[.01,.05,.1,.25,.5,.75,1,1.25,1.5,2,3,5,10,25,100,1000,1e4],ticks=all.filter(t=>Math.log(t)>lo&&Math.log(t)<hi);while(ticks.length>6)ticks.splice(1,1);ticks.forEach(t=>{const v=Math.log(t);if(v<lo||v>hi)return;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(fmt(S.b*t),2,Y(v)+4)});
+ g.fillText("bet "+N+" →",w-m.r-70,h-6);g.fillText("bet 1",m.l,h-6);
+ const band=(a,b,col)=>{g.beginPath();for(let i=0;i<=n;i++)g.lineTo(X(i),Y(Q[a][i]));for(let i=n;i>=0;i--)g.lineTo(X(i),Y(Q[b][i]));g.closePath();g.fillStyle=col;g.fill()};
+ g.save();g.beginPath();g.rect(m.l,m.t,w-m.l-m.r,h-m.t-m.b);g.clip();
+ band(0,4,"rgba(125,211,252,.10)");band(1,3,"rgba(125,211,252,.16)");
+ few.forEach(a=>{g.beginPath();for(let i=0;i<=n;i++){i?g.lineTo(X(i),Y(a[i])):g.moveTo(X(i),Y(a[i]))}g.strokeStyle=a[n]>=0?"rgba(52,211,153,.32)":"rgba(248,113,113,.32)";g.lineWidth=1;g.stroke()});
+ g.strokeStyle="rgba(255,255,255,.5)";g.setLineDash([4,5]);g.beginPath();g.moveTo(m.l,Y(0));g.lineTo(w-m.r,Y(0));g.stroke();g.setLineDash([]);
+ g.beginPath();for(let i=0;i<=n;i++){i?g.lineTo(X(i),Y(Q[2][i])):g.moveTo(X(i),Y(Q[2][i]))}g.strokeStyle="#fbbf24";g.lineWidth=3;g.stroke();
+ g.restore();
+ g.fillStyle="#fbbf24";g.beginPath();g.arc(X(n),Y(Q[2][n]),5,0,7);g.fill();g.fillText("typical",Math.min(X(n)+8,w-60),Y(Q[2][n])-8)}
+requestAnimationFrame(draw);
+
+$("#share").onclick=async()=>{const c=calc(),u=`https://braedenfonte.com/present/tools/bet-sizer/?o=${S.o}&p=${S.p}&b=${S.b}&s=${S.s}`;
+ const txt=c.k>0?`Kelly says: at ${(S.o>0?"+":"")+S.o} with a ${S.p}% win chance, bet ${(c.f*100).toFixed(1)}% of the bankroll (${fmt(S.b*c.f)} of ${fmt(S.b)}). ${u}`:`At ${(S.o>0?"+":"")+S.o} you need over ${(c.be*100).toFixed(1)}% to have an edge. No bet. ${u}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied"}catch(e){}};
+render(true);
+})();
+</script>
+</body>
+</html>
