@@ -112,7 +112,7 @@ body{padding:max(22px,4svh) max(16px,5vw) 60px}
   <div class="fld" style="grid-template-columns:1fr auto"><p class="lbl" style="margin:0">Your honest chance it hits</p><output id="pOut">55%</output></div>
   <input type="range" id="pIn" min="1" max="99" step="0.5" value="55" aria-label="Your win chance">
   <div class="cmp"><div><small id="cmpA">Market says</small><b id="mktP">50%</b></div><div><small>You need more than</small><b id="needP">51%</b></div></div>
-  <div class="fld"><p class="lbl" style="margin:0">Bankroll</p><div class="bank"><span class="val">$</span><input id="bIn" inputmode="decimal" aria-label="Bankroll" value="500"></div></div>
+  <div class="fld"><p class="lbl" style="margin:0">Bankroll</p><div class="bank"><span class="val">$</span><input id="bIn" inputmode="decimal" aria-label="Bankroll" value="100"></div></div>
   <hr class="rule">
   <p class="lbl">How bold</p>
   <div class="sty" id="sty"><button type="button" data-s="1">Full</button><button type="button" data-s="0.5">Half</button><button type="button" data-s="0.25">Quarter</button></div>
@@ -167,9 +167,9 @@ const ease=t=>1-Math.pow(1-t,3);
 const fmt=v=>v>=1e6?"$"+(v/1e6).toFixed(1)+"M":v>=1e4?"$"+Math.round(v/1e3)+"k":"$"+(v>=100?Math.round(v).toLocaleString("en-US"):v.toFixed(2));
 function count(el,to,o={}){const from=o.from||0,dur=o.dur||700,t0=performance.now(),f=o.f||(v=>Math.round(v)+(o.suf||""));const st=n=>{const k=Math.min(1,(n-t0)/dur);el.textContent=f(from+(to-from)*ease(k));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 const PRES={s:[["nfl","NFL spread",-110,55],["dog","Underdog",150,45],["fav","Big favourite",-250,75],["coin","60/40 coin",100,60],["long","Long shot",600,16],["mine","My own",-110,55]],
- k:[["k70","70¢, you say 70%",70,70],["k70e","70¢, you say 78%",70,78],["k50","50¢ toss-up",50,55],["k20","20¢ long shot",20,26],["mine","My own",60,65]]};
+ k:[["k85","Warriors 85¢, you say 90%",85,90],["k70","70¢, you say 70%",70,70],["k70e","70¢, you say 78%",70,78],["k50","50¢ toss-up",50,55],["k20","20¢ long shot",20,26],["mine","My own",60,65]]};
 let PRE=PRES.k;
-const S={m:"k",pre:"k70e",o:70,p:78,b:500,s:.5,n:100};
+const S={m:"k",pre:"k85",o:85,p:90,b:100,s:.5,n:100};
 try{const sv=JSON.parse(localStorage.getItem("bet-sizer"))||{};if(sv.m)Object.assign(S,sv)}catch(e){}
 const q=new URLSearchParams(location.search);if(q.has("o")){S.m=q.get("m")==="k"?"k":"s";S.o=+q.get("o")||(S.m==="k"?60:-110);S.p=+q.get("p")||55;S.b=+q.get("b")||500;S.s=+q.get("s")||.5;S.pre="mine"}
 PRE=PRES[S.m];
