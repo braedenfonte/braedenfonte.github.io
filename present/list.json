@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-10",
+  "title": "Is the hot hand real?",
+  "topic": "The hot hand: a hidden counting bias that turned a famous 'fallacy' around",
+  "blurb": "For 30 years streaks were called an illusion. A coin puzzle showed the scientists had miscounted.",
+  "tool": "Streak Test",
+  "minutes": 4,
+  "url": "/present/2026-12-10/",
+  "toolBlurb": "Log your makes and misses; 5,000 shuffles of your record tell you if your streaks beat luck.",
+  "toolUrl": "/present/tools/streak-test/"
+ },
+ {
   "date": "2026-12-09",
   "title": "How much to bet",
   "topic": "The Kelly criterion: sizing a bet when the odds favour you",

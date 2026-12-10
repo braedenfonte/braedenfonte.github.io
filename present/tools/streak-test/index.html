@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Streak Test · real streak or luck?</title>
+<meta name="description" content="Log your makes and misses. The Streak Test shuffles your exact record thousands of times and tells you whether your streaks are real or luck.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--hot:#fb923c;--cold:#7dd3fc;--luck:#a78bfa;--real:#34d399;--pap:#16120d;--pl:#3b2f22;--pm:#a08a70;--pi:#f1e6d4}
+.hot{color:var(--hot)} .cold{color:var(--cold)} .luck{color:var(--luck)} .real{color:var(--real)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:24px auto 0;color:var(--mute);font-size:14.5px}
+.how b{color:var(--soft)}
+#app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:940px){#app{grid-template-columns:1fr}}
+/* the scorebook */
+.book{background:var(--pap);border:1px solid var(--pl);border-radius:8px;color:var(--pi);font-family:var(--mono);overflow:hidden}
+.bk{padding:16px 18px;border-bottom:1px dashed var(--pl)}
+.bk:last-child{border-bottom:0}
+.lbl{font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pm);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.lbl output{color:var(--pi);letter-spacing:.06em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 12.5px/1 var(--mono);padding:9px 11px;min-height:36px;border:1px solid var(--pl);border-radius:4px;color:var(--pi)}
+.tabs button.on{background:var(--pi);color:var(--pap);border-color:var(--pi)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--pl);border-radius:4px;overflow:hidden}
+.seg button{font:700 13px/1 var(--mono);min-height:40px;color:var(--pi)}
+.seg button+button{border-left:1px solid var(--pl)}
+.seg button.on{background:var(--hot);color:#1a0c00}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keys button{min-height:64px;border-radius:6px;font:800 19px/1 var(--mono);letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .08s}
+.keys button:active{transform:scale(.97)}
+.keys .mk{background:var(--hot);color:#1a0c00}
+.keys .ms{border:2px solid var(--pm);color:var(--pi)}
+.keys i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.keys .mk i{background:#1a0c00} .keys .ms i{border:2px solid var(--pi)}
+.small2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.small2 button{font:600 12px/1 var(--mono);padding:9px 12px;min-height:36px;border:1px solid var(--pl);border-radius:4px;color:var(--pm)}
+.strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;min-height:22px;max-height:240px;overflow:auto;padding:2px}
+.strip i{aspect-ratio:1;border-radius:50%;border:1.5px solid #5b4a38}
+.strip i.m{background:var(--hot);border-color:var(--hot)}
+.strip i.s{box-shadow:0 0 0 2px var(--pap),0 0 0 3.5px var(--real)}
+.strip i.new{animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(0)}}
+.empty{font:500 13px/1.4 var(--mono);color:var(--pm)}
+.paste{display:flex;gap:8px;margin-top:10px}
+.paste input{flex:1;height:40px;background:transparent;border:0;border-bottom:1.5px solid var(--pl);color:var(--pi);font:600 14px/1 var(--mono);padding:0 2px;border-radius:0}
+.paste input::placeholder{color:#6b5a46}
+/* results board */
+.board{display:flex;flex-direction:column;gap:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split div{padding:14px 12px 12px 0}
+.split div+div{padding-left:16px;border-left:1px solid var(--line)}
+.split .num{font-size:clamp(32px,5vw,52px)}
+.split .small b{color:var(--soft);font-family:var(--mono);font-weight:600}
+.call{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.call .num{font-size:clamp(34px,5.4vw,56px)}
+.call h3{font-size:clamp(18px,2.4vw,23px);margin-bottom:4px}
+.call p{font-size:14.5px;color:var(--soft)}
+.call p.num{color:var(--ink)} .call p.num.real{color:var(--real)} .call p.num.cold{color:var(--cold)}
+.plot{position:relative;height:min(36svh,300px);min-height:200px}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:500 12.5px/1.3 var(--mono);color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+.note{font-size:14px;color:var(--mute)}
+.note b{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-10/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Thu 10 Dec 2026</p><h1>Streak <span class="hot">Test</span></h1><p class="lead">Log your makes and misses. It shuffles your exact record thousands of times and tells you if your streaks beat luck.</p></div>
+
+<div id="app">
+ <div class="book">
+  <div class="bk"><p class="lbl"><span>Start from</span></p><div class="tabs" id="pre"></div></div>
+  <div class="bk"><p class="lbl"><span>What you're logging</span></p><div class="tabs" id="act"></div></div>
+  <div class="bk">
+   <p class="lbl"><span>Your record</span><output id="cnt">0 shots</output></p>
+   <div class="keys"><button type="button" class="mk" id="kMk"><i></i><span id="lMk">MAKE</span></button><button type="button" class="ms" id="kMs"><i></i><span id="lMs">MISS</span></button></div>
+   <div class="small2"><button type="button" id="undo">Undo</button><button type="button" id="clear">Start over</button></div>
+   <div style="margin-top:14px" id="stripBox"><div class="strip" id="strip"></div></div>
+   <div class="paste"><input id="pIn" placeholder="or paste: 1101001… or XXOX…" aria-label="Paste a record"><button type="button" class="btn ghost" id="pGo" style="min-height:40px;color:var(--pi);border-color:var(--pl)">Load</button></div>
+  </div>
+  <div class="bk"><p class="lbl"><span>A streak means</span><output id="kOut">3 in a row</output></p><div class="seg" id="kSeg"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></div></div>
+ </div>
+
+ <div class="board">
+  <div class="split">
+   <div><p class="small">hit rate after <b id="kA">3</b> <span id="wA">makes</span></p><p class="num hot" id="rH">–</p><p class="small" id="nH"></p></div>
+   <div><p class="small">hit rate after <b id="kB">3</b> <span id="wB">misses</span></p><p class="num cold" id="rM">–</p><p class="small" id="nM"></p></div>
+  </div>
+  <div class="call"><p class="num" id="beyond">–</p><div><h3 id="vH">Log some shots</h3><p id="vP">You need streaks of both kinds before there's anything to compare.</p></div></div>
+  <div class="plot"><canvas id="plot"></canvas></div>
+  <div class="legend"><span><i style="background:var(--luck)"></i>5,000 shuffles of your record</span><span><i style="background:var(--hot)"></i>your actual gap</span></div>
+  <p class="note" id="pwr"></p>
+  <div class="row2"><button class="btn ghost" id="again" type="button">Shuffle again</button><button class="btn" id="share" type="button">Share my result</button></div>
+ </div>
+</div>
+<p class="how"><b>How it works.</b> The "gap" is your hit rate right after a streak of makes minus your rate right after a streak of misses. In a short record that gap leans negative even when every shot is pure luck, because a streak uses up makes from a fixed record (for 100 shots and streaks of 3, the luck average is about −8 points). So instead of comparing with zero, the tool shuffles your exact shots 5,000 times. Shuffling keeps your make rate but destroys any real streakiness, which gives the luck benchmark for your record. "Beyond luck" is your gap minus the shuffle average, and the share of shuffles at least as streaky as you is the p-value. Under 5% is strong evidence; 5–20% is a hint. With under a few hundred shots, a real hot hand often won't show, so keep logging. Method from Miller &amp; Sanjurjo (Econometrica, 2018). Your record is saved on this device only.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ease=t=>1-Math.pow(1-t,3);
+const ACT=[["ft","Free throws","MAKE","MISS","makes","misses"],["putt","Putts","HOLED","MISSED","holed putts","misses"],["dart","Darts","HIT","MISS","hits","misses"],["poker","Poker nights","UP","DOWN","up nights","down nights"],["trade","Trades","WIN","LOSS","wins","losses"],["coin","Coin flips","HEADS","TAILS","heads","tails"]];
+let sd=Date.now()%2147483646+1;const rnd=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+const gen=(n,f)=>{const a=[];for(let i=0;i<n;i++)a.push(rnd()<f(a,i)?1:0);return a};
+const PRE=[["mine","My log"],["coin","Fair coin · 100",()=>gen(100,()=>.5),"coin"],["hot","Hot shooter · 100",()=>gen(100,(a,i)=>i>=3&&a[i-1]&&a[i-2]&&a[i-3]?.6:.5),"ft"],["hot1k","Hot shooter · 1,000",()=>gen(1000,(a,i)=>i>=3&&a[i-1]&&a[i-2]&&a[i-3]?.6:.5),"ft"],["streaky","Very streaky · 200",()=>gen(200,(a,i)=>i&&a[i-1]?.7:.3),"ft"],["rhythm","Anti-streaky · 200",()=>gen(200,(a,i)=>i&&a[i-1]?.35:.65),"dart"]];
+const S={pre:"hot",act:"ft",k:3,log:[],mine:[]};
+try{const sv=JSON.parse(localStorage.getItem("streak-test"));if(sv&&Array.isArray(sv.log))Object.assign(S,sv)}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.has("l")){const n=+q.get("n")||0,hx=q.get("l"),a=[];for(let i=0;i<n;i++){const d=parseInt(hx[i>>2]||"0",16);a.push((d>>(3-(i&3)))&1)}S.log=a;S.mine=a.slice();S.pre="mine";S.k=Math.min(4,Math.max(1,+q.get("k")||3));const ac=q.get("a");if(ACT.some(x=>x[0]===ac))S.act=ac}
+if(!S.log.length&&S.pre!=="mine"){const p=PRE.find(x=>x[0]===S.pre)||PRE[2];S.log=p[2]()}
+const save=()=>{try{localStorage.setItem("streak-test",JSON.stringify(S))}catch(e){}};
+const A=()=>ACT.find(x=>x[0]===S.act)||ACT[0];
+
+$("#pre").innerHTML=PRE.map(p=>`<button type="button" data-p="${p[0]}">${p[1]}</button>`).join("");
+$$("#pre button").forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.p);if(S.pre==="mine")S.mine=S.log.slice();S.pre=p[0];if(p[0]==="mine")S.log=(S.mine||[]).slice();else{S.log=p[2]();S.act=p[3]}full(true)});
+$("#act").innerHTML=ACT.map(a=>`<button type="button" data-a="${a[0]}">${a[1]}</button>`).join("");
+$$("#act button").forEach(b=>b.onclick=()=>{S.act=b.dataset.a;full(false)});
+$$("#kSeg button").forEach(b=>b.onclick=()=>{S.k=+b.dataset.k;full(true)});
+const toMine=()=>{if(S.pre!=="mine"){S.pre="mine";S.log=[]}};
+const add=v=>{toMine();S.log.push(v);S.mine=S.log.slice();full(true,true)};
+$("#kMk").onclick=()=>add(1);$("#kMs").onclick=()=>add(0);
+$("#undo").onclick=()=>{toMine();S.log.pop();S.mine=S.log.slice();full(true)};
+$("#clear").onclick=()=>{S.pre="mine";S.log=[];S.mine=[];full(true)};
+$("#pGo").onclick=()=>{const t=$("#pIn").value.toLowerCase(),a=[];for(const ch of t){if("1xyhw✓".includes(ch))a.push(1);else if("0onlt-".includes(ch))a.push(0)}if(a.length){S.pre="mine";S.log=a.slice(0,5000);S.mine=S.log.slice();$("#pIn").value=""}full(true)};
+$("#pIn").onkeydown=e=>{if(e.key==="Enter")$("#pGo").click()};
+$("#again").onclick=()=>runShuffles();
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="1"||e.key.toLowerCase()==="x")add(1);if(e.key==="0"||e.key.toLowerCase()==="o")add(0)});
+
+/* ---------- the statistic ---------- */
+function stat(a,k){let h=0,hn=0,m=0,mn=0,run=0,rv=-1;/* run = length of current streak of value rv, ending at i-1 */
+ for(let i=0;i<a.length;i++){if(i>0){if(run>=k&&rv===1){hn++;h+=a[i]}else if(run>=k&&rv===0){mn++;m+=a[i]}}
+  if(a[i]===rv)run++;else{rv=a[i];run=1}}
+ return{h,hn,m,mn,gap:hn&&mn?h/hn-m/mn:NaN}}
+const pct=v=>(v*100).toFixed(v*100%1&&Math.abs(v)<.1?1:0)+"%";
+const pts=v=>(v>=0?"+":"−")+Math.abs(v*100).toFixed(1);
+
+function drawStrip(added){const a=S.log,k=S.k,st=new Array(a.length).fill(false);let run=0,rv=-1;
+ for(let i=0;i<a.length;i++){if(a[i]===rv)run++;else{rv=a[i];run=1}if(rv===1&&run>=k)for(let j=i-k+1;j<=i;j++)st[j]=true}
+ const box=$("#strip");if(!a.length){box.innerHTML=`<p class="empty" style="grid-column:1/-1">No shots yet. Tap ${A()[2]} or ${A()[3]} after every attempt.</p>`;return}
+ box.innerHTML=a.map((v,i)=>`<i class="${v?"m":""}${st[i]?" s":""}${added&&i===a.length-1?" new":""}"></i>`).join("");if(added)box.scrollTop=box.scrollHeight}
+
+let SH=null;
+function runShuffles(){const a=S.log.slice(),k=S.k,o=stat(a,k);SH={obs:o.gap,d:[],done:0,tot:5000,t0:performance.now(),ge:0,valid:0,sum:0};
+ if(isNaN(o.gap)){SH=null;verdict();return}
+ const step=()=>{if(!SH||SH.src!==a)return;const b=a.slice();for(let r=0;r<250&&SH.done<SH.tot;r++,SH.done++){for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}const g=stat(b,k).gap;if(isNaN(g))continue;SH.d.push(g);SH.valid++;SH.sum+=g;if(g>=o.gap-1e-9)SH.ge++}
+  verdict();if(SH.done<SH.tot)requestAnimationFrame(step)};
+ SH.src=a;requestAnimationFrame(step)}
+
+function verdict(){const o=stat(S.log,S.k),n=S.log.length;
+ const bey=$("#beyond"),H=$("#vH"),P=$("#vP");
+ if(!SH||isNaN(o.gap)){bey.textContent="–";bey.className="num";H.textContent=n<20?"Log some shots":"Need both kinds of streak";
+  P.textContent=n<20?`You have ${n}. Aim for 100 or more; the more you log, the more this can see.`:`There's no run of ${S.k} ${o.hn?A()[5]:A()[4]} in a row yet, so there's nothing to compare. Keep logging or try a shorter streak.`;return}
+ const mean=SH.valid?SH.sum/SH.valid:0,b=o.gap-mean,p=SH.valid?SH.ge/SH.valid:1,fin=SH.done>=SH.tot;
+ bey.textContent=pts(b);bey.className="num "+(b>=0?"real":"cold");
+ if(!fin){H.textContent="Shuffling…";P.textContent=`${SH.done.toLocaleString("en-US")} of 5,000 shuffles`;return}
+ const sh=Math.max(.1,p*100),shs=sh<1?"under 1%":Math.round(sh)+"%";
+ if(p<.05&&b>0){H.innerHTML=`Real streaks. <span class="real">Hard to call this luck.</span>`;P.textContent=`Points beyond luck. Only ${shs} of shuffles of your record are this streaky.`}
+ else if(p<.2&&b>0){H.innerHTML=`A hint of streaks.`;P.textContent=`Points beyond luck. ${shs} of shuffles are this streaky, so it could still be chance. Keep logging.`}
+ else if(p>.95){H.innerHTML=`<span class="cold">Anti-streaky.</span> You bounce back.`;P.textContent=`You do better after misses than luck allows: ${Math.round((1-p)*100)}% of shuffles are less streaky than you.`}
+ else{H.textContent="Looks like luck.";P.textContent=`Points beyond luck. ${shs} of shuffles are at least this streaky, so streaks this size happen by chance all the time.`}}
+
+function pwrNote(){const n=S.log.length;if(n<20){$("#pwr").textContent="";return}
+ const lg=Math.log10(Math.max(n,30));const pw=n<100?13*(n/100):n<=300?13+(24-13)*(lg-2)/Math.log10(3):n<=1000?24+(50-24)*(lg-Math.log10(300))/Math.log10(1000/300):Math.min(95,50+45*(lg-3)/0.6);
+ $("#pwr").innerHTML=`<b>How much can ${n.toLocaleString("en-US")} ${n===1?"shot":"shots"} see?</b> If you truly were 10 points better after 3 ${A()[4]}, a record this long would show it clearly only about ${Math.max(1,Math.round(pw))}% of the time.${n<300?" Don't read too much into a quiet result yet.":""}`}
+
+function full(resim,added){save();const ac=A(),o=stat(S.log,S.k),n=S.log.length;
+ $$("#pre button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.pre));$$("#act button").forEach(b=>b.classList.toggle("on",b.dataset.a===S.act));$$("#kSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.k===S.k));
+ $("#lMk").textContent=ac[2];$("#lMs").textContent=ac[3];$("#kOut").textContent=S.k===1?"1 in a row (just the last one)":S.k+" in a row";
+ $("#kA").textContent=$("#kB").textContent=S.k;$("#wA").textContent=ac[4];$("#wB").textContent=ac[5];
+ $("#cnt").textContent=`${n.toLocaleString("en-US")} · ${n?Math.round(S.log.reduce((s,v)=>s+v,0)/n*100):0}% ${ac[4]}`;
+ $("#rH").textContent=o.hn?pct(o.h/o.hn):"–";$("#rM").textContent=o.mn?pct(o.m/o.mn):"–";
+ $("#nH").textContent=o.hn?`${o.h} of ${o.hn}`:"no streaks yet";$("#nM").textContent=o.mn?`${o.m} of ${o.mn}`:"no streaks yet";
+ drawStrip(added);pwrNote();if(resim)runShuffles();else verdict()}
+
+/* ---------- histogram of shuffles ---------- */
+function draw(){requestAnimationFrame(draw);const cv=$("#plot"),r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const m={l:10,r:10,t:26,b:26},base=h-m.b;g.font="11px JetBrains Mono";
+ g.strokeStyle="rgba(255,255,255,.12)";g.beginPath();g.moveTo(m.l,base);g.lineTo(w-m.r,base);g.stroke();
+ if(!SH||!SH.d.length){g.fillStyle="#8d919b";g.fillText("the shuffle test appears here",m.l,base-12);return}
+ let lo=-.6,hi=.6;const ext=Math.max(.15,Math.abs(SH.obs)+.08);if(SH.d.length>50){const s=SH.d.slice().sort((a,b)=>a-b);lo=Math.min(s[Math.floor(s.length*.002)],SH.obs)-.04;hi=Math.max(s[Math.floor(s.length*.998)],SH.obs)+.04}else{lo=-ext;hi=ext}
+ const B=40,bw=(hi-lo)/B,cnt=new Array(B).fill(0);SH.d.forEach(v=>{const i=Math.floor((v-lo)/bw);if(i>=0&&i<B)cnt[i]++});const mx=Math.max(1,...cnt);
+ const X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r),pw=(w-m.l-m.r)/B;
+ cnt.forEach((c,i)=>{const bh=c/mx*(base-m.t);const right=lo+i*bw>=SH.obs;g.fillStyle=right?"rgba(167,139,250,.9)":"rgba(167,139,250,.38)";g.fillRect(m.l+i*pw+.5,base-bh,Math.max(1,pw-1),bh)});
+ g.fillStyle="#8d919b";[-.5,-.25,0,.25,.5].forEach(v=>{if(v<lo||v>hi)return;g.fillText((v>0?"+":v<0?"−":"")+Math.abs(v*100),X(v)-8,h-8)});
+ g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([3,5]);if(0>lo&&0<hi){g.beginPath();g.moveTo(X(0),m.t);g.lineTo(X(0),base);g.stroke()}g.setLineDash([]);
+ const k=ease(Math.min(1,(performance.now()-SH.t0)/700)),x=X(SH.obs);g.globalAlpha=k;g.strokeStyle="#fb923c";g.lineWidth=3;g.beginPath();g.moveTo(x,m.t-6);g.lineTo(x,base);g.stroke();g.lineWidth=1;g.fillStyle="#fb923c";g.beginPath();g.arc(x,m.t-8,5,0,7);g.fill();
+ g.font="700 12px JetBrains Mono";const lab="you "+pts(SH.obs)+" pts";const tw=g.measureText(lab).width;g.fillText(lab,Math.min(Math.max(x-tw/2,m.l),w-m.r-tw),m.t-16);g.globalAlpha=1}
+requestAnimationFrame(draw);
+
+$("#share").onclick=async()=>{const a=S.log;let hx="";for(let i=0;i<a.length;i+=4){let d=0;for(let j=0;j<4;j++)d=d*2+(a[i+j]||0);hx+=d.toString(16)}
+ const u=`https://braedenfonte.com/present/tools/streak-test/?n=${a.length}&l=${hx}&k=${S.k}&a=${S.act}`;
+ const o=stat(a,S.k),bey=SH&&SH.valid?o.gap-SH.sum/SH.valid:NaN;
+ const txt=isNaN(bey)?`My ${A()[1].toLowerCase()} log on the Streak Test: ${a.length} attempts. ${u}`:`Streak Test, ${a.length} ${A()[1].toLowerCase()}: ${pts(bey)} points beyond luck after ${S.k} in a row (${$("#vH").textContent}). Check it: ${u}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied"}catch(e){}};
+full(true);
+})();
+</script>
+</body>
+</html>
