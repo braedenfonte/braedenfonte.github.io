@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:58:00-05:00",
+ "updated": "2026-12-10T06:50:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -564,84 +564,78 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Mount Kilimanjaro",
-  "wiki": "Mount_Kilimanjaro",
-  "country": "Tanzania",
-  "region": "East Africa",
-  "lat": -3.0758,
-  "lon": 37.3533,
-  "tagline": "Africa's snow-capped roof, rising alone above the savanna.",
-  "intro": "Mount Kilimanjaro is a dormant volcano in northern Tanzania and the highest mountain in Africa. It rises about 4,900 meters above the plains around it, so it stands alone rather than as part of a range. Climbers can reach the top without ropes, walking from farmland and rainforest up to an icy summit crater.",
+  "name": "Matera",
+  "wiki": "Matera",
+  "country": "Italy",
+  "region": "Basilicata, Southern Italy",
+  "lat": 40.6667,
+  "lon": 16.6,
+  "tagline": "A city carved into a canyon wall, lived in since prehistory.",
+  "intro": "Matera is a hilltop city in Basilicata, in the instep of Italy's boot. Its old districts, the Sassi, are cave homes and churches cut into the limestone of a ravine, stacked one on top of the next. Once emptied as a slum, they are now a UNESCO World Heritage Site full of hotels, restaurants and restored rock churches.",
   "stats": [
    {
-    "label": "Summit (Uhuru Peak)",
-    "value": "5,895 m (19,341 ft)"
+    "label": "Elevation",
+    "value": "401 m (1,316 ft)"
    },
    {
-    "label": "First recorded ascent",
-    "value": "Oct 6, 1889"
+    "label": "Population",
+    "value": "about 60,000"
    },
    {
-    "label": "National park since",
-    "value": "1973"
+    "label": "UNESCO World Heritage",
+    "value": "1993"
    },
    {
-    "label": "Climbers per year",
-    "value": "about 50,000"
+    "label": "European Capital of Culture",
+    "value": "2019"
    }
   ],
   "facts": [
-   "It is the tallest free-standing mountain on Earth, rising about 4,900 m (16,100 ft) above its base plateau.",
-   "It is made of three volcanic cones: Kibo, which holds the summit, plus Mawenzi and Shira.",
-   "About 85% of its ice cover disappeared between 1912 and 2011, and scientists expect the glaciers could be gone by about 2060.",
-   "Hans Meyer and Ludwig Purtscheller made the first recorded climb to the summit on October 6, 1889.",
-   "A climb passes through five climate zones, from bushland and rainforest to moorland, alpine desert and an arctic summit."
+   "People have lived in the area continuously since prehistoric times, making it one of the oldest continuously inhabited places in the world.",
+   "From 1952 into the 1970s, the Italian government moved the residents of the Sassi out of their cave homes into new public housing.",
+   "The Sassi and the Park of the Rupestrian Churches became a UNESCO World Heritage Site in December 1993.",
+   "The nearby Murgia park holds about 150 rock-cut churches.",
+   "Its ancient streets stood in for Jerusalem in The Gospel According to St. Matthew (1964) and The Passion of the Christ (2004), and hosted the opening chase of the James Bond film No Time to Die (2021)."
   ],
-  "bestTime": "January to early March and June to October, the dry seasons between the long rains of March to May and the short rains around November.",
-  "gettingThere": "There is no nonstop flight from New York. Connect through Amsterdam on KLM or Doha on Qatar Airways to Kilimanjaro International Airport (JRO), about 20 hours in total.",
-  "tip": "Pick a route of 7 days or more. The extra days help your body adjust to the altitude, and longer climbs reach the summit far more often."
+  "bestTime": "April to June and September to October, when it is warm but not hot and the summer crowds are gone.",
+  "gettingThere": "Fly from New York to Rome or Milan, connect to Bari (Karol Wojtyła Airport), then take a shuttle bus or drive about an hour to Matera.",
+  "tip": "Stay a night in a cave hotel in the Sassi and walk the Belvedere across the ravine at sunset, when the city lights come on."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Tue Dec 8 close",
-  "story": "The S&P 500 rose 0.5%, snapping a two-day slide as software and tech stocks led by Microsoft rebounded, while traders waited on the Fed's two-day meeting, where a quarter-point rate hike is widely expected Wednesday.",
+  "asOf": "Wed Dec 9 close",
+  "story": "The S&P 500 ended flat after swinging about 1.4% lower when the Fed raised rates a quarter point to 4%-4.25% and signaled at least two more hikes in 2027; chipmakers led a late recovery while banks and retailers fell.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,257",
-    "chg": 0.48
+    "value": "7,258",
+    "chg": 0.01
    }
   ],
   "movers": [
    {
-    "sym": "MSFT",
-    "move": "+4%",
+    "sym": "MU",
+    "move": "+11%",
     "dir": 1,
-    "why": "Led a rebound in software-linked tech stocks"
+    "why": "Micron jumped on buyback hopes as a CHIPS Act buyback limit expired"
    },
    {
-    "sym": "CRWD",
-    "move": "+5%",
+    "sym": "AVAV",
+    "move": "+31%",
     "dir": 1,
-    "why": "Rose nearly 5% in the same software rally"
+    "why": "AeroVironment raised its guidance in its fiscal Q2 report"
    },
    {
-    "sym": "PLTR",
-    "move": "+4%",
+    "sym": "ASST",
+    "move": "+12%",
     "dir": 1,
-    "why": "Gained almost 4% as tech bounced back"
+    "why": "Strive and other crypto stocks rallied after a Google Quantum AI report eased Bitcoin worries"
    },
    {
-    "sym": "TOL",
-    "move": "−5%",
+    "sym": "GME",
+    "move": "−5.5%",
     "dir": -1,
-    "why": "Toll Brothers' fourth-quarter EPS of $4.11 missed the $4.86 estimate"
-   },
-   {
-    "sym": "THO",
-    "move": "−10%",
-    "dir": -1,
-    "why": "Thor Industries' first-quarter results missed expectations"
+    "why": "GameStop fell premarket after Q3 revenue missed estimates"
    }
   ],
   "lines": [
@@ -695,6 +689,6 @@
     "p": 70
    }
   ],
-  "sources": "S&P 500 close: AP (Dec 8); story and movers: AP and CNBC (Dec 8); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close, story and movers: CNBC and Stock Market Watch (Dec 9); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

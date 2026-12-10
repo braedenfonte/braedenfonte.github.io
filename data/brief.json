@@ -1,35 +1,20 @@
 {
- "date": "2026-12-09",
- "updated": "2026-12-09T06:55:00-05:00",
- "dayCode": "1-39",
+ "date": "2026-12-10",
+ "updated": "2026-12-10T06:56:00-05:00",
+ "dayCode": "2-39",
  "classes": [
-  "MA376 0740",
-  "SS388 0905",
-  "EM481 1410"
+  "MA486 0740",
+  "MA481X 0845",
+  "MS300 1035"
  ],
  "due": [
   {
    "course": "MA486",
-   "title": "WPR2 Corrections (optional)",
-   "due": "2026-12-09T17:00"
-  },
-  {
-   "course": "MA486",
    "title": "Homework 5",
-   "due": "2026-12-10T23:59"
+   "due": "2026-12-11T23:59"
   }
  ],
  "tests": [
-  {
-   "course": "EM481",
-   "title": "Project 2C (in-class, group)",
-   "date": "2026-12-09"
-  },
-  {
-   "course": "SS388",
-   "title": "Quiz 6 (in class)",
-   "date": "2026-12-09"
-  },
   {
    "course": "MA481X",
    "title": "Project II presentations (BA2748 TSG)",
@@ -54,7 +39,7 @@
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-2; at GB Sun 8:20 PM (NBC)",
-  "S&P 500 +0.48% Tue"
+  "S&P 500 +0.01% Wed"
  ],
  "alerts": []
 }
