@@ -197,4 +197,4 @@
 2026-12-09T07:45-05:00 | health-check | OK | morning-update checked: OK at 06:41, daily.json updated today; daily-presentation OK at 03:51, list.json first entry is today |
 2026-12-09T17:49-05:00 | nightly-prep | OK | Day 2: MA486 L39 (Neural Networks 3, backprop) and MA481X L39 (Project II Presentations, BA2748 TSG) built and archived; MS300 no prep skill | 
 2026-12-09T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
-2026-12-10T03:39-05:00 | daily-presentation | OK | Is the hot hand real? (11 slides, voice ok, tool: Streak Test) |
+2026-12-10T03:39-05:00 | daily-presentation | OK | Is the hot hand real? (11 slides, voice ok, tool: Streak Test) | live 200 check skipped: braedenfonte.com not allowed (403) from this session, fix: set Routines environment network access to Full
