@@ -1,11 +1,9 @@
 {
- "date": "2026-12-10",
- "updated": "2026-12-10T06:56:00-05:00",
- "dayCode": "2-39",
+ "date": "2026-12-11",
+ "updated": "2026-12-11T06:59:00-05:00",
+ "dayCode": "1-40",
  "classes": [
-  "MA486 0740",
-  "MA481X 0845",
-  "MS300 1035"
+  "MA376 0740"
  ],
  "due": [
   {
@@ -17,12 +15,7 @@
  "tests": [
   {
    "course": "MA481X",
-   "title": "Project II presentations (BA2748 TSG)",
-   "date": "2026-12-10"
-  },
-  {
-   "course": "MA481X",
-   "title": "Project II lightning talk (L40)",
+   "title": "Project II presentations to class (L40)",
    "date": "2026-12-14"
   },
   {
@@ -39,7 +32,7 @@
  "headlines": [
   "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
   "Bills 10-2; at GB Sun 8:20 PM (NBC)",
-  "S&P 500 +0.01% Wed"
+  "S&P 500 −2.91% Thu"
  ],
  "alerts": []
 }

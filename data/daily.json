@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:50:00-05:00",
+ "updated": "2026-12-11T06:58:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -564,78 +564,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Matera",
-  "wiki": "Matera",
-  "country": "Italy",
-  "region": "Basilicata, Southern Italy",
-  "lat": 40.6667,
-  "lon": 16.6,
-  "tagline": "A city carved into a canyon wall, lived in since prehistory.",
-  "intro": "Matera is a hilltop city in Basilicata, in the instep of Italy's boot. Its old districts, the Sassi, are cave homes and churches cut into the limestone of a ravine, stacked one on top of the next. Once emptied as a slum, they are now a UNESCO World Heritage Site full of hotels, restaurants and restored rock churches.",
+  "name": "Denali National Park and Preserve",
+  "wiki": "Denali_National_Park_and_Preserve",
+  "country": "United States",
+  "region": "Interior Alaska",
+  "lat": 63.43,
+  "lon": -150.32,
+  "tagline": "Six million acres of Alaskan wilderness under North America's highest peak.",
+  "intro": "Denali National Park and Preserve covers more than six million acres of tundra, spruce forest and glaciers in interior Alaska. At its center is Denali, the tallest mountain in North America. A single road runs into the park, and past the first miles almost everyone travels it by bus, watching for bears, caribou, moose and Dall sheep.",
   "stats": [
    {
-    "label": "Elevation",
-    "value": "401 m (1,316 ft)"
+    "label": "Area",
+    "value": "9,446 sq mi (24,464 km²)"
    },
    {
-    "label": "Population",
-    "value": "about 60,000"
+    "label": "Denali summit",
+    "value": "20,310 ft (6,190 m)"
    },
    {
-    "label": "UNESCO World Heritage",
-    "value": "1993"
+    "label": "Established",
+    "value": "1917"
    },
    {
-    "label": "European Capital of Culture",
-    "value": "2019"
+    "label": "Visitors (2025)",
+    "value": "about 543,000"
    }
   ],
   "facts": [
-   "People have lived in the area continuously since prehistoric times, making it one of the oldest continuously inhabited places in the world.",
-   "From 1952 into the 1970s, the Italian government moved the residents of the Sassi out of their cave homes into new public housing.",
-   "The Sassi and the Park of the Rupestrian Churches became a UNESCO World Heritage Site in December 1993.",
-   "The nearby Murgia park holds about 150 rock-cut churches.",
-   "Its ancient streets stood in for Jerusalem in The Gospel According to St. Matthew (1964) and The Passion of the Christ (2004), and hosted the opening chase of the James Bond film No Time to Die (2021)."
+   "It was created in 1917 as Mount McKinley National Park and renamed Denali National Park and Preserve in 1980.",
+   "Measured from base to summit, Denali rises farther than Mount Everest, and it is still growing about 1 mm a year.",
+   "Denali makes its own weather and is often hidden in clouds; it is commonly said only about 30% of visitors ever see the summit.",
+   "The park runs the only sled dog kennel owned by the U.S. federal government; rangers have used sled dogs since 1922.",
+   "A stand of leaning white spruce called the 'Drunken Forest' tilts because the soil slides on thawing permafrost."
   ],
-  "bestTime": "April to June and September to October, when it is warm but not hot and the summer crowds are gone.",
-  "gettingThere": "Fly from New York to Rome or Milan, connect to Bari (Karol Wojtyła Airport), then take a shuttle bus or drive about an hour to Matera.",
-  "tip": "Stay a night in a cave hotel in the Sassi and walk the Belvedere across the ravine at sunset, when the city lights come on."
+  "bestTime": "Mid-June to late August, when the buses run deep into the park and wildlife is most active.",
+  "gettingThere": "Fly from New York to Anchorage (usually one connection), then drive about 4 hours north on the Parks Highway or take the Alaska Railroad to the park entrance.",
+  "tip": "Ride the bus as far as you can and sit on the left side heading in; that's the side the mountain shows up on when it's out."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Wed Dec 9 close",
-  "story": "The S&P 500 ended flat after swinging about 1.4% lower when the Fed raised rates a quarter point to 4%-4.25% and signaled at least two more hikes in 2027; chipmakers led a late recovery while banks and retailers fell.",
+  "asOf": "Thu Dec 10 close",
+  "story": "The S&P 500 fell 2.9%, its worst day in nearly three weeks, after November's consumer price report showed inflation still at 3.7%, a day after the Fed raised rates; nearly 95% of the index's stocks fell and AI-related shares were hit hard.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,258",
-    "chg": 0.01
+    "value": "7,047",
+    "chg": -2.91
    }
   ],
   "movers": [
    {
-    "sym": "MU",
-    "move": "+11%",
+    "sym": "AVGO",
+    "move": "+2%",
     "dir": 1,
-    "why": "Micron jumped on buyback hopes as a CHIPS Act buyback limit expired"
+    "why": "Broadcom beat profit and revenue forecasts; AI chip revenue rose 245% to $22.3 billion"
    },
    {
-    "sym": "AVAV",
-    "move": "+31%",
-    "dir": 1,
-    "why": "AeroVironment raised its guidance in its fiscal Q2 report"
-   },
-   {
-    "sym": "ASST",
-    "move": "+12%",
-    "dir": 1,
-    "why": "Strive and other crypto stocks rallied after a Google Quantum AI report eased Bitcoin worries"
-   },
-   {
-    "sym": "GME",
+    "sym": "NVDA",
     "move": "−5.5%",
     "dir": -1,
-    "why": "GameStop fell premarket after Q3 revenue missed estimates"
+    "why": "Nvidia fell on worries after some of its advanced AI chips ended up in China"
+   },
+   {
+    "sym": "CIEN",
+    "move": "−11.6%",
+    "dir": -1,
+    "why": "Ciena's quarterly profit came in below analysts' expectations"
+   },
+   {
+    "sym": "BIRK",
+    "move": "−23%",
+    "dir": -1,
+    "why": "Birkenstock gave weak fiscal-year guidance"
+   },
+   {
+    "sym": "MATW",
+    "move": "+22.6%",
+    "dir": 1,
+    "why": "Matthews International reached a legal settlement resolving ongoing disputes"
    }
   ],
   "lines": [
@@ -689,6 +695,6 @@
     "p": 70
    }
   ],
-  "sources": "S&P 500 close, story and movers: CNBC and Stock Market Watch (Dec 9); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close, story and movers: AP via WTOP and The Motley Fool (Dec 10); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

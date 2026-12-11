@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:50:00-05:00",
+ "updated": "2026-12-11T06:58:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -149,20 +149,20 @@
  },
  "news": [
   {
+   "h": "Rousseau misses another practice",
+   "b": "Greg Rousseau (knee) did not practice Wednesday or Thursday as Buffalo got ready for Sunday night at Green Bay."
+  },
+  {
+   "h": "Dawkins back at full speed",
+   "b": "Dion Dawkins missed Wednesday for a personal reason but was a full participant Thursday."
+  },
+  {
+   "h": "Packers banged up up front and on the edge",
+   "b": "Green Bay listed Micah Parsons (knee), Josh Jacobs (finger/ankle) and Christian Watson (rib) as limited Thursday; Lukas Van Ness and Skyy Moore did not practice."
+  },
+  {
    "h": "Coleman 'will be up' for Green Bay",
    "b": "Joe Brady said Keon Coleman's benching vs. New England was disciplinary but 'all accidental.' 'He'll be up next week... There's no doghouse.'"
-  },
-  {
-   "h": "Rousseau sits out Wednesday practice",
-   "b": "Greg Rousseau, second in the NFL with 12 sacks, was the only Bill who didn't practice Wednesday after banging his knee at New England. Joe Brady called it 'maintenance.'"
-  },
-  {
-   "h": "Torrence practicing after the boot",
-   "b": "O'Cyrus Torrence, seen in a walking boot after the Patriots game, took part in practice in some capacity Wednesday as Buffalo prepared for Green Bay."
-  },
-  {
-   "h": "Schefter: McDermott will get another job",
-   "b": "ESPN's Adam Schefter said former Bills coach Sean McDermott, fired in January after nine seasons and a 98-50 record, will land a head coaching job in 2027."
   }
  ],
  "schedule": [
@@ -202,5 +202,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "buffalobills.com, Yahoo Sports, NBC Sports/PFT, SI, Democrat and Chronicle; Dec 10, 2026"
+ "source": "Packers.com injury report, buffalobills.com, Yahoo Sports, SI; Dec 11, 2026"
 }
