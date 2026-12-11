@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-11",
+  "title": "Why the bus is always late",
+  "topic": "The inspection paradox: why the wait you get is longer than the wait you were promised",
+  "blurb": "A bus every 10 minutes should mean a 5-minute wait. Uneven gaps can double it, and the same trick hides in class sizes and friend counts.",
+  "tool": "Wait or Walk",
+  "minutes": 4,
+  "url": "/present/2026-12-11/",
+  "toolBlurb": "Set how often your bus comes and how reliable it is; 4,000 simulated trips say wait or start walking.",
+  "toolUrl": "/present/tools/wait-or-walk/"
+ },
+ {
   "date": "2026-12-10",
   "title": "Is the hot hand real?",
   "topic": "The hot hand: a hidden counting bias that turned a famous 'fallacy' around",
