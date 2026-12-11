@@ -197,4 +197,4 @@
 2026-12-10T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:35, daily.json updated today; daily-presentation OK at 03:39, list.json first entry is today |
 2026-12-10T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-11): Day 1 (1-40), MA376 L40 planned drop per Canvas calendar, SS388/EM481 drop; night files, days/sleep rebuilt (note: classes.js still lists MA376 0740, so wake stays 6:40) |
 2026-12-10T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
-2026-12-11T03:46-05:00 | daily-presentation | OK | Why the bus is always late (11 slides, voice ok, tool: Wait or Walk) |
+2026-12-11T03:46-05:00 | daily-presentation | OK | Why the bus is always late (11 slides, voice ok, tool: Wait or Walk; Pages deploy success, direct 200 check skipped: braedenfonte.com not allowed from sandbox) |
