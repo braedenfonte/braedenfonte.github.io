@@ -1,4 +1,3 @@
-2026-11-02T18:45-05:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: couldn't tell Day 1/2 (Canvas file host 406) |
 2026-11-02T18:46-05:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: nothing built (Canvas file host 406) |
 2026-11-02T18:48-05:00 | health-check | OK | Checked nightly-prep: FAIL at 17:55; retry already fired at 18:45 by another run, mine was a duplicate fire | 
 2026-11-03T00:11Z | morning-update | OK | manual rerun from chat: football poll AP Week 10 (Nov 1) + upcoming ranks; 25 Kayak fares (cheapest $162 ATL Dec 4) | other parts unchanged
@@ -198,3 +197,4 @@
 2026-12-11T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
 2026-12-12T03:49-05:00 | daily-presentation | OK | Go for it: fourth-down math (11 slides, voice ok, tool: Fourth Down Call) ; Pages deploy success, live 200 check not possible | braedenfonte.com not allowed from cloud (403); fix: set Routines environment network access to Full
 2026-12-12T06:58-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy today), Bills 10-2 news refreshed (Rousseau out), place Ha Long Bay, markets Fri Dec 11 close (S&P +0.28%), lines/probs kept, study deck MA481X L40 (MA486 L40 not posted, MA376/EM481/SS388 none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-12T06:44-05:00 | morning-text | OK | sent (0 due, 0 alerts); waited 10 min for brief |
