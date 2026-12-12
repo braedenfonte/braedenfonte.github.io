@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-12",
+  "title": "Go for it",
+  "topic": "Fourth down: why football coaches still punt too much",
+  "blurb": "Seven NFL seasons say fourth and short near midfield is a go, and wrong calls cost the average team about a point a game.",
+  "tool": "Fourth Down Call",
+  "minutes": 5,
+  "url": "/present/2026-12-12/",
+  "toolBlurb": "Spot the ball, set the yards to go and your team; it prices go, kick and punt and makes the call.",
+  "toolUrl": "/present/tools/fourth-down/"
+ },
+ {
   "date": "2026-12-11",
   "title": "Why the bus is always late",
   "topic": "The inspection paradox: why the wait you get is longer than the wait you were promised",

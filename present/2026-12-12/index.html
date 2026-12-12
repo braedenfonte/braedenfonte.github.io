@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Go for It · Daily Brief</title>
+<meta name="description" content="Fourth down: go for it, kick, or punt? Seven NFL seasons say coaches still give away about a point a game. With a fourth-down caller you can use.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* one colour per idea, on every slide: green = go for it, amber = field goal, sky = punt, coral = the other team / failure */
+:root{--go:#34d399;--fg:#fbbf24;--pt:#7dd3fc;--opp:#fb7185}
+.go{color:var(--go)} .fg{color:var(--fg)} .pt{color:var(--pt)} .opp{color:var(--opp)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap}
+.stat3 .num{font-size:clamp(30px,5.6vw,58px)}
+.fig.f1{height:min(26svh,230px);min-height:120px}
+.fig.f2{height:min(34svh,300px);min-height:160px}
+.fig.f3{height:min(30svh,270px);min-height:150px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.ticker .num{font-size:clamp(30px,6vw,56px)}
+/* s05 value bars */
+.vb{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.vrow .lab{display:flex;justify-content:space-between;align-items:baseline;font:600 13.5px/1.2 var(--mono);color:var(--soft);margin-bottom:6px}
+.vrow .lab b{font:700 clamp(22px,3.6vw,32px)/1 var(--mono)}
+.vtrk{position:relative;height:clamp(22px,3.6svh,34px);border-radius:8px;background:#16171b}
+.vtrk:before{content:"";position:absolute;left:30%;top:-4px;bottom:-4px;width:2px;background:rgba(255,255,255,.5)}
+.vtrk i{position:absolute;top:0;bottom:0;border-radius:8px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.meter{max-width:760px}
+.meter .mtrk{position:relative;height:16px;border-radius:99px;background:#16171b;overflow:visible}
+.meter .mfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--go);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.meter .mbe{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff;left:40%;opacity:0;transition:opacity .5s}
+.meter.on .mbe{opacity:1}
+.meter .ml{display:flex;justify-content:space-between;font:600 12px/1.3 var(--mono);color:var(--mute);margin-top:8px}
+.keyrow{display:flex;gap:14px;flex-wrap:wrap;font:500 12px/1.3 var(--mono);color:var(--mute)}
+.keyrow i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* caveats */
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+/* bottom line */
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+/* tool teaser: a play-call card */
+.callcard{border-radius:8px;background:#0c1510;border:1px solid #23402f;display:flex;flex-direction:column;max-width:560px;font-family:var(--mono);overflow:hidden}
+.callcard .ch{display:flex;justify-content:space-between;padding:10px 14px;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7fa58c;border-bottom:1px solid #23402f}
+.callcard canvas{width:100%;height:70px;display:block}
+.callcard .cb{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid #23402f}
+.digits{font:800 clamp(30px,6vw,44px)/1 var(--mono);letter-spacing:.06em;color:var(--go);min-width:4.2ch}
+.cbars{flex:1;display:flex;flex-direction:column;gap:5px}
+.cbars div{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);color:#a9c2b1}
+.cbars div span{width:42px}
+.cbars div i{height:8px;border-radius:3px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--go);color:#03140c;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.22)}
+.open i{width:44px;height:44px;border-radius:50%;background:#03140c;color:var(--go);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.f1{height:20svh;min-height:104px}
+ .fig.f2{height:27svh;min-height:140px}
+ .fig.f3{height:24svh;min-height:126px}
+ .open{min-height:54px}
+ .callcard canvas{height:52px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:28px} .small{font-size:12.5px}
+ #s04 .card{padding:9px 13px} #s04 .card p{font-size:12.5px;line-height:1.35} #s04 h3{font-size:15.5px}
+ #s09 .card p{font-size:12.5px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15px}
+ #tool .lead,#s06 .lead{display:none}
+ .fig.f1{height:16svh;min-height:90px} .fig.f2{height:23svh;min-height:120px} .fig.f3{height:20svh;min-height:104px}
+ .vb{gap:8px} .vrow .lab b{font-size:20px} .callcard canvas{height:40px} .callcard .cb{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Go for it",sub:"Fourth down: go for it, kick, or punt? Seven NFL seasons say coaches still give away about a point a game. Plus a fourth-down caller you can use today.",date:"Sat 12 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Army plays Navy this afternoon, so today's brief is about the biggest call in football: fourth down. Go for it, kick, or punt? For decades, coaches punted out of habit. The math says they were giving away points, and I can tell you roughly how many.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Football and decisions</p>
+ <h1 class="rv" style="--d:1">Fourth and one? <span class="go glow">Go for it.</span></h1>
+ <p class="lead rv" style="--d:2">The math of the biggest call in football, and why coaches still punt too much.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Every fourth down is a three way bet. [[three]] Go for it, kick a field goal, or punt it away. [[count]] I scored more than sixteen thousand real fourth down calls from the last seven NFL seasons. [[cost]] The average team gave away about a point a game by choosing wrong. Over a season, that's about sixteen points, close to half a win.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · one play, three choices</p>
+ <h2 class="rv" style="--d:1"><span class="go">Go.</span> <span class="fg">Kick.</span> <span class="pt">Punt.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvThree"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="count"><p class="num" id="n2a">0</p><p class="small">real fourth downs<br>scored, 2019–2025</p></div>
+  <div class="rv" data-cue="cost"><p class="num opp" id="n2b">0</p><p class="small">points lost per<br>team, per game</p></div>
+  <div class="rv" data-cue="cost"><p class="num opp" id="n2c">0</p><p class="small">wins a season,<br>about 16 points</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the key idea. Every spot on the field has a price, measured in points. [[price]] It's what a first down there is worth, on average, before the other team scores back. [[own]] First and ten at your own twenty-five is worth about one point. [[mid]] At midfield, about two. [[red]] At the opponent's twenty, nearly four. A fourth down call is just picking the best price.">
+<div class="wrap">
+ <p class="kick rv">The intuition · every yard has a price</p>
+ <h2 class="rv" style="--d:1">Field position is <span class="go">money.</span></h2>
+ <div class="fig f2 rv" style="--d:2"><canvas id="cvEP"></canvas></div>
+ <p class="small rv" data-cue="price">Expected points: the average net points a first and ten from that spot leads to.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Methodology"
+ data-say="So I built the calculator. [[plays]] I priced every yard line from three hundred and forty-two thousand plays, twenty nineteen through last season. [[odds]] Then the odds: how often teams convert, how often kickers make it from each distance, and how far punts really go. I took conversion odds from third downs, where teams always run a play, so there's no cherry picking. [[compare]] Each choice is worth its chance times its price.">
+<canvas class="bgcv" id="cvMC" style="opacity:.5"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · expected points</p>
+ <h2 class="rv" style="--d:1">Chance × price. <span class="mute">For every option.</span></h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="plays"><b>1</b><div><h3>Price each yard</h3><p class="mute">342,249 NFL plays, 2019–2025 seasons.</p></div></div>
+  <div class="card step rv" data-cue="odds"><b>2</b><div><h3>Get the odds</h3><p class="mute">Conversions (from 3rd downs), kicks by distance, real punt results.</p></div></div>
+  <div class="card step rv" data-cue="compare"><b>3</b><div><h3>Compare</h3><p class="mute">Pick the option worth the most points.</p></div></div>
+ </div>
+ <div class="ticker rv" data-cue="plays"><p class="num" id="mcN">0</p><p class="small">plays priced</p></div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Result: fourth and one"
+ data-say="Bottom line first: on fourth and one at midfield, go for it. [[go]] Going is worth about plus one point. [[punt]] Punting is worth about minus a third of a point. That's a swing of about one and a third points on one play. [[need]] To break even, you'd only need to convert forty percent of the time. NFL teams convert about seventy percent.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · bottom line first</p>
+ <h2 class="rv" style="--d:1">4th and 1, midfield: <span class="go glow">go.</span></h2>
+ <div class="vb">
+  <div class="vrow rv" data-cue="go"><p class="lab"><span>Go for it</span><b class="go" id="v5a">0.00</b></p><div class="vtrk"><i id="bar5a" style="left:30%;background:var(--go)"></i></div></div>
+  <div class="vrow rv" data-cue="punt"><p class="lab"><span>Punt</span><b class="pt" id="v5b">0.00</b></p><div class="vtrk"><i id="bar5b" style="right:70%;background:var(--pt)"></i></div></div>
+ </div>
+ <div class="meter rv" data-cue="need" id="m5"><p class="small" style="margin-bottom:8px">Conversion needed vs. what teams get</p><div class="mtrk"><div class="mfill" id="mf5"></div><div class="mbe"></div></div><div class="ml"><span>need <b style="color:#fff" id="v5c">0%</b></span><span>teams convert <b class="go" id="v5d">0%</b></span></div></div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: the whole field"
+ data-say="Here's the whole field in one picture, sir. [[short]] On fourth and one or two, go for it almost everywhere, even deep in your own half. [[mid]] On three to five yards, still usually go, except in field goal range. [[long]] Past that, kick if you can reach, punt if you can't. Faded squares are close calls, where the clock and the score should decide.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · the decision map</p>
+ <h2 class="rv" style="--d:1">Where to <span class="go">go</span>, <span class="fg">kick</span> or <span class="pt">punt.</span></h2>
+ <div class="fig f2 rv" style="--d:2"><canvas id="cvMap"></canvas></div>
+ <div class="keyrow rv" style="--d:3"><span><i style="background:var(--go)"></i>go for it</span><span><i style="background:var(--fg)"></i>field goal</span><span><i style="background:var(--pt)"></i>punt</span><span>faded = close call</span></div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Result: real games agree"
+ data-say="Does real football agree? [[went]] On fourth and one, between your own thirty and the opponent's forty, teams that went for it averaged plus three quarters of a point on the next score. [[punted]] Teams that punted averaged minus a half. That gap, one and a third points, matches the model. [[shuffle]] I shuffled the labels twenty thousand times. Luck alone made a gap that big about two times in ten thousand.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · checked against real games</p>
+ <h2 class="rv" style="--d:1">Real results: <span class="go">+1.33</span> for going.</h2>
+ <div class="stat3">
+  <div class="rv" data-cue="went"><p class="num go" id="n7a">0.00</p><p class="small">next score · went<br>523 plays</p></div>
+  <div class="rv" data-cue="punted"><p class="num pt" id="n7b">0.00</p><p class="small">next score · punted<br>341 plays</p></div>
+ </div>
+ <div class="fig f3 rv" data-cue="shuffle"><canvas id="cvPerm"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Result: coaches learning"
+ data-say="Coaches are learning. [[line]] In spots where going for it was clearly right, teams went thirty-one percent of the time in twenty nineteen. [[now]] Last season, half the time. [[cost]] Points given away per game fell from about one to about eight tenths. Still, in the clearest go spots, half of coaches still kick.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · the league is catching up</p>
+ <h2 class="rv" style="--d:1">Going when they should: <span class="go">31% → 50%.</span></h2>
+ <div class="fig f2 rv" style="--d:2"><canvas id="cvTrend"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="now"><p class="num go" id="n8a">0%</p><p class="small">go rate in clear<br>go spots, 2025</p></div>
+  <div class="rv" data-cue="cost"><p class="num opp" id="n8b">0.00</p><p class="small">points lost per<br>team-game, 2025</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[clock]] This model ignores the clock and the score. Late in a close game, win chances matter more than points. [[team]] It assumes an average team. A great kicker, or a weak short yardage offense, moves the lines. [[college]] And it's built on NFL data. In college, kickers have less range and the numbers shift, so treat today's game as a rough guide.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">Where it bends.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="clock"><h3>Clock and score</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Late and close, play for win chance, not points.</p></div>
+  <div class="card rv" data-cue="team"><h3>Your team</h3><canvas class="mini" id="mn2"></canvas><p class="mute">A big leg or a weak line moves the map.</p></div>
+  <div class="card rv" data-cue="college"><h3>College is different</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Shorter kickers, other odds. NFL numbers here.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] On fourth and short near midfield, go for it. You need about forty percent to break even, and teams convert about seventy. [[b2]] The average team gives away about a point a game, and real results back the math. [[b3]] Coaches are catching up, but in the clearest spots, half still kick when they shouldn't.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Punting <span class="opp glow">costs points.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>4th and short near midfield: go. Need ~40%, teams get ~70%.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Wrong calls cost about a point a game. Real results agree.</p>
+  <p class="rv" data-cue="b3"><span>03</span>The league is learning, but half still kick when they should go.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing. [[card]] I built you a fourth down caller. Put the ball anywhere on the field, set the yards to go, your offense, your kicker and your punter. [[call]] It prices all three options, shows the break even odds, and makes the call, with presets for pro, college and high school. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Fourth <span class="go">Down Call.</span></h2>
+ <div class="callcard rv" data-cue="card">
+  <div class="ch"><span id="ccSit">4th &amp; 2 · own 45</span><span>avg NFL team</span></div>
+  <canvas id="tbField"></canvas>
+  <div class="cb"><span class="digits" id="ccCall">----</span>
+   <div class="cbars"><div><span>GO</span><i id="cbG" style="background:var(--go)"></i><b id="cbGv" class="go"></b></div><div><span>KICK</span><i id="cbF" style="background:var(--fg)"></i><b id="cbFv" class="fg"></b></div><div><span>PUNT</span><i id="cbP" style="background:var(--pt)"></i><b id="cbPv" class="pt"></b></div></div>
+  </div>
+ </div>
+ <a class="open rv" data-cue="btn" href="/present/tools/fourth-down/"><span>Open Fourth Down Call</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: nflverse play-by-play data (nflfastR), NFL seasons 2019–2025, 342,249 plays; expected points = nflfastR model, averaged over every first and ten and smoothed; conversion odds from 3rd downs (not goal to go); field goals and punts from real attempts. Real-game check: 4th and 1, own 30 to opp 40, quarters 1–3, within 14 points, next-score method, 20,000-shuffle test. My analysis.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+const FD=(function(){
+ const CO=[-4.465141722029651e-06,0.0007904825292520618,-0.09196955241425736,5.234534096352965];
+ const EP=y=>{y=Math.max(1,Math.min(99,y));return((CO[0]*y+CO[1])*y+CO[2])*y+CO[3]};
+ const CONV=[.71,.59,.53,.49,.44,.41,.37,.34,.31,.28,.26,.22,.21,.17,.12];
+ const PUNT={25:90,30:86.9,35:89.1,40:88.6,45:88,50:86.1,55:84.1,60:80.9,65:77.5,70:71.6,75:67.1,80:61.8,85:56.2,90:51.5,95:45.5};
+ const EXTRA=[3.9,7.8,8.2,6.8,8.7],FGA=6.128205453598875,FGB=-0.10304287027183576;
+ function calc(y,d,o){o=o||{};const cadd=o.conv||0,R=o.range==null?-FGA/FGB:o.range,padj=o.punt||0;
+  const KO=EP(70),TD=6.95-KO,FG=3-KO;
+  const p=Math.max(.02,Math.min(.98,CONV[Math.min(Math.max(d,1),15)-1]+cadd/100));
+  const nw=y-d-(EXTRA[Math.min(d,5)-1]||8);const succ=(y<=d||nw<=0)?TD:EP(nw);const fail=-EP(100-y);
+  const go=p*succ+(1-p)*fail;
+  const dist=y+17,q=1/(1+Math.exp(-(FGB*(dist-R))));
+  let fg=null;if(dist<=R+6){fg=q*FG+(1-q)*(-EP(Math.max(100-(y+7),80)))}
+  let pt=null;if(y>=30){const k=Math.max(30,Math.min(95,Math.floor(y/5)*5));pt=-EP(Math.min(99,Math.max(1,PUNT[k]+padj)))}
+  const alt=Math.max(fg==null?-99:fg,pt==null?-99:pt),be=Math.max(0,Math.min(1,(alt-fail)/(succ-fail)));
+  const o2={go,fg,punt:pt};let best="go";for(const k in o2)if(o2[k]!=null&&o2[k]>o2[best])best=k;
+  const vals=Object.values(o2).filter(v=>v!=null).sort((a,b)=>b-a);
+  return{go,fg,punt:pt,best,margin:vals.length>1?vals[0]-vals[1]:9,p,be}}
+ return{EP,calc};
+})();
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={go:"#34d399",fg:"#fbbf24",pt:"#7dd3fc",opp:"#fb7185",grid:"rgba(255,255,255,.08)",lab:"#8d919b"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sgn=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(2);
+
+/* field painter: x from own goal (left) to opponent goal (right) */
+function field(g,x0,x1,y0,y1,alpha){g.globalAlpha=alpha;g.fillStyle="#0e1f16";g.fillRect(x0,y0,x1-x0,y1-y0);g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=1;
+ for(let yd=0;yd<=100;yd+=10){const x=x0+yd/100*(x1-x0);g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke()}
+ g.globalAlpha=1}
+
+/* ---------- title: a field with balls in flight ---------- */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const B=Array.from({length:7},(_,i)=>({s:Math.random()*4,k:i%3,len:.2+Math.random()*.5,y:.15+Math.random()*.7}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.globalAlpha=.07;g.fillStyle="#fff";
+  const off=reduce?0:(t*14)%(w/10);for(let i=-1;i<12;i++){g.fillRect(i*w/10+off,0,1,h)}
+  for(let i=-1;i<12;i++)for(let j=1;j<4;j++)g.fillRect(i*w/10+off+w/20-6,j*h/4,12,1);g.globalAlpha=1;
+  B.forEach(b=>{const ph=((t*.35+b.s)%3)/3;if(ph>.8)return;const k=ph/.8,x0=w*.08,x1=x0+b.len*w,x=x0+(x1-x0)*k,arc=b.k===0?.04:b.k===1?.35:.5,y=b.y*h-Math.sin(k*Math.PI)*arc*h;
+   const col=[COL.go,COL.fg,COL.pt][b.k];g.globalAlpha=.35;g.strokeStyle=col;g.setLineDash([3,6]);g.beginPath();for(let q=0;q<=k;q+=.02){const xx=x0+(x1-x0)*q,yy=b.y*h-Math.sin(q*Math.PI)*arc*h;q?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();g.setLineDash([]);
+   g.globalAlpha=.45;g.fillStyle=col;g.beginPath();g.ellipse(x,y,6,3.6,-.3,0,7);g.fill();g.globalAlpha=1})})})();
+
+/* ---------- s02: three paths from one spot ---------- */
+(function(){const c=$("#cvThree"),s=c.closest(".slide");let t0=-1;
+ Deck.on("s02",{enter(){t0=-1;["#n2a","#n2b","#n2c"].forEach(x=>$(x).textContent="0")},cue:{three(){t0=performance.now()},count(){if(t0<0)t0=performance.now()-2000;count($("#n2a"),16082,{dur:1600})},cost(){if(t0<0)t0=performance.now()-2000;count($("#n2b"),0.96,{dec:2});count($("#n2c"),0.45,{dec:2})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m=8,X=yd=>m+yd/100*(w-2*m),gy=h*.78;field(g,m,w-m,h*.62,h*.94,.9);
+  g.font="10px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="center";[["own 20",20],["50",50],["opp 20",80]].forEach(([l,v])=>g.fillText(l,X(v),h*.58));
+  // posts at opponent goal
+  g.strokeStyle=COL.fg;g.lineWidth=2;g.beginPath();g.moveTo(X(100)-2,gy);g.lineTo(X(100)-2,h*.3);g.stroke();g.lineWidth=1;
+  const sx=X(55);g.fillStyle="#fff";g.beginPath();g.ellipse(sx,gy,6,3.6,0,0,7);g.fill();
+  if(t0<0){g.textAlign="left";return}const el=(performance.now()-t0)/1000;
+  const paths=[[COL.go,68,.02,0,"GO"],[COL.fg,100,.5,.5,"KICK"],[COL.pt,93,.6,1,"PUNT"]];
+  paths.forEach(([col,to,arc,dl,lab])=>{const k=reduce?1:ease.inOut(cl((el-dl)/1.2));if(k<=0)return;const a=X(55),b=X(to);g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();
+   for(let q=0;q<=k;q+=.02){const xx=a+(b-a)*q,yy=gy-Math.sin(q*Math.PI)*arc*h*(lab==="GO"?0:1)-(lab==="GO"?q*h*.0:0);q?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();g.lineWidth=1;
+   const ex=a+(b-a)*k,ey=gy-Math.sin(k*Math.PI)*arc*h*(lab==="GO"?0:1);g.fillStyle=col;g.beginPath();g.arc(ex,ey,4,0,7);g.fill();
+   if(k>.98){g.font="700 11px JetBrains Mono";if(lab==="KICK"){g.textAlign="right";g.fillText(lab,b-7,h*.3+8)}else if(lab==="PUNT"){g.textAlign="center";g.fillText(lab,b,gy-12)}else{g.textAlign="left";g.fillText(lab,b+6,gy+4)}}});g.textAlign="left"})})();
+
+/* ---------- s03: the price curve ---------- */
+(function(){const c=$("#cvEP"),s=c.closest(".slide");let st={p:-1,m:[]};
+ const marks={own:[75,"own 25"],mid:[50,"midfield"],red:[20,"opp 20"]};
+ Deck.on("s03",{enter(){st={p:-1,m:[]}},cue:{price(){st.p=performance.now()},own(){if(st.p<0)st.p=performance.now()-1600;st.m.push(["own",performance.now()])},mid(){if(st.p<0)st.p=performance.now()-1600;st.m.push(["mid",performance.now()])},red(){if(st.p<0)st.p=performance.now()-1600;st.m.push(["red",performance.now()])}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:28,r:10,t:12,b:34},X=yd=>m.l+(100-yd)/100*(w-m.l-m.r),Y=v=>h-m.b-(v+1)/7*(h-m.t-m.b),now=performance.now();
+  field(g,m.l,w-m.r,h-m.b+6,h-m.b+18,.9);
+  g.font="10.5px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;g.textAlign="right";[0,2,4,6].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(v,m.l-6,Y(v)+4)});
+  g.textAlign="center";[[99,"own goal"],[50,"50"],[1,"opp goal"]].forEach(([v,l])=>{g.textAlign=v===99?"left":v===1?"right":"center";g.fillText(l,X(v),h-3)});g.textAlign="left";g.fillText("pts",m.l+4,m.t+2);
+  if(st.p>=0){const k=reduce?1:ease.inOut(cl((now-st.p)/1600));g.strokeStyle=COL.go;g.lineWidth=3;g.shadowColor=COL.go;g.shadowBlur=10;g.beginPath();
+   for(let yd=99;yd>=99-98*k;yd-=.5){const x=X(yd),y=Y(FD.EP(yd));yd===99?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();g.shadowBlur=0;g.lineWidth=1}
+  st.m.forEach(([key,t0])=>{const [yd,l]=marks[key],v=FD.EP(yd),a=reduce?1:ease.back(cl((now-t0)/500));const x=X(yd),y=Y(v);
+   g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([3,4]);g.beginPath();g.moveTo(x,y);g.lineTo(x,h-m.b);g.stroke();g.setLineDash([]);
+   g.fillStyle="#fff";g.beginPath();g.arc(x,y,Math.max(0,6*a),0,7);g.fill();g.globalAlpha=cl(a);g.font="700 12px JetBrains Mono";g.textAlign=key==="red"?"right":"center";g.fillStyle=COL.go;g.fillText(v.toFixed(1)+" · "+l,x+(key==="red"?-8:0),y-12);g.globalAlpha=1;g.textAlign="left"})})})();
+
+/* ---------- s04: particles + counter ---------- */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");const P=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.06,k:Math.floor(Math.random()*4)}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=((p.x+t*p.v*(reduce?0:1))%1)*w,y=p.y*h;g.globalAlpha=.35;g.fillStyle=[COL.go,COL.fg,COL.pt,"#9aa0ab"][p.k];g.beginPath();g.ellipse(x,y,i%7===0?4:2.2,i%7===0?2.4:1.4,-.3,0,7);g.fill()});g.globalAlpha=1})})();
+Deck.on("s04",{enter(){$("#mcN").textContent="0"},cue:{plays(){count($("#mcN"),342249,{dur:2200})}}});
+
+/* ---------- s05: value bars and break-even meter ---------- */
+(function(){const r=FD.calc(50,1),sc=v=>Math.abs(v)/1.5*70; // 70% of track = 1.5 points
+ Deck.on("s05",{enter(){$("#bar5a").style.width="0";$("#bar5b").style.width="0";$("#mf5").style.width="0";$("#m5").classList.remove("on");$("#v5a").textContent="0.00";$("#v5b").textContent="0.00";$("#v5c").textContent="0%";$("#v5d").textContent="0%"},
+  cue:{go(){$("#bar5a").style.width=sc(r.go)+"%";count($("#v5a"),r.go,{dec:2,pre:"+"})},punt(){$("#bar5b").style.width=sc(r.punt)+"%";setTimeout(()=>$("#v5b").textContent=sgn(r.punt),reduce?0:900)},
+   need(){const m=$("#m5");m.classList.add("on");m.querySelector(".mbe").style.left=(r.be*100)+"%";$("#mf5").style.width=(r.p*100)+"%";count($("#v5c"),Math.round(r.be*100),{suf:"%"});count($("#v5d"),Math.round(r.p*100),{suf:"%"})}}})})();
+
+/* ---------- s06: decision map ---------- */
+(function(){const c=$("#cvMap"),s=c.closest(".slide");const D=10,Y0=99;const cells=[];
+ for(let d=1;d<=D;d++)for(let y=Y0;y>=1;y--){if(d>y)continue;const r=FD.calc(y,d);cells.push({y,d,b:r.best,m:r.margin})}
+ let st={s:-1,hl:0,t:0};
+ Deck.on("s06",{enter(){st={s:performance.now(),hl:0,t:0}},cue:{short(){st.hl=1;st.t=performance.now()},mid(){st.hl=2;st.t=performance.now()},long(){st.hl=3;st.t=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:30,r:6,t:6,b:22},cw=(w-m.l-m.r)/99,ch=(h-m.t-m.b)/D,now=performance.now();
+  const sweep=st.s<0?0:(reduce?1:cl((now-st.s)/1400));
+  cells.forEach(e=>{const xi=(99-e.y);if(xi/99>sweep)return;const band=e.d<=2?1:e.d<=5?2:3;let a=.25+.75*cl(e.m/1.0);
+   if(st.hl&&band!==st.hl)a*=.28;g.globalAlpha=a;g.fillStyle=e.b==="go"?COL.go:e.b==="fg"?COL.fg:COL.pt;g.fillRect(m.l+xi*cw,m.t+(e.d-1)*ch,cw+.6,ch-1.5)});g.globalAlpha=1;
+  g.font="10px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="right";[1,5,10].forEach(d=>g.fillText(d,m.l-5,m.t+(d-.5)*ch+3));
+  g.save();g.translate(9,m.t+(h-m.t-m.b)/2);g.rotate(-Math.PI/2);g.textAlign="center";g.fillText("yards to go",0,0);g.restore();
+  g.textAlign="center";[[99,"own goal"],[50,"50"],[20,"opp 20"]].forEach(([y,l])=>{g.textAlign=y===99?"left":"center";g.fillText(l,m.l+(99-y)*cw,h-6)});
+  g.strokeStyle="rgba(255,255,255,.5)";g.beginPath();g.moveTo(m.l+49*cw,m.t);g.lineTo(m.l+49*cw,h-m.b);g.stroke();g.textAlign="left"})})();
+
+/* ---------- s07: shuffle test ---------- */
+(function(){const H=[0,0,0,1,5,11,19,35,78,180,300,475,789,1028,1373,1716,1926,2175,1994,1944,1692,1397,1033,746,475,294,152,86,51,14,7,1,3,0,0,0];const mx=Math.max(...H),OBS=1.33;
+ const c=$("#cvPerm"),s=c.closest(".slide");let t0=-1;
+ Deck.on("s07",{enter(){t0=-1;$("#n7a").textContent="0.00";$("#n7b").textContent="0.00"},cue:{went(){count($("#n7a"),0.76,{dec:2,pre:"+"})},punted(){setTimeout(()=>$("#n7b").textContent="−0.57",reduce?0:700)},shuffle(){t0=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:8,r:8,t:16,b:20},bw=(w-m.l-m.r)/H.length,X=v=>m.l+(v+1.8)/3.6*(w-m.l-m.r),now=performance.now();
+  g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,h-m.b);g.lineTo(w-m.r,h-m.b);g.stroke();
+  g.font="10px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="center";[-1,0,1].forEach(v=>g.fillText((v>0?"+":"")+v,X(v),h-6));
+  const k=t0<0?0:(reduce?1:cl((now-t0)/1800));
+  H.forEach((n,i)=>{const show=reduce?1:cl(k*H.length*1.3-i*.3);if(show<=0)return;const bh=n/mx*(h-m.t-m.b)*ease.out(cl(show));g.fillStyle="rgba(167,139,250,.55)";g.fillRect(m.l+i*bw+1,h-m.b-bh,bw-2,bh)});
+  // the 0.4 line still shows on every frame once the shuffle plays
+  if(k>0){g.textAlign="left";g.fillStyle="#a78bfa";g.font="600 10.5px JetBrains Mono";g.fillText("20,000 shuffles: luck",m.l,m.t-4)}
+  if(k>.7){const a=cl((k-.7)/.3);g.globalAlpha=a;g.fillStyle=COL.go;g.fillRect(X(OBS)-1.5,m.t,3,h-m.t-m.b);g.font="700 11px JetBrains Mono";g.textAlign="right";g.fillText("real gap +1.33",X(OBS)-6,m.t+12);g.globalAlpha=1}
+  g.textAlign="left"})})();
+
+/* ---------- s08: trend ---------- */
+(function(){const yrs=[2019,2020,2021,2022,2023,2024,2025],go=[30.7,41.0,42.5,39.5,38.5,46.4,49.5];
+ const c=$("#cvTrend"),s=c.closest(".slide");let t0=-1;
+ Deck.on("s08",{enter(){t0=-1;$("#n8a").textContent="0%";$("#n8b").textContent="0.00"},cue:{line(){t0=performance.now()},now(){if(t0<0)t0=performance.now()-2000;count($("#n8a"),50,{suf:"%"})},cost(){count($("#n8b"),0.81,{dec:2})}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:32,r:16,t:12,b:22},X=i=>m.l+i/6*(w-m.l-m.r),Y=v=>h-m.b-(v-20)/40*(h-m.t-m.b),now=performance.now();
+  g.font="10.5px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;g.textAlign="right";[20,40,60].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(v+"%",m.l-4,Y(v)+4)});
+  g.textAlign="center";yrs.forEach((y,i)=>{if(i%2===0||i===6)g.fillText(y,X(i),h-5)});
+  g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([4,5]);g.beginPath();g.moveTo(m.l,Y(50));g.lineTo(w-m.r,Y(50));g.stroke();g.setLineDash([]);
+  if(t0<0)return;const k=reduce?1:ease.inOut(cl((now-t0)/1800)),L=k*6;
+  g.strokeStyle=COL.go;g.lineWidth=3;g.shadowColor=COL.go;g.shadowBlur=10;g.beginPath();for(let i=0;i<=Math.floor(L);i++){i?g.lineTo(X(i),Y(go[i])):g.moveTo(X(i),Y(go[i]))}
+  const fi=Math.floor(L),fr=L-fi;if(fi<6){g.lineTo(X(fi+fr),Y(go[fi]+(go[fi+1]-go[fi])*fr))}g.stroke();g.shadowBlur=0;g.lineWidth=1;
+  for(let i=0;i<=Math.floor(L);i++){g.fillStyle=COL.go;g.beginPath();g.arc(X(i),Y(go[i]),4,0,7);g.fill()}
+  if(k>.95){g.fillStyle="#fff";g.font="700 11.5px JetBrains Mono";g.textAlign="right";g.fillText("50%",X(6)-8,Y(49.5)-8);g.textAlign="left";g.fillText("31%",X(0)+6,Y(30.7)+14)}g.textAlign="left"})})();
+
+/* ---------- s09: mini visuals ---------- */
+(function(){const s=$("#s09");loop(s,t=>{
+  {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k=(t*.2)%1;g.fillStyle="#16171b";g.fillRect(0,h/2-5,w-50,10);g.fillStyle=COL.opp;g.fillRect(0,h/2-5,(w-50)*(1-k),10);g.font="700 12px JetBrains Mono";g.fillStyle="#fff";const sec=Math.floor((1-k)*120);g.textBaseline="middle";g.fillText(Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"),w-40,h/2+1);g.textBaseline="alphabetic"}
+  {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const r=.5+.5*Math.sin(t*1.2);field(g,0,w,h*.2,h*.8,.9);const x=w*(.35+.3*r);g.fillStyle=COL.fg;g.globalAlpha=.4;g.fillRect(x,h*.2,w-x,h*.6);g.globalAlpha=1;g.fillStyle=COL.fg;g.fillRect(x-1,h*.12,2,h*.76)}
+  {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);[[COL.go,.8,"NFL"],[COL.fg,.6+.05*Math.sin(t*2),"NCAA"]].forEach(([c0,v,l],i)=>{const y=h*.28+i*h*.42;g.fillStyle="#16171b";g.fillRect(40,y-4,w-44,8);g.fillStyle=c0;g.fillRect(40,y-4,(w-44)*v,8);g.font="600 10px JetBrains Mono";g.fillStyle=COL.lab;g.fillText(l,0,y+4)})}
+})})();
+
+/* ---------- s10 backdrop ---------- */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:.2+Math.random()*.6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=(p.x+t*.01*p.s*(reduce?0:1))%1*w,y=(p.y*h+Math.sin(t*p.s+i)*8);g.globalAlpha=.25+.3*Math.sin(t+i);g.fillStyle=[COL.go,COL.fg,COL.pt][i%3];g.beginPath();g.arc(x,y,p.r,0,7);g.fill()});g.globalAlpha=1})})();
+
+/* ---------- tool teaser: call card ---------- */
+(function(){const Y=55,Dd=2,r=FD.calc(Y,Dd),vals=[["G",r.go],["F",r.fg],["P",r.punt]];let t0=-1,T=[];
+ const word=r.best==="go"?"GO":r.best==="fg"?"KICK":"PUNT";
+ const setBars=on=>{const mx=Math.max(...vals.map(v=>Math.abs(v[1]==null?0:v[1])),.5);vals.forEach(([k,v])=>{$("#cb"+k).style.width=on&&v!=null?Math.max(4,Math.abs(v)/mx*100)+"px":"0";$("#cb"+k+"v").textContent=on?(v==null?"n/a":sgn(v)):""})};
+ Deck.on("tool",{enter(){T.forEach(clearTimeout);T=[];t0=-1;$("#ccCall").textContent="----";setBars(false)},
+  cue:{card(){t0=performance.now()},call(){if(t0<0)t0=performance.now()-1500;setBars(true);let n=0;const AB="GOKICPUNT";const st=()=>{if(n>=(reduce?0:10)){$("#ccCall").textContent=word;return}$("#ccCall").textContent=Array.from({length:4},()=>AB[Math.floor(Math.random()*AB.length)]).join("");n++;T.push(setTimeout(st,70))};st()},btn(){}}});
+ const c=$("#tbField"),s=c.closest(".slide");
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);field(g,0,w,0,h,1);const X=yd=>(100-yd)/100*w;
+  g.fillStyle="rgba(255,255,255,.4)";g.font="10px JetBrains Mono";g.textAlign="center";[[80,"20"],[50,"50"],[20,"20"]].forEach(([y,l])=>g.fillText(l,X(y),h-5));
+  const bx=X(Y);g.strokeStyle="#7dd3fc";g.lineWidth=2;g.beginPath();g.moveTo(bx,0);g.lineTo(bx,h);g.stroke();g.strokeStyle=COL.fg;g.beginPath();g.moveTo(X(Y-Dd),0);g.lineTo(X(Y-Dd),h);g.stroke();g.lineWidth=1;
+  const bob=reduce?0:Math.sin(t*3)*2;g.fillStyle="#c2864a";g.beginPath();g.ellipse(bx,h/2+bob,8,4.6,0,0,7);g.fill();g.strokeStyle="#fff";g.beginPath();g.moveTo(bx-3,h/2+bob);g.lineTo(bx+3,h/2+bob);g.stroke();
+  if(t0>=0){const k=reduce?1:cl((performance.now()-t0)/1200);g.strokeStyle=COL.go;g.lineWidth=2.5;g.beginPath();g.moveTo(bx,h/2);g.lineTo(bx+(X(Y-Dd-6)-bx)*k,h/2);g.stroke();g.lineWidth=1}
+  g.textAlign="left"})})();
+})();
+</script>
+</body>
+</html>

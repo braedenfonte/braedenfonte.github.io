@@ -1,6 +1,7 @@
 # Daily presentation topics (newest first)
 Used so the overnight task never repeats a topic. One line each: date | title | method | tool.
 
+2026-12-12 | Go for it (fourth down) | expected points (nflfastR, 342k plays 2019-2025), conversion odds from 3rd downs, FG logistic fit, punt results, decision map, 16k real calls scored, next-score permutation test (20k shuffles) | Fourth Down Call (go/kick/punt with team sliders)
 2026-12-11 | Why the bus is always late | inspection paradox, length-biased sampling, Monte Carlo (6M riders, gamma gaps), renewal formula E[W]=E[G](1+CV²)/2, Purdue class sizes, Facebook friendship paradox | Wait or Walk (bus vs walking, 4,000 simulated trips)
 2026-12-10 | Is the hot hand real? | Miller-Sanjurjo streak selection bias, exact 4-flip enumeration, Monte Carlo (200k shooters), power analysis, permutation test | Streak Test (log makes/misses + 5,000 shuffles)
 2026-12-09 | How much to bet | Kelly criterion, log growth, Monte Carlo (180M flips), Haghani-Dewey coin experiment | Bet Sizer (stake + 1,000 simulated seasons)
