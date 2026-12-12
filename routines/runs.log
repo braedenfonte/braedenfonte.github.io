@@ -1,4 +1,3 @@
-2026-11-02T18:48-05:00 | health-check | OK | Checked nightly-prep: FAIL at 17:55; retry already fired at 18:45 by another run, mine was a duplicate fire | 
 2026-11-03T00:11Z | morning-update | OK | manual rerun from chat: football poll AP Week 10 (Nov 1) + upcoming ranks; 25 Kayak fares (cheapest $162 ATL Dec 4) | other parts unchanged
 2026-11-03T18:47-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
 2026-11-04T08:25-05:00 | morning-update | FAIL | markets (S&P 7,569 +0.36%), place Meteora; football/bills/flights/trip unchanged | study decks skipped: Canvas key expired, make a new one (files 403); finance skipped (Era returned no accounts); flights/trip skipped (laptop off); football/Bills not re-verified (searches returned no 2026 results)
@@ -198,3 +197,4 @@
 2026-12-12T06:58-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy today), Bills 10-2 news refreshed (Rousseau out), place Ha Long Bay, markets Fri Dec 11 close (S&P +0.28%), lines/probs kept, study deck MA481X L40 (MA486 L40 not posted, MA376/EM481/SS388 none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
 2026-12-12T06:44-05:00 | morning-text | OK | sent (0 due, 0 alerts); waited 10 min for brief |
 2026-12-12T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:58, daily.json updated today; daily-presentation OK at 03:49, list.json first entry is today |
+2026-12-12T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-13); phone files rebuilt (days, sleep, night, night2) |
