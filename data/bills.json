@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:58:00-05:00",
+ "updated": "2026-12-12T06:55:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -149,20 +149,20 @@
  },
  "news": [
   {
-   "h": "Rousseau misses another practice",
-   "b": "Greg Rousseau (knee) did not practice Wednesday or Thursday as Buffalo got ready for Sunday night at Green Bay."
+   "h": "Rousseau ruled out at Green Bay",
+   "b": "Greg Rousseau (knee) is the only Bill ruled out for Sunday night; he did not practice all week and will miss his first game of the season."
   },
   {
-   "h": "Dawkins back at full speed",
-   "b": "Dion Dawkins missed Wednesday for a personal reason but was a full participant Thursday."
+   "h": "Rest of the roster cleared",
+   "b": "No other Bills player carries a game status on the final Week 14 injury report."
   },
   {
-   "h": "Packers banged up up front and on the edge",
-   "b": "Green Bay listed Micah Parsons (knee), Josh Jacobs (finger/ankle) and Christian Watson (rib) as limited Thursday; Lukas Van Ness and Skyy Moore did not practice."
+   "h": "Packers rule out two, five questionable",
+   "b": "Green Bay ruled out Skyy Moore (rib) and Collin Oliver (calf); Josh Jacobs, Sean Rhyan, Aaron Banks, Jonathan Ford and Jacob Monk are questionable."
   },
   {
-   "h": "Coleman 'will be up' for Green Bay",
-   "b": "Joe Brady said Keon Coleman's benching vs. New England was disciplinary but 'all accidental.' 'He'll be up next week... There's no doghouse.'"
+   "h": "Parsons and Watson good to go",
+   "b": "Micah Parsons (knee) and Christian Watson (rib) appear on Green Bay's report with no game status, so both are set to play."
   }
  ],
  "schedule": [
@@ -202,5 +202,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Packers.com injury report, buffalobills.com, Yahoo Sports, SI; Dec 11, 2026"
+ "source": "Packers.com final injury report, SI, Yahoo Sports, buffalobills.com; Dec 12, 2026"
 }

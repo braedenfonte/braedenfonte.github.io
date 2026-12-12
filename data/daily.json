@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:58:00-05:00",
+ "updated": "2026-12-12T06:55:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -564,84 +564,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Denali National Park and Preserve",
-  "wiki": "Denali_National_Park_and_Preserve",
-  "country": "United States",
-  "region": "Interior Alaska",
-  "lat": 63.43,
-  "lon": -150.32,
-  "tagline": "Six million acres of Alaskan wilderness under North America's highest peak.",
-  "intro": "Denali National Park and Preserve covers more than six million acres of tundra, spruce forest and glaciers in interior Alaska. At its center is Denali, the tallest mountain in North America. A single road runs into the park, and past the first miles almost everyone travels it by bus, watching for bears, caribou, moose and Dall sheep.",
+  "name": "Hạ Long Bay",
+  "wiki": "Hạ_Long_Bay",
+  "country": "Vietnam",
+  "region": "Quảng Ninh Province",
+  "lat": 20.9,
+  "lon": 107.2,
+  "tagline": "Nearly 2,000 limestone islets rising out of emerald water in the Gulf of Tonkin.",
+  "intro": "Hạ Long Bay, in northeast Vietnam, is a seascape of nearly 2,000 limestone islets and pillars topped with jungle. Wind and water carved the karst over millions of years into towers, arches and huge caves. Most visitors see it from a boat, cruising between the islands and stopping at caves and floating fishing villages.",
   "stats": [
    {
-    "label": "Area",
-    "value": "9,446 sq mi (24,464 km²)"
+    "label": "Bay area",
+    "value": "about 1,553 km² (600 sq mi)"
    },
    {
-    "label": "Denali summit",
-    "value": "20,310 ft (6,190 m)"
+    "label": "Islets",
+    "value": "1,969"
    },
    {
-    "label": "Established",
-    "value": "1917"
+    "label": "UNESCO World Heritage",
+    "value": "1994 (extended 2000, 2023)"
    },
    {
-    "label": "Visitors (2025)",
-    "value": "about 543,000"
+    "label": "Name means",
+    "value": "\"Descending dragon\""
    }
   ],
   "facts": [
-   "It was created in 1917 as Mount McKinley National Park and renamed Denali National Park and Preserve in 1980.",
-   "Measured from base to summit, Denali rises farther than Mount Everest, and it is still growing about 1 mm a year.",
-   "Denali makes its own weather and is often hidden in clouds; it is commonly said only about 30% of visitors ever see the summit.",
-   "The park runs the only sled dog kennel owned by the U.S. federal government; rangers have used sled dogs since 1922.",
-   "A stand of leaning white spruce called the 'Drunken Forest' tilts because the soil slides on thawing permafrost."
+   "Its name means 'descending dragon': legend says a dragon family sent to defend Vietnam spat out jewels and jade that became the islands, a wall against invaders.",
+   "In 1288, Trần Hưng Đạo's forces destroyed a Mongol fleet nearby by planting steel-tipped wooden stakes in the riverbed at high tide.",
+   "Thiên Cung (Heavenly Palace) cave on Đầu Gỗ Island has a chamber more than 100 m long.",
+   "Floating fishing villages such as Cửa Vạn and Ba Hang sit right on the water among the islets.",
+   "A new sponge species, Cladocroce pansinii, was discovered in the bay's underwater caves in 2023."
   ],
-  "bestTime": "Mid-June to late August, when the buses run deep into the park and wildlife is most active.",
-  "gettingThere": "Fly from New York to Anchorage (usually one connection), then drive about 4 hours north on the Parks Highway or take the Alaska Railroad to the park entrance.",
-  "tip": "Ride the bus as far as you can and sit on the left side heading in; that's the side the mountain shows up on when it's out."
+  "bestTime": "March to May and September to November: mild weather and calmer seas. Summer brings heat and typhoon risk; winter is cool and often misty.",
+  "gettingThere": "From New York, fly to Hanoi (Nội Bài) with one connection, usually through Asia, the Middle East or Europe, about 20+ hours. Then it is roughly 2.5 to 3 hours by road to Hạ Long city, where most cruises leave.",
+  "tip": "Pick an overnight cruise instead of a day trip: you reach the quieter parts of the bay, and sunrise among the islets is the best part."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Thu Dec 10 close",
-  "story": "The S&P 500 fell 2.9%, its worst day in nearly three weeks, after November's consumer price report showed inflation still at 3.7%, a day after the Fed raised rates; nearly 95% of the index's stocks fell and AI-related shares were hit hard.",
+  "asOf": "Fri Dec 11 close",
+  "story": "The S&P 500 bounced 0.3% after Thursday's 2.9% drop as oil prices fell and AI chip stocks rebounded, but it still lost about 3.2% for the week.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,047",
-    "chg": -2.91
+    "value": "7,066",
+    "chg": 0.28
    }
   ],
   "movers": [
    {
+    "sym": "UAL",
+    "move": "+10.81%",
+    "dir": 1,
+    "why": "Airlines rallied as lower oil prices cut fuel costs"
+   },
+   {
     "sym": "AVGO",
-    "move": "+2%",
+    "move": "+8.72%",
     "dir": 1,
-    "why": "Broadcom beat profit and revenue forecasts; AI chip revenue rose 245% to $22.3 billion"
+    "why": "Broadcom's upbeat AI chip sales outlook revived confidence in chip stocks"
    },
    {
-    "sym": "NVDA",
-    "move": "−5.5%",
-    "dir": -1,
-    "why": "Nvidia fell on worries after some of its advanced AI chips ended up in China"
-   },
-   {
-    "sym": "CIEN",
-    "move": "−11.6%",
-    "dir": -1,
-    "why": "Ciena's quarterly profit came in below analysts' expectations"
-   },
-   {
-    "sym": "BIRK",
-    "move": "−23%",
-    "dir": -1,
-    "why": "Birkenstock gave weak fiscal-year guidance"
-   },
-   {
-    "sym": "MATW",
-    "move": "+22.6%",
+    "sym": "SFIX",
+    "move": "+18%",
     "dir": 1,
-    "why": "Matthews International reached a legal settlement resolving ongoing disputes"
+    "why": "Stitch Fix beat first-quarter expectations and raised sales guidance"
+   },
+   {
+    "sym": "DELL",
+    "move": "−8.85%",
+    "dir": -1,
+    "why": "Reports of supply-chain changes weighed on Dell"
+   },
+   {
+    "sym": "CVX",
+    "move": "−5.53%",
+    "dir": -1,
+    "why": "Falling crude prices pressured energy stocks"
    }
   ],
   "lines": [
@@ -695,6 +695,6 @@
     "p": 70
    }
   ],
-  "sources": "S&P 500 close, story and movers: AP via WTOP and The Motley Fool (Dec 10); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

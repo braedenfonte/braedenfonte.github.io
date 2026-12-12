@@ -1,17 +1,9 @@
 {
- "date": "2026-12-11",
- "updated": "2026-12-11T06:59:00-05:00",
- "dayCode": "1-40",
- "classes": [
-  "MA376 0740"
- ],
- "due": [
-  {
-   "course": "MA486",
-   "title": "Homework 5",
-   "due": "2026-12-11T23:59"
-  }
- ],
+ "date": "2026-12-12",
+ "updated": "2026-12-12T06:55:00-05:00",
+ "dayCode": "N/A",
+ "classes": [],
+ "due": [],
  "tests": [
   {
    "course": "MA481X",
@@ -30,9 +22,9 @@
   }
  ],
  "headlines": [
-  "Army vs Navy Sat Dec 12 3 PM (CBS), MetLife",
-  "Bills 10-2; at GB Sun 8:20 PM (NBC)",
-  "S&P 500 −2.91% Thu"
+  "Army vs Navy today 3 PM (CBS), MetLife",
+  "Bills 10-2; at GB Sun 8:20 PM (NBC), Rousseau out",
+  "S&P 500 +0.28% Fri"
  ],
  "alerts": []
 }
