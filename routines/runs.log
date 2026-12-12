@@ -197,4 +197,4 @@
 2026-12-11T07:46-05:00 | health-check | OK | morning-update checked: OK at 07:00, daily.json updated today; daily-presentation OK at 03:46, list.json first entry is today |
 2026-12-11T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-12); phone files rebuilt |
 2026-12-11T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
-2026-12-12T03:49-05:00 | daily-presentation | OK | Go for it: fourth-down math (11 slides, voice ok, tool: Fourth Down Call) |
+2026-12-12T03:49-05:00 | daily-presentation | OK | Go for it: fourth-down math (11 slides, voice ok, tool: Fourth Down Call) ; Pages deploy success, live 200 check not possible | braedenfonte.com not allowed from cloud (403); fix: set Routines environment network access to Full
