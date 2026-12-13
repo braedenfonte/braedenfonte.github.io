@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:55:00-05:00",
+ "updated": "2026-12-13T06:36:09-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
@@ -153,16 +153,16 @@
    "b": "Greg Rousseau (knee) is the only Bill ruled out for Sunday night; he did not practice all week and will miss his first game of the season."
   },
   {
-   "h": "Rest of the roster cleared",
-   "b": "No other Bills player carries a game status on the final Week 14 injury report."
+   "h": "First primetime meeting at Lambeau",
+   "b": "Tonight is the first primetime game between the Bills and Packers at Lambeau Field and their first meeting since Buffalo's 27-17 win in October 2022."
+  },
+  {
+   "h": "Road teams have struggled",
+   "b": "Neither team has won a road game in the series since the Bills' 34-24 win in 1991, and Green Bay has won its last four regular-season home games against Buffalo."
   },
   {
    "h": "Packers rule out two, five questionable",
    "b": "Green Bay ruled out Skyy Moore (rib) and Collin Oliver (calf); Josh Jacobs, Sean Rhyan, Aaron Banks, Jonathan Ford and Jacob Monk are questionable."
-  },
-  {
-   "h": "Parsons and Watson good to go",
-   "b": "Micah Parsons (knee) and Christian Watson (rib) appear on Green Bay's report with no game status, so both are set to play."
   }
  ],
  "schedule": [
@@ -202,5 +202,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Packers.com final injury report, SI, Yahoo Sports, buffalobills.com; Dec 12, 2026"
+ "source": "Packers.com preview and injury report, SI, NBC Sports, buffalobills.com; Dec 13, 2026"
 }

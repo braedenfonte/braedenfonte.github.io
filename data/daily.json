@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:55:00-05:00",
+ "updated": "2026-12-13T06:36:09-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,153 +453,107 @@
   }
  ],
  "football": {
-  "label": "Championship weekend recap",
+  "label": "Army-Navy week recap",
   "results": [
    {
-    "away": "Texas",
-    "home": "Georgia",
-    "as": 17,
-    "hs": 34,
-    "awayRank": 5,
-    "homeRank": 1,
-    "blurb": "Georgia built a 24-3 lead, held off a Texas rally and won its third straight SEC title in the last SEC Championship Game.",
-    "stats": [
-     "Gunner Stockton: 20/25, 255 yds, TD; 43 rush yds, TD",
-     "Arch Manning (TEX): 20/36, 194 yds, TD, INT; rushing TD"
-    ]
-   },
-   {
-    "away": "Wake Forest",
-    "home": "Miami",
-    "as": 34,
-    "hs": 31,
-    "awayRank": 7,
-    "homeRank": 4,
-    "blurb": "Wake Forest stopped a Miami fake field goal at 31-31, kicked the go-ahead 45-yarder with 1:49 left and won its first ACC title since 2006.",
-    "stats": [
-     "Gio Lopez (MVP): 206 pass yds, 2 TD; 82 rush yds, TD",
-     "Malachi Toney (MIA): 16 rec, 152 yds",
-     "Darian Mensah (MIA): 222 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "UCLA",
-    "home": "Indiana",
-    "as": 21,
-    "hs": 31,
-    "awayRank": 15,
-    "homeRank": 10,
-    "blurb": "Indiana won back-to-back Big Ten titles, sealing it on Josh Hoover's 43-yard touchdown pass after UCLA closed to 24-21.",
-    "stats": [
-     "Josh Hoover: 8 completions, 115 yds, 2 TD",
-     "Wayne Knight (UCLA): 15 car, 116 yds, TD",
-     "Ty Dieffenbach (UCLA): 23/44, 169 yds, TD, INT"
-    ]
-   },
-   {
-    "away": "Texas Tech",
-    "home": "Utah",
-    "as": 33,
-    "hs": 34,
-    "awayRank": 8,
-    "homeRank": 2,
-    "blurb": "Utah rallied from 33-14 down late in the third quarter and won the Big 12 title on a touchdown with 3 seconds left to stay unbeaten.",
-    "stats": [
-     "Devon Dampier: 23/40, 401 yds, 4 TD, INT; 25 car, 94 yds, TD",
-     "Braden Pegan: 10 rec, 244 yds, 2 TD",
-     "Thomas Castellanos (TTU): 17/33, 206 yds, 3 TD"
-    ]
-   },
-   {
-    "away": "North Texas",
-    "home": "UTSA",
-    "as": 38,
-    "hs": 39,
-    "blurb": "UTSA won the American title by one point in overtime.",
-    "stats": []
-   },
-   {
-    "away": "Army",
-    "home": "Rice",
-    "as": 35,
-    "hs": 17,
-    "blurb": "Army beat Rice in Houston to become bowl-eligible.",
-    "stats": [
-     "Cale Hellums: 21 car, 101 yds, 2 TD",
-     "Colin Leahey (RICE): 9 car, 69 yds, TD"
-    ]
-   },
-   {
     "away": "Navy",
-    "home": "Charlotte",
-    "as": 28,
-    "hs": 26,
-    "blurb": "Navy held off Charlotte by two points behind Jackson Gutierrez.",
+    "home": "Army",
+    "as": 24,
+    "hs": 27,
+    "blurb": "Army rallied from a touchdown down in the fourth quarter at MetLife Stadium to win the 127th Army-Navy Game and finish the regular season 7-5.",
     "stats": [
-     "Jackson Gutierrez: 33 car, 166 yds, 3 TD; 7/11, 90 yds, TD",
-     "Derrick Eley (CLT): 8 rec, 199 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "North Dakota State",
-    "home": "New Mexico",
-    "as": 27,
-    "hs": 30,
-    "blurb": "Mountain West Championship (Fri Dec 4, Albuquerque): Nick Romero's 34-yard field goal with 2:55 left gave New Mexico its first MWC title; NDSU missed a 48-yarder wide left at the end.",
-    "stats": [
-     "Luke Moga: 232 pass yds, TD",
-     "Nathan Hayes: 16/36, 214 yds, TD, INT"
+     "Bryson Luter: 19 car, 188 yds, TD (57-yd run)",
+     "Cale Hellums: 4/4, 68 yds, 2 TD"
     ]
    }
   ],
   "upcoming": [
    {
-    "away": "Navy",
-    "home": "Army",
-    "kick": "2026-12-12T20:00:00Z",
-    "note": "Home (designated) at MetLife Stadium · CBS · Sat Dec 12 (Army's next game)",
+    "away": "Alabama",
+    "home": "Cincinnati",
+    "kick": "2026-12-18T19:30:00Z",
+    "note": "Gasparilla Bowl · ESPN · Raymond James Stadium, Tampa",
+    "awayRank": 13
+   },
+   {
+    "away": "Indiana",
+    "home": "BYU",
+    "kick": "2026-12-19T01:00:00Z",
+    "note": "CFP First Round · ESPN · LaVell Edwards Stadium, Provo",
+    "awayRank": 8,
+    "homeRank": 10
+   },
+   {
+    "away": "Iowa",
+    "home": "Tennessee",
+    "kick": "2026-12-19T17:00:00Z",
+    "note": "CFP First Round · ABC/ESPN · Neyland Stadium, Knoxville",
+    "awayRank": 11,
+    "homeRank": 7
+   },
+   {
+    "away": "Boise State",
+    "home": "Texas",
+    "kick": "2026-12-19T20:30:00Z",
+    "note": "CFP First Round · TNT/truTV/HBO Max · DKR-Texas Memorial Stadium, Austin",
+    "awayRank": 21,
+    "homeRank": 5
+   },
+   {
+    "away": "Texas Tech",
+    "home": "Miami",
+    "kick": "2026-12-20T00:30:00Z",
+    "note": "CFP First Round · TNT/truTV/HBO Max · Hard Rock Stadium",
+    "awayRank": 9,
+    "homeRank": 6
+   },
+   {
+    "away": "Army",
+    "home": "Virginia Tech",
+    "kick": "2026-12-28T19:00:00Z",
+    "note": "Military Bowl · ESPN · Annapolis, Md. · Mon Dec 28 (Army's next game)",
     "army": true
    }
   ],
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Hạ Long Bay",
-  "wiki": "Hạ_Long_Bay",
-  "country": "Vietnam",
-  "region": "Quảng Ninh Province",
-  "lat": 20.9,
-  "lon": 107.2,
-  "tagline": "Nearly 2,000 limestone islets rising out of emerald water in the Gulf of Tonkin.",
-  "intro": "Hạ Long Bay, in northeast Vietnam, is a seascape of nearly 2,000 limestone islets and pillars topped with jungle. Wind and water carved the karst over millions of years into towers, arches and huge caves. Most visitors see it from a boat, cruising between the islands and stopping at caves and floating fishing villages.",
+  "name": "Chefchaouen",
+  "wiki": "Chefchaouen",
+  "country": "Morocco",
+  "region": "Rif Mountains, northwest Morocco",
+  "lat": 35.1714,
+  "lon": -5.2697,
+  "tagline": "Morocco's \"Blue Pearl\": a mountain town of blue-and-white houses in the Rif.",
+  "intro": "Chefchaouen sits in the foothills of the Rif Mountains in northwest Morocco, between Tétouan and Ouazzane. It began as a small fortress in 1471 and grew into a walled medina whose houses and narrow alleys are painted in shades of blue. Today it is one of Morocco's most photographed towns.",
   "stats": [
    {
-    "label": "Bay area",
-    "value": "about 1,553 km² (600 sq mi)"
+    "label": "Founded",
+    "value": "1471"
    },
    {
-    "label": "Islets",
-    "value": "1,969"
+    "label": "Elevation",
+    "value": "about 600 m (2,000 ft)"
    },
    {
-    "label": "UNESCO World Heritage",
-    "value": "1994 (extended 2000, 2023)"
+    "label": "Population",
+    "value": "46,168 (2024 census)"
    },
    {
-    "label": "Name means",
-    "value": "\"Descending dragon\""
+    "label": "Nickname",
+    "value": "\"The Blue Pearl\""
    }
   ],
   "facts": [
-   "Its name means 'descending dragon': legend says a dragon family sent to defend Vietnam spat out jewels and jade that became the islands, a wall against invaders.",
-   "In 1288, Trần Hưng Đạo's forces destroyed a Mongol fleet nearby by planting steel-tipped wooden stakes in the riverbed at high tide.",
-   "Thiên Cung (Heavenly Palace) cave on Đầu Gỗ Island has a chamber more than 100 m long.",
-   "Floating fishing villages such as Cửa Vạn and Ba Hang sit right on the water among the islets.",
-   "A new sponge species, Cladocroce pansinii, was discovered in the bay's underwater caves in 2023."
+   "The name means 'look at the horns', a nod to the two mountain peaks above the town.",
+   "It was founded as a kasbah by Ali ibn Rashid al-Alami to defend northern Morocco against Portuguese attacks.",
+   "Muslim and Jewish refugees from Spain settled here after the Reconquista and built quarters in a style very close to old Granada.",
+   "The Spanish Mosque on a hill east of town was built by the Spanish in the 1920s and is now the town's favorite lookout.",
+   "In 2020 Chefchaouen joined UNESCO's Global Network of Learning Cities."
   ],
-  "bestTime": "March to May and September to November: mild weather and calmer seas. Summer brings heat and typhoon risk; winter is cool and often misty.",
-  "gettingThere": "From New York, fly to Hanoi (Nội Bài) with one connection, usually through Asia, the Middle East or Europe, about 20+ hours. Then it is roughly 2.5 to 3 hours by road to Hạ Long city, where most cruises leave.",
-  "tip": "Pick an overnight cruise instead of a day trip: you reach the quieter parts of the bay, and sunrise among the islets is the best part."
+  "bestTime": "April to June and September to October: mild and dry. Summers are hot, and winters in the mountains are cool and wet.",
+  "gettingThere": "From New York, fly to Casablanca (Royal Air Maroc flies nonstop from JFK), then connect to Tangier or Fes. From Tangier it is about 2 to 3 hours by road; buses and shared taxis run from Tangier, Tétouan and Fes.",
+  "tip": "Walk up to the Spanish Mosque about an hour before sunset for the best view over the blue medina."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -654,18 +608,18 @@
     "bills": true
    },
    {
-    "game": "Navy @ Army",
-    "kick": "2026-12-12T20:00:00Z",
-    "spread": "NAVY −2.5",
-    "total": "37.5",
-    "ml": "NAVY −122 / ARMY +102"
-   },
-   {
     "game": "Kansas City Chiefs @ Cincinnati Bengals",
     "kick": "2026-12-13T18:00:00Z",
     "spread": "KC −3",
     "total": "47.5",
     "ml": "KC −146 / CIN +123"
+   },
+   {
+    "game": "Indiana @ BYU",
+    "kick": "2026-12-19T01:00:00Z",
+    "spread": "BYU −1.5",
+    "total": "43.5",
+    "ml": "BYU −126 / IND +106"
    }
   ],
   "probs": [
@@ -695,6 +649,6 @@
     "p": 70
    }
   ],
-  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); Bills-Packers: SI Betting/DraftKings (Dec 7); Navy-Army and Chiefs-Bengals: DraftKings via ESPN (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); Bills-Packers: SI Betting/DraftKings (Dec 7); Chiefs-Bengals: DraftKings via ESPN (Dec 8); Indiana-BYU: FanDuel via SI (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }
