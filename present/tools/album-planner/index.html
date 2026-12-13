@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Album Planner · what a sticker album really costs</title>
+<meta name="description" content="Set your album, pack size, price, swap group and the price of singles. It simulates hundreds of collectors and tells you the real cost and exactly when to stop buying packs.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--pack:#fbbf24;--new:#34d399;--dup:#7c8597;--last:#fb7185;--swap:#7dd3fc;
+ --paper:#f1ead9;--paper2:#e6dcc5;--ink3:#1d1a14;--rule:#cbbf9f;--faint:#7a705a;--green:#2f7d5b;--red:#b8483f;--gold:#b7811b}
+.pack{color:var(--pack)} .new{color:var(--new)} .swap{color:var(--swap)} .last{color:var(--last)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:24px auto 0;color:var(--mute);font-size:14.5px}
+.how b{color:var(--soft)}
+#app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:940px){#app{grid-template-columns:1fr}}
+/* left: the album cover, inputs */
+.cover{background:var(--paper);color:var(--ink3);border-radius:4px 10px 10px 4px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);border-left:12px solid #2b2418}
+.cover:before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:12px;background:repeating-linear-gradient(180deg,#2b2418 0 18px,#4a3f2a 18px 20px)}
+.sec{padding:15px 18px;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.lbl{font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lbl output{font:800 18px/1 var(--mono);color:var(--ink3);letter-spacing:0;text-transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:700 12.5px/1.15 var(--mono);padding:8px 10px;min-height:38px;border:1.5px solid var(--ink3);border-radius:3px;color:var(--ink3);text-align:left}
+.tabs button small{display:block;font:500 10.5px/1.2 var(--mono);color:var(--faint);margin-top:2px}
+.tabs button.on{background:var(--ink3);color:var(--paper)} .tabs button.on small{color:#bfb59c}
+.cover input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ink3) var(--p,50%),var(--rule) var(--p,50%))}
+.cover input[type=range]::-webkit-slider-thumb{background:var(--paper);border:3px solid var(--ink3);box-shadow:none}
+.cover input[type=range]::-moz-range-thumb{background:var(--paper);border:3px solid var(--ink3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font:500 12px/1.45 var(--mono);color:var(--faint);margin-top:8px}
+.tog{display:flex;border:1.5px solid var(--ink3);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.tog button{flex:1;min-height:38px;font:700 12px/1 var(--mono);color:var(--ink3)}
+.tog button.on{background:var(--ink3);color:var(--paper)}
+.dis{opacity:.35;pointer-events:none}
+/* right: results page */
+.res{background:#0e0f12;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.bh{display:flex;justify-content:space-between;gap:8px;font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bill{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.bill .num{font-size:clamp(44px,8vw,78px);color:var(--pack)}
+.bill .vs{font:600 14px/1.45 var(--mono);color:var(--soft)}
+.bill .vs s{color:var(--mute)}
+.plan{border:1px dashed #3a3d45;border-radius:10px;padding:13px 14px;font-size:16px;line-height:1.45;color:var(--soft)}
+.plan b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:12px 10px 10px 0}
+.stats div+div{padding-left:12px;border-left:1px solid var(--line)}
+.stats .v{font:700 clamp(19px,3vw,28px)/1.05 var(--mono)}
+.stats .k{font:500 11px/1.35 var(--mono);color:var(--mute);margin-top:5px}
+.plot{position:relative;height:min(30svh,230px);min-height:170px}
+.plot canvas,.sheet canvas{position:absolute;inset:0;width:100%;height:100%}
+.sheet{position:relative;height:120px;border-radius:6px;background:var(--paper)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font:500 11.5px/1.3 var(--mono);color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.next{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--paper);color:var(--ink3);border-radius:8px;padding:13px 15px}
+.stamp{font:900 clamp(18px,3.4vw,24px)/1 var(--mono);letter-spacing:.04em;padding:10px 12px;border:3px solid currentColor;border-radius:4px;transform:rotate(-4deg);text-align:center;min-width:6.6em}
+.stamp.buy{color:var(--green)} .stamp.stop{color:var(--red)} .stamp.keep{color:var(--gold)}
+.next p{font-size:14.5px;line-height:1.4}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;background:var(--pack);color:#1a1200;font-weight:800}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line);font-weight:600}
+.toast{font:600 12px/1 var(--mono);color:var(--new);opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+.busy{opacity:.55;transition:opacity .2s}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-13/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Sun 13 Dec 2026</p><h1>Album <span class="pack">Planner</span></h1><p class="lead">How big is the set, what do packs cost, and who are you swapping with? It simulates hundreds of collectors and tells you the real bill and the moment to stop buying packs.</p></div>
+
+<div id="app">
+ <div class="cover">
+  <div class="sec"><p class="lbl"><span>Start from</span></p><div class="tabs" id="pre"></div></div>
+  <div class="sec"><p class="lbl"><span>Stickers in the set</span><output id="oN">980</output></p><input type="range" id="iN" min="5" max="1500" step="1" aria-label="Stickers in the set"></div>
+  <div class="sec two">
+   <div><p class="lbl"><span>Per pack</span><output id="oK">7</output></p><input type="range" id="iK" min="1" max="15" step="1" aria-label="Stickers per pack"></div>
+   <div><p class="lbl"><span>Pack price</span><output id="oP">$2.00</output></p><input type="range" id="iP" min="0.25" max="10" step="0.25" aria-label="Price of a pack"></div>
+  </div>
+  <div class="sec"><p class="lbl"><span>Collectors swapping</span><output id="oG">1</output></p><input type="range" id="iG" min="1" max="20" step="1" aria-label="Collectors in your swap group"><p class="note" id="gNote">Just you. Every duplicate is wasted.</p></div>
+  <div class="sec"><p class="lbl"><span>Single stickers</span><output id="oS">$1.00</output></p>
+   <div class="tog" id="sTog"><button type="button" data-v="0">Can't buy them</button><button type="button" data-v="1">Can buy them</button></div>
+   <div id="sBox"><input type="range" id="iS" min="0.1" max="5" step="0.05" aria-label="Price of a single sticker"><p class="note">From a trader, a swap meet or the maker's order form.</p></div></div>
+  <div class="sec"><p class="lbl"><span>I already have</span><output id="oH">0</output></p><input type="range" id="iH" min="0" max="980" step="1" aria-label="Stickers you already have"><p class="note">Halfway through? Slide this to see if the next pack is worth it.</p></div>
+ </div>
+
+ <div class="res" id="res">
+  <div class="bh"><span id="rTitle">World Cup 2026</span><span id="rRuns"></span></div>
+  <div class="bill"><div><p class="small" style="margin-bottom:6px">Expected cost, each</p><p class="num" id="vCost">–</p></div><p class="vs" id="vVs"></p></div>
+  <p class="plan" id="vPlan"></p>
+  <div class="next"><div class="stamp keep" id="stamp">–</div><p id="nextTxt"></p></div>
+  <div class="stats">
+   <div><p class="v" id="vPacks">–</p><p class="k">packs each, on average</p></div>
+   <div><p class="v new" id="vLucky">–</p><p class="k">lucky: 1 in 10 pays less</p></div>
+   <div><p class="v last" id="vUnlucky">–</p><p class="k">unlucky: 1 in 10 pays more</p></div>
+  </div>
+  <div class="bh"><span>Total cost by when you stop buying packs</span></div>
+  <div class="plot"><canvas id="plot"></canvas></div>
+  <div class="bh"><span>One simulated album: when each slot got filled</span></div>
+  <div class="sheet"><canvas id="sheet"></canvas></div>
+  <div class="legend"><span><i style="background:#2f7d5b"></i>first quarter of the spend</span><span><i style="background:#b7811b"></i>middle half</span><span><i style="background:#b8483f"></i>last quarter</span><span><i style="background:#1d1a14"></i>bought as a single</span></div>
+  <div class="row2"><button class="btn ghost" id="again" type="button">Simulate again</button><button class="btn" id="share" type="button">Share this</button><span class="toast" id="toast"></span></div>
+ </div>
+</div>
+<p class="how"><b>How it works.</b> Every sticker is assumed equally common, and a pack never holds two of the same. The tool plays out a few hundred collectors (or swap groups) opening packs one at a time. A swap group pools everything: a sticker is "missing" until the group holds one copy for every member, so one person's duplicate fills a friend's gap. If you can buy singles, it records the cost of stopping at every point along the way (packs so far, plus singles for whatever is still missing) and picks the cheapest stopping point on average. The rule behind it: a pack is worth opening while its expected new stickers (stickers per pack × share still missing) are worth more than the pack. "I already have" uses that same rule for your next pack, and the coupon collector formula for how many more packs you'd need with no singles: set size ÷ pack size × (1 + ½ + … + 1/missing). Uneven printing, rare foils and promo-only stickers make real albums cost more. Your settings are saved on this device only.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>1-Math.pow(1-t,3);
+const PRE=[["wc","World Cup 2026","980 · 7 · $2",980,7,2],["small","Small album","300 · 5 · $1.50",300,5,1.5],["cards","Card set","200 · 10 · $4.99",200,10,4.99],["toys","Blind-box toys","12 · 1 · $12",12,1,12],["mine","My set","your numbers"]];
+const DEF={pre:"wc",n:980,k:7,p:2,g:1,sOn:1,s:1,h:0};
+let S=Object.assign({},DEF),mine=null;
+try{const sv=JSON.parse(localStorage.getItem("album-planner"));if(sv&&sv.S){Object.assign(S,sv.S);mine=sv.mine||null}}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.has("n")){S={pre:"mine",n:cl(+q.get("n")||980,5,1500),k:cl(+q.get("k")||7,1,15),p:+q.get("p")||2,g:cl(+q.get("g")||1,1,20),sOn:q.get("s")?1:0,s:+q.get("s")||1,h:+q.get("h")||0};mine=Object.assign({},S)}
+const save=()=>{try{localStorage.setItem("album-planner",JSON.stringify({S,mine}))}catch(e){}};
+const usd=v=>v>=100?"$"+Math.round(v).toLocaleString("en-US"):"$"+v.toFixed(2);
+const fmt=v=>Math.round(v).toLocaleString("en-US");
+
+/* ---------- simulation ---------- */
+let sd=(Date.now()%2147483646)+1;const rnd=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+const STEPS=60;
+function simulate(){const n=S.n,k=Math.min(S.k,n),g=S.g,total=n*g;
+ const T=total>12000?160:total>4000?300:500;
+ const thr=[];for(let j=STEPS;j>=0;j--)thr.push(Math.round(j*total/STEPS)); // missing copies, descending
+ const at=thr.map(()=>[]);const pick=new Int32Array(k);let sample=null;
+ for(let t=0;t<T;t++){const cnt=new Uint16Array(n);let D=total,packs=0,j=0;const first=t===0?new Float32Array(n).fill(-1):null;
+  while(j<thr.length&&D<=thr[j]){at[j].push(0);j++}
+  while(D>0){packs++;
+   for(let a=0;a<k;a++){let x,dup;do{x=Math.floor(rnd()*n);dup=false;for(let b=0;b<a;b++)if(pick[b]===x){dup=true;break}}while(dup);pick[a]=x;
+    if(cnt[x]<g){D--;if(first&&cnt[x]===0)first[x]=packs}cnt[x]++}
+   while(j<thr.length&&D<=thr[j]){at[j].push(packs);j++}}
+  if(first)sample={first,packs}}
+ const sOn=S.sOn&&S.s>0;
+ const cost=thr.map((M,j)=>at[j].map(pk=>(pk*S.p+(sOn?M*S.s:(M?Infinity:0)))/g));
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ const avg=cost.map(a=>mean(a));
+ let bj=thr.length-1;if(sOn){bj=0;avg.forEach((v,j)=>{if(v<avg[bj])bj=j})}
+ const best=cost[bj].slice().sort((a,b)=>a-b),pq=f=>best[Math.min(best.length-1,Math.floor(f*best.length))];
+ const full=cost[thr.length-1];
+ return{T,thr,avg,bj,M:thr[bj],cost:avg[bj],packs:mean(at[bj])/g,lo:pq(.1),hi:pq(.9),full:mean(full),fullPacks:mean(at[thr.length-1])/g,sample,stopPacksSample:null,ideal:Math.ceil(n/k)*S.p};
+}
+
+/* ---------- inputs ---------- */
+function fill(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty("--p",p+"%")}
+$("#pre").innerHTML=PRE.map(p=>`<button type="button" data-p="${p[0]}">${p[1]}<small>${p[2]}</small></button>`).join("");
+$$("#pre button").forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.p);if(p[0]==="mine"){if(mine)Object.assign(S,mine);S.pre="mine"}else{Object.assign(S,{pre:p[0],n:p[3],k:p[4],p:p[5],h:0})}sync();run()});
+$$("#sTog button").forEach(b=>b.onclick=()=>{S.sOn=+b.dataset.v;sync();run()});
+const bind=(id,key,lazy)=>{const r=$(id);r.oninput=()=>{S[key]=+r.value;if(key!=="h"&&key!=="g"&&key!=="s"){S.pre="mine"}if(S.pre==="mine")mine=Object.assign({},S);sync();lazy?nextOnly():run(true)};r.onchange=()=>{if(!lazy)run()}};
+bind("#iN","n");bind("#iK","k");bind("#iP","p");bind("#iG","g");bind("#iS","s");bind("#iH","h",true);
+function sync(){S.h=Math.min(S.h,S.n);$("#iN").value=S.n;$("#iK").value=S.k;$("#iP").value=S.p;$("#iG").value=S.g;$("#iS").value=S.s;$("#iH").max=S.n;$("#iH").value=S.h;
+ $$(".cover input[type=range]").forEach(fill);
+ $("#oN").textContent=fmt(S.n);$("#oK").textContent=S.k;$("#oP").textContent=usd(S.p);$("#oG").textContent=S.g;$("#oS").textContent=S.sOn?usd(S.s):"none";$("#oH").textContent=fmt(S.h);
+ $("#gNote").textContent=S.g===1?"Just you. Every duplicate is wasted.":`You and ${S.g-1} other${S.g>2?"s":""}, each filling an album, sharing every duplicate.`;
+ $$("#pre button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.pre));$$("#sTog button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.sOn));
+ $("#sBox").classList.toggle("dis",!S.sOn);
+ const pr=PRE.find(x=>x[0]===S.pre);$("#rTitle").textContent=pr?pr[1]:"My set";save()}
+
+/* ---------- next pack verdict (solo, from what you already have) ---------- */
+function nextOnly(){const n=S.n,k=Math.min(S.k,n),m=n-S.h,st=$("#stamp");
+ if(m<=0){st.className="stamp buy";st.textContent="DONE";$("#nextTxt").innerHTML="Album full. Nice work.";return}
+ let Hm=0;for(let i=1;i<=m;i++)Hm+=1/i;const morePacks=n/k*Hm;
+ let pNone=1;for(let i=0;i<k;i++)pNone*=(n-m-i)/(n-i);pNone=Math.max(0,pNone);
+ const newPer=k*m/n;
+ if(S.sOn){const worth=newPer*S.s;
+  if(worth>=S.p){st.className="stamp buy";st.textContent="BUY PACK";$("#nextTxt").innerHTML=`With <b>${fmt(m)}</b> missing, a pack brings about <b>${newPer.toFixed(1)}</b> new stickers, worth ${usd(worth)} as singles. More than the ${usd(S.p)} pack.`}
+  else{st.className="stamp stop";st.textContent="BUY SINGLES";$("#nextTxt").innerHTML=`With <b>${fmt(m)}</b> missing, a pack brings only <b>${newPer.toFixed(1)}</b> new on average, worth ${usd(worth)}. Buy or swap the last ${fmt(m)} for about ${usd(m*S.s)}.`}}
+ else{st.className="stamp keep";st.textContent="KEEP GOING";$("#nextTxt").innerHTML=`${fmt(m)} missing. Expect about <b>${fmt(morePacks)}</b> more packs (${usd(morePacks*S.p)}) on your own. ${Math.round((1-pNone)*100)}% chance the next pack has something new.`}}
+
+/* ---------- output ---------- */
+let R=null,anim=0;
+function run(quick){$("#res").classList.add("busy");clearTimeout(run.t);run.t=setTimeout(()=>{R=simulate();show();$("#res").classList.remove("busy")},quick?140:10)}
+function show(){const r=R,n=S.n,g=S.g;
+ $("#rRuns").textContent=r.T+(g>1?" groups":" collectors")+" simulated";
+ const el=$("#vCost"),t0=performance.now(),to=r.cost;cancelAnimationFrame(anim);const f=now=>{const k=Math.min(1,(now-t0)/700);el.textContent=usd(to*ease(k));if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f);
+ const owned=Math.round(n-r.M/g);
+ $("#vVs").innerHTML=`perfect luck: ${usd(r.ideal)}<br>${S.sOn&&r.M>0?`packs only: <s>${usd(r.full)}</s>`:g>1?"cost to fill every album, split evenly":"no singles, no swaps"}`;
+ $("#vPacks").textContent=fmt(r.packs);$("#vLucky").textContent=usd(r.lo);$("#vUnlucky").textContent=usd(r.hi);
+ if(S.sOn&&r.M>0)$("#vPlan").innerHTML=`<b>Buy packs until you have about ${fmt(owned)} of ${fmt(n)}</b>${g>1?" each (pooled)":""}. Then get the last <b>${fmt(r.M/g)}</b> as singles at ${usd(S.s)}. That saves about <b>${usd(r.full-r.cost)}</b> each against buying packs to the end.`;
+ else if(S.sOn)$("#vPlan").innerHTML=`At ${usd(S.s)} a single, packs stay the better deal right to the end. <b>Just keep buying packs.</b>`;
+ else $("#vPlan").innerHTML=`With no singles you buy packs until the ${g>1?"group is":"album is"} full. ${g>1?"":"<b>Find people to swap with:</b> five collectors pooling cut the World Cup bill by more than half."}`;
+ nextOnly();drawPlot();drawSheet()}
+
+function drawPlot(){const c=$("#plot"),r2=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*r2;c.height=h*r2;const g=c.getContext("2d");g.setTransform(r2,0,0,r2,0,0);
+ const r=R,n=S.n,G=S.g,pts=r.thr.map((M,j)=>[n-M/G,r.avg[j]]).filter(p=>isFinite(p[1]));
+ const m={l:52,r:10,t:10,b:24},ys=pts.map(p=>p[1]),y0=Math.min(...ys)*.85,y1=Math.max(...ys)*1.03||1;
+ const X=v=>m.l+v/n*(w-m.l-m.r),Y=v=>h-m.b-(v-y0)/(y1-y0)*(h-m.t-m.b);
+ g.font="11px JetBrains Mono";g.fillStyle="#8d919b";g.strokeStyle="rgba(255,255,255,.08)";g.textAlign="right";
+ for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(usd(v),m.l-6,Y(v)+4)}
+ g.textAlign="center";[0,.25,.5,.75,1].forEach(f=>g.fillText(fmt(n*f),X(n*f),h-6));
+ if(pts.length<2){g.fillStyle="#fbbf24";g.beginPath();g.arc(X(n),Y(r.cost),6,0,7);g.fill();g.textAlign="right";g.fillText("packs to the end (no singles)",X(n)-10,Y(r.cost)+4);return}
+ let t0=performance.now();const draw=now=>{const k=Math.min(1,(now-t0)/800);g.clearRect(m.l,0,w,h-m.b);
+  g.strokeStyle="rgba(255,255,255,.08)";for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke()}
+  const L=Math.max(1,Math.round(k*(pts.length-1)));g.lineWidth=3;g.strokeStyle="#7dd3fc";g.beginPath();for(let i=0;i<=L;i++){const[x,y]=pts[i];i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))}g.stroke();g.lineWidth=1;
+  if(k>=1){const bx=n-r.M/G;g.fillStyle="#34d399";g.beginPath();g.arc(X(bx),Y(r.cost),6,0,7);g.fill();g.font="700 12px JetBrains Mono";g.textAlign=X(bx)>w*.7?"right":"left";g.fillText("stop here · "+usd(r.cost),X(bx)+(g.textAlign==="right"?-10:10),Y(r.cost)-10)}
+  if(k<1)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+
+function drawSheet(){const c=$("#sheet"),r2=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*r2;c.height=h*r2;const g=c.getContext("2d");g.setTransform(r2,0,0,r2,0,0);
+ const n=S.n,sm=R.sample;if(!sm)return;const pad=8,cols=Math.max(4,Math.ceil(Math.sqrt(n*(w-2*pad)/(h-2*pad)))),rows=Math.ceil(n/cols),step=Math.min((w-2*pad)/cols,(h-2*pad)/rows),sz=Math.max(1,step-(step>6?1.5:.6));
+ const ox=(w-cols*step)/2,oy=(h-rows*step)/2;
+ // stopping point in this sample: packs at which the plan says stop, approximated by the average
+ const stopP=S.sOn&&R.M>0?R.packs*S.g:Infinity,tot=Math.min(sm.packs,stopP);
+ const order=[...Array(n).keys()];let t0=performance.now();
+ const draw=now=>{const k=Math.min(1,(now-t0)/900);g.clearRect(0,0,w,h);
+  for(let i=0;i<n;i++){const x=ox+(i%cols)*step,y=oy+Math.floor(i/cols)*step,f=sm.first[i];let col="#d9d0bb";
+   if(f>=0&&f<=tot*k){const q=f/tot;col=q<.25?"#2f7d5b":q<.75?"#b7811b":"#b8483f"}else if(k>=1&&isFinite(stopP))col="#1d1a14";
+   g.fillStyle=col;g.fillRect(x,y,sz,sz)}
+  if(k<1)requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+
+$("#again").onclick=()=>run();
+$("#share").onclick=async()=>{const u=new URL(location.href.split("?")[0]);u.searchParams.set("n",S.n);u.searchParams.set("k",S.k);u.searchParams.set("p",S.p);u.searchParams.set("g",S.g);if(S.sOn)u.searchParams.set("s",S.s);
+ const txt=R?`My ${fmt(S.n)}-sticker album: about ${usd(R.cost)} each${S.g>1?" with "+S.g+" of us swapping":""}. Perfect luck would be ${usd(R.ideal)}.`:"Album Planner";
+ try{if(navigator.share){await navigator.share({title:"Album Planner",text:txt,url:u.href});return}await navigator.clipboard.writeText(txt+" "+u.href);toast("Link copied")}catch(e){toast("Copy failed")}};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(R){drawPlot();drawSheet()}},150)});
+sync();run();
+})();
+</script>
+</body>
+</html>

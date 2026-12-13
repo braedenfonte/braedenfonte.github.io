@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-13",
+  "title": "The thousand-pack album",
+  "topic": "The coupon collector problem: what a 980-sticker World Cup album really costs",
+  "blurb": "Perfect luck fills the album in 140 packs. The average collector needs about 1,040, and two moves cut the bill by two thirds.",
+  "tool": "Album Planner",
+  "minutes": 4,
+  "url": "/present/2026-12-13/",
+  "toolBlurb": "Set your album, pack price, swap group and singles price; it gives the real bill and when to stop buying packs.",
+  "toolUrl": "/present/tools/album-planner/"
+ },
+ {
   "date": "2026-12-12",
   "title": "Go for it",
   "topic": "Fourth down: why football coaches still punt too much",
