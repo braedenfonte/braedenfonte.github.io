@@ -291,3 +291,4 @@ Where this differs from older notes above, this section wins.
 - Photos: `photos/<id>.webp`, `-m` (phone), `-s` (list). Credits and licenses are in `photos.json` and must stay on the page. Charco Azul and Las Tinajas have no free photo, so they use a similar place nearby and say so.
 - Charco Azul is the one in Vega Baja (Río Morovis), not the one in Carite. Nights of Dec 30 and 31 are in Old San Juan.
 - Change any file: bump `?v=` in `index.html` and `trip.js`. No map or reduced motion: photos fade instead (`body.flat`).
+- Motion (Dec 14, later): **do not turn MapLibre terrain back on**. It ran at 10 to 16 fps on Braeden's laptop and made the camera bob; a hillshade layer shows the mountains and it runs at about 60. Everything is drawn from `pos`, which glides after the real scroll position. Layers `whole` and `soft` are coarser satellite pictures under the sharp ones so a flight never shows holes.

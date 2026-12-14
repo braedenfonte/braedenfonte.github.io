@@ -36,7 +36,7 @@ const DAYS = [
 const $ = s => document.querySelector(s), el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a)*t, ease = t => t*t*t*(t*(6*t - 15) + 10), part = (v, a, b) => clamp((v - a)/(b - a));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, small = () => innerWidth <= 760;
-const [roads, photos] = await Promise.all(["./roads.json?v=14", "./photos.json?v=14"].map(u => fetch(u).then(r => r.json())));
+const [roads, photos] = await Promise.all(["./roads.json?v=18", "./photos.json?v=18"].map(u => fetch(u).then(r => r.json())));
 const STOPS = DAYS.flatMap((d, day) => d.stops.map((s, i) => ({ ...s, day, first: i === 0 })));
 const time = m => m < 60 ? m + " min" : Math.floor(m/60) + " h" + (m%60 ? " " + m%60 + " min" : "");
 const path = key => { if (roads[key]) return roads[key].c; if (BOATS[key]) return BOATS[key]; const [a, b] = key.split("-"); return [...BOATS[b + "-" + a]].reverse(); };
@@ -60,80 +60,99 @@ STOPS.forEach((s, i) => {
 DAYS.forEach((d, i) => {
   const b = el("button", { type: "button" }, el("i", { textContent: "Day" }), String(i + 1)); b.setAttribute("aria-label", `Day ${i + 1}, ${d.name}`); b.onclick = () => go(STOPS.findIndex(s => s.day === i), true); $("#days").append(b);
   $("#list").append(el("li", {}, el("div", {}, el("h3", { textContent: d.name }), el("p", { textContent: `Day ${i + 1} · ${d.date}` })), el("ul", {}, ...STOPS.filter(s => s.day === i).map(s => {
-    const c = el("button", { type: "button" }, el("img", { src: `./photos/${s.id}-s.webp?v=14`, alt: "", loading: "lazy" }), s.name, el("small", { textContent: s.trip ? s.trip[0] : s.min ? `${time(s.min)} drive` : "Start here" })); c.onclick = () => go(STOPS.indexOf(s)); return el("li", {}, c); }))));
+    const c = el("button", { type: "button" }, el("img", { src: `./photos/${s.id}-s.webp?v=18`, alt: "", loading: "lazy" }), s.name, el("small", { textContent: s.trip ? s.trip[0] : s.min ? `${time(s.min)} drive` : "Start here" })); c.onclick = () => go(STOPS.indexOf(s)); return el("li", {}, c); }))));
 });
 $("#totals").textContent = `About ${Math.round(total[0]/60)} hours and ${Math.round(total[1]/10)*10} miles of driving, plus the ferry to Culebra. Tap any stop to go there.`;
 for (const s of STOPS) $("#credits ul").append(el("li", {}, el("a", { href: photos[s.id].page, target: "_blank", rel: "noopener", textContent: s.name }), ": " + photos[s.id].by + ", " + photos[s.id].lic + ", cropped"));
 $("#credits ul").append(el("li", { textContent: "Satellite pictures: Esri, Maxar, Earthstar Geographics" }), el("li", { textContent: "Land height: AWS Open Data terrain tiles" }), el("li", { textContent: "Roads and drive times: © OpenStreetMap contributors, FOSSGIS routing" }));
 
 /* ---------- map ---------- */
-const ratio = () => Math.min(devicePixelRatio, small() ? 2 : 1.5)*sharp; let map = null, ready = false, settled = false; const line = c => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c.length > 1 ? c : [[0, 0], [0, 0]] } });
+let sharp = 1; const ratio = () => Math.min(devicePixelRatio, small() ? 2 : 1.5)*sharp; let map = null, ready = false, settled = false; const line = c => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c.length > 1 ? c : [[0, 0], [0, 0]] } });
 const HOME = () => ({ center: small() ? [-66.25, 17.75] : [-66.2, 17.82], zoom: small() ? 6.75 : 8.3, pitch: small() ? 30 : 50, bearing: -12 });
+const SAT = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", LOOK = { "raster-saturation": .34, "raster-contrast": .04, "raster-brightness-min": .04 };
 try {
   map = new maplibregl.Map({ container: "map", interactive: false, attributionControl: false, ...HOME(), maxPitch: 75, maxTileCacheSize: 900, fadeDuration: 150, pixelRatio: Math.min(devicePixelRatio, small() ? 2 : 1.5), style: { version: 8,
-    sources: { sat: { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 18 },
+    // whole: a low-detail island that loads with the opening and stays in memory, so there is never a hole
+    // soft: the same pictures two zoom levels coarser, so a fast flight always has land under it while the sharp ones arrive
+    sources: { whole: { type: "raster", tiles: [SAT], tileSize: small() ? 128 : 256, maxzoom: 9 }, soft: { type: "raster", tiles: [SAT], tileSize: 1024, maxzoom: 16 }, sat: { type: "raster", tiles: [SAT], tileSize: 256, maxzoom: 18 },
       dem: { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 13, encoding: "terrarium" },
-      sea: { type: "geojson", data: "./sea.json?v=14", maxzoom: 8, tolerance: .1 },
+      sea: { type: "geojson", data: "./sea.json?v=18", maxzoom: 8, tolerance: .1 },
       all: { type: "geojson", data: { type: "FeatureCollection", features: STOPS.filter(s => s.line.length).map(s => line(s.line)) } }, done: { type: "geojson", data: line([]) } },
-    layers: [{ id: "bg", type: "background", paint: { "background-color": "#0a2a44" } }, { id: "sat", type: "raster", source: "sat", paint: { "raster-saturation": .34, "raster-contrast": .04, "raster-brightness-min": .04 } },
+    layers: [{ id: "bg", type: "background", paint: { "background-color": "#0f5f78" } }, { id: "whole", type: "raster", source: "whole", paint: { ...LOOK, "raster-fade-duration": 0 } }, { id: "soft", type: "raster", source: "soft", minzoom: 10, paint: { ...LOOK, "raster-fade-duration": 0 } }, { id: "sat", type: "raster", source: "sat", paint: LOOK },
+      { id: "hills", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 9, .45, 12, .32, 14, .1], "hillshade-shadow-color": "#04222c", "hillshade-highlight-color": "#fff6dc", "hillshade-accent-color": "#0b3a3a", "hillshade-illumination-direction": 315 } },
       { id: "sea", type: "fill", source: "sea", paint: { "fill-color": "#14b4c4", "fill-antialias": false, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, .58, 10, .46, 13, .2, 15, .1] } },
       { id: "all", type: "line", source: "all", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3, 12, 2.5], "line-opacity": .8 } },
       { id: "case", type: "line", source: "done", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": 9 } },
       { id: "done", type: "line", source: "done", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ff5f4a", "line-width": 5 } }] } });
   map.on("error", () => {});
-  map.on("load", () => { if (!small()) map.setTerrain({ source: "dem", exaggeration: 1.35 }); else map.setTerrain({ source: "dem", exaggeration: 1.2 });
+  map.on("load", () => { // no setTerrain here on purpose: it dropped the page from 60 to 15 frames a second and made the camera bob. The hillshade layer shows the mountains instead
     map.setSky({ "sky-color": "#4fc3dd", "horizon-color": "#d9f6f4", "fog-color": "#a8e4e6", "sky-horizon-blend": .7, "horizon-fog-blend": .6, "fog-ground-blend": .75 });
     const seen = new Map(); STOPS.forEach(s => { const k = s.at.join(); if (!seen.has(k)){ const e = el("div", { className: "pin" }); seen.set(k, e); new maplibregl.Marker({ element: el("div", {}, e), anchor: "center", opacityWhenCovered: "1" }).setLngLat(s.at).addTo(map); } s.pin = seen.get(k); });
-    ready = true; map.once("idle", () => { settled = true; last = -1; draw(); }); last = -1; draw(); });
+    ready = true; map.once("idle", () => { settled = true; last = -1; draw(); scout(Math.max(cur, 0)); scout(cur + 1); }); last = -1; draw(); });
 } catch { map = null; }
 if (calm || !map) document.body.classList.add("flat");
 
 /* ---------- scrolling ---------- */
 // progress inside one stop: 0 to FLY the map travels, FLY to OPEN the photo grows out of the pin, then it holds, then it closes again
-const FLY = .46, OPEN = .6, CLOSE = .93, flat = document.body.classList.contains("flat");
+const FLY = .46, OPEN = .6, CLOSE = .88, flat = document.body.classList.contains("flat");
 const view = s => ({ center: s.at, zoom: s.cam[0] - (small() ? .5 : 0), pitch: s.cam[1], bearing: s.cam[2] });
 const trace = (s, t) => { const L = s.len.at(-1)*t, o = []; for (let i = 0; i < s.line.length; i++){ if (s.len[i] <= L) o.push(s.line[i]); else { const f = (L - s.len[i - 1])/(s.len[i] - s.len[i - 1] || 1); o.push([mix(s.line[i - 1][0], s.line[i][0], f), mix(s.line[i - 1][1], s.line[i][1], f)]); break; } } return o; };
-function fly(a, b, t){ const e = ease(t), d = Math.hypot((b.center[0] - a.center[0])*.95, b.center[1] - a.center[1]), far = d > .002 ? Math.min(a.zoom, b.zoom, Math.log2((small() ? 130 : 260)/d)) : Math.min(a.zoom, b.zoom) - 1.2;
-  const up = Math.sin(Math.PI*clamp(t))**.8, base = mix(a.zoom, b.zoom, e), turn = ((b.bearing - a.bearing + 540)%360) - 180, flatMid = mix(a.pitch, b.pitch, e);
-  map.jumpTo({ center: [mix(a.center[0], b.center[0], e), mix(a.center[1], b.center[1], e)], zoom: mix(base, Math.min(base, far), up), pitch: mix(flatMid, Math.min(flatMid, 44), up), bearing: a.bearing + turn*e }); }
+// smooth pan and zoom (van Wijk and Nuij): the ground goes by at an even speed, zooming out only as far as the distance needs
+const mx = l => l/360 + .5, my = l => .5 - Math.log(Math.tan(Math.PI/4 + l*Math.PI/360))/(2*Math.PI), lat = y => Math.atan(Math.sinh(Math.PI*(1 - 2*y)))*180/Math.PI;
+function glide(a, b, e){ const R = 1.35, wide = z => innerWidth/(512*2**z), x0 = mx(a.center[0]), y0 = my(a.center[1]), dx = mx(b.center[0]) - x0, dy = my(b.center[1]) - y0, w0 = wide(a.zoom), w1 = wide(b.zoom), d = Math.hypot(dx, dy);
+  let f, w; if (d < w0*.02){ const S = Math.log(w1/w0); w = w0*Math.exp(S*e); f = e; }
+  else { const R2 = R*R, R4 = R2*R2, q = (w, k) => (w1*w1 - w0*w0 + k*R4*d*d)/(2*w*R2*d), r = b => Math.log(Math.sqrt(b*b + 1) - b), r0 = r(q(w0, 1)), r1 = r(q(w1, -1)), S = (r1 - r0)/R, h = R*S*e + r0; w = w0*Math.cosh(r0)/Math.cosh(h); f = w0/(R2*d)*(Math.cosh(r0)*Math.tanh(h) - Math.sinh(r0)); }
+  return { center: [(x0 + dx*f - .5)*360, lat(y0 + dy*f)], zoom: Math.log2(innerWidth/(512*w)) }; }
+function fly(a, b, t){ const e = t*t*(3 - 2*t), up = Math.sin(Math.PI*clamp(t))**2, turn = ((b.bearing - a.bearing + 540)%360) - 180, p = mix(a.pitch, b.pitch, e);
+  map.jumpTo({ ...glide(a, b, e), pitch: mix(p, Math.min(p, 44), up), bearing: a.bearing + turn*e }); }
+// fetch the soft pictures along flight i ahead of time, so they are already in the browser's cache
+const asked = new Set(); function scout(i){ const b = STOPS[i]; if (!b || flat || !ready) return; const A = i ? view(STOPS[i - 1]) : HOME(), B = view(b);
+  for (let t = 0; t <= 1.001; t += .1){ const c = glide(A, B, t), z = clamp(Math.round(c.zoom - 1), 0, 16), n = 2**z, w = innerWidth/(512*2**c.zoom)*n, x = mx(c.center[0])*n, y = my(c.center[1])*n;
+    for (let X = Math.floor(x - w*.6); X <= x + w*.6; X++) for (let Y = Math.floor(y - w*.6); Y <= y + w*.4; Y++){ const u = SAT.replace("{z}", z).replace("{y}", Y).replace("{x}", X); if (!asked.has(u)){ asked.add(u); fetch(u, { priority: "low" }).catch(() => {}); } } } }
+let drawn = ""; const route = (key, c) => { if (key !== drawn){ drawn = key; map.getSource("done").setData(line(c())); } };
 let tops = [], last = -1, cur = -1, spin = 0, queued = false, warm = "";
-const measure = () => { tops = STOPS.map(s => s.sec.offsetTop); last = -1; draw(); };
-const load = i => { const s = STOPS[i]; if (s && !s.img.src) s.img.src = `./photos/${s.id}${small() ? "-m" : ""}.webp?v=14`; };
+let tall = 1, trip = 0; const measure = () => { tops = STOPS.map(s => s.sec.offsetTop); tall = STOPS[0].sec.offsetHeight; trip = $("#trip").offsetTop; last = -1; draw(); };
+const load = i => { const s = STOPS[i]; if (s && !s.img.src) s.img.src = `./photos/${s.id}${small() ? "-m" : ""}.webp?v=18`; };
 // if this computer can't keep up, draw the map at a lower resolution
-let before = 0, slow = [], sharp = 1; function pace(){ const n = performance.now(), d = n - before; before = n; if (d > 120 || sharp < .6) return; slow.push(d); if (slow.length === 50){ if (slow.reduce((a, b) => a + b)/50 > 27){ sharp *= .75; map.setPixelRatio(ratio()); } slow = []; } }
-function draw(){ queued = false; const y = scrollY, H = innerHeight; if (y === last) return; last = y;
-  let i = -1; while (i + 1 < tops.length && y >= tops[i + 1] - H*.15) i++;
-  const span = STOPS[0] ? STOPS[0].sec.offsetHeight - H : 1, inTrip = y > $("#trip").offsetTop - H*.9;
-  if (i !== cur){ cur = i; load(i); load(i + 1); if (i < 0) load(0); [...$("#days").children].forEach((b, k) => k === STOPS[i]?.day && !inTrip ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); }
+let before = 0, slow = [], soften = false; function pace(){ const n = performance.now(), d = n - before; before = n; if (d > 200 || sharp < 1) return; slow.push(d); if (slow.length === 50){ if (slow.reduce((a, b) => a + b)/50 > 27) soften = true; slow = []; } }
+let pos = scrollY, clock = 0;
+function tick(now){ const dt = Math.min(50, now - clock); clock = now; const gap = scrollY - pos; pos = calm || Math.abs(gap) < .4 || Math.abs(gap) > innerHeight*2.5 ? scrollY : pos + gap*(1 - Math.exp(-dt/110)); draw(); if (pos !== scrollY) requestAnimationFrame(tick); else queued = false; }
+const wake = () => { if (!queued){ queued = true; clock = performance.now(); requestAnimationFrame(tick); } };
+function draw(){ const y = pos, H = innerHeight; if (y === last) return; last = y;
+  let i = -1; while (i + 1 < tops.length && y >= tops[i + 1]) i++;
+  const span = tall, inTrip = y > trip - H*.5;
+  if (i !== cur){ cur = i; load(i); load(i + 1); scout(Math.max(i, 0)); scout(i + 1); if (i < 0) load(0); [...$("#days").children].forEach((b, k) => k === STOPS[i]?.day && !inTrip ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); }
   $("#next").hidden = i < 0 || inTrip || i >= STOPS.length - 1 && y > tops[i] + span*.7;
-  STOPS.forEach((s, k) => { if (Math.abs(k - i) > 1) return; const p = (y - tops[k])/span;
-    const a = part(p, flat ? .2 : FLY, flat ? .4 : OPEN), z = part(p, CLOSE, 1.06), o = ease(a)*(1 - ease(z)); if (flat){ s.shot.style.clipPath = "none"; s.shot.style.opacity = o; } else s.shot.style.clipPath = `circle(${(o*72).toFixed(2)}vmax at 50% 50%)`;
+  STOPS.forEach((s, k) => { const live = k === i; if (s.live !== live){ s.live = live; s.sec.firstChild.classList.toggle("live", live); if (!live) s.shot.style.visibility = "hidden"; } if (!live) return; const p = (y - tops[k])/span;
+    const a = part(p, flat ? .2 : FLY, flat ? .4 : OPEN), z = part(p, CLOSE, .995), o = ease(a)*(1 - ease(z)); if (flat){ s.shot.style.clipPath = "none"; s.shot.style.opacity = o; } else s.shot.style.clipPath = `circle(${(o*72).toFixed(2)}vmax at 50% 50%)`;
     s.shot.style.visibility = o > .001 ? "visible" : "hidden"; if (!flat) s.img.style.transform = `scale(${(1.16 - .12*part(p, FLY, 1)).toFixed(4)})`;
-    const w = s.shot.querySelector(".words"), q = part(p, OPEN - .06, OPEN + .03)*(1 - part(p, CLOSE - .02, CLOSE + .04)); w.style.opacity = q; w.style.transform = flat ? "" : `translateY(${((1 - q)*24).toFixed(1)}px)`;
-    const c = part(p, s.first ? .0 : .06, .12)*(1 - part(p, FLY - .06, FLY + .02)); if (s.card) s.card.style.opacity = part(p, -.02, .05)*(1 - part(p, FLY - .08, FLY)); if (s.chip) s.chip.style.opacity = c; });
-  document.body.classList.toggle("on-sand", y > $("#trip").offsetTop - 110);
+    const w = s.words ||= s.shot.querySelector(".words"), q = part(p, OPEN - .06, OPEN + .03)*(1 - part(p, CLOSE - .02, CLOSE + .04)); w.style.opacity = q; w.style.transform = flat ? "" : `translateY(${((1 - q)*24).toFixed(1)}px)`;
+    const c = part(p, s.first ? .0 : .06, .12)*(1 - part(p, FLY - .06, FLY + .02)); if (s.card) s.card.style.opacity = part(p, .005, .05)*(1 - part(p, FLY - .08, FLY)); if (s.chip) s.chip.style.opacity = c; });
+  document.body.classList.toggle("on-sand", y > trip - 110);
   if (!ready) return;
   pace();
-  if (i < 0){ const t = part(y, H*.1, tops[0] || H); $("#veil").style.opacity = 1; STOPS.forEach(s => s.pin.className = "pin on"); map.getSource("done").setData(line([])); if (!t) idle(); else map.jumpTo({ ...HOME(), bearing: HOME().bearing + spin }); return; }
+  if (i < 0){ const t = part(y, H*.1, tops[0] || H); $("#veil").style.opacity = 1; STOPS.forEach(s => s.pin.className = "pin on"); route("", () => []); if (!t) idle(); else map.jumpTo({ ...HOME(), bearing: HOME().bearing + spin }); return; }
   const s = STOPS[i], p = clamp((y - tops[i])/span), from = i ? view(STOPS[i - 1]) : { ...HOME(), bearing: HOME().bearing + spin };
-  if (inTrip){ map.jumpTo(HOME()); return; }
+  if (i === STOPS.length - 1 && p >= 1){ s.pin.classList.remove("named"); fly(view(s), HOME(), part(y, tops[i] + span, trip - H*.3)); return; }
   const covered = !flat && p > OPEN + .01 && p < CLOSE - .01;
-  if (covered){ // the photo hides the map, so use the time to load the middle of the next flight
+  if (covered){ if (soften && p < .7){ soften = false; sharp = .75; map.setPixelRatio(ratio()); } // the photo hides the map, so use the time to load the middle of the next flight
     const n = STOPS[i + 1], k = n && (p < .72 ? "far" : p < .84 ? "near" : "back"), id = i + "" + k; if (n && warm !== id){ warm = id; k === "far" ? fly(view(s), view(n), .5) : k === "near" ? map.jumpTo(view(n)) : map.jumpTo(view(s)); } return; }
   warm = ""; const t = p >= FLY ? 1 : flat ? (p > .04 ? 1 : 0) : part(p, .02, FLY);
-  fly(from, view(s), t); if (s.line.length && roads) map.getSource("done").setData(line(trace(s, ease(part(t, .12, .92))))); else map.getSource("done").setData(line([]));
+  fly(from, view(s), t); const far = s.line.length ? Math.round(ease(part(t, .12, .92))*400)/400 : 0; route(far ? i + "/" + far : "", () => far ? trace(s, far) : []);
   STOPS.forEach(x => x.pin.classList.remove("named")); STOPS.forEach((x, k) => x.pin.classList.toggle("on", STOPS.some(v => v.pin === x.pin && v.day === s.day) || x.pin === STOPS[i - 1]?.pin)); s.pin.dataset.name = s.name; s.pin.classList.toggle("named", t > .55 && p < OPEN); }
 // slow turn over the island on the opening screen
 let turning = false; function idle(){ if (turning || flat || !settled) return; turning = true; let t0 = performance.now(); const f = now => { if (scrollY > innerHeight*.1 || document.hidden){ turning = false; return; } spin += (now - t0)*.0022; t0 = now; map.jumpTo({ ...HOME(), bearing: HOME().bearing + spin }); requestAnimationFrame(f); }; requestAnimationFrame(f); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden){ last = -1; draw(); } });
-addEventListener("scroll", () => { if (!queued){ queued = true; requestAnimationFrame(draw); } }, { passive: true }); addEventListener("resize", () => { if (map){ map.setPixelRatio(ratio()); map.resize(); } measure(); });
+addEventListener("scroll", wake, { passive: true });
+// phones fire resize whenever the address bar hides, so leave the map alone unless the window really changed
+let shape = ""; const shaped = () => innerWidth + "/" + devicePixelRatio + (small() ? "" : "/" + innerHeight); shape = shaped(); addEventListener("resize", () => { if (map && shaped() !== shape){ shape = shaped(); map.setPixelRatio(ratio()); map.resize(); } measure(); });
 
 /* ---------- buttons and keys ---------- */
 let ride = 0; const stopRide = () => { ride++; };
-function go(i, atDay = false){ const s = STOPS[i]; if (!s) return; const span = s.sec.offsetHeight - innerHeight, goal = tops[i] + span*(atDay ? .03 : flat ? .6 : .7), y0 = scrollY, near = Math.abs(goal - y0) < innerHeight*4.2; const me = ++ride; load(i);
+function go(i, atDay = false){ const s = STOPS[i]; if (!s) return; const span = tall, goal = tops[i] + span*(atDay ? .05 : .7), y0 = scrollY, near = Math.abs(goal - y0) < innerHeight*4.2; const me = ++ride; load(i);
   if (flat || !near){ scrollTo(0, goal); if (!near && !flat) load(i + 1); return; }
-  const ms = 4600*clamp(Math.abs(goal - y0)/(span + innerHeight), .25, 1.1), t0 = performance.now(), f = now => { if (me !== ride) return; const t = clamp((now - t0)/ms), e = t < .5 ? 2*t*t : 1 - (2 - 2*t)**2/2; scrollTo(0, y0 + (goal - y0)*e); if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
-const forward = () => { const i = cur, span = STOPS[0].sec.offsetHeight - innerHeight; if (i < 0) return go(0); (scrollY - tops[i])/span < .58 ? go(i) : i + 1 < STOPS.length ? go(i + 1) : $("#trip").scrollIntoView(); };
+  const ms = 4600*clamp(Math.abs(goal - y0)/span, .25, 1.1), t0 = performance.now(), f = now => { if (me !== ride) return; const t = clamp((now - t0)/ms), e = t*t*(3 - 2*t); scrollTo(0, y0 + (goal - y0)*e); if (t < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const forward = () => { const i = cur, span = tall; if (i < 0) return go(0); (scrollY - tops[i])/span < .58 ? go(i) : i + 1 < STOPS.length ? go(i + 1) : $("#trip").scrollIntoView(); };
 $("#start").onclick = () => go(0); $("#next").onclick = forward;
 for (const e of ["wheel", "touchstart", "pointerdown"]) addEventListener(e, stopRide, { passive: true, capture: true });
 addEventListener("keydown", e => { if (e.target.closest("button, a, summary") && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; if (e.key === "ArrowRight"){ e.preventDefault(); forward(); } else if (e.key === "ArrowLeft"){ e.preventDefault(); go(Math.max(0, cur - 1)); } else stopRide(); });
