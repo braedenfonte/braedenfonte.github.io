@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>The Two-Dollar Question · Daily Brief</title>
+<meta name="description" content="Is a Powerball ticket ever worth its $2? Ticket sales estimated from eleven real drawings, the crowd that splits the jackpot, and a ticket checker you can use.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the prize and money, sky = the crowd of tickets, coral = what leaks away, green = what a ticket is really worth, violet = the model */
+:root{--cash:#fbbf24;--crowd:#7dd3fc;--leak:#fb7185;--keep:#34d399;--model:#a78bfa}
+.cash{color:var(--cash)} .crowd{color:var(--crowd)} .leak{color:var(--leak)} .keep{color:var(--keep)} .model{color:var(--model)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap}
+.stat3 .num{font-size:clamp(30px,5.6vw,58px)}
+.fig.f1{height:min(30svh,270px);min-height:150px}
+.fig.cv{height:min(36svh,320px);min-height:170px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.formula{font:700 clamp(14px,2.1vw,19px)/1.3 var(--mono);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);align-self:flex-start}
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+/* tool teaser: a ticket stub */
+.stub{position:relative;max-width:560px;border-radius:8px;background:#efe9dc;color:#1b1813;padding:14px 18px 14px 26px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.stub:before{content:"";position:absolute;left:10px;top:10px;bottom:10px;border-left:2px dashed #b9ae95}
+.stub .ph{display:flex;justify-content:space-between;font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#776c55}
+.stub .pr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.stub .big{font:800 clamp(32px,6vw,46px)/1 Inter,sans-serif;letter-spacing:-.04em}
+.stub .why{font:600 12.5px/1.35 var(--mono);color:#5d5442;text-align:right}
+.stub canvas{width:100%;height:30px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--cash);color:#1a1200;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.22)}
+.open i{width:44px;height:44px;border-radius:50%;background:#1a1200;color:var(--cash);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.f1{height:22svh;min-height:120px}
+ .fig.cv{height:28svh;min-height:150px}
+ .open{min-height:54px}
+ .stub{padding:10px 12px 10px 22px;gap:6px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:28px}
+ #s04 .card{padding:9px 13px} #s04 .card p{font-size:13px;line-height:1.35} #s04 h3{font-size:15.5px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.f1{height:18svh;min-height:100px} .fig.cv{height:23svh;min-height:125px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"The two-dollar question",sub:"When the Powerball jackpot passes a billion, the prize looks bigger than the odds. So is a ticket ever worth its two dollars? Eleven real drawings, the crowd that splits the prize, and a ticket checker you can use.",date:"Mon 14 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today's question costs two dollars. Every time the Powerball jackpot passes a billion, someone points out that the prize is bigger than the odds against you. So surely, at some point, a ticket is worth more than it costs. I ran the numbers on real drawings. The answer is no, and the reason is the crowd.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Money and chance</p>
+ <h1 class="rv" style="--d:1">The <span class="cash glow">two-dollar</span> question.</h1>
+ <p class="lead rv" style="--d:2">Is a Powerball ticket ever worth what it costs? Expected value, taxes, and the crowd that splits the prize.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The setup"
+ data-say="Here's the setup. [[odds]] Pick five white balls from sixty-nine, and one red ball from twenty-six. That's one chance in two hundred and ninety-two million. [[headline]] The record jackpot, in November twenty twenty-two, was two point oh four billion dollars. [[naive]] Divide the prize by the odds, and each two dollar ticket looks worth almost seven dollars.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the record drawing</p>
+ <h2 class="rv" style="--d:1">On paper, <span class="cash">it looks like a bargain.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvOdds"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="headline"><p class="num cash" id="n2a">$0</p><p class="small">record jackpot,<br>Nov 2022</p></div>
+  <div class="rv" data-cue="naive"><p class="num keep" id="n2b">$0</p><p class="small">per $2 ticket,<br>on the headline</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[avg]] A ticket's real value is its average payout over every possible draw. Think of it as your slice of the prize. [[leaks]] That slice leaks three ways. [[cash]] The headline is paid over twenty-nine years. The cash option is less than half. [[tax]] The government takes its cut. [[split]] And if someone else picks your numbers, you share.">
+<div class="wrap">
+ <p class="kick rv">The intuition · your slice</p>
+ <h2 class="rv" style="--d:1">Your slice <span class="leak">leaks three ways.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSlice"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Methodology"
+ data-say="Here's how I measured the crowd. [[tier]] Lottery results list how many tickets won the smallest prize, matching only the red ball. That happens to one ticket in thirty-eight. [[count]] So thirty-eight times those winners is a good estimate of tickets sold. [[fit]] I did that for eleven real drawings, from seventy-seven million dollars up to the record, and fitted a curve through them.">
+<canvas class="bgcv" id="cvMC" style="opacity:.45"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · counting tickets from winners</p>
+ <h2 class="rv" style="--d:1">Count the small winners. <span class="crowd">Find the crowd.</span></h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="tier"><b>1</b><div><h3>Red ball only</h3><p class="mute">Wins $4. Happens to 1 ticket in 38.3, published every draw.</p></div></div>
+  <div class="card step rv" data-cue="count"><b>2</b><div><h3>Scale it up</h3><p class="mute">Winners × 38.3 = tickets sold, within a fraction of a percent.</p></div></div>
+  <div class="card step rv" data-cue="fit"><b>3</b><div><h3>Fit 11 drawings</h3><p class="mute">$77M to $2.04B. Then value every ticket, splits included.</p></div></div>
+ </div>
+ <p class="formula rv" data-cue="count">261,752 winners × 38.3 ≈ <span class="crowd" id="mcN">0</span> tickets <span class="mute">(9 Dec, $128M)</span></p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Result: the crowd"
+ data-say="Bottom line first: the crowd grows faster than the prize. [[small]] At seventy-seven million dollars, about eight million tickets were sold. [[knee]] Up to about half a billion, sales grow slowly. [[boom]] Past that, doubling the jackpot more than quadruples the crowd. [[record]] For the record drawing, I estimate two hundred and eighty million tickets. The curve explains ninety-eight percent of the variation.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · bottom line first</p>
+ <h2 class="rv" style="--d:1">The <span class="crowd">crowd</span> outgrows the prize.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCrowd"></canvas></div>
+ <p class="small rv note" style="--d:3">Tickets sold per drawing, estimated from red-ball-only winners, against the advertised jackpot. Both axes on a log scale.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: the record ticket"
+ data-say="Now the record ticket, sir, step by step. [[head]] On the headline, it was worth six ninety-eight. [[cash]] Take the cash instead: three forty-one. [[tax]] Pay the top federal rate, thirty-seven percent: two fifteen. [[split]] With two hundred and eighty million tickets out there, a winner should expect to share. That leaves one thirty-eight. [[small]] Add the small prizes, twenty-seven cents. Final value: one dollar sixty-five.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · the record, $2.04B</p>
+ <h2 class="rv" style="--d:1">Even the record: <span class="keep">$1.65</span> <span class="mute">for $2.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFall"></canvas></div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Result: no jackpot works"
+ data-say="So is there any jackpot that works? [[curve]] Here's a ticket's value after tax, at every jackpot size. It rises, [[peak]] then peaks at about a dollar fifty, near a two billion dollar jackpot. [[fall]] Past that, the crowd grows so fast that the value falls again. [[line]] It never reaches two dollars. Before tax, it only clears two dollars above about one point three billion.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · every jackpot size</p>
+ <h2 class="rv" style="--d:1">It <span class="leak">never</span> reaches $2.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvEV"></canvas></div>
+ <p class="small rv note" style="--d:3">Value of a $2 ticket, cash option, top federal tax, expected splits from the fitted crowd. Faint line: before tax.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Result: a lifetime"
+ data-say="Last result: what playing does over a lifetime. [[sim]] I simulated two hundred thousand people who each buy two tickets a week for fifty years. That's ten thousand four hundred dollars each. [[back]] The typical player wins back about nine hundred and twenty. [[ahead]] Only one in about one hundred and sixty comes out ahead. [[jack]] The chance of ever hitting the jackpot is about one in fifty-six thousand.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · a simulation of 200,000 lifetimes</p>
+ <h2 class="rv" style="--d:1">$10,400 in. <span class="keep">About $920 back.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvLife"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="back"><p class="num keep" id="n8a">$0</p><p class="small">won back,<br>typical player</p></div>
+  <div class="rv" data-cue="ahead"><p class="num leak" id="n8b">0</p><p class="small">players per one<br>who ends ahead</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[state]] Most states tax winnings too, so my numbers are generous. [[est]] Ticket counts are estimates from one prize tier, and Saturday draws sell more than Mondays. [[fun]] And two dollars can buy a few days of daydreaming. That's a fair thing to pay for, sir, as long as you know it isn't an investment.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">Where it bends.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="state"><h3>State tax</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Most states take more on top. Real value is lower still.</p></div>
+  <div class="card rv" data-cue="est"><h3>Estimates</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Sales vary by day of the week. The curve smooths that out.</p></div>
+  <div class="card rv" data-cue="fun"><h3>The fun</h3><canvas class="mini" id="mn3"></canvas><p class="mute">A ticket can be fair entertainment. It is never an investment.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] After tax, no jackpot makes a two dollar Powerball ticket worth two dollars. Even the record was worth about one sixty-five. [[b2]] Bigger jackpots help, but the crowd eats the gain. [[b3]] If you play, play for fun, with money you'd spend on fun. The giant jackpots are the best value, but they're still a loss.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">The crowd <span class="crowd glow">eats the jackpot.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>After tax, no jackpot makes a ticket worth $2. The record: about $1.65.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Bigger jackpots help, until the crowd catches up.</p>
+  <p class="rv" data-cue="b3"><span>03</span>Play for fun, with fun money. Never as an investment.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing. [[card]] I built you a ticket checker. Type in tonight's jackpot and your state's tax. [[val]] It estimates how many people are playing, your chance of sharing, and what your two dollars is really worth. [[life]] It can also simulate your own habit over the years. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Ticket <span class="cash">Check.</span></h2>
+ <p class="lead rv" style="--d:2">Tonight's jackpot, your state's tax. It tells you what your two dollars is really worth.</p>
+ <div class="stub rv" data-cue="card">
+  <div class="ph"><span id="tpJ">Jackpot $0</span><span id="tpP">crowd —</span></div>
+  <div class="pr"><div><p class="ph" style="margin-bottom:6px"><span>Your $2 is worth</span></p><p class="big" id="tpV">$0.00</p></div><p class="why" id="tpWhy"></p></div>
+  <canvas id="tpBar"></canvas>
+ </div>
+ <a class="open rv" data-cue="btn" href="/present/tools/ticket-check/"><span>Open Ticket Check</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: prize tiers, jackpot and cash values, and winner counts per tier for 11 drawings (2 Dec, 9 Dec, 27 Jun, 4 Jul, 13 Jul, 25 Jul, 5 Aug, 12 Aug, 28 Sep 2026; 6 Sep 2025; 7 Nov 2022): USAMega drawing detail pages; odds: Powerball rules (1 in 292,201,338). Ticket counts, curve fit, values and the 200,000-lifetime simulation are my own analysis. Tax: 37% top federal rate.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={cash:"#fbbf24",crowd:"#7dd3fc",leak:"#fb7185",keep:"#34d399",model:"#a78bfa",grid:"rgba(255,255,255,.08)",lab:"#8d919b",dim:"#2a2c33"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+/* analysis output (Python): drawings = [annuity $M, tickets M estimated from red-ball-only winners x 38.32]; hinge fit in log-log, knee $526M, R2 0.983 */
+const PTS=[[77,7.84],[128,10.03],[346.4,16.21],[402.7,15.72],[480.3,12.36],[388.6,12.26],[612.7,24.53],[794.3,27.47],[1040.2,80.32],[1787.4,247.96],[2040.1,279.53]];
+const FIT=J=>Math.exp(14.5710+0.31311*Math.log(J)+1.89761*Math.max(0,Math.log(J)-Math.log(525.6)))/1e6;
+/* value of a $2 ticket every $100M from $20M (after 37% tax, and before tax) */
+const EV=[0.287,0.383,0.477,0.572,0.666,0.76,0.848,0.931,1.011,1.085,1.154,1.218,1.275,1.325,1.369,1.407,1.437,1.462,1.48,1.492,1.499,1.5,1.497,1.489,1.477,1.462,1.444,1.424,1.402,1.378];
+const EV0=[0.35,0.502,0.652,0.802,0.951,1.1,1.24,1.373,1.499,1.617,1.727,1.827,1.918,1.998,2.068,2.127,2.176,2.215,2.244,2.263,2.273,2.275,2.27,2.258,2.239,2.216,2.187,2.155,2.12,2.082];
+/* lifetime simulation: amount won back, bins of $100 from $600; 1,242 of 200,000 won $4,000+ */
+const LIFE=[102,9821,68309,76429,33494,8730,1605,238,29,1];
+
+/* ---------- title: balls falling ---------- */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const P=Array.from({length:40},(_,i)=>({x:Math.random(),y:Math.random(),v:.025+Math.random()*.05,n:1+Math.floor(Math.random()*69),red:i%7===0}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const r=Math.max(12,Math.min(w,h)*.032);
+  P.forEach(p=>{const y=((p.y+t*p.v*(reduce?0:1))%1.2-.1)*h,x=p.x*w;g.globalAlpha=.2;g.fillStyle=p.red?COL.leak:"#e8e8ea";g.beginPath();g.arc(x,y,r,0,7);g.fill();
+   g.globalAlpha=.35;g.fillStyle="#050506";g.font="700 "+Math.round(r*.8)+"px JetBrains Mono";g.textAlign="center";g.textBaseline="middle";g.fillText(p.red?Math.min(p.n,26):p.n,x,y+1)});g.globalAlpha=1;g.textBaseline="alphabetic"})})();
+
+/* ---------- s02: a field of 292 million (one dot = 100,000 tickets) ---------- */
+(function(){const c=$("#cvOdds"),s=c.closest(".slide");let st={o:-1,h:-1};const M=2922;
+ Deck.on("s02",{enter(){st={o:-1,h:-1};$("#n2a").textContent="$0";$("#n2b").textContent="$0"},
+  cue:{odds(){st.o=performance.now()},headline(){if(st.o<0)st.o=performance.now()-2500;st.h=performance.now();count($("#n2a"),2.04,{pre:"$",suf:"B",dec:2})},naive(){if(st.o<0)st.o=performance.now()-2500;count($("#n2b"),6.98,{pre:"$",dec:2})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const H=h-18;const cols=Math.round(Math.sqrt(M*w/H)),rows=Math.ceil(M/cols),step=Math.min(w/cols,H/rows),sz=Math.max(1,step-1);
+  const k=st.o<0?0:reduce?1:ease.out(cl((performance.now()-st.o)/2200));const shown=Math.floor(k*M);
+  for(let i=0;i<shown;i++){g.fillStyle=COL.dim;g.fillRect((i%cols)*step,Math.floor(i/cols)*step,sz,sz)}
+  if(k>=1){const i=1777,x=(i%cols)*step,y=Math.floor(i/cols)*step;g.fillStyle=COL.cash;g.fillRect(x,y,sz,sz);g.strokeStyle=COL.cash;g.globalAlpha=.5+.4*Math.sin(t*4);g.lineWidth=2;g.beginPath();g.arc(x+sz/2,y+sz/2,8+3*Math.sin(t*4),0,7);g.stroke();g.globalAlpha=1;g.lineWidth=1}
+  g.font="600 11px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="left";g.fillText(st.o<0?"":"1 in 292,201,338 · each dot is 100,000 tickets",0,h-3)})})();
+
+/* ---------- s03: the slice and its leaks ---------- */
+(function(){const c=$("#cvSlice"),s=c.closest(".slide");let st={a:-1,l:-1,c:-1,t:-1,s:-1};
+ const now=()=>performance.now();
+ Deck.on("s03",{enter(){st={a:-1,l:-1,c:-1,t:-1,s:-1}},cue:{avg(){st.a=now()},leaks(){if(st.a<0)st.a=now()-2000;st.l=now()},cash(){if(st.a<0)st.a=now()-2000;st.c=now()},tax(){if(st.c<0)st.c=now()-1000;st.t=now()},split(){if(st.c<0)st.c=now()-1000;if(st.t<0)st.t=now()-1000;st.s=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const R=Math.min(h*.44,w*.22),cx=Math.min(w*.28,R+14),cy=h/2;
+  // the whole prize as a pie
+  g.fillStyle="#1d1f25";g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+  const ka=st.a<0?0:reduce?1:ease.out(cl((now()-st.a)/900));
+  const a0=-Math.PI/2,a1=a0+.75*ka;g.fillStyle=COL.cash;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,a0,a1);g.closePath();g.fill();
+  g.font="600 11px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="center";g.fillText("the prize",cx,cy+R+15<h?cy+R+15:h-2);
+  // the slice pulled out to the right as a bar that shrinks
+  const bx=cx+R+26,bw=w-bx-10,by=cy-22,bh=44;if(bw<60)return;
+  const steps=[[st.c,.489,"cash option"],[st.t,.63,"tax"],[st.s,.644,"sharing"]];let v=1,lbl=[];
+  steps.forEach(([ts,f,l])=>{if(ts>=0){const k=reduce?1:ease.inOut(cl((now()-ts)/900));const nv=v*(1-(1-f)*k);lbl.push([l,v,nv]);v=nv}});
+  if(ka>0){g.globalAlpha=ka;g.fillStyle=COL.dim;rr(g,bx,by,bw,bh,8);g.fillStyle=COL.keep;rr(g,bx,by,bw*v,bh,8);
+   lbl.forEach(([l,a,b],i)=>{g.fillStyle=COL.leak;g.globalAlpha=.85*ka;g.fillRect(bx+bw*b,by+bh+8+i*0,bw*(a-b),4);g.globalAlpha=ka;g.textAlign="center";g.font="700 11px JetBrains Mono";g.fillText(l,bx+bw*(a+b)/2,by+bh+22+(i%2)*14)});
+   g.fillStyle="#fff";g.textAlign="left";g.font="700 13px JetBrains Mono";g.fillText(Math.round(v*100)+"% left",bx,by-10);g.globalAlpha=1}
+  // drips from the leaks
+  if(st.l>=0&&!reduce){for(let i=0;i<10;i++){const ph=(t*.7+i/10)%1;g.globalAlpha=(1-ph)*.6;g.fillStyle=COL.leak;g.beginPath();g.arc(bx+bw*v+6+(i%3)*8,by+bh+40+ph*(h-by-bh-40),2.2,0,7);g.fill()}g.globalAlpha=1}
+  g.textAlign="left"})})();
+
+/* ---------- s04: drifting tickets + counter ---------- */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");const P=Array.from({length:100},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=((p.x+t*p.v*(reduce?0:1))%1)*w,y=p.y*h;g.globalAlpha=.3;g.fillStyle=i%38===0?COL.leak:COL.crowd;rr(g,x,y,i%38===0?8:5,i%38===0?5:3,1)});g.globalAlpha=1})})();
+Deck.on("s04",{enter(){$("#mcN").textContent="0"},cue:{count(){count($("#mcN"),10031000,{dur:2000})}}});
+
+/* ---------- s05: crowd vs jackpot (log-log) ---------- */
+(function(){const c=$("#cvCrowd"),s=c.closest(".slide");let st={p:-1,k:-1,b:-1,r:-1};const n=()=>performance.now();
+ Deck.on("s05",{enter(){st={p:-1,k:-1,b:-1,r:-1}},cue:{small(){st.p=n()},knee(){if(st.p<0)st.p=n()-1500;st.k=n()},boom(){if(st.p<0)st.p=n()-1500;if(st.k<0)st.k=n()-1500;st.b=n()},record(){if(st.p<0)st.p=n()-1500;if(st.k<0)st.k=n()-1500;if(st.b<0)st.b=n()-1500;st.r=n()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:44,r:14,t:12,b:24};const lx=Math.log(50),hx=Math.log(2600),ly=Math.log(5),hy=Math.log(400);
+  const X=v=>m.l+(Math.log(v)-lx)/(hx-lx)*(w-m.l-m.r),Y=v=>h-m.b-(Math.log(v)-ly)/(hy-ly)*(h-m.t-m.b);
+  g.font="11px JetBrains Mono";g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.textAlign="right";[10,30,100,300].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(v+"M",m.l-6,Y(v)+4)});
+  g.textAlign="center";[[100,"$100M"],[300,"$300M"],[1000,"$1B"],[2000,"$2B"]].forEach(([v,l])=>g.fillText(l,X(v),h-6));
+  g.textAlign="left";g.fillText("tickets sold",m.l+4,m.t+4);
+  // fitted curve, drawn in two parts
+  const seg=(a,b,col,k)=>{if(k<=0)return;g.strokeStyle=col;g.lineWidth=3;g.shadowColor=col;g.shadowBlur=8;g.beginPath();const e=a+(b-a)*k;for(let J=a;J<=e;J*=1.02){const x=X(J),y=Y(FIT(J));J===a?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();g.shadowBlur=0;g.lineWidth=1};
+  if(st.k>=0)seg(60,525.6,COL.model,reduce?1:ease.inOut(cl((n()-st.k)/1200)));
+  if(st.b>=0){seg(525.6,2500,COL.crowd,reduce?1:ease.inOut(cl((n()-st.b)/1500)));g.fillStyle=COL.crowd;g.font="700 12px JetBrains Mono";g.textAlign="right";g.fillText("2× prize → 4.6× crowd",w-m.r,Y(FIT(1000))+30)}
+  if(st.k>=0){g.fillStyle=COL.model;g.font="700 12px JetBrains Mono";g.textAlign="left";g.fillText("slow climb",X(110),Y(FIT(110))-14)}
+  // points
+  PTS.forEach(([J,T],i)=>{if(st.p<0)return;const a=reduce?1:ease.back(cl((n()-st.p-i*110)/500));if(a<=0)return;const big=st.r>=0&&J>2000;g.fillStyle=big?COL.cash:"#fff";g.beginPath();g.arc(X(J),Y(T),Math.max(0,(big?7+2*Math.sin(t*5):4.5)*a),0,7);g.fill()});
+  if(st.p>=0){g.fillStyle="#fff";g.font="700 12px JetBrains Mono";g.textAlign="left";g.fillText("$77M: 7.8M",X(77)+8,Y(7.84)+16)}
+  if(st.r>=0){g.fillStyle=COL.cash;g.font="700 12px JetBrains Mono";g.textAlign="right";g.fillText("record: 280M",X(2040)-12,Y(279.5)+4)}
+  g.textAlign="left"})})();
+
+/* ---------- s06: waterfall for the record ticket ---------- */
+(function(){const c=$("#cvFall"),s=c.closest(".slide");const ST=[["head","headline",6.98],["cash","cash",3.41],["tax","after tax",2.15],["split","shared",1.38],["small","+ small",1.65]];let on={};
+ Deck.on("s06",{enter(){on={}},cue:Object.fromEntries(ST.map((q,i)=>[q[0],()=>{ST.slice(0,i).forEach(p=>{if(!on[p[0]])on[p[0]]=performance.now()-2000});on[q[0]]=performance.now()}]))});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:8,t:16,b:24},Y=v=>h-m.b-v/7.2*(h-m.t-m.b),bw=(w-m.l-m.r)/ST.length;
+  g.font="11px JetBrains Mono";g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.textAlign="right";[0,2,4,6].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();if(v!==2)g.fillText("$"+v,m.l-6,Y(v)+4)});
+  let prev=0;ST.forEach(([k,l,v],i)=>{const x=m.l+i*bw+bw*.14,ww=bw*.72;g.fillStyle=COL.lab;g.textAlign="center";g.font="600 11px JetBrains Mono";g.fillText(l,x+ww/2,h-6);
+   if(on[k]==null){prev=v;return}const a=reduce?1:ease.out(cl((performance.now()-on[k])/800));
+   if(i===0){g.fillStyle=COL.cash;const y=Y(v*a);rr(g,x,y,ww,Y(0)-y,5)}
+   else if(k==="small"){g.fillStyle=COL.keep;const y=Y(1.38+.27*a);rr(g,x,y,ww,Y(0)-y,5)}
+   else{const top=prev-(prev-v)*a;g.fillStyle=k==="split"?COL.keep:"#3a3d46";if(k==="split")g.fillStyle=COL.keep;else g.fillStyle="#565a66";const y=Y(top);rr(g,x,y,ww,Y(0)-y,5);g.fillStyle=COL.leak;g.globalAlpha=.85;const y2=Y(prev);g.fillRect(x,y2,ww,Math.max(0,y-y2));g.globalAlpha=1}
+   g.fillStyle="#fff";g.font="700 13px JetBrains Mono";g.textAlign="center";const shownV=i===0?v*a:k==="small"?1.38+.27*a:prev-(prev-v)*a;g.fillText("$"+shownV.toFixed(2),x+ww/2,Y(Math.max(shownV,i===0?0:prev))-7);
+   prev=v});
+  // the $2 price line
+  g.strokeStyle=COL.leak;g.setLineDash([6,5]);g.lineWidth=1.5;g.beginPath();g.moveTo(m.l,Y(2));g.lineTo(w-m.r,Y(2));g.stroke();g.setLineDash([]);g.lineWidth=1;g.fillStyle=COL.leak;g.textAlign="right";g.font="700 11px JetBrains Mono";g.fillText("$2",m.l-6,Y(2)+4);g.fillText("price",m.l-6,Y(2)+17);g.textAlign="left"})})();
+
+/* ---------- s07: value curve over every jackpot ---------- */
+(function(){const c=$("#cvEV"),s=c.closest(".slide");let st={c:-1,p:-1,f:-1,l:-1};const n=()=>performance.now();
+ Deck.on("s07",{enter(){st={c:-1,p:-1,f:-1,l:-1}},cue:{curve(){st.c=n()},peak(){if(st.c<0)st.c=n()-3000;st.p=n()},fall(){if(st.c<0)st.c=n()-3000;st.f=n()},line(){if(st.c<0)st.c=n()-3000;st.l=n()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:12,t:14,b:24},X=v=>m.l+(v-20)/2900*(w-m.l-m.r),Y=v=>h-m.b-v/2.5*(h-m.t-m.b);
+  g.font="11px JetBrains Mono";g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.textAlign="right";[0,0.5,1,1.5,2].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText("$"+v.toFixed(v%1?1:0),m.l-6,Y(v)+4)});
+  g.textAlign="center";[[20,"$20M"],[1000,"$1B"],[2000,"$2B"],[2920,"$2.9B"]].forEach(([v,l])=>g.fillText(l,X(v),h-6));
+  // $2 line
+  const la=st.l<0?.35:1;g.globalAlpha=la;g.strokeStyle=COL.leak;g.setLineDash([6,5]);g.lineWidth=st.l<0?1:2;g.beginPath();g.moveTo(m.l,Y(2));g.lineTo(w-m.r,Y(2));g.stroke();g.setLineDash([]);g.lineWidth=1;g.fillStyle=COL.leak;g.textAlign="left";g.font="700 11px JetBrains Mono";g.fillText("ticket price $2",m.l+6,Y(2)-6);g.globalAlpha=1;
+  const k=st.c<0?0:reduce?1:ease.inOut(cl((n()-st.c)/2600)),L=Math.max(1,Math.round(k*(EV.length-1)));
+  if(st.l>=0){g.strokeStyle="rgba(255,255,255,.28)";g.lineWidth=1.5;g.beginPath();EV0.forEach((v,i)=>{const x=X(20+i*100),y=Y(v);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.lineWidth=1}
+  if(st.c>=0){g.lineWidth=3;for(let i=1;i<=L;i++){g.strokeStyle=i>21&&st.f>=0?COL.leak:COL.keep;g.beginPath();g.moveTo(X(20+(i-1)*100),Y(EV[i-1]));g.lineTo(X(20+i*100),Y(EV[i]));g.stroke()}g.lineWidth=1}
+  if(st.p>=0){const a=reduce?1:ease.back(cl((n()-st.p)/600));const x=X(2120),y=Y(1.5);g.fillStyle=COL.keep;g.beginPath();g.arc(x,y,Math.max(0,6*a),0,7);g.fill();g.strokeStyle=COL.keep;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,13*a,0,7);g.stroke();g.globalAlpha=1;g.font="700 12px JetBrains Mono";g.textAlign="center";g.fillText("peak $1.50",x,y+24)}
+  g.textAlign="left"})})();
+
+/* ---------- s08: lifetime histogram, players falling into bins ---------- */
+(function(){const c=$("#cvLife"),s=c.closest(".slide");let st={s:-1,j:-1};const mx=Math.max(...LIFE);
+ Deck.on("s08",{enter(){st={s:-1,j:-1};$("#n8a").textContent="$0";$("#n8b").textContent="0"},cue:{sim(){st.s=performance.now()},back(){if(st.s<0)st.s=performance.now()-2500;count($("#n8a"),920,{pre:"$"})},ahead(){if(st.s<0)st.s=performance.now()-2500;count($("#n8b"),160)},jack(){if(st.s<0)st.s=performance.now()-2500;st.j=performance.now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:6,r:6,t:14,b:22};const aw=(w-m.l-m.r)*.8,bw=aw/LIFE.length,H=h-m.t-m.b;
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;g.textAlign="center";[0,3,6,9].forEach(i=>g.fillText("$"+(600+i*100),m.l+i*bw+bw/2,h-6));
+  g.fillText("ahead",m.l+aw+(w-m.r-m.l-aw)/2,h-6);
+  if(st.s<0)return;const k=reduce?1:ease.out(cl((performance.now()-st.s)/2400));
+  LIFE.forEach((v,i)=>{const bh=Math.max(v?2:0,v/mx*H*k);g.fillStyle=COL.keep;g.globalAlpha=.85;g.fillRect(m.l+i*bw+1,h-m.b-bh,bw-2,bh)});g.globalAlpha=1;
+  // the few who end ahead
+  const ax=m.l+aw+(w-m.r-m.l-aw)/2;g.fillStyle=COL.leak;g.beginPath();g.arc(ax,h-m.b-6,4+2*Math.sin(t*3),0,7);g.fill();g.font="700 11px JetBrains Mono";g.fillText("1 in 160",ax,h-m.b-18);
+  // falling players
+  if(!reduce&&k<1){for(let i=0;i<40;i++){const ph=((t*.9+i*.137)%1);const bi=[3,2,3,4,2,3,1,4,5,3][i%10];g.globalAlpha=.7*(1-ph);g.fillStyle="#fff";g.fillRect(m.l+bi*bw+bw*.3+(i%3)*bw*.15,m.t+ph*(H-10),3,3)}g.globalAlpha=1}
+  if(st.j>=0){const a=reduce?1:cl((performance.now()-st.j)/600);g.globalAlpha=a;g.fillStyle=COL.cash;g.textAlign="right";g.font="700 12px JetBrains Mono";g.fillText("jackpot: 1 in 56,000 lifetimes",w-m.r,m.t+2);g.globalAlpha=1}
+  g.textAlign="left"})})();
+
+/* ---------- s09: mini visuals ---------- */
+(function(){const s=$("#s09");loop(s,t=>{
+  {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const v=1.65-.15*(.5+.5*Math.sin(t*1.4));g.fillStyle=COL.dim;rr(g,0,h/2-8,w,16,6);g.fillStyle=COL.keep;rr(g,0,h/2-8,w*v/2,16,6);g.fillStyle=COL.leak;g.fillRect(w*v/2,h/2-8,w*(1.65-v)/2,16)}
+  {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const D=[.5,.35,.6,.4,.9,.45,.3];for(let i=0;i<7;i++){const x=i/7*w;const v=D[i]*(.85+.15*Math.sin(t*2+i));g.fillStyle=i===4?COL.cash:COL.crowd;g.globalAlpha=.75;g.fillRect(x+3,h-v*h,w/7-6,v*h)}g.globalAlpha=1}
+  {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);for(let i=0;i<14;i++){const ph=(t*.25+i/14)%1;g.globalAlpha=Math.sin(ph*Math.PI)*.8;g.fillStyle=i%3?COL.cash:COL.model;g.beginPath();g.arc((i+.5)/14*w,h-ph*h,2.5,0,7);g.fill()}g.globalAlpha=1}
+})})();
+
+/* ---------- s10 backdrop: a crowd of dots closing in ---------- */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:90},()=>({a:Math.random()*7,r:.3+Math.random()*.7,s:.1+Math.random()*.3}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cx=w*.78,cy=h*.3,R=Math.max(w,h)*.6;
+  g.fillStyle=COL.cash;g.globalAlpha=.35;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();
+  P.forEach((p,i)=>{const rr2=R*(((p.r-t*p.s*.08*(reduce?0:1))%1+1)%1);g.globalAlpha=.25;g.fillStyle=COL.crowd;g.fillRect(cx+Math.cos(p.a+t*.05)*rr2,cy+Math.sin(p.a+t*.05)*rr2,3,3)});g.globalAlpha=1})})();
+
+/* ---------- tool teaser: a stub that recomputes as the jackpot rises ---------- */
+(function(){const c=$("#tpBar"),s=c.closest(".slide");let st={m:0,t:0};
+ const evAt=J=>{const i=cl((J-20)/100,0,EV.length-1),a=Math.floor(i),b=Math.min(EV.length-1,a+1);return EV[a]+(EV[b]-EV[a])*(i-a)};
+ Deck.on("tool",{enter(){st={m:0,t:0};$("#tpJ").textContent="Jackpot $0";$("#tpP").textContent="crowd —";$("#tpV").textContent="$0.00";$("#tpWhy").textContent=""},
+  cue:{card(){st={m:1,t:performance.now()}},val(){if(st.m<1)st={m:1,t:performance.now()-3000};st.m=2;$("#tpWhy").innerHTML="1 in 5 winners share<br>no state tax"},life(){if(st.m<2){st={m:2,t:performance.now()-3000}}st.m=3;$("#tpWhy").innerHTML="2 a week, 30 years:<br>$6,240 in, ~$550 back"},btn(){}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const k=st.m===0?0:reduce?1:ease.inOut(cl((performance.now()-st.t)/3000));const J=20+k*(1040-20);
+  if(st.m>0){$("#tpJ").textContent="Jackpot $"+(J>=1000?(J/1000).toFixed(2)+"B":Math.round(J)+"M");$("#tpP").textContent="crowd ~"+FIT(Math.max(J,60)).toFixed(0)+"M";$("#tpV").textContent="$"+evAt(J).toFixed(2)}
+  const v=st.m?evAt(J):0;g.fillStyle="#d8d0bd";rr(g,0,8,w,14,7);g.fillStyle="#2e7d5b";rr(g,0,8,w*v/2,14,7);g.fillStyle="#c2414f";g.fillRect(w-2,2,2,26)})})();
+})();
+</script>
+</body>
+</html>

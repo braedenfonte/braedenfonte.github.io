@@ -284,3 +284,16 @@ Where this differs from older notes above, this section wins.
 - Bump the `?v=` tags in `dreamhouse/*.js` and `js/shell.js` together.
 - Public: no last names and no addresses.
 - Not built: any third-floor or extra bedrooms.
+
+## Puerto Rico trip page (Dec 14, 2026)
+- `/puerto-rico/` is one long scroll: the 3D satellite map flies to each stop, then a full-screen photo opens out of the pin. "The whole trip" at the bottom lists every stop by day. Fully public: Braeden asked for the locked details to go (`details.enc` removed).
+- All text, order and camera angles are in `DAYS` at the top of `trip.js`. Road lines and drive times: `roads.json` (OpenStreetMap routing, saved, nothing is looked up live). Boat lines: `BOATS`. `sea.json` is everything except land, used to tint the ocean.
+- Photos: `photos/<id>.webp`, `-m` (phone), `-s` (list). Credits and licenses are in `photos.json` and must stay on the page. Charco Azul and Las Tinajas have no free photo, so they use a similar place nearby and say so.
+- Charco Azul is the one in Vega Baja (Río Morovis), not the one in Carite. Nights of Dec 30 and 31 are in Old San Juan.
+- Change any file: bump `?v=` in `index.html` and `trip.js`. No map or reduced motion: photos fade instead (`body.flat`).
+- Motion (Dec 14, later): **do not turn MapLibre terrain back on**. It ran at 10 to 16 fps on Braeden's laptop and made the camera bob; a hillshade layer shows the mountains and it runs at about 60. Everything is drawn from `pos`, which glides after the real scroll position. Layers `whole` and `soft` are coarser satellite pictures under the sharp ones so a flight never shows holes.
+- The car (a boat on `BOATS` legs) rides the tip of the route in `drive()`. The red line is one loaded leg whose `line-gradient` moves, so it never lags. `HOURS` gives each stop a time of day for mood only (not his real schedule), and `LIGHT` turns it into the color over the map. `#light` sits under the pins.
+- Dec 14 (afternoon): hotel nights are stops too (Arecibo, Aguada, Cabo Rojo, Old San Juan twice, Piñones; towns only, never an address). `roads.json` legs can be `foot` or `swim`; anything in `BOATS` is a ferry. Rider drawings: car, boat, walker, swimmer. Words turn on and off at once and must never fade with the scroll.
+- `sky()` draws the real sunset (sun azimuth 246, late December) whenever the camera sees the horizon.
+- `end.js` and `end.css`: the takeoff (a canvas plane in true perspective, leaving SJU's south runway; its nose is the color of the next screen) and the summary (replay map, receipt, guessing game, coquí frogs, restart button). Numbers are computed from the route data.
+- Testing smoothness: Chrome's energy saver caps pages at 30 fps on battery. Plug in or turn it off before measuring.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:36:09-05:00",
+ "updated": "2026-12-14T07:05:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -469,11 +469,11 @@
   ],
   "upcoming": [
    {
-    "away": "Alabama",
-    "home": "Cincinnati",
+    "away": "Cincinnati",
+    "home": "Alabama",
     "kick": "2026-12-18T19:30:00Z",
     "note": "Gasparilla Bowl · ESPN · Raymond James Stadium, Tampa",
-    "awayRank": 13
+    "homeRank": 13
    },
    {
     "away": "Indiana",
@@ -518,42 +518,42 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Chefchaouen",
-  "wiki": "Chefchaouen",
-  "country": "Morocco",
-  "region": "Rif Mountains, northwest Morocco",
-  "lat": 35.1714,
-  "lon": -5.2697,
-  "tagline": "Morocco's \"Blue Pearl\": a mountain town of blue-and-white houses in the Rif.",
-  "intro": "Chefchaouen sits in the foothills of the Rif Mountains in northwest Morocco, between Tétouan and Ouazzane. It began as a small fortress in 1471 and grew into a walled medina whose houses and narrow alleys are painted in shades of blue. Today it is one of Morocco's most photographed towns.",
+  "name": "Perito Moreno Glacier",
+  "wiki": "Perito_Moreno_Glacier",
+  "country": "Argentina",
+  "region": "Los Glaciares National Park, Santa Cruz Province, Patagonia",
+  "lat": -50.5,
+  "lon": -73.133,
+  "tagline": "A wall of blue ice in Patagonia that grinds into Lake Argentino and every few years bursts its own dam.",
+  "intro": "Perito Moreno is a 30 km tongue of ice flowing out of the Southern Patagonian Ice Field into Lake Argentino, inside Argentina's Los Glaciares National Park. Its front is 5 km wide and rises about 74 m above the water, and chunks of it crash into the lake as visitors watch from walkways across the channel. It is one of the most visited sights in Argentine Patagonia.",
   "stats": [
    {
-    "label": "Founded",
-    "value": "1471"
+    "label": "Area",
+    "value": "250 km² (97 sq mi)"
    },
    {
-    "label": "Elevation",
-    "value": "about 600 m (2,000 ft)"
+    "label": "Length",
+    "value": "30 km (19 mi)"
    },
    {
-    "label": "Population",
-    "value": "46,168 (2024 census)"
+    "label": "Ice front",
+    "value": "5 km wide, about 74 m (240 ft) high"
    },
    {
-    "label": "Nickname",
-    "value": "\"The Blue Pearl\""
+    "label": "From El Calafate",
+    "value": "78 km (48 mi)"
    }
   ],
   "facts": [
-   "The name means 'look at the horns', a nod to the two mountain peaks above the town.",
-   "It was founded as a kasbah by Ali ibn Rashid al-Alami to defend northern Morocco against Portuguese attacks.",
-   "Muslim and Jewish refugees from Spain settled here after the Reconquista and built quarters in a style very close to old Granada.",
-   "The Spanish Mosque on a hill east of town was built by the Spanish in the 1920s and is now the town's favorite lookout.",
-   "In 2020 Chefchaouen joined UNESCO's Global Network of Learning Cities."
+   "The glacier pushes across Lake Argentino and can dam off its Brazo Rico arm, whose water can rise as much as 30 m above the rest of the lake.",
+   "When that ice dam finally breaks, the outflow can peak around 8,000 cubic meters of water per second.",
+   "Tree rings on the shore suggest no damming-and-rupture events from about 1635 until the first recorded rupture in 1917.",
+   "About 10,000 people are estimated to have watched the 2004 rupture.",
+   "It is fed by the Southern Patagonian Ice Field, the world's third-largest reserve of fresh water, and a small part of its source lies in Chile."
   ],
-  "bestTime": "April to June and September to October: mild and dry. Summers are hot, and winters in the mountains are cool and wet.",
-  "gettingThere": "From New York, fly to Casablanca (Royal Air Maroc flies nonstop from JFK), then connect to Tangier or Fes. From Tangier it is about 2 to 3 hours by road; buses and shared taxis run from Tangier, Tétouan and Fes.",
-  "tip": "Walk up to the Spanish Mosque about an hour before sunset for the best view over the blue medina."
+  "bestTime": "October to April, the southern spring and summer: long days, and boat tours and ice treks run. It is cold and windy any time of year, so pack layers.",
+  "gettingThere": "From New York, fly nonstop to Buenos Aires, then take a domestic flight of about 3 hours to El Calafate. The glacier is 78 km (48 mi) from town by road; buses and tours run daily.",
+  "tip": "Take a guided mini-trek (about 1.5 hours, crampons provided) to walk on the ice, then spend time on the walkways waiting for a big piece to calve."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -600,55 +600,55 @@
   ],
   "lines": [
    {
-    "game": "Buffalo Bills @ Green Bay Packers",
-    "kick": "2026-12-14T01:20:00Z",
+    "game": "Chicago Bears @ Buffalo Bills",
+    "kick": "2026-12-20T01:20:00Z",
     "spread": "BUF −2.5",
-    "total": "49.5",
-    "ml": "BUF −145 / GB +122",
+    "total": "53.5",
+    "ml": "CHI +121 / BUF −143",
     "bills": true
-   },
-   {
-    "game": "Kansas City Chiefs @ Cincinnati Bengals",
-    "kick": "2026-12-13T18:00:00Z",
-    "spread": "KC −3",
-    "total": "47.5",
-    "ml": "KC −146 / CIN +123"
    },
    {
     "game": "Indiana @ BYU",
     "kick": "2026-12-19T01:00:00Z",
     "spread": "BYU −1.5",
-    "total": "43.5",
-    "ml": "BYU −126 / IND +106"
+    "total": "44.5",
+    "ml": "IND +105 / BYU −125"
+   },
+   {
+    "game": "Texas Tech @ Miami",
+    "kick": "2026-12-20T00:30:00Z",
+    "spread": "MIA −7",
+    "total": "64.5",
+    "ml": "TTU +215 / MIA −265"
    }
   ],
   "probs": [
    {
-    "game": "Bears @ Dolphins",
-    "fav": "Bears",
+    "game": "Seahawks @ Eagles",
+    "fav": "Seahawks",
     "p": 89
    },
    {
-    "game": "Titans @ Lions",
-    "fav": "Lions",
+    "game": "Cincinnati vs Alabama",
+    "fav": "Alabama",
+    "p": 89
+   },
+   {
+    "game": "Dolphins @ Packers",
+    "fav": "Packers",
+    "p": 87
+   },
+   {
+    "game": "Boise State @ Texas",
+    "fav": "Texas",
+    "p": 87
+   },
+   {
+    "game": "49ers @ Chargers",
+    "fav": "49ers",
     "p": 86
-   },
-   {
-    "game": "Giants @ Seahawks",
-    "fav": "Seahawks",
-    "p": 78
-   },
-   {
-    "game": "Saints @ Panthers",
-    "fav": "Panthers",
-    "p": 72
-   },
-   {
-    "game": "Broncos @ Jets",
-    "fav": "Broncos",
-    "p": 70
    }
   ],
-  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); Bills-Packers: SI Betting/DraftKings (Dec 7); Chiefs-Bengals: DraftKings via ESPN (Dec 8); Indiana-BYU: FanDuel via SI (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
+  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); lines: DraftKings via ESPN (Dec 14); win probabilities: ESPN FPI matchup predictor (Dec 14)."
  }
 }

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-14",
+  "title": "The two-dollar question",
+  "topic": "Is a Powerball ticket ever worth $2?",
+  "blurb": "Ticket sales estimated from 11 real drawings show the crowd outgrows the jackpot: even the $2.04B record was worth about $1.65 a ticket after tax.",
+  "tool": "Ticket Check",
+  "toolBlurb": "Enter the jackpot and your taxes: crowd size, chance of sharing, what your $2 is really worth, and your habit simulated 2,000 times.",
+  "toolUrl": "/present/tools/ticket-check/",
+  "minutes": 4,
+  "url": "/present/2026-12-14/"
+ },
+ {
   "date": "2026-12-13",
   "title": "The thousand-pack album",
   "topic": "The coupon collector problem: what a 980-sticker World Cup album really costs",

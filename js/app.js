@@ -628,7 +628,7 @@ async function renderPrep(){
     if (!rowsEl || !search.isConnected || !sheetsLoaded) return;
     const rows = list.map((p,i) => ({p, s: got[i]})).filter(({p,s}) => matches("l"+p.lesson+" lesson "+p.lesson+" "+p.date+" "+prepFmt(p.date)+" "+(s ? s.title+" "+(s.day || "") : "")));
     rowsEl.innerHTML = rows.length ? rows.map(({p,s}) =>
-      '<button type="button" class="prep-row'+(next && p.file===next.file?' next':'')+'" data-prepf="'+esc(p.file)+'"><span class="prep-l">L'+p.lesson+'</span><span class="prep-t">'+esc(s ? s.title : "Couldn't open this sheet")+'</span><span class="prep-d">'+(next && p.file===next.file ? 'Next · ' : '')+prepFmt(p.date)+(s && s.day ? ' · '+esc(s.day) : '')+'</span></button>'
+      '<button type="button" class="prep-row'+(next && p.file===next.file?' next':'')+'" data-prepf="'+esc(p.file)+'"><span class="prep-l">'+(p.lesson===0?'TEE':'L'+p.lesson)+'</span><span class="prep-t">'+esc(s ? s.title : "Couldn't open this sheet")+'</span><span class="prep-d">'+(next && p.file===next.file ? 'Next · ' : '')+prepFmt(p.date)+(s && s.day ? ' · '+esc(s.day) : '')+'</span></button>'
     ).join("") : '<p class="fine" style="padding:12px 14px">No sheets match “'+esc(prepQ)+'”.</p>';
   }
   drawRows();
@@ -641,12 +641,12 @@ async function renderPrepSheet(list){
     (prev ? '<button class="small-btn" type="button" data-prepf="'+esc(prev.file)+'">← L'+prev.lesson+'</button>' : '')+
     (nxt ? '<button class="small-btn" type="button" data-prepf="'+esc(nxt.file)+'">L'+nxt.lesson+' →</button>' : '')+
     '<button class="small-btn" type="button" id="prepNew">Open in new tab ↗</button></div>'+
-    '<h3 id="prepTitle">Lesson '+p.lesson+'</h3><p class="fine" id="prepSub" style="margin:0">'+prepFmt(p.date)+'</p></div>'+
-    '<iframe class="prep-frame" id="prepFrame" title="Prep sheet" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
+    '<h3 id="prepTitle">'+(p.lesson===0?'TEE review':'Lesson '+p.lesson)+'</h3><p class="fine" id="prepSub" style="margin:0">'+prepFmt(p.date)+'</p></div>'+
+    '<iframe class="prep-frame" id="prepFrame" title="Prep sheet" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>';
   $("#prepBack").addEventListener("click", () => { prepOpen = null; renderPrep(); });
   try{
     const s = await prepSheet(p); if (!prepOpen || prepOpen.file !== p.file) return;
-    $("#prepTitle").textContent = "Lesson "+p.lesson+": "+s.title;
+    $("#prepTitle").textContent = p.lesson===0 ? s.title : "Lesson "+p.lesson+": "+s.title;
     $("#prepSub").textContent = prepFmt(p.date)+(s.day ? " · "+s.day : "");
     const doc = /^\s*<(!doctype|html)/i.test(s.html) ? s.html : '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"></head><body>'+s.html+'</body></html>';
     const frame = $("#prepFrame");
