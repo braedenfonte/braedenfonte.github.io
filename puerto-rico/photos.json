@@ -20,11 +20,11 @@
   "pos": "25% 50%"
  },
  "osj": {
-  "alt": "Painted buildings in Old San Juan with a Puerto Rican flag",
-  "by": "H. Michael Miley",
-  "lic": "CC BY-SA 2.0",
-  "page": "https://www.flickr.com/photos/44082489@N00/47505080522",
-  "pos": "72% 50%"
+  "alt": "A wet street in Old San Juan with lamps coming on in the evening",
+  "by": "Mary P Madigan",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/29136804@N00/13649775125",
+  "pos": "60% 50%"
  },
  "nye": {
   "alt": "Holiday lights strung over a street in Old San Juan at night",
@@ -125,5 +125,42 @@
   "lic": "CC BY 2.0",
   "page": "https://www.flickr.com/photos/25483059@N08/5217023528",
   "note": "A similar pool nearby in El Yunque"
+ },
+ "are": {
+  "alt": "The Arecibo lighthouse on its hill at dusk",
+  "by": "J & E",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=92252853",
+  "pos": "35% 50%"
+ },
+ "agu": {
+  "alt": "Pink sunset over the sea from the shore near Aguada",
+  "by": "Tobyotter",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/78428166@N00/54239006943",
+  "pos": "30% 50%"
+ },
+ "cabo": {
+  "alt": "Lights of Puerto Real in Cabo Rojo at night",
+  "by": "cavenaghi9",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=93475120",
+  "pos": "25% 40%"
+ },
+ "pin": {
+  "alt": "Beach at night with hotel lights along the sand",
+  "by": "Prayitno",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=80218619",
+  "pos": "50% 40%",
+  "note": "Isla Verde, the next beach over"
+ },
+ "sug": {
+  "alt": "A snorkeler swimming just under the surface",
+  "by": "Thejas",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/10241058@N00/3541075772",
+  "pos": "50% 30%",
+  "note": "Not the pier, just the swim"
  }
 }

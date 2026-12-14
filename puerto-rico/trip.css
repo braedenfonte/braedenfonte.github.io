@@ -38,7 +38,7 @@ h1 { font-size: clamp(72px, 17vw, 250px); letter-spacing: -.02em; line-height: .
 .intro button:hover { background: #ff7563; }
 
 /* a stop: the map flies there, then the photo opens out of the pin */
-.stop { height: 310vh; pointer-events: none; }
+.stop { height: 500vh; pointer-events: none; }
 /* fixed, not sticky: the words, photo and map then all move from one smoothed number and never drift apart */
 .stage { position: fixed; inset: 0; height: 100vh; height: 100svh; overflow: clip; visibility: hidden; }
 .stage.live { visibility: visible; }
@@ -63,10 +63,16 @@ h1 { font-size: clamp(72px, 17vw, 250px); letter-spacing: -.02em; line-height: .
 .drive span { font-size: 15px; }
 
 /* map pins */
+/* words switch on and off at once. They never fade along with the scroll */
+.words, .daycard, .drive { opacity: 0; transition: opacity .14s; }
+.words.on, .daycard.on, .drive.on { opacity: 1; }
 .pin { position: relative; width: 18px; height: 18px; border-radius: 50%; background: var(--coral); border: 3px solid #fff; box-shadow: 0 2px 10px rgb(6 40 62 / .5); opacity: 0; transition: opacity .3s; }
 .pin.on { opacity: 1; }
 .pin::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); background: #fff; color: var(--ink); font: 700 14px/1 Figtree, sans-serif; padding: 7px 11px; border-radius: 99px; white-space: nowrap; opacity: 0; transition: opacity .3s; }
 .pin.named::after { opacity: 1; }
+
+/* sunset: cut off at the horizon, so it sinks into the sea */
+#sun { position: absolute; inset: 0 0 auto; overflow: hidden; pointer-events: none; visibility: hidden; background: radial-gradient(circle at var(--x) var(--y), #fffbe0 0 calc(var(--r)*.94), rgb(255 214 120 / .75) var(--r), rgb(255 150 70 / .42) calc(var(--r)*2.4), rgb(255 120 70 / .16) calc(var(--r)*5), transparent calc(var(--r)*10)); }
 
 /* the car and boat on the route, under the place names */
 .spot { z-index: 2; }
@@ -77,8 +83,17 @@ h1 { font-size: clamp(72px, 17vw, 250px); letter-spacing: -.02em; line-height: .
 .beam { opacity: 0; transition: opacity .4s; }
 .dark .beam { opacity: 1; }
 .boat { width: 44px; }
-.rider .boat, .rider.wet .car { opacity: 0; scale: .4; }
-.rider.wet .boat { opacity: 1; scale: 1; }
+.walk { width: 42px; }
+.swim { width: 60px; }
+.rider svg { opacity: 0; scale: .4; }
+.rider[data-way=car] .car, .rider[data-way=boat] .boat, .rider[data-way=walk] .walk, .rider[data-way=swim] .swim { opacity: 1; scale: 1; }
+.rider[data-way=walk] .beam { opacity: 0; }
+.feet { animation: step .5s infinite alternate ease-in-out; transform-origin: 24px 24px; }
+.arm { animation: stroke .9s infinite ease-in-out; transform-origin: 20px 30px; }
+.arm.two { animation-delay: -.45s; transform-origin: 40px 30px; }
+.kick { animation: step .25s infinite alternate; transform-origin: 30px 52px; }
+@keyframes step { from { transform: scaleX(1) } to { transform: scaleX(-1) } }
+@keyframes stroke { 0%, 100% { transform: rotate(0) scaleY(1) } 50% { transform: scaleY(-.7) } }
 
 #next { position: fixed; z-index: 5; right: var(--gut); bottom: clamp(36px, 8vh, 88px); display: grid; place-items: center; gap: 8px; background: none; font-size: 14px; font-weight: 650; text-shadow: 0 1px 8px rgb(6 40 62 / .7); }
 #next[hidden] { display: none; }
@@ -87,7 +102,7 @@ h1 { font-size: clamp(72px, 17vw, 250px); letter-spacing: -.02em; line-height: .
 #next:hover b { transform: translateY(4px); }
 
 /* the whole trip */
-.trip { position: relative; z-index: 2; background: var(--sand); color: var(--ink); padding: clamp(84px, 13vh, 150px) var(--gut) calc(48px + env(safe-area-inset-bottom)); margin-top: 130vh; }
+.trip { position: relative; z-index: 2; background: var(--sand); color: var(--ink); padding: clamp(84px, 13vh, 150px) var(--gut) calc(48px + env(safe-area-inset-bottom)); margin-top: 0; }
 .trip h2 { font-size: clamp(50px, 9vw, 130px); color: var(--coral); }
 #totals { font-size: 20px; margin: 18px 0 44px; max-width: 44ch; }
 #list { list-style: none; padding: 0; }
@@ -104,7 +119,8 @@ h1 { font-size: clamp(72px, 17vw, 250px); letter-spacing: -.02em; line-height: .
 #credits ul { padding: 10px 0 0 18px; columns: 320px; }
 .nojs { position: fixed; inset: auto 20px 20px; }
 
-body.flat .stop { height: 200vh; }
+body.flat .stop { height: 280vh; }
+body.flat .shot { transition: opacity .3s; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   header { flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-top: calc(env(safe-area-inset-top) + 4px); }
