@@ -27,8 +27,8 @@ const LANDMARKS = [
   {id:"trophy",   name:"Trophy Point",           views:["place","personal"],          at:{n:"Battle Monument", h:22}},
   {id:"gate",     name:"Thayer Gate",            views:["contact"],                   at:{b:"Thayer Gate"}},
   {id:"vault",    name:"West Point Mint",        views:["finance","memory"],          at:{xy:[-1010,1180], h:16}, sign:true},  // real Mint is west of the cadet area, off this map
-  // direction signs only: they point toward real places that are off this map and do not open anything
-  {id:"josh",     name:"Josh's House",           views:[], at:{xy:[2150,1800], h:16},  sign:true, note:"Fishkill · across the river"},
+  // direction signs only: they point toward real places that are off this map and do not open anything (except Josh's House, which flies to the dream house)
+  {id:"josh",     name:"Josh's House",           views:[], go:"house", at:{xy:[2150,1800], h:16},  sign:true, note:"Fishkill · across the river"},
   {id:"home",     name:"Home",                   views:[], at:{xy:[-1010,820], h:16},  sign:true, note:"Caledonia, NY · far west"},
   {id:"nyc",      name:"New York City",          views:[], at:{xy:[-150,-1360], h:16},  sign:true, note:"about 50 miles south"},
   {id:"hfalls",   name:"Highland Falls",         views:[], at:{xy:[-60,-1060], h:16}, sign:true, note:"just past Thayer Gate"}
@@ -77,7 +77,7 @@ function chipFor(id){
 function paintChips(){
   LANDMARKS.forEach(l => { if (!l.el) return; const c = l.el.querySelector(".lm-chip"), t = chipFor(l.id);
     c.textContent = t; c.classList.toggle("lock", l.id === "vault");
-    l.el.querySelector(".lm-b").setAttribute("aria-label", l.name+". "+t+(l.views.length ? ". Opens "+l.views.map(v => VIEW_NAMES[v]).join(", ")+"." : ". Direction sign only.")); });
+    l.el.querySelector(".lm-b").setAttribute("aria-label", l.name+". "+t+(l.views.length ? ". Opens "+l.views.map(v => VIEW_NAMES[v]).join(", ")+"." : l.go ? ". Flies to the dream house." : ". Direction sign only.")); });
 }
 fetch("/data/brief.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => { BRIEF = j; paintChips(); }).catch(() => {});
 document.addEventListener("bf:data", paintChips);
@@ -111,7 +111,7 @@ const MAP = window.BFMap, tall = matchMedia("(max-width:860px)");
 const isDark = () => { const b = getComputedStyle(root).getPropertyValue("--bg").trim(); return parseInt(b.slice(1, 3), 16) < 128; };
 const cv2 = document.createElement("canvas"); map2d.appendChild(cv2);
 let full = null, fullKey = "", ready = false; const MINORS = [];
-LANDMARKS.forEach(l => { l.el.hidden = true; if (!l.views.length) l.el.classList.add("info"); if (l.sign) l.el.classList.add("sign"); });
+LANDMARKS.forEach(l => { l.el.hidden = true; if (!l.views.length && !l.go) l.el.classList.add("info"); if (l.sign) l.el.classList.add("sign"); });
 const tipEl = document.createElement("div"); tipEl.className = "lm-tip"; tipEl.hidden = true; stage.appendChild(tipEl);
 function resolveLandmarks(){
   if (ready) return;
@@ -226,6 +226,7 @@ const Sound = (() => {
   document.addEventListener("visibilitychange", () => { if (ctx) { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); } });
   let lastTick = 0;
   return {
+    on: () => on,
     tick(){ const n = performance.now(); if (n - lastTick < 70) return; lastTick = n; blip(1500, 1100, 0.035, 0.012); },
     click(){ blip(700, 520, 0.06, 0.03); },
     open(){ blip(440, 660, 0.14, 0.04); setTimeout(() => blip(660, 990, 0.16, 0.03), 90); },
@@ -280,7 +281,7 @@ async function start3D(){
   loading = true;
   try{
     await MAP.load(); resolveLandmarks();
-    const mod = await import("/js/westpoint3d.js?v=20261205c");
+    const mod = await import("/js/westpoint3d.js?v=20261213a");
     if (!want3D) { loading = false; return; }
     const made = await mod.create({
       stage, canvas: $("#campus3d"),
@@ -320,8 +321,36 @@ function playIntro(){
   campus.playIntro(end);
 }
 
+/* ---------- Josh's House: lift off from the map, cross the river, drop through the clouds to the dream house (dreamhouse/app.js) ---------- */
+let house = null;
+async function openHouse(){
+  if (house || stage.classList.contains("playing")) return;
+  if (!webglOK()){ toast("Josh's House needs 3D, and this browser can't show it."); return; }   // low-power mode still opens it (they asked), just without the map flight
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, ms)), me = house = { gone: false };
+  if (!document.querySelector("link[data-dh]")){ const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/dreamhouse/house.css?v=20261213a"; c.dataset.dh = ""; document.head.appendChild(c); await Promise.race([new Promise(r => { c.onload = r; }), wait(1500)]); }
+  const cloud = document.createElement("div"); cloud.className = "dh-cloud"; cloud.innerHTML = "<p>Almost there…</p>"; document.body.appendChild(cloud);
+  const back = focusEl => { if (me.gone) return; me.gone = true; house = null; removeEventListener("popstate", onPop); cloud.remove(); stage.classList.remove("flying"); document.documentElement.style.overflow = ""; if (campus && me.to2D) to2D(); else if (campus){ campus.setActive(BF.view === "map"); campus.flyHome(); } const b = focusEl && LANDMARKS.find(l => l.go === "house").el.querySelector(".lm-b"); if (b) b.focus({ preventScroll: true }); };
+  const onPop = () => { const a = me.api; if (a) a.close(); else back(true); };
+  history.pushState({ house: 1 }, ""); addEventListener("popstate", onPop);
+  document.documentElement.style.overflow = "hidden"; stage.classList.add("flying"); Sound.whoosh();
+  const was2D = !campus;
+  if (!campus && !calm && root.getAttribute("data-mode") !== "lite"){ want3D = true; await Promise.race([start3D(), wait(9000)]); if (me.gone) return; if (campus){ if (introEnd) introEnd(); await wait(250); } me.to2D = was2D; }   // the flight starts from the 3D map
+  const flown = campus && !calm ? new Promise(r => { campus.flyAway(5600, r); setTimeout(r, 6400); }) : wait(0);
+  const opened = import("/dreamhouse/app.js?v=20261213a").then(m => me.gone ? null : m.open({ soundOn: () => Sound.on(), onClose: () => { if (history.state && history.state.house) history.back(); back(true); } }));
+  opened.catch(() => {});
+  if (campus && !calm) await wait(3900);
+  cloud.classList.add("in");
+  const slow = setTimeout(() => cloud.classList.add("wait"), 3200);
+  try{
+    await Promise.all([flown, wait(calm ? 200 : 1650)]); const api = await opened; clearTimeout(slow);
+    if (!api || me.gone){ if (api) api.close(); return; }
+    me.api = api; if (campus) campus.setActive(false); api.arrive(); Sound.whoosh(); setTimeout(() => cloud.remove(), 1000);
+  }catch(e){ clearTimeout(slow); console.warn("Dream house couldn't load.", e); if (history.state && history.state.house) history.back(); back(); toast("The dream house couldn't load. Try again in a minute."); }
+}
+
 /* ---------- opening a landmark ---------- */
 function openLandmark(l, view){
+  if (l && l.go === "house"){ openHouse(); return; }
   if (!l || !l.views.length) return; view = view || l.views[0];
   if (campus && BF.view === "map" && !stage.classList.contains("playing")){
     Sound.whoosh(); stage.classList.add("flying");
