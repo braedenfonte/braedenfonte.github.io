@@ -284,3 +284,10 @@ Where this differs from older notes above, this section wins.
 - Bump the `?v=` tags in `dreamhouse/*.js` and `js/shell.js` together.
 - Public: no last names and no addresses.
 - Not built: any third-floor or extra bedrooms.
+
+## Puerto Rico trip page (Dec 14, 2026)
+- `/puerto-rico/` is one long scroll: the 3D satellite map flies to each stop, then a full-screen photo opens out of the pin. "The whole trip" at the bottom lists every stop by day. Fully public: Braeden asked for the locked details to go (`details.enc` removed).
+- All text, order and camera angles are in `DAYS` at the top of `trip.js`. Road lines and drive times: `roads.json` (OpenStreetMap routing, saved, nothing is looked up live). Boat lines: `BOATS`. `sea.json` is everything except land, used to tint the ocean.
+- Photos: `photos/<id>.webp`, `-m` (phone), `-s` (list). Credits and licenses are in `photos.json` and must stay on the page. Charco Azul and Las Tinajas have no free photo, so they use a similar place nearby and say so.
+- Charco Azul is the one in Vega Baja (Río Morovis), not the one in Carite. Nights of Dec 30 and 31 are in Old San Juan.
+- Change any file: bump `?v=` in `index.html` and `trip.js`. No map or reduced motion: photos fade instead (`body.flat`).

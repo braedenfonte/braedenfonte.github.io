@@ -4,53 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Puerto Rico · Island itinerary</title>
+<meta name="theme-color" content="#0a3d5c">
+<title>Puerto Rico · Seven days around the island</title>
+<meta name="description" content="Seven days around Puerto Rico: beaches, waterfalls, mountains, Culebra and New Year's Eve in Old San Juan.">
+<link rel="preload" href="./fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="./atlas.css?v=4">
+<link rel="stylesheet" href="./trip.css?v=14">
 <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
-<script defer src="./atlas.js?v=4"></script>
+<script type="module" src="./trip.js?v=14"></script>
 </head>
 <body>
-<header><a class="home" href="/">← Braeden Fonte</a><h1>Puerto Rico</h1><div class="header-actions"><button id="details" type="button">Trip details</button><button class="primary" id="view" type="button" aria-controls="map-panel">Map</button></div></header>
-<main id="layout" data-view="photos">
-  <section class="stage" id="map-panel" aria-label="Satellite map of Puerto Rico" hidden>
-    <div id="map"></div>
-    <div class="map-actions">
-      <button id="overview" type="button">Island view</button>
-      <button id="terrain" type="button" aria-pressed="true">3D terrain</button>
-      <button id="skip" type="button" hidden>Skip flight</button>
-      <button id="show-photo" type="button" aria-controls="arrival-photo" aria-expanded="false" disabled>Photo</button>
+<div id="map" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header>
+  <a class="home" href="/">Braeden Fonte</a>
+  <nav id="days" aria-label="Jump to a day"></nav>
+  <a class="all" href="#trip">All stops</a>
+</header>
+
+<main id="top">
+  <section class="intro" id="intro">
+    <div>
+      <h1>Puerto Rico</h1>
+      <p>Seven days around the island, December 27 to January 2.</p>
+      <button type="button" id="start">Start the trip</button>
     </div>
-    <section id="arrival-photo" aria-label="Destination photo" hidden>
-      <figure class="arrival-frame">
-        <img id="arrival-image" alt="" hidden>
-        <figcaption id="arrival-credit"></figcaption>
-        <div class="arrival-caption"><p id="arrival-area"></p><h2 id="arrival-name"></h2></div>
-        <button type="button" id="close-photo" aria-label="Close destination photo">×</button>
-      </figure>
-    </section>
-    <p id="motion" aria-live="polite" hidden></p>
-    <p id="map-status" role="status">Loading satellite map…</p>
   </section>
-  <section class="itinerary" aria-label="Itinerary">
-    <nav id="days" aria-label="Choose a day"></nav>
-    <div class="transit"><button id="prev" type="button">← Previous</button><button id="play" type="button" aria-pressed="false">▶ Play tour</button><button id="next" type="button">Next →</button></div>
-    <div id="stops" aria-label="Choose a stop"></div>
-    <div id="gallery"></div>
-    <p id="night" class="night" hidden></p>
-    <article id="card" aria-live="polite" hidden>
-      <figure><img id="photo" alt="" hidden><figcaption id="credit"></figcaption></figure>
-      <div class="copy"><p id="region"></p><h2 id="name"></h2><p id="summary"></p><p id="tip"></p><p id="overnight" hidden></p><a id="directions" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
-    </article>
+  <div id="stops"></div>
+  <section class="trip" id="trip" aria-labelledby="trip-title">
+    <h2 id="trip-title">The whole trip</h2>
+    <p id="totals"></p>
+    <ol id="list"></ol>
+    <details id="credits"><summary>Photo and map credits</summary><ul></ul></details>
   </section>
 </main>
-<dialog id="private-dialog">
-  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-  <h2>Trip details</h2>
-  <p id="private-status"></p>
-  <form id="unlock"><label for="password">Website password</label><input type="password" id="password" autocomplete="current-password" required><button>Unlock</button></form>
-  <button id="lock" type="button" hidden>Lock itinerary details</button>
-</dialog>
-<noscript>Enable JavaScript to explore the itinerary.</noscript>
+
+<button type="button" id="next" hidden><span>Next stop</span><b></b></button>
+<noscript><p class="nojs">Turn on JavaScript to see the trip.</p></noscript>
 </body>
 </html>
