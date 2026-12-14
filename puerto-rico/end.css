@@ -1,0 +1,91 @@
+/* the ending: takeoff, then the trip summary */
+#takeoff { height: 620vh; }
+body.flat #takeoff { height: 60vh; }
+#plane { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; z-index: 1; }
+.trip h2 { max-width: 10em; }
+.trip h2.small { font-size: clamp(40px, 5.5vw, 78px); margin: clamp(72px, 12vh, 130px) 0 28px; }
+.trip h3 { font: 400 clamp(28px, 3vw, 42px)/1.05 Bagel, sans-serif; text-wrap: balance; }
+#sub { font-size: clamp(19px, 1.8vw, 25px); line-height: 1.4; max-width: 40ch; margin: 20px 0 clamp(36px, 6vh, 64px); text-wrap: pretty; }
+
+/* replay map */
+#replaybox { margin: 0 calc(-1*var(--gut)); padding: 28px var(--gut) 30px; background: #0b7f90; color: #fff; }
+.status { display: flex; justify-content: space-between; align-items: end; gap: 20px; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.status b { display: block; font: 400 clamp(26px, 3.6vw, 52px)/1.1 Bagel, sans-serif; }
+#far { white-space: nowrap; }
+#replay { display: block; width: 100%; max-width: 1500px; margin: 14px auto; overflow: visible; }
+.land { fill: #fff3dc; }
+.car { --c: #ff5f4a; } .boat { --c: #fff; } .key .walk, .way.walk { --c: #8a4bc2; } .key .swim, .way.swim { --c: #ffc94a; }
+.way { fill: none; stroke: var(--c); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.dot { fill: #fff3dc; stroke: #0b2c40; stroke-width: 2.5; opacity: .35; }
+.dot.on { fill: #0b2c40; opacity: 1; }
+.me { fill: #ffc94a; stroke: #0b2c40; stroke-width: 4; }
+.controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.controls button, #check, #one { background: #fff; color: var(--ink); font-weight: 700; border-radius: 99px; padding: 12px 22px; min-height: 46px; }
+#play { min-width: 124px; background: var(--sun); }
+#pick { display: flex; gap: 6px; }
+#pick button { padding: 0; width: 46px; background: rgb(4 40 54 / .42); color: #fff; }
+#pick button:hover { background: rgb(4 40 54 / .7); }
+#pick button[aria-pressed=true] { background: #fff; color: var(--ink); }
+.trip input[type=range] { appearance: none; flex: 1; min-width: 200px; height: 46px; background: none; cursor: grab; margin: 0; --done: 0%; --on: var(--sun); --off: rgb(255 255 255 / .35); }
+.trip input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--on) var(--done), var(--off) var(--done)); }
+.trip input[type=range]::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--on) var(--done), var(--off) var(--done)); }
+.trip input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+.trip input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+.key { margin-top: 16px; font-size: 15px; font-weight: 600; }
+.key i { display: inline-block; width: 22px; height: 6px; border-radius: 9px; background: var(--c); margin: 0 7px 3px 14px; }
+.key i:first-child { margin-left: 0; }
+
+/* receipt and guessing game */
+.pair { display: grid; grid-template-columns: minmax(300px, 430px) 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; margin: clamp(64px, 11vh, 120px) auto; max-width: 1280px; }
+#receipt { overflow: hidden; padding: 0 12px 24px; border-top: 10px solid var(--ink); border-radius: 6px 6px 0 0; }
+.paper { background: #fffdf8; padding: 30px 26px 48px; transform: translateY(-101%); --t: 14px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/calc(2*var(--t)) var(--t) repeat-x, linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--t)) no-repeat; }
+.seen .paper { transform: none; transition: transform 3.2s steps(26); }
+.paper > p:first-of-type { margin-top: 6px; }
+.paper ul { list-style: none; padding: 0; margin: 20px 0 14px; }
+.paper li { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; padding: 9px 0; border-top: 1px dashed rgb(11 44 64 / .35); font-weight: 650; font-variant-numeric: tabular-nums; }
+.paper li small { grid-column: 1/-1; font-weight: 500; font-size: 14px; }
+.paper li small:empty { display: none; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 3px solid var(--ink); padding-top: 14px; font-weight: 700; font-size: 20px; }
+.sum b { font: 400 34px/1 Bagel, sans-serif; color: #d93d28; }
+#count { font-weight: 650; }
+#guess #ask { font-size: clamp(34px, 4.6vw, 68px); margin: 8px 0 22px; min-height: 2.1em; }
+#dialv { display: block; font: 400 clamp(40px, 5vw, 76px)/1 Bagel, sans-serif; color: #0a7d8c; font-variant-numeric: tabular-nums; }
+#dialv[hidden], #dial[hidden], #truth[hidden] { display: none; }
+.dial { position: relative; padding-bottom: 46px; max-width: 640px; }
+.trip #dial { width: 100%; --on: #12b5bd; --off: rgb(11 44 64 / .16); }
+#truth { position: absolute; top: 46px; left: calc(15px + (100% - 30px)*var(--at)); transform: translateX(-50%); background: var(--coral); color: #23070a; font-weight: 750; border-radius: 99px; padding: 5px 13px; white-space: nowrap; animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+#truth::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 4px; height: 18px; margin-left: -2px; background: var(--coral); }
+@keyframes pop { from { scale: 0; } }
+#verdict { font-size: 19px; min-height: 3em; max-width: 44ch; }
+#check { background: var(--ink); color: #fff; margin-top: 8px; }
+
+/* frogs in the dark */
+#night { position: relative; margin: 0 calc(-1*var(--gut)); padding: clamp(40px, 7vh, 72px) var(--gut); min-height: min(78vh, 640px); overflow: hidden; color: #fff; cursor: pointer; user-select: none; background: radial-gradient(circle at 84% 18%, #fff6d8 0 34px, rgb(255 246 216 / .16) 36px, transparent 190px), linear-gradient(#0a1f3c, #0c3a3c 62%, #0a2a1f); }
+#night::after { content: ""; position: absolute; inset: auto 0 0; height: 120px; pointer-events: none; background: radial-gradient(ellipse at 10% 100%, #061811 0 110px, transparent 112px), radial-gradient(ellipse at 32% 100%, #061811 0 80px, transparent 82px), radial-gradient(ellipse at 55% 100%, #061811 0 118px, transparent 120px), radial-gradient(ellipse at 78% 100%, #061811 0 88px, transparent 90px), radial-gradient(ellipse at 96% 100%, #061811 0 112px, transparent 114px); }
+#hint { font-size: 20px; margin: 12px 0 20px; min-height: 1.5em; }
+.frog { position: absolute; width: calc(84px*var(--z)); padding: 0; background: none; transform: translate(-50%, -60%); animation: hop .35s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes hop { from { transform: translate(-50%, 30%) scale(.3); opacity: 0; } }
+.frog i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font: 400 19px/1 Bagel, sans-serif; color: var(--sun); white-space: nowrap; opacity: 0; }
+.call i { animation: call 1.2s ease-out; }
+.call .sac { animation: puff .45s; transform-origin: 32px 36px; }
+@keyframes call { 0% { opacity: 0; translate: 0 8px; } 15%, 60% { opacity: 1; } 100% { opacity: 0; translate: 0 -22px; } }
+@keyframes puff { 50% { transform: scale(2); } }
+
+#again { display: block; width: 100%; margin: 56px 0 24px; padding: clamp(30px, 6vh, 64px) 20px; border-radius: 28px; background: var(--coral); color: #23070a; font: 400 clamp(38px, 7.4vw, 116px)/1 Bagel, sans-serif; transition: background .2s, scale .2s; }
+#again:hover { background: #ff7a68; scale: 1.01; }
+
+@media (max-width: 860px) {
+  .pair { grid-template-columns: 1fr; }
+  #receipt { max-width: 440px; width: 100%; margin: 0 auto; }
+  .status { font-size: 16px; }
+  #replay { margin: 26px auto; }
+  .way { stroke-width: 7; } .dot { r: 8px; } .me { r: 14px; }
+  .controls { gap: 10px; }
+  #play { min-width: 100px; padding: 12px 14px; }
+  #scrub { order: 3; flex-basis: 100%; }
+  #pick { gap: 4px; } #pick button { width: 33px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper, .seen .paper { transform: none; transition: none; }
+  .frog, #truth, .call .sac { animation: none; }
+}
