@@ -126,9 +126,81 @@ svg.race { width:100%; height:auto; display:block; }
 .kv a { color:var(--mango); }
 .toast { position:fixed; z-index:60; left:50%; bottom:calc(env(safe-area-inset-bottom) + 90px); transform:translateX(-50%); background:var(--sand); color:var(--night); padding:10px 16px; border-radius:12px; font-weight:600; }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+
+/* lock screen */
+.gate { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:24px; background:radial-gradient(800px 500px at 70% 0%, rgba(255,138,92,.25), transparent 60%), var(--night); }
+.gate form { width:100%; max-width:360px; text-align:center; }
+.gate h1 { font:400 72px/.9 var(--f-display); margin:0 0 6px; background:linear-gradient(180deg,var(--mango),var(--sun) 60%,#ff6b5b); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.gate p { color:var(--mist); margin:0 0 18px; }
+.gate input { width:100%; background:var(--deep); border:1px solid var(--line); border-radius:14px; padding:14px; font-size:18px; text-align:center; letter-spacing:.1em; }
+.gate input:focus { border-color:var(--mango); outline:none; }
+.gate .btn { width:100%; margin-top:10px; padding:14px; font-size:16px; }
+.gate.shake form { animation:gshake .4s; }
+@keyframes gshake { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+body.locked .wrap, body.locked .fabs { visibility:hidden; }
+
+/* two action buttons */
+.fabs { position:fixed; z-index:20; right:max(18px, calc(env(safe-area-inset-right) + 18px)); bottom:calc(env(safe-area-inset-bottom) + 18px); display:flex; gap:10px; }
+.fabs .fab { position:static; }
+.fab.bonus { background:linear-gradient(135deg,#ff6fb5,#ff3d6e); color:#fff; box-shadow:0 12px 30px -8px rgba(255,61,110,.7); }
+
+/* duplicates + bonuses */
+.extra { font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--card-2); color:var(--mist); position:absolute; right:10px; top:10px; }
+.also { display:flex; flex-direction:column; gap:8px; margin:0 0 16px; }
+.also div { background:var(--deep); border-radius:12px; padding:8px 12px; font-size:14px; display:flex; justify-content:space-between; gap:10px; }
+.also a { color:var(--mango); }
+.levels { display:grid; grid-template-columns:1fr; gap:8px; }
+.lvl { border:1.5px solid var(--line); background:var(--deep); border-radius:14px; padding:12px 14px; text-align:left; display:flex; align-items:center; gap:12px; font-weight:600; }
+.lvl .em { font-size:28px; }
+.lvl small { display:block; color:var(--mist); font-weight:500; }
+.lvl b { margin-left:auto; font:24px var(--f-display); color:var(--lc); }
+.lvl[aria-pressed="true"] { border-color:var(--lc); background:color-mix(in srgb, var(--lc) 16%, var(--deep)); }
+.bonuses { display:flex; flex-direction:column; gap:8px; }
+.brow { display:flex; align-items:center; gap:10px; background:var(--deep); border-radius:12px; padding:8px 12px; font-size:14px; }
+.brow .em { font-size:20px; }
+.brow .x { width:28px; height:28px; font-size:13px; margin-left:auto; }
+.rules { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:13px; color:var(--mist); }
+.rules span { border:1px solid var(--line); border-radius:99px; padding:4px 10px; }
+
+/* celebrations */
+.fx { position:fixed; inset:0; z-index:200; pointer-events:auto; overflow:hidden; display:grid; place-items:center; cursor:pointer; }
+.fx canvas { position:absolute; inset:0; width:100%; height:100%; }
+.fx .big { position:relative; z-index:2; text-align:center; font:400 clamp(54px,14vw,170px)/.88 var(--f-display); letter-spacing:.01em; padding:0 12px; transform:scale(.2) rotate(-8deg); opacity:0; animation:slam .55s cubic-bezier(.2,1.6,.4,1) .15s forwards; text-wrap:balance; }
+.fx .who { position:relative; z-index:2; font:700 clamp(16px,3vw,24px) var(--f-body); letter-spacing:.2em; text-transform:uppercase; margin-top:14px; opacity:0; animation:fadeup .4s ease .6s forwards; }
+.fx .inner { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+@keyframes slam { to { transform:scale(1) rotate(-4deg); opacity:1; } }
+@keyframes fadeup { from { transform:translateY(14px); } to { opacity:1; transform:none; } }
+.fx.out { animation:fxout .5s ease forwards; }
+@keyframes fxout { to { opacity:0; } }
+.fx.kiss { background:radial-gradient(circle, rgba(255,90,160,.55), rgba(120,0,60,.85)); }
+.fx.kiss .big { color:#fff; text-shadow:0 0 30px #ff4fa0, 0 6px 0 #b0105a; }
+.fx.makeout { background:radial-gradient(circle, rgba(255,140,40,.6), rgba(110,10,0,.9)); animation:quake .12s linear 8; }
+.fx.makeout .big { color:#ffe14a; text-shadow:0 0 40px #ff5a00, 0 7px 0 #a01800; }
+.fx.cracked { background:rgba(10,20,30,.55); animation:quake .1s linear 12; }
+.fx.cracked .big { color:#fff; font-size:clamp(80px,22vw,260px); text-shadow:0 0 50px #fff, 0 8px 0 #9fb6c4, 0 16px 40px rgba(0,0,0,.5); }
+.fx.cracked .who { color:#fff; text-shadow:0 2px 10px #000; }
+.fx.claim { background:radial-gradient(circle, rgba(255,201,74,.35), rgba(6,24,38,.85)); }
+.fx.claim .big { font-size:clamp(44px,10vw,120px); color:var(--mango); text-shadow:0 6px 0 rgba(0,0,0,.4); }
+.fx.dupe { background:rgba(6,24,38,.8); }
+.fx.dupe .big { font-size:clamp(36px,8vw,90px); color:var(--mist); }
+.flash { position:absolute; inset:0; background:#fff; z-index:1; animation:flash .7s ease-out forwards; }
+@keyframes flash { from { opacity:1; } to { opacity:0; } }
+@keyframes quake { 0% { transform:translate(0,0); } 25% { transform:translate(-9px,6px); } 50% { transform:translate(8px,-7px); } 75% { transform:translate(-6px,-5px); } 100% { transform:translate(0,0); } }
+.demo { position:fixed; left:12px; bottom:12px; z-index:30; font-size:12px; background:var(--mango); color:var(--night); border-radius:8px; padding:4px 8px; font-weight:700; }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate" id="gate">
+  <form id="gateForm">
+    <h1>Isla 50</h1>
+    <p>Boys only. Enter the password.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" autofocus>
+    <p class="err" id="gateErr" role="alert" style="margin-top:10px"></p>
+    <button class="btn primary" type="submit" id="gateBtn">Let me in</button>
+    <p style="margin-top:18px"><a class="back" href="/puerto-rico/">← Puerto Rico</a></p>
+  </form>
+</div>
+
 <div class="wrap">
   <a class="back" href="/puerto-rico/">← Puerto Rico</a>
   <header class="hero">
@@ -143,16 +215,19 @@ svg.race { width:100%; height:auto; display:block; }
     </div>
     <div class="progress" id="progress" aria-hidden="true"></div>
     <div class="mapwrap" id="mapWrap"><svg class="map" id="map" viewBox="0 0 975 610" role="img" aria-label="United States map"></svg><div class="tip" id="tip"></div></div>
-    <div class="meta" style="margin-top:6px">Tap a state to see who got it, or to log it if it's still open.</div>
+    <div class="meta" style="margin-top:6px">Tap a state to see who claimed it, or to log it if it's still open. Extra Instagrams from a claimed state still get logged.</div>
     <div class="chips" id="chips"></div>
   </section>
   <div class="grid2">
-    <section class="card"><h2>Leaderboard</h2><p class="sub">Team goal is 50. Bragging rights are individual.</p><div class="lb" id="lb"></div></section>
-    <section class="card"><h2>The Race</h2><p class="sub">Running total for each guy over the trip.</p><div id="race"></div></section>
+    <section class="card"><h2>Leaderboard</h2><p class="sub">Ranked by points. Team goal is still 50 states.</p>
+      <div class="rules"><span>New state = 1</span><span>💋 Kiss = 2×</span><span>🔥 Make out = 3×</span><span>🥛 Cracked = 5×</span></div>
+      <div class="lb" id="lb"></div></section>
+    <section class="card"><h2>The Race</h2><p class="sub">Running points for each guy over the trip.</p><div id="race"></div></section>
   </div>
-  <section class="card"><h2>The Log</h2><p class="sub">Every state claimed, newest first.</p><div class="tools" id="feedTools"></div><div class="feed" id="feed"></div></section>
+  <section class="card"><h2>The Log</h2><p class="sub">Every Instagram, newest first. The first one from each state claims it.</p><div class="tools" id="feedTools"></div><div class="feed" id="feed"></div></section>
+  <section class="card"><h2>Bonus Board</h2><p class="sub">Points only. No names, no handles.</p><div class="bonuses" id="bonuses"></div></section>
 </div>
-<button class="fab" id="fab" type="button" disabled>＋ Log one</button>
+<div class="fabs"><button class="fab bonus" id="bonusBtn" type="button" disabled>🔥 Bonus</button><button class="fab" id="fab" type="button" disabled>＋ Log one</button></div>
 <div id="modalRoot"></div>
 
 <script type="module">
@@ -167,9 +242,16 @@ const PLAYERS = [
   {id:"ethan",   name:"Ethan Ploetz",  short:"Ethan",   hex:"#c79bff"},
 ];
 const P = Object.fromEntries(PLAYERS.map(p=>[p.id,p]));
+/* Bonus levels. pts = how many points it's worth (a new state is 1). */
+const LEVELS = {
+  kiss:    {em:"💋", name:"Kiss",     pts:2, hex:"#ff5aa0", shout:"SMOOCH CONFIRMED"},
+  makeout: {em:"🔥", name:"Make out", pts:3, hex:"#ff8a2a", shout:"MAKE-OUT CONFIRMED"},
+  cracked: {em:"🥛", name:"Cracked",  pts:5, hex:"#e8f4fb", shout:"CRACKED"},
+};
 const TINY = new Set(["RI","DE","CT","NJ","MD","VT","NH","MA","HI"]);
-let entries = {}, loaded = false, feedFilter = "all", selected = null;
-let fb = null; // { setDoc, doc, fs }
+const DEMO = !FIREBASE.projectId;   // no database yet = demo mode (nothing is saved)
+
+let logs = [], plays = [], claims = {}, loaded = false, feedFilter = "all", selected = null, store = null;
 
 const $ = s => document.querySelector(s);
 const el = (tag, attrs={}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==="class") e.className=v; else if (k==="style") e.style.cssText=v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v!==false && v!=null) e.setAttribute(k, v===true?"":v); } for (const k of kids.flat()) if (k!=null) e.append(k.nodeType?k:document.createTextNode(k)); return e; };
@@ -179,10 +261,20 @@ const fmtWhen = iso => { if (!iso) return ""; const d = new Date(iso); return is
 const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
 const toast = msg => { const t = el("div",{class:"toast",role:"status"},msg); document.body.append(t); setTimeout(()=>t.remove(),2600); };
 const showBanner = t => { $("#banner").textContent = t; $("#banner").hidden = false; };
-const hideBanner = () => { $("#banner").hidden = true; };
-/* Signed in = this phone already entered the squad code once (Firebase remembers it). */
-const signedIn = () => !!fb?.auth.currentUser;
-const signIn = code => fb.signInWithEmailAndPassword(fb.auth, SQUAD_EMAIL, code);
+
+/* ---------- Who claimed what: the first Instagram logged from a state claims it ---------- */
+function derive(){
+  claims = {};
+  for (const e of [...logs].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))) if (!claims[e.state]) claims[e.state] = e;
+}
+const isClaim = e => claims[e.state]?.id === e.id;
+function stats(){
+  const s = Object.fromEntries(PLAYERS.map(p=>[p.id,{states:0, igs:0, bonus:0, kiss:0, makeout:0, cracked:0}]));
+  for (const e of logs) if (s[e.by]) { s[e.by].igs++; if (isClaim(e)) s[e.by].states++; }
+  for (const b of plays) if (s[b.by] && LEVELS[b.level]) { s[b.by].bonus += LEVELS[b.level].pts; s[b.by][b.level]++; }
+  for (const id in s) s[id].pts = s[id].states + s[id].bonus;
+  return s;
+}
 
 /* ---------- Map ---------- */
 const statePaths = {};
@@ -190,7 +282,7 @@ for (const code of Object.keys(STATES)) {
   const p = svgEl("path",{d:STATES[code].d, class:"st", tabindex:"0", role:"button", "aria-label":NAMES[code]});
   p.addEventListener("click", ()=>openState(code));
   p.addEventListener("keydown", e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openState(code); } });
-  p.addEventListener("mousemove", e=>{ const r = $("#mapWrap").getBoundingClientRect(), en = entries[code]; $("#tip").textContent = NAMES[code] + (en ? " · " + (P[en.by]?.short||"?") : " · open"); $("#tip").style.left=(e.clientX-r.left)+"px"; $("#tip").style.top=(e.clientY-r.top)+"px"; $("#tip").style.opacity=1; });
+  p.addEventListener("mousemove", e=>{ const r = $("#mapWrap").getBoundingClientRect(), c = claims[code]; $("#tip").textContent = NAMES[code] + (c ? " · " + (P[c.by]?.short||"?") : " · open"); $("#tip").style.left=(e.clientX-r.left)+"px"; $("#tip").style.top=(e.clientY-r.top)+"px"; $("#tip").style.opacity=1; });
   p.addEventListener("mouseleave", ()=>$("#tip").style.opacity=0);
   $("#map").append(p); statePaths[code] = p;
 }
@@ -198,51 +290,49 @@ const abbrLayer = svgEl("g"); $("#map").append(abbrLayer);
 function renderMap(){
   abbrLayer.replaceChildren();
   for (const code in statePaths) {
-    const p = statePaths[code], en = entries[code], pl = en && P[en.by];
-    p.classList.toggle("claimed", !!en); p.classList.toggle("sel", selected===code);
+    const p = statePaths[code], c = claims[code], pl = c && P[c.by];
+    p.classList.toggle("claimed", !!c); p.classList.toggle("sel", selected===code);
     p.style.fill = pl ? pl.hex : ""; p.style.filter = pl ? `drop-shadow(0 0 6px ${pl.hex}88)` : "";
-    if (en && !TINY.has(code)) { const [x,y] = STATES[code].c; const t = svgEl("text",{x,y,class:"abbr"}); t.textContent = code; abbrLayer.append(t); }
+    if (c && !TINY.has(code)) { const [x,y] = STATES[code].c; const t = svgEl("text",{x,y,class:"abbr"}); t.textContent = code; abbrLayer.append(t); }
   }
 }
-
-/* ---------- Counts, legend, chips ---------- */
-const counts = () => { const c = Object.fromEntries(PLAYERS.map(p=>[p.id,0])); for (const e of Object.values(entries)) if (c[e.by]!=null) c[e.by]++; return c; };
 function renderTop(){
-  const n = Object.keys(entries).length, c = counts();
+  const n = Object.keys(claims).length, s = stats();
   $("#cnt").textContent = n;
-  $("#cntSub").textContent = !loaded ? "Loading the map…" : n===0 ? "Map's empty. First one sets the tone." : n===50 ? "ALL 50. Legends." : `${50-n} states to go · ${Math.round(n/50*100)}% of the map`;
-  $("#legend").replaceChildren(...PLAYERS.map(p=>el("span",{}, el("i",{class:"dot",style:`background:${p.hex}`}), `${p.short} ${c[p.id]}`)));
-  $("#progress").replaceChildren(...PLAYERS.map(p=>el("i",{style:`width:${c[p.id]/50*100}%;background:${p.hex}`})));
-  $("#chips").replaceChildren(...CODES.map(code=>{ const en = entries[code]; const b = el("button",{type:"button",class:"chip"+(en?" got":""),title:NAMES[code],onclick:()=>openState(code)}, code); if (en && P[en.by]) b.style.background = P[en.by].hex; return b; }));
+  $("#cntSub").textContent = !loaded ? "Loading the map…" : n===0 ? "Map's empty. First one sets the tone." : n===50 ? "ALL 50. Legends." : `${50-n} states to go · ${logs.length} Instagrams logged`;
+  $("#legend").replaceChildren(...PLAYERS.map(p=>el("span",{}, el("i",{class:"dot",style:`background:${p.hex}`}), `${p.short} ${s[p.id].states}`)));
+  $("#progress").replaceChildren(...PLAYERS.map(p=>el("i",{style:`width:${s[p.id].states/50*100}%;background:${p.hex}`})));
+  $("#chips").replaceChildren(...CODES.map(code=>{ const c = claims[code]; const b = el("button",{type:"button",class:"chip"+(c?" got":""),title:NAMES[code],onclick:()=>openState(code)}, code); if (c && P[c.by]) b.style.background = P[c.by].hex; return b; }));
 }
 
 /* ---------- Leaderboard ---------- */
 function renderLB(){
-  const c = counts(), last = {};
-  for (const e of Object.values(entries)) if (!last[e.by] || (e.createdAt||0) > (last[e.by].createdAt||0)) last[e.by] = e;
-  const r = PLAYERS.map(p=>({...p, n:c[p.id], last:last[p.id]})).sort((a,b)=>b.n-a.n || ((a.last?.createdAt||Infinity)-(b.last?.createdAt||Infinity)));
-  const max = Math.max(1, ...r.map(x=>x.n));
+  const s = stats();
+  const r = PLAYERS.map(p=>({...p, ...s[p.id]})).sort((a,b)=>b.pts-a.pts || b.states-a.states);
+  const max = Math.max(1, ...r.map(x=>x.pts));
   $("#lb").replaceChildren(...r.map(x=>{
-    const rank = 1 + r.filter(q=>q.n>x.n).length, lead = rank===1 && x.n>0;
+    const rank = 1 + r.filter(q=>q.pts>x.pts).length, lead = rank===1 && x.pts>0;
+    const extras = Object.keys(LEVELS).filter(k=>x[k]).map(k=>`${LEVELS[k].em}${x[k]}`).join(" ");
     return el("div",{class:"lb-row"+(lead?" lead":"")},
       el("div",{class:"rank"}, String(rank)),
       el("div",{}, el("div",{class:"name"}, el("i",{class:"dot",style:`background:${x.hex}`}), x.name, x.tag ? el("span",{class:"tag",style:`color:${x.hex}`}, x.tag) : null),
-        el("div",{class:"meta"}, x.last ? `Latest: ${NAMES[x.last.state]} · ${fmtWhen(x.last.at)}` : "No states yet")),
-      el("div",{class:"score",style:`color:${x.hex}`}, String(x.n)),
-      el("div",{class:"bar"}, el("i",{style:`width:${x.n/max*100}%;background:${x.hex}`})));
+        el("div",{class:"meta"}, `${x.states} state${x.states===1?"":"s"} · ${x.igs} IG${x.igs===1?"":"s"}` + (extras ? " · " + extras : ""))),
+      el("div",{class:"score",style:`color:${x.hex}`}, String(x.pts)),
+      el("div",{class:"bar"}, el("i",{style:`width:${x.pts/max*100}%;background:${x.hex}`})));
   }));
 }
 
-/* ---------- Race chart ---------- */
+/* ---------- Race chart (points over time) ---------- */
 function renderRace(){
   const box = $("#race");
-  const list = Object.values(entries).map(e=>({...e, t:new Date(e.at||e.createdAt).getTime()})).filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
-  if (!list.length) { box.replaceChildren(el("div",{class:"empty"},"The race starts with the first state. Lines show up here.")); return; }
+  const ev = [...logs.filter(isClaim).map(e=>({by:e.by, pts:1, t:new Date(e.at||e.createdAt).getTime()})),
+              ...plays.map(b=>({by:b.by, pts:LEVELS[b.level]?.pts||0, t:new Date(b.at||b.createdAt).getTime()}))].filter(e=>!isNaN(e.t)).sort((a,b)=>a.t-b.t);
+  if (!ev.length) { box.replaceChildren(el("div",{class:"empty"},"The race starts with the first point. Lines show up here.")); return; }
   const W=520, H=260, L=34, R=78, T=14, B=30;
-  let t0 = list[0].t, t1 = Math.max(list.at(-1).t, Date.now()); if (t1-t0 < 3600e3) t1 = t0 + 3600e3;
-  const yMax = Math.max(4, Math.ceil(Math.max(...Object.values(counts()))/2)*2);
+  let t0 = ev[0].t, t1 = Math.max(ev.at(-1).t, Date.now()); if (t1-t0 < 3600e3) t1 = t0 + 3600e3;
+  const s = stats(), yMax = Math.max(4, Math.ceil(Math.max(...Object.values(s).map(v=>v.pts))/2)*2);
   const x = t => L + (t-t0)/(t1-t0)*(W-L-R), y = n => T + (1-n/yMax)*(H-T-B);
-  const svg = svgEl("svg",{class:"race", viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":"Running total of states per person"});
+  const svg = svgEl("svg",{class:"race", viewBox:`0 0 ${W} ${H}`, role:"img", "aria-label":"Running points per person"});
   const step = yMax<=10 ? 2 : Math.ceil(yMax/5);
   for (let n=0; n<=yMax; n+=step) { svg.append(svgEl("line",{class:"grid",x1:L,x2:W-R,y1:y(n),y2:y(n)})); const tx = svgEl("text",{class:"axis",x:L-8,y:y(n)+4,"text-anchor":"end"}); tx.textContent = n; svg.append(tx); }
   const multi = t1-t0 > 36*3600e3;
@@ -250,7 +340,7 @@ function renderRace(){
   const ends = [];
   for (const p of PLAYERS) {
     let n = 0, d = `M${x(t0)},${y(0)}`;
-    for (const e of list) if (e.by===p.id) d += ` H${x(e.t)} V${y(++n)}`;
+    for (const e of ev) if (e.by===p.id) { n += e.pts; d += ` H${x(e.t)} V${y(n)}`; }
     svg.append(svgEl("path",{class:"ln", d:d+` H${x(t1)}`, stroke:p.hex, opacity:n?1:.45}));
     svg.append(svgEl("circle",{cx:x(t1), cy:y(n), r:4.5, fill:p.hex}));
     ends.push({p, n, y:y(n)});
@@ -260,25 +350,35 @@ function renderRace(){
   box.replaceChildren(svg);
 }
 
-/* ---------- Feed ---------- */
+/* ---------- Instagram feed ---------- */
 function renderFeed(){
-  const c = counts();
+  const s = stats();
   $("#feedTools").replaceChildren(
-    el("button",{type:"button",class:"pill","aria-pressed":String(feedFilter==="all"),onclick:()=>{feedFilter="all";renderFeed();}}, `Everyone ${Object.keys(entries).length}`),
-    ...PLAYERS.map(p=>el("button",{type:"button",class:"pill","aria-pressed":String(feedFilter===p.id),onclick:()=>{feedFilter=p.id;renderFeed();}}, el("i",{class:"dot",style:`background:${p.hex}`}), `${p.short} ${c[p.id]}`)));
-  const list = Object.values(entries).filter(e=>feedFilter==="all"||e.by===feedFilter).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    el("button",{type:"button",class:"pill","aria-pressed":String(feedFilter==="all"),onclick:()=>{feedFilter="all";renderFeed();}}, `Everyone ${logs.length}`),
+    ...PLAYERS.map(p=>el("button",{type:"button",class:"pill","aria-pressed":String(feedFilter===p.id),onclick:()=>{feedFilter=p.id;renderFeed();}}, el("i",{class:"dot",style:`background:${p.hex}`}), `${p.short} ${s[p.id].igs}`)));
+  const list = logs.filter(e=>feedFilter==="all"||e.by===feedFilter).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   if (!list.length) { $("#feed").replaceChildren(el("div",{class:"empty",style:"grid-column:1/-1"}, !loaded ? "Loading…" : feedFilter==="all" ? "Nothing logged yet. Hit “Log one” when you get the first state." : `${P[feedFilter].short} hasn't put anything on the board yet.`)); return; }
   $("#feed").replaceChildren(...list.map(e=>{
     const p = P[e.by] || {hex:"#ccc", short:"?"}, ph = el("div",{class:"ph"});
     ph.append(e.photo ? el("img",{src:e.photo, alt:`Group photo, ${NAMES[e.state]}`, loading:"lazy"}) : el("span",{class:"ab"}, e.state));
     const badge = el("span",{class:"st-badge"}, e.state); badge.style.background = p.hex; ph.append(badge);
-    return el("button",{type:"button",class:"post",onclick:()=>openState(e.state)}, ph,
+    if (!isClaim(e)) ph.append(el("span",{class:"extra"}, "Extra"));
+    return el("button",{type:"button",class:"post",onclick:()=>showLog(e)}, ph,
       el("div",{class:"body"}, el("div",{class:"handle"}, "@"+e.handle),
-        el("div",{class:"meta"}, `${NAMES[e.state]} · got by `, el("b",{style:`color:${p.hex}`}, p.short)),
+        el("div",{class:"meta"}, `${NAMES[e.state]} · ${isClaim(e) ? "claimed by" : "logged by"} `, el("b",{style:`color:${p.hex}`}, p.short)),
         el("div",{class:"meta"}, [e.where, fmtWhen(e.at)].filter(Boolean).join(" · "))));
   }));
 }
-const renderAll = () => { renderMap(); renderTop(); renderLB(); renderRace(); renderFeed(); };
+
+/* ---------- Bonus board ---------- */
+function renderBonuses(){
+  const list = [...plays].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if (!list.length) { $("#bonuses").replaceChildren(el("div",{class:"empty"},"No bonuses yet. Hit “🔥 Bonus” when it happens.")); return; }
+  $("#bonuses").replaceChildren(...list.map(b=>{ const L = LEVELS[b.level], p = P[b.by] || {hex:"#ccc",short:"?"};
+    return el("div",{class:"brow"}, el("span",{class:"em"}, L?.em||"?"), el("b",{style:`color:${p.hex}`}, p.short), `${L?.name||"?"} · +${L?.pts||0}`, el("span",{class:"meta"}, fmtWhen(b.at)),
+      el("button",{class:"x",type:"button","aria-label":"Remove bonus",onclick:async ev=>{ if (!confirm(`Remove ${p.short}'s ${L?.name} bonus?`)) return; ev.target.disabled = true; try { await store.removePlay(b.id); toast("Bonus removed"); } catch { ev.target.disabled = false; toast("Couldn't remove it."); } }}, "✕")); }));
+}
+const renderAll = () => { derive(); renderMap(); renderTop(); renderLB(); renderRace(); renderFeed(); renderBonuses(); };
 
 /* ---------- Modals ---------- */
 function closeModal(){ $("#modalRoot").replaceChildren(); selected = null; renderMap(); document.removeEventListener("keydown", escClose); }
@@ -287,37 +387,35 @@ function modal(content){
   const scrim = el("div",{class:"scrim",onclick:e=>{ if (e.target===scrim) closeModal(); }}, el("div",{class:"sheet",role:"dialog","aria-modal":"true"}, content));
   $("#modalRoot").replaceChildren(scrim); document.addEventListener("keydown", escClose);
 }
-function openState(code){ selected = code; renderMap(); if (entries[code]) showDetail(code); else openForm({state:code}); }
 const head = (label, title) => el("div",{class:"sheet-head"}, el("div",{}, el("div",{class:"label"}, label), el("h3",{}, title)), el("button",{class:"x",type:"button","aria-label":"Close",onclick:closeModal},"✕"));
+function openState(code){ selected = code; renderMap(); if (claims[code]) showLog(claims[code]); else openForm({state:code}); }
 
-/* Saves one state. The database only accepts it from a signed-in squad member. */
-async function save(state, data){ await fb.setDoc(fb.doc(fb.fs, "entries", state), {...data, state}); }
-
-function showDetail(code){
-  const e = entries[code], p = P[e.by] || {hex:"#ccc", name:"?"}, delWrap = el("div");
-  modal(el("div",{}, head("State claimed", NAMES[code]),
-    e.photo ? el("div",{class:"detail-photo"}, el("img",{src:e.photo, alt:`Group photo, ${NAMES[code]}`})) : null,
+function showLog(e){
+  selected = e.state; renderMap();
+  const p = P[e.by] || {hex:"#ccc", name:"?"}, delWrap = el("div"), claim = claims[e.state];
+  const others = logs.filter(x=>x.state===e.state && x.id!==e.id).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  modal(el("div",{}, head(isClaim(e) ? "State claimed" : "Extra Instagram", NAMES[e.state]),
+    e.photo ? el("div",{class:"detail-photo"}, el("img",{src:e.photo, alt:`Group photo, ${NAMES[e.state]}`})) : null,
     el("dl",{class:"kv"},
       el("dt",{},"Instagram"), el("dd",{}, el("a",{href:`https://instagram.com/${encodeURIComponent(e.handle)}`, target:"_blank", rel:"noopener"}, "@"+e.handle)),
-      el("dt",{},"Got by"), el("dd",{style:`color:${p.hex}`}, p.name),
+      el("dt",{}, isClaim(e) ? "Claimed by" : "Logged by"), el("dd",{style:`color:${p.hex}`}, p.name),
+      !isClaim(e) && claim ? el("dt",{},"State owner") : null, !isClaim(e) && claim ? el("dd",{style:`color:${P[claim.by]?.hex}`}, P[claim.by]?.name) : null,
       e.where ? el("dt",{},"Where") : null, e.where ? el("dd",{}, e.where) : null,
       e.at ? el("dt",{},"When") : null, e.at ? el("dd",{}, fmtWhen(e.at)) : null),
+    others.length ? el("div",{}, el("div",{class:"label",style:"margin-bottom:8px"}, `Also from ${NAMES[e.state]}`),
+      el("div",{class:"also"}, ...others.map(o=>el("div",{}, el("a",{href:"#",onclick:ev=>{ev.preventDefault(); showLog(o);}}, "@"+o.handle), el("span",{style:`color:${P[o.by]?.hex}`}, P[o.by]?.short + (isClaim(o) ? " · claim" : "")))))) : null,
     el("div",{class:"actions"},
-      el("button",{class:"btn danger",type:"button",disabled:!fb,onclick:()=>confirmDelete(code, delWrap)},"Remove"),
-      el("button",{class:"btn",type:"button",disabled:!fb,onclick:()=>openForm({...e}, true)},"Edit"),
+      el("button",{class:"btn danger",type:"button",onclick:()=>confirmDelete(e, delWrap)},"Remove"),
+      el("button",{class:"btn",type:"button",onclick:()=>openForm({...e}, true)},"Edit"),
+      el("button",{class:"btn",type:"button",onclick:()=>openForm({state:e.state})},"Log another"),
       el("button",{class:"btn primary",type:"button",onclick:closeModal},"Done")),
     delWrap));
 }
-function confirmDelete(code, wrap){
-  wrap.replaceChildren(el("div",{class:"banner",style:"margin-top:14px"}, `Remove ${NAMES[code]} from the board? This frees the state back up.`,
+function confirmDelete(e, wrap){
+  wrap.replaceChildren(el("div",{class:"banner",style:"margin-top:14px"}, isClaim(e) ? `Remove @${e.handle}? If someone else logged ${NAMES[e.state]} too, the next one takes the claim.` : `Remove @${e.handle} from the log?`,
     el("div",{class:"actions"},
       el("button",{class:"btn",type:"button",onclick:()=>wrap.replaceChildren()},"Keep it"),
-      el("button",{class:"btn danger",type:"button",onclick:async ev=>{
-        ev.target.disabled = true;
-        try { if (!signedIn()) { const c = prompt("Squad code?"); if (!c) { ev.target.disabled = false; return; } await signIn(c.trim()); }
-          await save(code, {removed:true}); closeModal(); toast(`${NAMES[code]} removed`); }
-        catch { ev.target.disabled = false; toast("Couldn't remove it. Check the squad code."); }
-      }},"Yes, remove"))));
+      el("button",{class:"btn danger",type:"button",onclick:async ev=>{ ev.target.disabled = true; try { await store.removeLog(e.id); closeModal(); toast("Removed"); } catch { ev.target.disabled = false; toast("Couldn't remove it. Try again."); } }},"Yes, remove"))));
 }
 
 /* Shrinks a photo to a small JPEG so it fits in the free database. */
@@ -328,23 +426,24 @@ async function shrink(file){
   c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
   return c.toDataURL("image/jpeg", .72);
 }
+const pickPlayers = (by, onPick) => { const btns = PLAYERS.map(p=>{ const b = el("button",{type:"button",class:"pbtn","aria-pressed":String(by===p.id),style:`--pc:${p.hex}`,onclick:()=>{ onPick(p.id); btns.forEach(x=>x.setAttribute("aria-pressed", String(x===b))); }}, el("i",{class:"dot",style:`background:${p.hex}`}), p.short); return b; }); return btns; };
 
 function openForm(init, editing=false){
   let by = init.by || null, file = null;
   const err = el("p",{class:"err",role:"alert"});
   const stateSel = el("select",{id:"f-state"}, el("option",{value:""},"Pick a state"),
-    ...CODES.map(c=>{ const taken = entries[c] && c!==init.state; return el("option",{value:c, disabled:taken, selected:c===init.state}, NAMES[c] + (taken ? ` — taken by ${P[entries[c].by]?.short||"?"}` : "")); }));
+    ...CODES.map(c=>el("option",{value:c, selected:c===init.state}, NAMES[c] + (claims[c] ? ` — claimed by ${P[claims[c].by]?.short||"?"}` : ""))));
   const handleIn = el("input",{id:"f-handle",type:"text",autocomplete:"off",autocapitalize:"none",spellcheck:"false",placeholder:"theirhandle",value:init.handle||""});
   const whereIn = el("input",{id:"f-where",type:"text",placeholder:"La Factoría, Condado beach…",value:init.where||""});
   const atIn = el("input",{id:"f-at",type:"datetime-local",value:init.at ? init.at.slice(0,16) : localNow()});
-  const codeIn = el("input",{id:"f-code",type:"password",autocomplete:"off",placeholder:"Ask the group chat"});
-  const pbtns = PLAYERS.map(p=>{ const b = el("button",{type:"button",class:"pbtn","aria-pressed":String(by===p.id),style:`--pc:${p.hex}`,onclick:()=>{ by = p.id; pbtns.forEach(x=>x.setAttribute("aria-pressed", String(x===b))); }}, el("i",{class:"dot",style:`background:${p.hex}`}), p.short); return b; });
   const preview = el("span",{class:"note"}, init.photo ? "Current photo kept. Tap to replace." : "Add the group selfie (optional)");
   const thumb = init.photo ? el("img",{src:init.photo,alt:""}) : el("span",{class:"cam","aria-hidden":"true"});
   const fileIn = el("input",{id:"f-photo",type:"file",accept:"image/*"});
   fileIn.addEventListener("change", ()=>{ file = fileIn.files[0]||null; if (file) { const im = el("img",{src:URL.createObjectURL(file),alt:""}); thumb.replaceWith(im); preview.textContent = file.name; } });
-  const btn = el("button",{class:"btn primary",type:"submit"}, editing ? "Save changes" : "Claim it");
-  const reset = () => { btn.disabled = false; btn.textContent = editing ? "Save changes" : "Claim it"; };
+  const hint = el("p",{class:"note",style:"margin:-8px 0 12px"});
+  const showHint = () => { const c = claims[stateSel.value]; hint.textContent = c && !editing ? `${NAMES[stateSel.value]} is already ${P[c.by]?.short}'s. This still gets logged, it just doesn't claim the state.` : ""; };
+  stateSel.addEventListener("change", showHint); showHint();
+  const btn = el("button",{class:"btn primary",type:"submit"}, editing ? "Save changes" : "Log it");
   const form = el("form",{onsubmit: async ev=>{
     ev.preventDefault(); err.textContent = "";
     const state = editing ? init.state : stateSel.value, handle = cleanHandle(handleIn.value);
@@ -352,54 +451,184 @@ function openForm(init, editing=false){
     if (!handle) return err.textContent = "Add her Instagram handle.";
     if (!/^[A-Za-z0-9._]{1,30}$/.test(handle)) return err.textContent = "Instagram handles use letters, numbers, periods and underscores only.";
     if (!by) return err.textContent = "Who got it? Tap a name.";
-    if (!editing && entries[state]) return err.textContent = `${NAMES[state]} is already claimed by ${P[entries[state].by]?.short}.`;
-    if (!signedIn() && !codeIn.value.trim()) return err.textContent = "Enter the squad code.";
+    if (!editing && logs.some(x=>x.handle.toLowerCase()===handle.toLowerCase())) return err.textContent = `@${handle} is already on the board.`;
     btn.disabled = true; btn.textContent = "Saving…";
-    if (!signedIn()) { try { await signIn(codeIn.value.trim()); } catch { reset(); return err.textContent = "Wrong squad code. Try again."; } }
     let photo = init.photo || null;
-    if (file) { try { photo = await shrink(file); } catch { reset(); return err.textContent = "That photo didn't work. Try a JPG or PNG."; } }
-    const at = atIn.value ? new Date(atIn.value).toISOString() : new Date().toISOString();
-    try { await save(state, {handle, by, where:whereIn.value.trim().slice(0,80), at, photo, createdAt: editing ? (init.createdAt||Date.now()) : Date.now()}); closeModal(); toast(editing ? "Saved" : `${NAMES[state]} claimed for ${P[by].short}`); }
-    catch (e) { reset(); err.textContent = "Couldn't save. Check your connection and try again."; }
+    if (file) { try { photo = await shrink(file); } catch { btn.disabled = false; btn.textContent = "Log it"; return err.textContent = "That photo didn't work. Try a JPG or PNG."; } }
+    const data = {state, handle, by, where:whereIn.value.trim().slice(0,80), at: atIn.value ? new Date(atIn.value).toISOString() : new Date().toISOString(), photo};
+    const willClaim = !claims[state];
+    try {
+      if (editing) { await store.updateLog(init.id, data); closeModal(); toast("Saved"); }
+      else { mine.add(handle.toLowerCase()); await store.addLog({...data, createdAt:Date.now()}); closeModal(); celebrate(willClaim ? "claim" : "dupe", by, state); }
+    } catch { btn.disabled = false; btn.textContent = editing ? "Save changes" : "Log it"; err.textContent = "Couldn't save. Check your connection and try again."; }
   }});
-  const codeWrap = el("div",{class:"field"}, el("label",{class:"label",for:"f-code"},"Squad code (only asked once)"), codeIn);
-  codeWrap.hidden = signedIn();
   form.append(
-    head(editing ? "Edit entry" : "New state", editing ? NAMES[init.state] : (init.state ? NAMES[init.state] : "Log one")),
-    editing ? null : el("div",{class:"field"}, el("label",{class:"label",for:"f-state"},"State she's from"), stateSel),
+    head(editing ? "Edit entry" : "New Instagram", editing ? NAMES[init.state] : (init.state ? NAMES[init.state] : "Log one")),
+    editing ? null : el("div",{class:"field"}, el("label",{class:"label",for:"f-state"},"State she's from"), stateSel), editing ? null : hint,
     el("div",{class:"field"}, el("label",{class:"label",for:"f-handle"},"Instagram"), el("div",{class:"at"}, el("span",{},"@"), handleIn)),
-    el("div",{class:"field"}, el("span",{class:"label"},"Who got it"), el("div",{class:"players"}, pbtns)),
+    el("div",{class:"field"}, el("span",{class:"label"},"Who got it"), el("div",{class:"players"}, pickPlayers(by, v=>by=v))),
     el("div",{class:"row2"}, el("div",{class:"field"}, el("label",{class:"label",for:"f-where"},"Where"), whereIn), el("div",{class:"field"}, el("label",{class:"label",for:"f-at"},"When"), atIn)),
     el("div",{class:"field"}, el("span",{class:"label"},"Photo"), el("label",{class:"drop",for:"f-photo"}, thumb, preview, fileIn)),
-    codeWrap, err,
-    el("div",{class:"actions"}, el("button",{class:"btn",type:"button",onclick:closeModal},"Cancel"), btn));
+    err, el("div",{class:"actions"}, el("button",{class:"btn",type:"button",onclick:closeModal},"Cancel"), btn));
   modal(form);
   setTimeout(()=> (init.state ? handleIn : stateSel).focus(), 40);
 }
-$("#fab").addEventListener("click", ()=>openForm({}));
 
-/* ---------- Data: live from the free Firebase database ---------- */
-renderAll();
-if (!FIREBASE.projectId) { loaded = true; renderAll(); showBanner("Almost ready: the database isn't connected yet."); }
-else {
-  try {
-    const V = "10.12.2";
-    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-    const { getFirestore, collection, onSnapshot, setDoc, doc } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-    const { getAuth, signInWithEmailAndPassword } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
-    const app = initializeApp(FIREBASE), fs = getFirestore(app);
-    fb = { fs, setDoc, doc, auth:getAuth(app), signInWithEmailAndPassword }; $("#fab").disabled = false;
-    let first = true;
-    onSnapshot(collection(fs, "entries"), snap => {
-      const next = {};
-      for (const d of snap.docs) { const v = d.data(); if (v && !v.removed && NAMES[v.state]) next[v.state] = v; }
-      const fresh = first ? [] : Object.keys(next).filter(k=>!entries[k]);
-      entries = next; loaded = true; hideBanner(); renderAll();
-      for (const k of fresh) { const p = statePaths[k]; p.classList.remove("fresh"); void p.getBBox(); p.classList.add("fresh"); setTimeout(()=>p.classList.remove("fresh"),1700); }
-      first = false;
-    }, () => { loaded = true; renderAll(); showBanner("The board stopped updating. Reload the page to reconnect."); });
-  } catch { loaded = true; renderAll(); showBanner("Couldn't reach the board. Check your connection and reload."); }
+function openBonus(){
+  let by = null, level = null;
+  const err = el("p",{class:"err",role:"alert"});
+  const atIn = el("input",{id:"b-at",type:"datetime-local",value:localNow()});
+  const lv = Object.entries(LEVELS).map(([k,L])=>{ const b = el("button",{type:"button",class:"lvl","aria-pressed":"false",style:`--lc:${L.hex}`,onclick:()=>{ level = k; lv.forEach(x=>x.setAttribute("aria-pressed", String(x===b))); }},
+    el("span",{class:"em"}, L.em), el("span",{}, L.name, el("small",{}, `Worth ${L.pts} states`)), el("b",{}, `${L.pts}×`)); return b; });
+  const btn = el("button",{class:"btn primary",type:"submit"}, "Lock it in");
+  modal(el("form",{onsubmit: async ev=>{
+    ev.preventDefault(); err.textContent = "";
+    if (!by) return err.textContent = "Who? Tap a name.";
+    if (!level) return err.textContent = "How far? Pick one.";
+    btn.disabled = true; btn.textContent = "Saving…";
+    minePlays.add(level+by);
+    try { await store.addPlay({by, level, at: atIn.value ? new Date(atIn.value).toISOString() : new Date().toISOString(), createdAt:Date.now()}); closeModal(); celebrate(level, by); }
+    catch { minePlays.delete(level+by); btn.disabled = false; btn.textContent = "Lock it in"; err.textContent = "Couldn't save. Check your connection and try again."; }
+  }},
+    head("Bonus points", "How far'd it go?"),
+    el("div",{class:"field"}, el("span",{class:"label"},"Who"), el("div",{class:"players"}, pickPlayers(null, v=>by=v))),
+    el("div",{class:"field"}, el("span",{class:"label"},"Level"), el("div",{class:"levels"}, lv)),
+    el("div",{class:"field"}, el("label",{class:"label",for:"b-at"},"When"), atIn),
+    el("p",{class:"note",style:"margin:0 0 10px"},"Just points for the board. No names or handles get saved with it."),
+    err, el("div",{class:"actions"}, el("button",{class:"btn",type:"button",onclick:closeModal},"Cancel"), btn)));
 }
+$("#fab").addEventListener("click", ()=>openForm({}));
+$("#bonusBtn").addEventListener("click", openBonus);
+
+/* ---------- Celebrations ---------- */
+const mine = new Set(), minePlays = new Set();   // things this phone just logged (so they don't celebrate twice)
+let fxQueue = Promise.resolve();
+function celebrate(kind, by, state){ fxQueue = fxQueue.then(()=>runFx(kind, by, state)); }
+function runFx(kind, by, state){
+  return new Promise(done=>{
+    const p = P[by] || {short:"?", hex:"#fff"}, L = LEVELS[kind];
+    const text = L ? L.shout : kind==="claim" ? `${NAMES[state]} CLAIMED` : "LOGGED. NO CLAIM.";
+    const sub = L ? `${p.short} · +${L.pts} points` : kind==="claim" ? `${p.short} takes the state` : `${NAMES[state]} still belongs to ${P[claims[state]?.by]?.short || "someone else"}`;
+    const cv = el("canvas"), fx = el("div",{class:"fx "+kind,role:"status","aria-live":"assertive"}, cv, el("div",{class:"inner"}, el("div",{class:"big"}, text), el("div",{class:"who",style:`color:${kind==="cracked"?"#fff":p.hex}`}, sub)));
+    if (kind==="cracked" || kind==="makeout") fx.append(el("div",{class:"flash"}));
+    document.body.append(fx);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = reduce ? ()=>{} : particles(cv, kind, p.hex);
+    const len = {cracked:5200, makeout:3800, kiss:3400, claim:2600, dupe:1800}[kind];
+    let gone = false;
+    const end = () => { if (gone) return; gone = true; fx.classList.add("out"); setTimeout(()=>{ stop(); fx.remove(); done(); }, 480); };
+    fx.addEventListener("click", end); setTimeout(end, len);
+    if (navigator.vibrate && L) navigator.vibrate(kind==="cracked" ? [80,40,80,40,300] : [60,40,60]);
+  });
+}
+/* Canvas effects: emoji bursts, confetti, and the milk explosion. */
+function particles(cv, kind, hex){
+  const dpr = Math.min(2, devicePixelRatio||1), W = innerWidth, H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const parts = [], splats = [], cx = W/2, cy = H/2, rnd = (a,b)=>a+Math.random()*(b-a);
+  const emojis = {kiss:["💋","💋","💖","😘"], makeout:["🔥","🔥","💦","😮‍💨"], cracked:["🥛","🥛","🍼"], claim:["🎉","⭐","🏝️"], dupe:["📸"]}[kind];
+  const emojiCount = {kiss:70, makeout:80, cracked:24, claim:50, dupe:10}[kind];
+  for (let i=0;i<emojiCount;i++) { const a = rnd(0, Math.PI*2), v = rnd(6, kind==="dupe"?8:22); parts.push({type:"emoji", ch:emojis[i%emojis.length], x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v-6, r:rnd(0,6), vr:rnd(-.2,.2), s:rnd(26,64), life:1}); }
+  if (kind==="claim") for (let i=0;i<140;i++) { const a = rnd(0,Math.PI*2), v = rnd(4,18); parts.push({type:"conf", x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v-8, c:[hex,"#ffc94a","#fff","#4be3c1"][i%4], w:rnd(6,12), h:rnd(10,18), r:rnd(0,6), vr:rnd(-.3,.3), life:1}); }
+  if (kind==="cracked") {
+    // waves of milk blobs blasting out of the middle, then from the corners
+    const blast = (x, y, n, power) => { for (let i=0;i<n;i++) { const a = rnd(0,Math.PI*2), v = rnd(power*.3, power); parts.push({type:"milk", x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-rnd(2,8), s:rnd(8,34), life:1}); } };
+    blast(cx, cy, 260, 34);
+    setTimeout(()=>{ blast(0, H, 90, 30); blast(W, H, 90, 30); }, 350);
+    setTimeout(()=>{ blast(cx, cy, 160, 40); }, 800);
+    setTimeout(()=>{ blast(0, 0, 70, 26); blast(W, 0, 70, 26); }, 1250);
+  }
+  let raf, t0 = performance.now();
+  const milkBlob = (x, y, s) => { g.beginPath(); g.arc(x, y, s, 0, Math.PI*2); g.fill(); };
+  function frame(now){
+    const t = (now - t0)/1000; g.clearRect(0, 0, W, H);
+    // stuck splats + drips (milk on the screen)
+    g.fillStyle = "#fbfdff";
+    for (const s of splats) {
+      s.drip = Math.min(s.max, s.drip + s.speed);
+      milkBlob(s.x, s.y, s.s);
+      for (const b of s.blobs) milkBlob(s.x+b[0], s.y+b[1], b[2]);
+      if (s.drip > 0) { g.fillRect(s.x - s.dw/2, s.y, s.dw, s.drip); milkBlob(s.x, s.y + s.drip, s.dw*.75); }
+    }
+    for (let i=parts.length-1;i>=0;i--) {
+      const q = parts[i];
+      q.vy += q.type==="milk" ? .55 : .38; q.vx *= .99; q.x += q.vx; q.y += q.vy;
+      if (q.type==="emoji") { q.r += q.vr; g.save(); g.translate(q.x,q.y); g.rotate(q.r); g.font = `${q.s}px serif`; g.textAlign="center"; g.textBaseline="middle"; g.fillText(q.ch,0,0); g.restore(); }
+      else if (q.type==="conf") { q.r += q.vr; g.save(); g.translate(q.x,q.y); g.rotate(q.r); g.fillStyle=q.c; g.fillRect(-q.w/2,-q.h/2,q.w,q.h); g.restore(); }
+      else if (q.type==="milk") {
+        g.fillStyle = "rgba(255,255,255,.96)"; milkBlob(q.x, q.y, q.s); milkBlob(q.x - q.vx*.6, q.y - q.vy*.6, q.s*.7);
+        // some blobs splat onto the "glass" of the screen and start dripping
+        if (Math.random() < .035 && splats.length < 140) { splats.push({x:q.x, y:q.y, s:q.s*rnd(1.2,2.4), drip:0, max:rnd(40,260), speed:rnd(.6,2.4), dw:q.s*rnd(.35,.6), blobs:Array.from({length:5},()=>[rnd(-1,1)*q.s*1.8, rnd(-1,1)*q.s*1.8, q.s*rnd(.3,.8)])}); parts.splice(i,1); continue; }
+      }
+      if (q.y > H + 120 || q.x < -200 || q.x > W + 200) parts.splice(i,1);
+    }
+    if (t < 8) raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  return () => cancelAnimationFrame(raf);
+}
+
+/* ---------- Data: demo (nothing saved) or the shared Firebase database ---------- */
+function demoStore(){
+  let id = 0, onLogs = ()=>{}, onPlays = ()=>{};
+  const L = [], B = [], push = () => { onLogs([...L]); onPlays([...B]); };
+  return {
+    signIn: async pw => { if (!pw) throw new Error("empty"); },
+    start: (a, b) => { onLogs = a; onPlays = b; push(); },
+    addLog: async d => { L.push({...d, id:"d"+(++id)}); push(); },
+    updateLog: async (i, d) => { Object.assign(L.find(x=>x.id===i), d); push(); },
+    removeLog: async i => { L.splice(L.findIndex(x=>x.id===i),1); push(); },
+    addPlay: async d => { B.push({...d, id:"d"+(++id)}); push(); },
+    removePlay: async i => { B.splice(B.findIndex(x=>x.id===i),1); push(); },
+  };
+}
+async function firebaseStore(){
+  const V = "10.12.2", base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [{ initializeApp }, F, A] = await Promise.all(["firebase-app.js","firebase-firestore.js","firebase-auth.js"].map(f=>import(base+f)));
+  const app = initializeApp(FIREBASE), db = F.getFirestore(app), auth = A.getAuth(app);
+  await auth.authStateReady();
+  const col = n => F.collection(db, n);
+  return {
+    signedIn: !!auth.currentUser,
+    signIn: pw => A.signInWithEmailAndPassword(auth, SQUAD_EMAIL, pw),
+    start: (onLogs, onPlays) => {
+      const fail = () => showBanner("The board stopped updating. Reload the page to reconnect.");
+      F.onSnapshot(col("logs"), s => onLogs(s.docs.map(d=>({...d.data(), id:d.id}))), fail);
+      F.onSnapshot(col("plays"), s => onPlays(s.docs.map(d=>({...d.data(), id:d.id}))), fail);
+    },
+    addLog: d => F.addDoc(col("logs"), d),
+    updateLog: (i, d) => F.updateDoc(F.doc(db, "logs", i), d),
+    removeLog: i => F.deleteDoc(F.doc(db, "logs", i)),
+    addPlay: d => F.addDoc(col("plays"), d),
+    removePlay: i => F.deleteDoc(F.doc(db, "plays", i)),
+  };
+}
+
+function start(){
+  document.body.classList.remove("locked"); $("#gate").remove();
+  $("#fab").disabled = false; $("#bonusBtn").disabled = false;
+  let firstLogs = true, firstPlays = true;
+  store.start(next => {
+    // celebrate other guys' new logs live
+    if (!firstLogs) for (const e of next) if (!logs.some(x=>x.id===e.id) && !mine.delete(e.handle.toLowerCase())) { derive(); celebrate(claims[e.state] ? "dupe" : "claim", e.by, e.state); }
+    logs = next; firstLogs = false; loaded = true; renderAll();
+  }, next => {
+    if (!firstPlays) for (const b of next) if (!plays.some(x=>x.id===b.id) && !minePlays.delete(b.level+b.by)) celebrate(b.level, b.by);
+    plays = next; firstPlays = false; renderAll();
+  });
+}
+
+renderAll();
+if (DEMO) document.body.append(el("div",{class:"demo"},"DEMO: nothing is saved"));
+try {
+  store = DEMO ? demoStore() : await firebaseStore();
+  if (store.signedIn) start();
+} catch { $("#gateErr").textContent = "Couldn't reach the board. Check your connection and reload."; }
+$("#gateForm").addEventListener("submit", async ev => {
+  ev.preventDefault(); $("#gateErr").textContent = ""; $("#gateBtn").disabled = true;
+  try { await store.signIn($("#pw").value.trim()); start(); }
+  catch { $("#gateBtn").disabled = false; $("#gateErr").textContent = "Wrong password."; $("#gate").classList.remove("shake"); void $("#gate").offsetWidth; $("#gate").classList.add("shake"); $("#pw").select(); }
+});
 </script>
 </body>
 </html>
