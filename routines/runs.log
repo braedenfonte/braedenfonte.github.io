@@ -1,43 +1,3 @@
-2026-10-27T21:45-04:00 | nightly-prep | FAIL | Nothing built for 2026-10-28 | Canvas file host (canvas-user-content.com) blocked by proxy, so the Day 1/Day 2 calendar (MA376 xlsx, EM481 PDF) could not be downloaded
-2026-10-27T21:55-04:00 | nightly-prep | OK | MA376 L26, SS388 L20, EM481 L22 for Day 1 2026-10-28 |
-2026-10-28T07:50-04:00 | morning-update | FAIL | Nothing updated; all data files left unchanged | Web sources blocked (espn.com, cnbc.com, wikipedia.org not allowed; WebSearch returned only old-season results), so football/bills/place/markets/study not verifiable; Era finance returned no accounts (plan tier Basic hides them); flights skipped (no Chrome)
-2026-10-28T07:45-04:00 | health-check | FAIL | Checked morning-update: it failed today (FAIL line, daily.json still from 2026-10-27) | Could not retry: list_triggers/fire_trigger tools not available in this session; morning-update also blocked by proxy on web sources
-2026-10-28T07:48-04:00 | health-check | FAIL | Checked morning-update: failed today (FAIL line, daily.json still from 2026-10-27) | Health check can't re-run tasks: add the Claude Code Remote connector to this check task (Edit > Connectors); morning-update itself blocked on web sources (espn.com, cnbc.com, wikipedia.org): fix: set Routines environment network access to Full
-2026-10-28T09:20-04:00 | morning-update | FAIL | Place of day (Socotra) updated; Canvas OK | Not refreshed: football/bills/markets (no verifiable current sources: WebSearch returns stale results, cnbc.com 403, stooq/yahoo blocked; Bills on bye, kept 10/27 data), study decks (SS388 L20 page has only reading list, no notes/slides reachable), finance skipped (Era Basic plan hides accounts), flights skipped (no Chrome)
-2026-10-28T18:05-04:00 | nightly-prep | OK | Day 2: MA486 L26, MA481X L26 (no L26 files posted on Canvas yet, used syllabus) |
-2026-10-28T18:34-04:00 | health-check | OK | Checked nightly-prep: OK line at 18:05 today |
-2026-10-29T07:10-04:00 | morning-update | OK | Football (unchanged wk8, upcoming verified), Bills (bye, odds/standings rechecked), place Lençóis Maranhenses, markets Oct 28, study decks MA486 L26, MA481X L26, MA376 L27, EM481 L23, SS388 L21 | skipped: finance (Era returned no accounts), flights (no Chrome); MA481X/SS388/EM481 decks partly from syllabus (no notes posted)
-2026-10-29T07:48-04:00 | health-check | OK | Checked morning-update: OK line at 07:10 today, daily.json updated today |
-2026-10-29T17:55-04:00 | nightly-prep | FAIL | Day 2: MA486 L27 (built from calendar + L26 base; L27 notes not posted yet) | MA481X not built: Canvas syllabus empty, no lesson schedule readable, couldn't confirm Oct 30 lesson
-2026-10-29T18:46-04:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: MA481X not built (Canvas syllabus empty, Oct 30 lesson unconfirmed) |
-2026-10-29T18:46-04:00 | health-check | FAIL | Checked nightly-prep: FAIL line at 17:55 today (MA481X not built) | Re-run blocked: permission denied for the API trigger call; re-run nightly-prep manually
-2026-10-30T06:45-04:00 | morning-update | OK | Football (unchanged wk8, upcoming still valid), Bills (record/standings unchanged, Jackson status unconfirmed), place Salar de Uyuni, markets Oct 29 (movers/S&P updated; lines and win odds not refreshed), study decks MA486 L27, MA481X L27, MA376 L27, EM481 L23, SS388 L21 | skipped: finance (Era returned no accounts), flights and SJ tracker (no Chrome; Gmail alert not written because sealed trip file can't be merged); MA486/MA481X/MA376/SS388 decks partly from syllabus (L27 material not posted)
-2026-10-30T07:47-04:00 | health-check | OK | Checked morning-update: OK line at 06:45 today, daily.json updated today |
-2026-10-30T17:46-04:00 | nightly-prep | OK | No classes tomorrow (2026-10-31) |
-2026-10-30T18:45-04:00 | health-check | OK | Checked nightly-prep: OK line at 17:46 today |
-2026-10-31T07:25-04:00 | morning-update | OK | Football (Baylor-UCF removed from upcoming, poll unchanged), Bills (odds refreshed, record unchanged, news carried over), place Giant's Causeway, markets Oct 30 (S&P 500 7,580, -1.82%), study decks MA486 L28, MA481X L26, MA376 L27, EM481 L23, SS388 L21 | skipped: finance (Era plan hides accounts), flights and SJ tracker (no Chrome); MA486/SS388/EM481/MA376 decks partly from syllabus or guide (some notes not posted)
-2026-10-31T07:46-04:00 | health-check | OK | Checked morning-update: OK line at 07:25 today, daily.json updated today |
-2026-10-31T17:46-04:00 | nightly-prep | OK | No classes tomorrow (2026-11-01, Sunday) |
-2026-10-31T18:44-04:00 | health-check | OK | Checked nightly-prep: OK line at 17:46 today |
-2026-11-01T07:40-05:00 | morning-update | OK | football, bills, place (Ngorongoro Crater), markets, study decks EM481 L23 + MA481X L27 (inferred) | skipped: finance (Era plan hides accounts), flights + SJU trip (laptop off), study MA376/MA486 (lesson material not posted), SS388 (no slides/notes posted)
-2026-11-01T07:47-05:00 | health-check | OK | Checked morning-update: OK line at 07:40 today, daily.json updated today |
-2026-11-01T18:05-05:00 | nightly-prep | OK | Day 1 tomorrow: MA376 L27, SS388 L21, EM481 L23 built+archived | SS388 schedule sheet/files 403 on Canvas, used calendar events (note on page)
-2026-11-01T18:44-05:00 | health-check | OK | Checked nightly-prep: OK line at 18:05 today |
-2026-11-02T07:00-05:00 | morning-update | FAIL | bills (Ravens 36-10, 6-1), place (Angkor Wat) | football, markets, study decks not refreshed (ESPN 403, no verifiable poll/market data from search); finance skipped (Era plan hides accounts); flights + SJU trip skipped (laptop off)
-2026-11-02T08:06-05:00 | health-check | RETRY morning-update | morning-update FAIL: football, markets, study decks not refreshed (ESPN 403) |
-2026-11-02T08:20-05:00 | morning-update | FAIL | rerun: bills AFC East Bills row fixed to 6-1; football/markets/place already current (Week 10 AP poll not out yet) | study decks not built (today's MA376 L27 not on Canvas, SS388/EM481 only objectives/lab, no real notes); finance skipped (Era plan hides accounts); flights + SJU trip skipped (laptop off)
-2026-11-02T17:55-05:00 | nightly-prep | FAIL | nothing built (couldn't tell if 2026-11-03 is Day 1 or Day 2) | Canvas file host inst-fs-pdx-prod.inscloudgate.net returns 406 for both calendars (MA376 xlsx, EM481 pdf); fix: set Routines environment network access to Full or allow inscloudgate.net
-2026-11-02T18:45-05:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: couldn't tell Day 1/2 (Canvas file host 406) |
-2026-11-02T18:46-05:00 | health-check | RETRY nightly-prep | nightly-prep FAIL: nothing built (Canvas file host 406) |
-2026-11-02T18:48-05:00 | health-check | OK | Checked nightly-prep: FAIL at 17:55; retry already fired at 18:45 by another run, mine was a duplicate fire | 
-2026-11-03T00:11Z | morning-update | OK | manual rerun from chat: football poll AP Week 10 (Nov 1) + upcoming ranks; 25 Kayak fares (cheapest $162 ATL Dec 4) | other parts unchanged
-2026-11-03T18:47-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
-2026-11-04T08:25-05:00 | morning-update | FAIL | markets (S&P 7,569 +0.36%), place Meteora; football/bills/flights/trip unchanged | study decks skipped: Canvas key expired, make a new one (files 403); finance skipped (Era returned no accounts); flights/trip skipped (laptop off); football/Bills not re-verified (searches returned no 2026 results)
-2026-11-04T08:55-05:00 | morning-update | FAIL | MA376 L28 deck sealed (Canvas works; earlier 'key expired' note was wrong) | MA486/MA481X/EM481/SS388 decks not built this run; finance skipped (Era plan hides accounts); flights/trip skipped (laptop off)
-2026-11-04T09:00-05:00 | morning-update | FAIL | MA481X L26 deck sealed (MA376 L28 from earlier run kept); football/Bills/markets/place already refreshed earlier today | MA486/EM481/SS388 decks not built (no lesson dates or notes reachable: EM481 files 403, SS388 page has only reading list); finance skipped (Era plan hides accounts); flights/trip skipped (laptop off)
-2026-11-04T18:48-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
-2026-11-05T07:50-05:00 | morning-update | FAIL | markets (S&P 7,689 +1.6%), place Iguazu Falls; Canvas works | football/Bills not re-verified (searches return no 2026 results); study decks not rebuilt (kept yesterday's MA376/MA481X); finance skipped (Era plan hides accounts); flights/trip skipped (laptop off)
-2026-11-05T23:30-05:00 | nightly-prep | OK | Day 1 tomorrow (Fri 6 Nov): MA376 L29 built and archived; SS388 skipped (not on schedule); EM481 skipped (X-Hour, no lesson) |
 2026-11-06T08:20-05:00 | morning-update | FAIL | markets (S&P 7,354 -4.4%), place Lake Baikal, MA376 L29 deck sealed (replaces earlier decks) | football/Bills kept (no new games, not re-verified); MA486/MA481X/EM481/SS388 decks not built (no material for today's lessons); finance skipped (Era plan hides accounts); flights/trip skipped (laptop off)
 2026-11-07T07:48-05:00 | health-check | RETRY morning-update | no morning-update line today and daily.json not updated today (missing) |
 2026-11-07T18:46-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
@@ -171,3 +131,70 @@
 2026-12-01T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 17:51 |
 2026-12-02T07:04-05:00 | morning-update | OK | Football + AP poll kept (no games since Week 14), Bills 10-1 news/odds refreshed, place Wadi Rum, S&P 500 +0.81% Tue Dec 1, study decks MA486 L37, MA481X L37, SS388 L29 (MA376 L36, EM481 L30 kept), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email Dec 1) |
 2026-12-02T07:05-05:00 | morning-text | OK | sent (1 due, 0 alerts) |
+2026-12-02T07:46-05:00 | health-check | OK | morning-update checked: OK at 07:04, daily.json updated today |
+2026-12-02T17:51-05:00 | nightly-prep | OK | Day 2 2026-12-03: MA486 L37, MA481X L37 built + archived; MS300 no prep; night/days/sleep files written |
+2026-12-02T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 17:51 |
+2026-12-03T07:02-05:00 | morning-update | OK | Football + AP poll kept (no games since Week 14), Bills 10-1 injury news refreshed, place Hallstatt, S&P 500 -0.04% Wed Dec 2, study decks MA376 L37, EM481 L31, SS388 L28 (MA486 L37, MA481X L37 kept), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email Dec 2) |
+2026-12-03T07:05-05:00 | morning-text | OK | sent (0 due, 0 alerts) |
+2026-12-03T07:46-05:00 | health-check | OK | morning-update checked: OK at 07:02, daily.json updated today |
+2026-12-03T17:48-05:00 | nightly-prep | OK | Day 1: MA376 L37, SS388 L28 (WPR 2), EM481 L31 (WPR #2) built + archived; night files, days.json, sleep.json rebuilt |
+2026-12-03T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:48 |
+2026-12-04T06:40-05:00 | morning-update | OK | Football + AP poll kept (no games since Week 14), Bills injury news refreshed (Cook ill Thu), place Caño Cristales, S&P 500 +0.06% Thu Dec 3, study decks MA376 L37, SS388 L28, EM481 L31, MA486 L38, MA481X L38, brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
+2026-12-04T07:05-05:00 | morning-text | OK | sent (0 due, 0 alerts) |
+2026-12-04T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:40, daily.json updated today |
+2026-12-04T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-05); night files, days.json, sleep.json rebuilt |
+2026-12-04T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
+2026-12-05T06:38-05:00 | morning-update | OK | Football Fri title games (Utah 34-33 TTU), Bills news refreshed (Cook cleared), place Borobudur, S&P 500 −1.47% Fri Dec 4, study decks MA376 L38, MA481X L38, MA486 L38, EM481 L32, SS388 L30, brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-05T07:04-05:00 | morning-text | OK | sent (0 due, 0 alerts) |
+2026-12-05T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:38, daily.json updated today |
+2026-12-05T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-06); night files, days.json, sleep.json rebuilt |
+2026-12-05T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
+2026-12-06T06:34-05:00 | morning-update | OK | Football title Saturday (Georgia 34-17 Texas, Wake 34-31 Miami, Indiana 31-21 UCLA), Bills injury news refreshed, place Cliffs of Moher, markets kept (no trading since Fri), Army-Navy line added, study decks kept (same next lessons: MA376 L38, SS388 L30, EM481 L32, MA486 L38, MA481X L38), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-06T07:05-05:00 | morning-text | OK | sent (1 due, 0 alerts) |
+2026-12-06T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today |
+2026-12-06T14:08-05:00 | text-inbox | OK | 1 text handled (go; L&A not fired, its own run was already waiting for go) |
+2026-12-06T17:48-05:00 | nightly-prep | OK | MA376 L38, SS388 L30, EM481 L32 (Day 1, 2026-12-07); night files, days.json, sleep.json rebuilt |
+2026-12-06T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:48 |
+2026-12-06T19:08-05:00 | text-inbox | OK | 0 texts handled, CIS ping |
+2026-12-07T06:36-05:00 | morning-update | OK | Football championship weekend + AP Week 15 poll (CFP byes: Georgia, Utah, Notre Dame, Wake Forest), Bills 26-24 loss at NE (10-2) + news/odds for GB, place Bay of Fundy, markets kept (no trading since Fri Dec 4), lines/probs refreshed, study decks kept (same lessons: MA376 L38, SS388 L30, EM481 L32, MA486 L38, MA481X L38), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
+2026-12-07T07:05-05:00 | morning-text | OK | sent (2 due, 0 alerts) |
+2026-12-07T07:10-05:00 | text-inbox | OK | 1 text handled (vague schedule request; asked for items, no to-dos changed) |
+2026-12-07T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:36, daily.json updated today |
+2026-12-07T18:20-05:00 | nightly-prep | OK | Day 2: MA486 L38, MA481X L38 (WPR II) built and archived; MS300 no prep skill; WPR2 scope not posted so built from syllabus + practice file; MA486 L38 notes not posted (built from objectives + L37 notes) |
+2026-12-07T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 18:20 |
+2026-12-08T06:38-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy Sat), Bills 10-2 news/odds refreshed, place Samarkand, markets Mon Dec 7 close + lines/probs, study decks MA376 L39 + EM481 L33 (MA486/MA481X L38 kept; SS388 no lesson in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
+2026-12-08T06:44-05:00 | morning-text | OK | sent (2 due, 0 alerts) |
+2026-12-08T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:38, daily.json updated today; daily presentation for today present in list.json (no daily-presentation log line: brief was built by hand last night, routine skips when it exists) |
+2026-12-08T17:49-05:00 | nightly-prep | OK | Day 1: MA376 L39 (Last lesson, TEE bridge), EM481 L33 (Presentations II & Course Review, Project 2C) built and archived; SS388 skipped (not on ss388-schedule for 12-09; brief lists Quiz 6) ; no L39/L33 lesson pages on Canvas, built from calendars + announcements |
+2026-12-08T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
+2026-12-09T03:51-05:00 | daily-presentation | OK | How much to bet: Kelly criterion (12 slides, voice ok, tool: Bet Sizer) |
+2026-12-09T06:41-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy Sat), Bills 10-2 news refreshed, place Mount Kilimanjaro, markets Tue Dec 8 close (S&P +0.48%), lines/probs kept, study decks MA376 L39, EM481 L33, MA481X L39, MA486 L39 (SS388 no lesson in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-09T06:44-05:00 | morning-text | OK | sent (2 due, 0 alerts) |
+2026-12-09T07:45-05:00 | health-check | OK | morning-update checked: OK at 06:41, daily.json updated today; daily-presentation OK at 03:51, list.json first entry is today |
+2026-12-09T17:49-05:00 | nightly-prep | OK | Day 2: MA486 L39 (Neural Networks 3, backprop) and MA481X L39 (Project II Presentations, BA2748 TSG) built and archived; MS300 no prep skill | 
+2026-12-09T18:44-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
+2026-12-10T03:39-05:00 | daily-presentation | OK | Is the hot hand real? (11 slides, voice ok, tool: Streak Test) | live 200 check skipped: braedenfonte.com not allowed (403) from this session, fix: set Routines environment network access to Full
+2026-12-10T06:35-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy Sat), Bills 10-2 news refreshed (Rousseau/Torrence), place Matera, markets Wed Dec 9 close (S&P +0.01%, Fed hike), lines/probs kept, study deck MA376 TEE review (Fri L40 is a planned drop; MA486/MA481X L39 kept; EM481/SS388 no lesson in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept) |
+2026-12-10T06:44-05:00 | morning-text | OK | sent (1 due, 0 alerts); waited 10 min for brief.json |
+2026-12-10T07:46-05:00 | health-check | OK | morning-update checked: OK at 06:35, daily.json updated today; daily-presentation OK at 03:39, list.json first entry is today |
+2026-12-10T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-11): Day 1 (1-40), MA376 L40 planned drop per Canvas calendar, SS388/EM481 drop; night files, days/sleep rebuilt (note: classes.js still lists MA376 0740, so wake stays 6:40) |
+2026-12-10T18:43-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
+2026-12-11T03:46-05:00 | daily-presentation | OK | Why the bus is always late (11 slides, voice ok, tool: Wait or Walk; Pages deploy success, direct 200 check skipped: braedenfonte.com not allowed from sandbox) |
+2026-12-11T07:00-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy Sat), Bills 10-2 news refreshed (Rousseau out Thu, Dawkins back), place Denali National Park, markets Thu Dec 10 close (S&P -2.91%, hot CPI), lines/probs kept, study deck MA481X L40 (Mon project presentations; MA486 L40 not posted yet, MA376 L40 planned drop, EM481/SS388 none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-11T06:44-05:00 | morning-text | OK | sent (1 due, 0 alerts); waited 10m for brief |
+2026-12-11T07:46-05:00 | health-check | OK | morning-update checked: OK at 07:00, daily.json updated today; daily-presentation OK at 03:46, list.json first entry is today |
+2026-12-11T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-12); phone files rebuilt |
+2026-12-11T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
+2026-12-12T03:49-05:00 | daily-presentation | OK | Go for it: fourth-down math (11 slides, voice ok, tool: Fourth Down Call) ; Pages deploy success, live 200 check not possible | braedenfonte.com not allowed from cloud (403); fix: set Routines environment network access to Full
+2026-12-12T06:58-05:00 | morning-update | OK | Football kept (no games since champ weekend; Army-Navy today), Bills 10-2 news refreshed (Rousseau out), place Ha Long Bay, markets Fri Dec 11 close (S&P +0.28%), lines/probs kept, study deck MA481X L40 (MA486 L40 not posted, MA376/EM481/SS388 none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-12T06:44-05:00 | morning-text | OK | sent (0 due, 0 alerts); waited 10 min for brief |
+2026-12-12T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:58, daily.json updated today; daily-presentation OK at 03:49, list.json first entry is today |
+2026-12-12T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-13); phone files rebuilt (days, sleep, night, night2) |
+2026-12-12T18:33-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
+2026-12-13T03:48-05:00 | daily-presentation | OK | The thousand-pack album (11 slides, voice ok, tool: Album Planner) |
+2026-12-13T06:36-05:00 | morning-update | OK | Football Army-Navy recap (Army 27-24) + CFP first round/bowls, Bills 10-2 news refreshed (at GB tonight), place Chefchaouen, markets Fri Dec 11 close kept (S&P +0.28%), lines updated (Navy-Army removed, Indiana-BYU added), study deck MA481X L40 (MA486 L40 not posted, MA376/EM481/SS388 none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
+2026-12-13T06:45-05:00 | morning-text | OK | sent (0 due, 0 alerts); waited 10 min for brief |
+2026-12-13T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:36, daily.json updated today; daily-presentation OK at 03:48, list.json first entry is today |
+2026-12-13T17:49-05:00 | nightly-prep | OK | Day 2 (2-40): MA486 L40 Course Review, MA481X L40 Project presentations/close-out; MS300 no prep; phone files done |
+2026-12-13T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
+2026-12-13T19:11-05:00 | text-inbox | OK | 0 texts handled, CIS ping |

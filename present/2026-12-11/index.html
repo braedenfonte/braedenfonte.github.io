@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Why the Bus Is Always Late · Daily Brief</title>
+<meta name="description" content="A bus every ten minutes should mean a five-minute wait. The inspection paradox says otherwise. With a wait-or-walk calculator you can use.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the bus / the timetable promise, coral = the wait you actually get, green = clockwork (even gaps), lilac = randomness */
+:root{--bus:#fbbf24;--wait:#fb7185;--tick:#34d399;--rand:#a78bfa}
+.bus{color:var(--bus)} .wait{color:var(--wait)} .tick{color:var(--tick)} .rand{color:var(--rand)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap}
+.stat3 .num{font-size:clamp(32px,6vw,60px)}
+.fig.tl{height:min(26svh,230px);min-height:130px}
+/* s03 ruler */
+.fig.ruler{height:min(30svh,260px);min-height:150px}
+/* method */
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.ticker{display:flex;gap:26px;flex-wrap:wrap}
+.ticker .num{font-size:clamp(30px,6vw,56px)}
+/* s05 bars */
+.bars{display:flex;flex-direction:column;gap:clamp(12px,2.6svh,22px);max-width:820px}
+.bl2{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.2 var(--mono);color:var(--soft);margin-bottom:8px;gap:10px}
+.bl2 b{font:700 clamp(22px,3.6vw,32px)/1 var(--mono)}
+.trk{position:relative;height:clamp(22px,3.8svh,36px);border-radius:8px;background:#1b1c21;overflow:hidden}
+.trk i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.trk.go i{width:calc(var(--v)*1%)}
+.trk .five{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.55);left:calc(5/13*100%)}
+/* s06 curve */
+.fig.cv{height:min(36svh,320px);min-height:180px}
+.formula{font:700 clamp(16px,2.4vw,22px)/1.3 var(--mono);color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);align-self:flex-start}
+/* s07 lanes */
+.fig.lanes{height:min(26svh,220px);min-height:140px}
+/* s08 stacked */
+.stk{display:flex;flex-direction:column;gap:6px}
+.stk .lab{display:flex;justify-content:space-between;font:600 13px/1.2 var(--mono);color:var(--soft)}
+.sbar{display:flex;height:clamp(26px,4.4svh,40px);border-radius:8px;overflow:hidden;background:#1b1c21}
+.sbar i{height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.sbar i+i{border-left:1px solid #050506}
+.keyrow{display:flex;gap:14px;flex-wrap:wrap;font:500 12px/1.3 var(--mono);color:var(--mute)}
+.keyrow i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fb{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.fb .num{font-size:clamp(30px,5.4vw,52px)}
+/* caveats */
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+/* bottom line */
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+/* tool teaser: a departure board */
+.board{border-radius:10px;padding:14px 16px;background:#0d0c08;border:1px solid #3a321c;display:flex;flex-direction:column;gap:10px;max-width:560px;font-family:var(--mono)}
+.board .bh{display:flex;justify-content:space-between;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9b8a5a}
+.flaps{display:flex;gap:5px}
+.flaps span{width:clamp(30px,6vw,44px);height:clamp(40px,8vw,58px);border-radius:5px;background:#1a1810;display:grid;place-items:center;font:800 clamp(22px,4.6vw,34px)/1 var(--mono);color:var(--bus);position:relative;overflow:hidden}
+.flaps span:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050506}
+.flaps span.flip{animation:flip .12s linear}
+@keyframes flip{50%{transform:scaleY(.1)}}
+.board canvas{width:100%;height:58px}
+.brow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--bus);color:#1a1200;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.22)}
+.open i{width:44px;height:44px;border-radius:50%;background:#1a1200;color:var(--bus);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:20px}
+ .fig.tl{height:20svh;min-height:110px}
+ .fig.ruler{height:22svh;min-height:120px}
+ .fig.cv{height:28svh;min-height:150px}
+ .fig.lanes{height:20svh;min-height:120px}
+ .open{min-height:54px}
+ .board{padding:11px 12px;gap:8px} .board canvas{height:40px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:30px} #s02 .small,#s03 .small{font-size:12.5px}
+ #s04 .card{padding:10px 14px} #s04 .card p{font-size:13px;line-height:1.35} #s04 h3{font-size:16px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #s08 .lead{display:none} #tool .lead{display:none} .formula{font-size:14px;padding:8px 10px}
+ .fig.tl{height:17svh;min-height:96px} .fig.ruler{height:19svh;min-height:100px} .fig.cv{height:24svh;min-height:130px} .fig.lanes{height:17svh;min-height:100px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Why the bus is always late",sub:"The sign says every ten minutes, so you expect to wait five. The math says you'll wait longer, and it's not bad luck. Plus a wait-or-walk calculator you can use today.",date:"Fri 11 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today's brief is about waiting. The sign says a bus comes every ten minutes, so you expect to wait about five. Yet it always feels longer. It isn't bad luck, and it isn't in your head. It's a quiet bit of math called the inspection paradox, and it shows up far beyond the bus stop.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Waiting and chance</p>
+ <h1 class="rv" style="--d:1">Why the bus is <span class="wait glow">always late.</span></h1>
+ <p class="lead rv" style="--d:2">The inspection paradox: why the wait you get is longer than the wait you were promised.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The promise"
+ data-say="Here's the promise. [[promise]] A bus every ten minutes on average. Show up at a random moment, and you'd guess a five minute wait. [[real]] But if those buses come at random, like cars on a quiet road, the average rider waits ten minutes. Double. [[long]] And more than a third of riders wait longer than the full ten.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · one stop, one hour</p>
+ <h2 class="rv" style="--d:1">"Every 10 minutes." <span class="mute">So, a 5 minute wait?</span></h2>
+ <div class="fig tl rv" style="--d:2"><canvas id="cvTL"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="promise"><p class="num bus" id="n2a">0</p><p class="small">minutes you expect</p></div>
+  <div class="rv" data-cue="real"><p class="num wait" id="n2b">0</p><p class="small">minutes you get, if<br>buses come at random</p></div>
+  <div class="rv" data-cue="long"><p class="num wait" id="n2c">0%</p><p class="small">wait more than<br>the full 10</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the trick. Think of a day of bus gaps as a ruler, cut into pieces of different lengths. [[darts]] Riders arrive like darts thrown at the ruler. [[long]] Long pieces are bigger targets, so they catch more darts. [[tally]] So most riders land in the long gaps. The gap you live through is not the average gap. It's a longer one.">
+<div class="wrap">
+ <p class="kick rv">The intuition · darts at a ruler</p>
+ <h2 class="rv" style="--d:1">Long gaps are <span class="wait">bigger targets.</span></h2>
+ <div class="fig ruler rv" style="--d:2"><canvas id="cvRuler"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="tally"><p class="num bus" id="n3a">0</p><p class="small">average gap, minutes</p></div>
+  <div class="rv" data-cue="tally"><p class="num wait" id="n3b">0</p><p class="small">average gap a rider<br>lands in, minutes</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Methodology"
+ data-say="So I tested it. [[buses]] I simulated four hundred thousand buses, all averaging ten minutes apart, at six levels of reliability, from clockwork to chaos. [[riders]] For each level, I dropped in one million riders at random times and timed every wait. [[check]] Then I checked the results against the textbook formula. They agreed to within a few seconds.">
+<canvas class="bgcv" id="cvMC" style="opacity:.5"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · simulation</p>
+ <h2 class="rv" style="--d:1">6 million riders. <span class="mute">Every wait timed.</span></h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="buses"><b>1</b><div><h3>Build the buses</h3><p class="mute">Gaps average 10 min. Six levels, from clockwork to chaos.</p></div></div>
+  <div class="card step rv" data-cue="riders"><b>2</b><div><h3>Drop in riders</h3><p class="mute">1 million per level, at random moments. Time each wait.</p></div></div>
+  <div class="card step rv" data-cue="check"><b>3</b><div><h3>Check the math</h3><p class="mute">Compare with the textbook formula.</p></div></div>
+ </div>
+ <div class="ticker rv" data-cue="riders"><div><p class="num" id="mcN">0</p><p class="small">rider waits timed</p></div></div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Result: double the wait"
+ data-say="Bottom line first: unreliable buses double your wait. [[clock]] Buses that run like clockwork, every ten minutes exactly, give a five minute average wait. [[some]] A bit of wobble, about six minutes. [[rand]] Fully random, ten minutes. Same number of buses every hour. The only thing that changed is how evenly they're spaced.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · bottom line first</p>
+ <h2 class="rv" style="--d:1">Same buses. <span class="wait glow">Twice the wait.</span></h2>
+ <div class="bars">
+  <div class="rv" data-cue="clock"><p class="bl2"><span>Clockwork · every 10 exactly</span><b class="tick" id="b1">0.0</b></p><div class="trk" data-v="38.5"><i style="background:var(--tick)"></i></div></div>
+  <div class="rv" data-cue="some"><p class="bl2"><span>Some wobble</span><b class="bus" id="b2">0.0</b></p><div class="trk" data-v="48.0"><i style="background:var(--bus)"></i></div></div>
+  <div class="rv" data-cue="rand"><p class="bl2"><span>Fully random</span><b class="wait" id="b3">0.0</b></p><div class="trk" data-v="77.2"><i style="background:var(--wait)"></i></div></div>
+ </div>
+ <p class="small rv" style="--d:3">Average wait in minutes, 1 million simulated riders each. All three average one bus every 10 minutes.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: the rule"
+ data-say="Here's the rule behind it, sir. [[curve]] Your average wait is half the gap, times one plus the spread squared. Spread means how much the gaps vary, compared with the gap itself. [[dots]] Every simulated point landed right on that curve. [[worse]] And past fully random, when buses bunch up in pairs, the wait keeps climbing, to nearly thirteen minutes.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · the rule</p>
+ <h2 class="rv" style="--d:1">Wait = <span class="bus">½ gap</span> × (1 + <span class="rand">spread²</span>)</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCurve"></canvas></div>
+ <p class="small rv" data-cue="curve">Spread: how much the gaps vary, as a share of the average gap. 0 = clockwork, 1 = fully random.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Result: steady beats often"
+ data-say="Which means reliability can beat frequency. [[lanes]] Take a bus every twelve minutes, like clockwork, against one every ten that bunches up. [[waits]] The slower, steady route averages a six minute wait. The faster, bunching route averages just over eight. [[win]] Fewer buses, and two minutes better for every rider, on every trip.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · steady vs. frequent</p>
+ <h2 class="rv" style="--d:1"><span class="tick">Steady</span> beats <span class="mute">often.</span></h2>
+ <div class="fig lanes rv" style="--d:2"><canvas id="cvLanes"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="waits"><p class="num tick" id="n7a">0.0</p><p class="small">min wait · every 12,<br>like clockwork</p></div>
+  <div class="rv" data-cue="waits"><p class="num wait" id="n7b">0.0</p><p class="small">min wait · every 10,<br>bunching</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="It's everywhere"
+ data-say="The same trick hides all over. [[purdue]] At Purdue, the average class has about thirty-four students. But the average student sits in a class of about eighty-six, because the big lectures hold most of the students. [[friends]] And in one sample of four thousand Facebook users, the average user had forty-four friends, while their friends averaged one hundred and four.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · not just buses</p>
+ <h2 class="rv" style="--d:1">Big things <span class="wait">catch more people.</span></h2>
+ <div class="stk rv" data-cue="purdue">
+  <p class="lab"><span>Purdue classes</span><span>avg <b class="bus" id="p8a">0</b></span></p>
+  <div class="sbar" id="sb1"></div>
+  <p class="lab" style="margin-top:6px"><span>Where the students sit</span><span>avg <b class="wait" id="p8b">0</b></span></p>
+  <div class="sbar" id="sb2"></div>
+  <div class="keyrow" style="margin-top:4px"><span><i style="background:#3f4a5a"></i>under 30</span><span><i style="background:#7c6a3a"></i>30–99</span><span><i style="background:var(--wait)"></i>100+ seats</span></div>
+ </div>
+ <div class="fb rv" data-cue="friends"><div><p class="num bus" id="f8a">0</p><p class="small">friends, average user</p></div><div><p class="num wait" id="f8b">0</p><p class="small">friends, average friend</p></div></div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[sched]] If your bus keeps to a timetable and you time your arrival, most of this goes away. The paradox hits riders who just show up. [[app]] A live tracking app helps the same way, because you stop arriving at random. [[bunch]] And bunching feeds itself. A late bus picks up more people at each stop, so it falls even further behind.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">Where it bends.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="sched"><h3>Timetables help</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Arrive on purpose, not at random, and the penalty shrinks.</p></div>
+  <div class="card rv" data-cue="app"><h3>So does the app</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Leave when the bus is close. You skip the long gap.</p></div>
+  <div class="card rv" data-cue="bunch"><h3>Bunching snowballs</h3><canvas class="mini" id="mn3"></canvas><p class="mute">A late bus collects more riders and gets later still.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] The wait you feel is half the gap, plus a penalty for how uneven the gaps are. [[b2]] Steady beats frequent. A reliable bus every twelve minutes beats a bunching one every ten. [[b3]] And whenever you sample by showing up, whether it's buses, classes or crowds, you land in the big ones.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Uneven gaps <span class="wait glow">cost you.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>Real wait = half the gap, plus a penalty for uneven gaps.</p>
+  <p class="rv" data-cue="b2"><span>02</span>A steady bus every 12 min beats a bunching one every 10.</p>
+  <p class="rv" data-cue="b3"><span>03</span>Show up at random, and you land in the big gaps, classes and crowds.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing. [[board]] I built you a wait or walk calculator. Pick your bus, how often it comes and how reliable it is, then your ride time and your walk time. [[sim]] It simulates thousands of trips and tells you whether to wait or start walking, and how often the bus wins. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Wait <span class="mute">or</span> <span class="bus">Walk.</span></h2>
+ <div class="board rv" data-cue="board">
+  <div class="bh"><span>Every 10 · bunches</span><span>Walk 18</span></div>
+  <div class="brow"><div class="flaps" id="flaps"><span>-</span><span>-</span><span>-</span><span>-</span></div><span id="tbV" style="font:700 13px/1.3 var(--mono);color:#cbbd8f;text-align:right"></span></div>
+  <canvas id="tbHist"></canvas>
+  <div class="bh"><span>4,000 simulated trips</span><span id="tbN" style="color:var(--bus)">0</span></div>
+ </div>
+ <a class="open rv" data-cue="btn" href="/present/tools/wait-or-walk/"><span>Open Wait or Walk</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Purdue 2013–14 class sizes and Facebook sample (SNAP, 4,039 users) via A. Downey, "The Inspection Paradox Is Everywhere" (Probably Overthinking It); averages recomputed from range midpoints. Bus waits from my simulation of 6 million riders; formula: renewal theory, E[wait] = E[gap](1+CV²)/2.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={bus:"#fbbf24",wait:"#fb7185",tick:"#34d399",rand:"#a78bfa",grid:"rgba(255,255,255,.08)",lab:"#8d919b"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let seed=23;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const expo=m=>-Math.log(1-rnd()*.999)*m;
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+
+/* ---------- title: lanes of buses rolling by at uneven gaps ---------- */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide"),L=9;const lanes=Array.from({length:L},(_,i)=>{const b=[];let x=0;while(x<3000){x+=40+expo(110);b.push(x)}return{b,sp:18+i%3*9}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const lh=h/L;
+  lanes.forEach((ln,i)=>{const y=i*lh+lh/2,off=reduce?0:(t*ln.sp)%3000;g.globalAlpha=.06;g.fillStyle="#fff";g.fillRect(0,y,w,1);
+   ln.b.forEach(x0=>{let x=(x0-off+3000)%3000-60;if(x>w+40)return;g.globalAlpha=.22;g.fillStyle=COL.bus;rr(g,x,y-5,26,10,3);g.globalAlpha=.5;g.fillStyle="#050506";g.fillRect(x+4,y-2,5,3);g.fillRect(x+12,y-2,5,3)})});g.globalAlpha=1})})();
+
+/* ---------- s02: timeline, regular then random ---------- */
+(function(){const c=$("#cvTL"),s=c.closest(".slide");const R=[];for(let i=0;i<=6;i++)R.push(i*10);
+ const X=[];{let x=expo(10);while(x<60){X.push(x);x+=expo(10)}}while(X.length<6)X.push(60*rnd());X.sort((a,b)=>a-b);
+ const riders=Array.from({length:26},()=>rnd()*58);let st={m:0,t:-1};
+ Deck.on("s02",{enter(){st={m:0,t:performance.now()};$("#n2a").textContent="0";$("#n2b").textContent="0";$("#n2c").textContent="0%"},
+  cue:{promise(){st={m:1,t:performance.now()};count($("#n2a"),5)},real(){st={m:2,t:performance.now()};count($("#n2b"),10)},long(){if(st.m<2)st={m:2,t:performance.now()-1500};count($("#n2c"),37,{suf:"%"})}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m=14,Xp=v=>m+v/60*(w-2*m),y=h*.58,now=performance.now();
+  g.strokeStyle="rgba(255,255,255,.2)";g.lineWidth=2;g.beginPath();g.moveTo(m,y);g.lineTo(w-m,y);g.stroke();g.lineWidth=1;
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;[0,15,30,45,60].forEach(v=>{g.textAlign=v===0?"left":v===60?"right":"center";g.fillText(v+" min",v===0?m:v===60?w-m:Xp(v),h-4)});
+  const k=st.m===2?(reduce?1:ease.inOut(cl((now-st.t)/1200))):0;
+  const buses=R.map((r,i)=>i<X.length?r+(X[i]-r)*k:r).slice(0,Math.max(R.length,0));
+  const B=buses.slice().sort((a,b)=>a-b);
+  // riders and their waits
+  if(st.m>=1){const kr=reduce?1:cl((now-st.t)/900);riders.forEach((r,i)=>{if(i/riders.length>kr+.05)return;const nb=B.find(b=>b>=r);if(nb==null)return;const yy=y-18-(i%5)*Math.min(9,h*.06);
+   g.strokeStyle=st.m===2?"rgba(251,113,133,.75)":"rgba(251,191,36,.55)";g.lineWidth=2;g.beginPath();g.moveTo(Xp(r),yy);g.lineTo(Xp(nb),yy);g.stroke();g.lineWidth=1;
+   g.fillStyle="#fff";g.beginPath();g.arc(Xp(r),yy,2.6,0,7);g.fill()})}
+  B.forEach(b=>{if(b>60)return;g.fillStyle=COL.bus;rr(g,Xp(b)-9,y-7,18,14,3);g.fillStyle="#050506";g.fillRect(Xp(b)-6,y-3,4,3);g.fillRect(Xp(b)+1,y-3,4,3)});
+  g.textAlign="left"})})();
+
+/* ---------- s03: ruler of gaps, darts fall ---------- */
+(function(){const c=$("#cvRuler"),s=c.closest(".slide");let sd=5;const r2=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+ const gaps=[];let tot=0;while(gaps.length<9){const g0=-Math.log(1-r2()*.999)*10;if(g0<1.2)continue;gaps.push(g0);tot+=g0}
+ const darts=Array.from({length:140},(_,i)=>({x:r2()*tot,d:i*28+r2()*20}));let t0=-1,lit=-1;
+ Deck.on("s03",{enter(){t0=-1;lit=-1;$("#n3a").textContent="0";$("#n3b").textContent="0"},cue:{darts(){t0=performance.now()},long(){if(t0<0)t0=performance.now()-2500;lit=performance.now()},tally(){if(t0<0)t0=performance.now()-4000;if(lit<0)lit=performance.now();count($("#n3a"),10);count($("#n3b"),20)}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m=8,y=h*.72,sc=(w-2*m)/tot,now=performance.now();
+  // ruler pieces
+  let x=0;const hits=gaps.map(()=>0),el=t0<0?-1:now-t0;
+  darts.forEach(d=>{if(el<0||(!reduce&&el<d.d))return;let a=0,i=0;while(i<gaps.length&&a+gaps[i]<d.x){a+=gaps[i];i++}hits[Math.min(i,gaps.length-1)]++});
+  const mx=Math.max(1,...hits);
+  gaps.forEach((gp,i)=>{const x0=m+x*sc,wd=gp*sc;const big=gp>=12;let col=lit>=0&&big?COL.wait:COL.bus;g.globalAlpha=lit>=0?(big?1:.45):.85;g.fillStyle=col;rr(g,x0+1.5,y,wd-3,12,3);
+   if(hits[i]){g.globalAlpha=.9;const bh=hits[i]/mx*(y-26);g.fillStyle=col;g.globalAlpha=.25;rr(g,x0+3,y-6-bh,wd-6,bh,3);g.globalAlpha=1;g.fillStyle=col;g.font="700 11px JetBrains Mono";g.textAlign="center";if(wd>18)g.fillText(hits[i],x0+wd/2,y-10-bh)}
+   g.globalAlpha=1;g.fillStyle=COL.lab;g.font="10px JetBrains Mono";g.textAlign="center";if(wd>22)g.fillText(gp.toFixed(0)+"m",x0+wd/2,y+26);x+=gp});
+  // falling darts
+  darts.forEach(d=>{if(el<0||reduce)return;const a=(el-d.d)/600;if(a<0||a>1)return;const px=m+d.x*sc,py=(y-4)*ease.out(a);g.fillStyle="#fff";g.globalAlpha=1-a*.5;g.beginPath();g.arc(px,py,2.4,0,7);g.fill()});g.globalAlpha=1;g.textAlign="left"})})();
+
+/* ---------- s04: rider particles + counter ---------- */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");const P=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.06}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=((p.x+t*p.v*(reduce?0:1))%1)*w,y=p.y*h;g.globalAlpha=.35;g.fillStyle=i%7===0?COL.bus:i%3===0?COL.wait:"#9aa0ab";g.beginPath();g.arc(x,y,i%7===0?3:1.6,0,7);g.fill()});g.globalAlpha=1})})();
+Deck.on("s04",{enter(){$("#mcN").textContent="0"},cue:{riders(){count($("#mcN"),6000000,{dur:2400})}}});
+
+/* ---------- s05: bars ---------- */
+(function(){const T=$$("#s05 .trk");T.forEach(b=>{b.style.setProperty("--v",b.dataset.v);b.insertAdjacentHTML("beforeend",'<span class="five"></span>')});
+ const V=[5.0,6.2,10.0];const go=i=>{T[i].classList.add("go");count($("#b"+(i+1)),V[i],{dec:1,suf:" min",dur:1300})};
+ Deck.on("s05",{enter(){T.forEach(b=>b.classList.remove("go"));[1,2,3].forEach(i=>$("#b"+i).textContent="0.0")},cue:{clock(){go(0)},some(){go(1)},rand(){go(2)}}})})();
+
+/* ---------- s06: the curve and simulated points ---------- */
+(function(){const c=$("#cvCurve"),s=c.closest(".slide");const D=[[0,5.00],[.25,5.31],[.5,6.24],[.75,7.84],[1,10.03],[1.25,12.79]];let st={c:-1,d:-1,w:-1};
+ Deck.on("s06",{enter(){st={c:-1,d:-1,w:-1}},cue:{curve(){st.c=performance.now()},dots(){if(st.c<0)st.c=performance.now()-1500;st.d=performance.now()},worse(){const n=performance.now();if(st.c<0)st.c=n-1500;if(st.d<0)st.d=n-1500;st.w=n}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:14,t:14,b:26},X=v=>m.l+v/1.3*(w-m.l-m.r),Y=v=>h-m.b-(v-0)/14*(h-m.t-m.b),now=performance.now();
+  g.font="11px JetBrains Mono";g.fillStyle=COL.lab;g.strokeStyle=COL.grid;g.textAlign="right";[0,5,10].forEach(v=>{g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(v,m.l-6,Y(v)+4)});
+  g.textAlign="center";[0,.5,1].forEach(v=>g.fillText(v===0?"clockwork":v===1?"random":"0.5",X(v),h-6));g.textAlign="left";g.fillText("min",4,m.t+4);
+  if(st.c>=0){const k=reduce?1:ease.inOut(cl((now-st.c)/1600));const lim=1.3*k;g.strokeStyle=COL.bus;g.lineWidth=3;g.shadowColor=COL.bus;g.shadowBlur=10;g.beginPath();for(let v=0;v<=lim;v+=.01){const y=Y(5*(1+v*v));v?g.lineTo(X(v),y):g.moveTo(X(v),y)}g.stroke();g.shadowBlur=0;g.lineWidth=1}
+  if(st.d>=0)D.forEach(([v,y],i)=>{const a=reduce?1:ease.back(cl((now-st.d-i*220)/500));if(a<=0)return;const col=v===0?COL.tick:v>=1?COL.wait:COL.rand;g.fillStyle=col;g.beginPath();g.arc(X(v),Y(y),Math.max(0,6*a),0,7);g.fill();g.strokeStyle="#050506";g.lineWidth=2;g.stroke();g.lineWidth=1});
+  if(st.w>=0){const a=reduce?1:cl((now-st.w)/700);g.globalAlpha=a;g.fillStyle=COL.wait;g.font="700 12px JetBrains Mono";g.textAlign="right";g.fillText("bunching: 12.8 min",X(1)-8,m.t+12);g.globalAlpha=.12;g.fillRect(X(1),m.t,X(1.3)-X(1),h-m.t-m.b);g.globalAlpha=1;g.textAlign="left"}})})();
+
+/* ---------- s07: two lanes ---------- */
+(function(){const c=$("#cvLanes"),s=c.closest(".slide");
+ // steady: every 12; bunching: pairs. gaps alternate short/long, avg 10
+ const A=[],B=[];for(let x=0;x<480;x+=12)A.push(x);{let x=0;let sd=31;const r2=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};while(x<480){B.push(x);x+=r2()<.5?2+r2()*3:12+r2()*12}}
+ const L=B[B.length-1]+10;let t0=-1;
+ Deck.on("s07",{enter(){t0=-1;$("#n7a").textContent="0.0";$("#n7b").textContent="0.0"},cue:{lanes(){t0=performance.now()},waits(){if(t0<0)t0=performance.now();count($("#n7a"),6.0,{dec:1});count($("#n7b"),8.2,{dec:1})},win(){}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const sc=w/90,sp=reduce?0:(t*6),ys=[h*.3,h*.74];
+  [["every 12 · steady",A,COL.tick,480],["every 10 · bunching",B,COL.wait,L]].forEach(([lab,arr,col,per],k)=>{const y=ys[k];g.fillStyle="rgba(255,255,255,.08)";g.fillRect(0,y+9,w,1);
+   g.fillStyle=col;g.font="600 11px JetBrains Mono";g.fillText(lab,4,y-14);
+   arr.forEach(x0=>{const x=w-(((x0-sp)%per+per)%per)*sc;if(x<-30||x>w+30)return;g.fillStyle=col;rr(g,x-11,y-6,22,13,3);g.fillStyle="#050506";g.fillRect(x-7,y-3,4,3);g.fillRect(x+1,y-3,4,3)})});
+})})();
+
+/* ---------- s08: stacked bars, Purdue ---------- */
+(function(){const cls=[138+635+1788+1979,796+354+487,333],tot=6510;const stu=[1*138+5.5*635+14.5*1788+24.5*1979,34.5*796+44.5*354+74.5*487,200*333];const st=stu.reduce((a,b)=>a+b);
+ const cols=["#3f4a5a","#7c6a3a","var(--wait)"];
+ const mk=(id,arr,T)=>{$(id).innerHTML=arr.map((v,i)=>`<i data-w="${(v/T*100).toFixed(1)}" style="background:${cols[i]}"></i>`).join("")};mk("#sb1",cls,tot);mk("#sb2",stu,st);
+ const go=id=>$$(id+" i").forEach((e,i)=>setTimeout(()=>e.style.width=e.dataset.w+"%",reduce?0:i*250));
+ Deck.on("s08",{enter(){$$(".sbar i").forEach(e=>e.style.width="0");["#p8a","#p8b","#f8a","#f8b"].forEach(x=>$(x).textContent="0")},
+  cue:{purdue(){go("#sb1");setTimeout(()=>go("#sb2"),reduce?0:900);count($("#p8a"),34);setTimeout(()=>count($("#p8b"),86),reduce?0:900)},friends(){count($("#f8a"),44);count($("#f8b"),104,{dur:1700})}}})})();
+
+/* ---------- s09: mini visuals ---------- */
+(function(){const s=$("#s09");loop(s,t=>{
+  {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);for(let i=0;i<6;i++){const x=(i+.5)/6*w;g.fillStyle=COL.bus;rr(g,x-8,h*.5-5,16,10,2)}const k=(t*.5)%1;const x=k*w;g.fillStyle="#fff";g.beginPath();g.arc(x,h*.5-12,3,0,7);g.fill();g.strokeStyle="rgba(255,255,255,.15)";g.beginPath();g.moveTo(0,h*.5+8);g.lineTo(w,h*.5+8);g.stroke()}
+  {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const k=(t*.35)%1;g.strokeStyle="rgba(255,255,255,.15)";g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.fillStyle=COL.bus;rr(g,k*w*.9,h/2-6,20,12,3);g.strokeStyle=COL.tick;g.lineWidth=2;g.beginPath();g.arc(w*.92,h/2,8+3*Math.sin(t*4),0,7);g.stroke();g.lineWidth=1}
+  {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const k=(t*.25)%1,gap=Math.max(6,48*(1-k));g.strokeStyle="rgba(255,255,255,.15)";g.beginPath();g.moveTo(0,h/2+8);g.lineTo(w,h/2+8);g.stroke();const x=w*.2+k*w*.6;g.fillStyle=COL.wait;rr(g,x,h/2-6,20,12,3);g.fillStyle=COL.bus;rr(g,x-gap-20,h/2-6,20,12,3);
+   for(let i=0;i<Math.floor(k*8);i++){g.fillStyle="#fff";g.beginPath();g.arc(x+4+i*2,h/2-11-(i%2)*4,1.6,0,7);g.fill()}}
+})})();
+
+/* ---------- s10 backdrop ---------- */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:.2+Math.random()*.6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=(p.x+t*.01*p.s*(reduce?0:1))%1*w,y=(p.y*h+Math.sin(t*p.s+i)*8);g.globalAlpha=.25+.3*Math.sin(t+i);g.fillStyle=i%3===0?COL.bus:i%3===1?COL.wait:COL.tick;g.beginPath();g.arc(x,y,p.r,0,7);g.fill()});g.globalAlpha=1})})();
+
+/* ---------- tool teaser: departure board flips to WALK ---------- */
+(function(){let sd=77;const r2=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+ // bus: every 10, bunching spread 1.3, ride 9; walk 18
+ const gam=k=>{if(k<1){return gam(k+1)*Math.pow(r2(),1/k)}const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{const u1=r2(),u2=r2();x=Math.sqrt(-2*Math.log(u1||1e-9))*Math.cos(6.2832*u2);v=1+c*x}while(v<=0);v=v*v*v;const u=r2();if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v}};
+ const k=1/(1.3*1.3),gaps=[];for(let i=0;i<6000;i++)gaps.push(gam(k)*10/k);const cum=[];let a=0;gaps.forEach(x=>{a+=x;cum.push(a)});
+ const trips=[];for(let i=0;i<4000;i++){const r=r2()*a*.98;let lo=0,hi=cum.length-1;while(lo<hi){const m=(lo+hi)>>1;cum[m]<r?lo=m+1:hi=m}trips.push(cum[lo]-r+9)}
+ const win=trips.filter(x=>x<18).length/trips.length,bins=new Array(30).fill(0);trips.forEach(x=>bins[Math.min(29,Math.floor(x/1.5))]++);const mx=Math.max(...bins);
+ const F=$$("#flaps span"),word="WALK",AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let T=[],t0=-1;
+ const flip=()=>{F.forEach((f,i)=>{let n=0;const tgt=word[i],steps=reduce?0:6+i*3;const st=()=>{if(n>=steps){f.textContent=tgt;return}f.textContent=AB[Math.floor(Math.random()*26)];f.classList.remove("flip");void f.offsetWidth;f.classList.add("flip");n++;T.push(setTimeout(st,70))};st()})};
+ Deck.on("tool",{enter(){T.forEach(clearTimeout);T=[];t0=-1;F.forEach(f=>f.textContent="-");$("#tbV").textContent="";$("#tbN").textContent="0"},
+  cue:{board(){t0=performance.now();count($("#tbN"),4000,{dur:1500})},sim(){if(t0<0)t0=performance.now()-1500;$("#tbN").textContent="4,000";flip();T.push(setTimeout(()=>{$("#tbV").innerHTML="bus wins "+Math.round(win*100)+"%<br>of trips"},reduce?0:900))},btn(){}}});
+ const c=$("#tbHist"),s=c.closest(".slide");
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.strokeStyle="#3a321c";g.beginPath();g.moveTo(0,h-1);g.lineTo(w,h-1);g.stroke();
+  if(t0<0)return;const kk=reduce?1:ease.out(cl((performance.now()-t0)/1500)),bw=w/30;
+  bins.forEach((n,i)=>{g.fillStyle=i*1.5+1.5<=18?"rgba(251,191,36,.75)":"rgba(251,113,133,.6)";const bh=n/mx*(h-6)*kk;g.fillRect(i*bw+1,h-1-bh,bw-2,bh)});
+  const x=18/1.5*bw;g.fillStyle="#fff";g.fillRect(x-1,0,2,h);g.font="700 10px JetBrains Mono";g.fillText("walk",x+4,10)})})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>When to Stop Looking · Daily Brief</title>
+<meta name="description" content="The 37% rule: the math of when to stop searching and commit, with a tool you can use.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: sky = looking, amber = the leap / your pick, green = the true best */
+:root{--look:#7dd3fc;--leap:#fbbf24;--best:#34d399}
+.look{color:var(--look)} .leap{color:var(--leap)} .best{color:var(--best)}
+.glow{text-shadow:0 0 30px currentColor}
+/* problem slide: card row */
+.lineup{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,1.2vw,12px)}
+.oc{aspect-ratio:3/4;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font:700 clamp(14px,2.6vw,26px)/1 var(--mono);color:var(--mute);
+  transform:translateY(14px) scale(.94);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,background .4s,border-color .4s,color .4s;position:relative}
+.oc.up{transform:none;opacity:1}
+@media (max-width:640px){.lineup{grid-template-columns:repeat(5,minmax(0,1fr))}.oc{aspect-ratio:1}}
+.oc.seen{color:#fff;border-color:#3a3d45}
+.oc.gone{opacity:.28}
+.oc.gone::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--bad);transform:rotate(-24deg)}
+.oc.cur{border-color:var(--leap);box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+/* two failures */
+.tl{display:flex;gap:6px;margin:14px 0 10px}
+.tl i{flex:1;height:44px;border-radius:8px;background:#1d1f24;transition:background .5s,transform .5s;transform-origin:bottom}
+.tl i.p{background:var(--leap)} .tl i.s{background:var(--best)} .tl i.dim{opacity:.35}
+.fail h3{display:flex;justify-content:space-between;align-items:center}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.1em;padding:6px 9px;border-radius:999px;background:rgba(248,113,113,.14);color:var(--bad)}
+/* method cards */
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.ticker{display:flex;gap:26px;flex-wrap:wrap}
+.ticker .num{font-size:clamp(30px,6vw,58px)}
+/* result callout */
+.pkrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.callout{flex:none;opacity:0;transition:opacity .5s}
+.callout.on{opacity:1}
+.callout .num{font-size:clamp(36px,7vw,68px)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:500 13px/1.3 var(--mono);color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* adjustments */
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.gauge{height:8px;border-radius:9px;background:#1d1f24;position:relative;overflow:hidden}
+.gauge span{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.gauge em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;left:37%;opacity:.5}
+.adj .shown .gauge span{width:var(--w)}
+.e1{font-size:clamp(54px,11vw,120px)!important}
+@media (max-width:720px) and (max-height:700px){#s09 .wrap>p.small{display:none}}
+@media (max-width:720px){.e1{font-size:46px!important}#s07 .fig{height:24svh;min-height:130px}#s09 .card h3{font-size:16px}.tease{padding:14px 16px}.open{min-height:56px}}
+/* tool teaser */
+.tease{border-radius:20px;padding:18px 20px;background:#0a0a0c;border:1px solid #2a2c33;display:flex;flex-direction:column;gap:8px}
+.tbig{font-size:clamp(20px,3.6vw,32px);font-weight:750;letter-spacing:-.025em;line-height:1.15}
+.tstrip{display:flex;gap:2px;height:22px}
+.tstrip i{flex:1;border-radius:3px;background:#24262c;transition:background .3s}
+.tstrip i.l{background:rgba(125,211,252,.6)} .tstrip i.k{background:var(--leap);box-shadow:0 0 14px rgba(251,191,36,.6)}
+.tlive{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px/1.3 var(--mono);color:var(--soft)}
+.pill2{font:700 11px/1 var(--mono);letter-spacing:.1em;padding:7px 10px;border-radius:999px;background:rgba(251,191,36,.16);color:var(--leap)}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:0 10px 0 24px;border-radius:999px;background:var(--leap);color:#140e00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.25)}
+.open i{width:46px;height:46px;border-radius:50%;background:#140e00;color:var(--leap);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.55);transform:scale(1.02)}}
+/* bottom line */
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"When to stop looking.",sub:"Apartments, parking spots, flight deals, job offers: the math of the perfect moment to commit, plus a tool you can use today.",date:"Tue 8 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today's brief is about one decision you make all the time: when to stop looking and commit. Apartments, parking spots, flight deals, job offers. It turns out there's a mathematically best moment to stop, and most people miss it.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Optimal stopping</p>
+ <h1 class="rv" style="--d:1">When to stop <span class="leap glow">looking.</span></h1>
+ <p class="lead rv" style="--d:2">There is a best moment to commit. It sits at a strangely exact number.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The problem"
+ data-say="Here's the situation, sir. [[flip]] Your options show up one at a time, and you can only judge each one against the ones you've already seen. [[gone]] And once you pass on one, it's gone. You can't circle back to the parking spot you drove past.">
+<div class="wrap">
+ <p class="kick rv">The problem</p>
+ <h2 class="rv" style="--d:1">One at a time. <span class="mute">No going back.</span></h2>
+ <div class="lineup rv" style="--d:2" id="lineup"></div>
+ <p class="lead rv" data-cue="gone">Each card is an option. You learn its score only when you see it, and a pass is final.</p>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="Two ways to lose"
+ data-say="There are two ways to lose. [[early]] Commit too early, and the best option shows up after you've already signed. [[late]] Wait too long, and the best one already went by. Every search is a balance between those two mistakes.">
+<div class="wrap">
+ <p class="kick rv">The trap</p>
+ <h2 class="rv" style="--d:1">Two ways to lose.</h2>
+ <div class="g2">
+  <div class="card fail rv" data-cue="early"><h3>Too early <span class="tag">MISSED IT</span></h3><div class="tl" id="tlE"></div><p class="mute">You took option 2. The <span class="best">best</span> showed up at option 7.</p></div>
+  <div class="card fail rv" data-cue="late"><h3>Too late <span class="tag">STUCK</span></h3><div class="tl" id="tlL"></div><p class="mute">The <span class="best">best</span> came at option 3. You kept going and got stuck with the last one.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="The strategy"
+ data-say="The fix is a two-phase plan called look, then leap. [[look]] First, look at a set number of options without committing to any of them. That's your research phase. [[line]] The best one you saw sets the bar. [[leap]] Then leap: take the very first option that beats that bar. The only question is how long to look.">
+<div class="wrap">
+ <p class="kick rv">The strategy</p>
+ <h2 class="rv" style="--d:1"><span class="look">Look,</span> then <span class="leap">leap.</span></h2>
+ <div class="fig rv" style="--d:2"><canvas id="cvLL"></canvas></div>
+ <div class="legend rv" style="--d:3"><span><i style="background:var(--look)"></i>look phase: never commit</span><span><i style="background:#fff"></i>the bar to beat</span><span><i style="background:var(--leap)"></i>first option over the bar</span></div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Methodology"
+ data-say="So how long, sir? I answered it with a Monte Carlo simulation. [[shuffle]] Take a hundred options and shuffle them into a random order. [[cutoff]] Try every possible look phase, from one option up to ninety-nine. [[count]] Then replay the whole search twenty thousand times for each one, and count how often the plan ends with the single best option. That's about two million searches.">
+<canvas class="bgcv" id="cvMC" style="opacity:.55"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · Monte Carlo</p>
+ <h2 class="rv" style="--d:1">Two million practice searches.</h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="shuffle"><b>1</b><div><h3>Shuffle</h3><p class="mute">100 options, ranked 1 to 100, dealt in a random order.</p></div></div>
+  <div class="card step rv" data-cue="cutoff"><b>2</b><div><h3>Pick a cutoff</h3><p class="mute">Look at the first <i>k</i>, then leap. Try every <i>k</i> from 1 to 99.</p></div></div>
+  <div class="card step rv" data-cue="count"><b>3</b><div><h3>Count wins</h3><p class="mute">A win = you end with the single best option. 20,000 replays per cutoff.</p></div></div>
+ </div>
+ <div class="ticker rv" data-cue="count"><div><p class="num" id="mcN">0</p><p class="small">searches replayed</p></div><div><p class="num best" id="mcW">0</p><p class="small">ended with the best</p></div></div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: 37%"
+ data-say="Here's what came back. [[climb]] Look too briefly and you jump at something mediocre. Look longer and your odds climb. [[peak]] They peak right at thirty-seven percent. Look at the first thirty-seven percent of your options, then leap, and you land the very best one about thirty-seven percent of the time. [[fall]] Look any longer, and the odds slide back down.">
+<div class="wrap">
+ <p class="kick rv">Result 1</p>
+ <h2 class="rv" style="--d:1">The peak is at <span class="leap glow">37%.</span></h2>
+ <div class="fig rv" style="--d:2"><canvas id="cvRes"></canvas></div>
+ <div class="pkrow rv" style="--d:3"><div class="callout" id="pk"><p class="num leap" id="pkN">0%</p><p class="small">chance of the very best</p></div><p class="small">x: share of options you only look at<br>y: chance you end with the single best · 100 options</p></div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Any size"
+ data-say="The surprising part is that the size of the search barely matters. [[sizes]] Ten options, a hundred, a thousand: the best cutoff and the odds of winning both settle at the same number. [[e]] It's one over e, about thirty-seven percent, the same constant behind compound interest. Mathematicians proved it in the nineteen sixties.">
+<div class="wrap">
+ <p class="kick rv">Result 2</p>
+ <h2 class="rv" style="--d:1">Ten options or a thousand, <span class="leap">same answer.</span></h2>
+ <div class="g2" style="align-items:center">
+  <div class="fig rv" style="--d:2"><canvas id="cvSz"></canvas></div>
+  <div class="rv" data-cue="e" style="display:flex;flex-direction:column;gap:10px">
+   <p class="num leap glow e1">1/e</p>
+   <p class="lead">= 0.368. The best cutoff and your odds of winning both settle here as the search grows.</p>
+   <div class="legend" id="szLeg"></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Good enough"
+ data-say="But you rarely need the perfect option, sir. [[top10]] If anything in the top ten percent counts as a win, shorten the look phase to about fifteen percent, and you succeed more than eight times out of ten. [[top25]] If the top quarter is fine, look at just eight percent, and you win better than nine times out of ten. Lower the bar slightly, leap sooner, and your odds jump.">
+<div class="wrap">
+ <p class="kick rv">Result 3</p>
+ <h2 class="rv" style="--d:1">"Great" is far easier than "best".</h2>
+ <div class="seg rv" style="--d:2" id="gSeg"><button class="chip on" data-g="1" type="button">The best</button><button class="chip" data-g="10" type="button">Top 10%</button><button class="chip" data-g="25" type="button">Top 25%</button></div>
+ <div class="g2" style="align-items:center">
+  <div class="fig rv" style="--d:3"><canvas id="cvG"></canvas></div>
+  <div class="rv" style="--d:4;display:flex;gap:26px;flex-wrap:wrap">
+   <div><p class="small">look at the first</p><p class="num look" id="gK">37%</p></div>
+   <div><p class="small">chance of a win</p><p class="num best" id="gP">37%</p></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Real life"
+ data-say="Three real-world adjustments. [[no]] If options can turn you down, like a landlord picking another tenant, start leaping sooner, around a quarter of the way in. [[back]] If you can sometimes go back to one you passed, look longer. [[cost]] And if every extra option costs you real time or money, leap sooner too.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world adjustments</p>
+ <h2 class="rv" style="--d:1">Adjust the 37% for real life.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="no"><h3>They can say no</h3><p class="mute">Landlords, jobs, deals that sell out. If half say no, leap near <b class="leap">25%</b>.</p><div class="gauge" style="--w:25%"><span style="background:var(--leap)"></span><em></em></div></div>
+  <div class="card rv" data-cue="back"><h3>You can go back</h3><p class="mute">If passed options are often still there, look longer: about <b class="look">60%</b>.</p><div class="gauge" style="--w:61%"><span style="background:var(--look)"></span><em></em></div></div>
+  <div class="card rv" data-cue="cost"><h3>Searching costs you</h3><p class="mute">Gas, fees, time. Every extra look has a price, so leap <b class="leap">sooner</b>.</p><div class="gauge" style="--w:22%"><span style="background:var(--leap)"></span><em></em></div></div>
+ </div>
+ <p class="small rv" style="--d:4">White tick = the plain 37% rule.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s11" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Look at the first thirty-seven percent, then take the first option that beats all of them. [[b2]] If great is good enough, leap sooner. [[b3]] And if the option might walk away, don't wait.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(40px,8vw,88px)">37%, then <span class="leap glow">leap.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>Look at the first 37%. Take the first one that beats them all.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Need great, not perfect? Look at 8–15% instead.</p>
+  <p class="rv" data-cue="b3"><span>03</span>If it can walk away, leap sooner.</p>
+ </div>
+ <p class="small rv" style="--d:5;font-size:12px">Sources: Ferguson, "Who Solved the Secretary Problem?" (Statistical Science, 1989); Christian &amp; Griffiths, <i>Algorithms to Live By</i> (2016). Odds above from the exact formula and an in-page simulation.</p>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing, sir. [[pick]] I built you a tool for this. Tell it what you're searching for and how many options or days you have, and it tells you exactly when to stop looking and start leaping. [[live]] Its live mode lets you rate each option as you go, and it tells you to keep looking or to take it. [[btn]] Tap the button to open it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">The Stopping <span class="leap">Coach.</span></h2>
+ <div class="tease rv" data-cue="pick">
+  <p class="small">Apartment hunt · 20 places · need the best</p>
+  <p class="tbig">Look at the first <span class="look">7</span>. Then take the first one better than all of them.</p>
+  <div class="tstrip" id="tsStrip"></div>
+  <p class="small"><b class="best" id="tsOdds">38%</b> chance you end with the very best · random pick: 5%</p>
+ </div>
+ <div class="tlive rv" data-cue="live"><span class="pill2">LIVE MODE</span><span id="tsLive">#8 · scored 8.5 · bar is 8 → </span><b class="leap" id="tsTake">TAKE IT</b></div>
+ <a class="open rv" data-cue="btn" href="/present/tools/stopping-coach/"><span>Open the Stopping Coach</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small rv" data-cue="btn">Saves your settings, has a Share button, and lives under Tools on the presentations page.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={look:"#7dd3fc",leap:"#fbbf24",best:"#34d399",grid:"rgba(255,255,255,.07)",lab:"#8d919b",card:"#1d1f24"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* exact chance of ending with the best, looking at k of n */
+const pBest=(n,k)=>{if(k<=0)return 1/n;let s=0;for(let i=k;i<n;i++)s+=1/i;return k/n*s};
+/* simulated chance of ending in the top q (share), looking at k of n */
+function simCurve(n,q,T){const top=Math.max(1,Math.round(n*q)),out=new Float64Array(n),v=new Int32Array(n);
+  for(let t=0;t<T;t++){for(let i=0;i<n;i++)v[i]=i;for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),x=v[i];v[i]=v[j];v[j]=x}
+    // best seen so far before each position
+    let bestSoFar=-1;const pre=new Int32Array(n);for(let i=0;i<n;i++){pre[i]=bestSoFar;if(v[i]>bestSoFar)bestSoFar=v[i]}
+    // for each k: pick = first i>=k with v[i]>pre[k] ... pre[k] = max of v[0..k-1]
+    for(let k=0;k<n;k++){const bar=pre[k];let pick=v[n-1];for(let i=k;i<n;i++){if(v[i]>bar){pick=v[i];break}}if(pick>=n-top)out[k]++}}
+  for(let k=0;k<n;k++)out[k]/=T;return out}
+
+/* ---------- title: a stream of options flowing past a 37% gate ---------- */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const cards=[];for(let i=0;i<46;i++)cards.push({x:rnd(),h:.15+rnd()*.85,sp:.018+rnd()*.012,y:rnd()});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const gx=w*.37,cw=Math.max(14,w/38);
+  g.strokeStyle="rgba(251,191,36,.35)";g.setLineDash([4,8]);g.beginPath();g.moveTo(gx,h*.12);g.lineTo(gx,h*.92);g.stroke();g.setLineDash([]);
+  g.fillStyle="rgba(251,191,36,.6)";g.font="600 11px JetBrains Mono";g.fillText("37%",gx+8,h*.12+12);
+  cards.forEach((k,i)=>{const x=((k.x+t*k.sp*(reduce?0:1))%1.1-.05)*w,bh=k.h*h*.3,y=h*.9-bh-(k.y*h*.04);
+   const pass=x<gx;g.globalAlpha=(pass?.09:.2)*(w<700?.7:1);g.fillStyle=k.h>.93?COL.best:pass?COL.look:"#e5e7eb";
+   g.beginPath();g.roundRect?g.roundRect(x,y,cw,bh,4):g.rect(x,y,cw,bh);g.fill()});g.globalAlpha=1})})();
+
+/* ---------- problem: ten cards flip one at a time ---------- */
+const LU=[4,7,2,8,5,10,3,9,1,6];$("#lineup").innerHTML=LU.map(()=>'<div class="oc">?</div>').join("");
+let luT=[];
+Deck.on("s02",{enter(){luT.forEach(clearTimeout);luT=[];$$("#lineup .oc").forEach(e=>{e.className="oc";e.textContent="?"});
+  $$("#lineup .oc").forEach((e,i)=>luT.push(setTimeout(()=>e.classList.add("up"),reduce?0:120+i*70)))},
+ cue:{flip(){$$("#lineup .oc").forEach((e,i)=>luT.push(setTimeout(()=>{if(i)$$("#lineup .oc")[i-1].classList.remove("cur");e.textContent=LU[i];e.classList.add("seen","cur");if(LU[i]===10){e.style.color="var(--best)";e.style.borderColor="var(--best)"}},reduce?0:i*420)))},
+  gone(){$$("#lineup .oc").forEach((e,i)=>{if(i<9)luT.push(setTimeout(()=>{e.classList.add("gone");e.classList.remove("cur")},reduce?0:i*160))})}}});
+
+/* ---------- two failures ---------- */
+const tl=(id,p,s)=>{$(id).innerHTML=Array.from({length:10},()=>"<i></i>").join("");return $$(id+" i").map((x,i)=>{x.style.transform="scaleY(.2)";return x})};
+function playTl(id,pick,best,lateStyle){const b=tl(id);b.forEach((x,i)=>setTimeout(()=>{x.style.transform="scaleY("+(.3+((i*37)%10)/14)+")";
+  if(lateStyle){if(i===best)x.classList.add("s");if(i===9)x.classList.add("p");if(i!==best&&i!==9)x.classList.add("dim")}
+  else{if(i===pick)x.classList.add("p");if(i===best)x.classList.add("s");if(i>pick&&i!==best)x.classList.add("dim")}},reduce?0:i*130))}
+Deck.on("s03",{enter(){tl("#tlE");tl("#tlL")},cue:{early(){playTl("#tlE",1,6,false)},late(){playTl("#tlL",9,2,true)}}});
+
+/* ---------- look then leap ---------- */
+(function(){const c=$("#cvLL"),s=c.closest(".slide");const V=[42,61,35,70,52,48,66,74,58,91,63,80,55,88,47,69,59,77,95,50];const K=7,bar=Math.max(...V.slice(0,K)),pick=V.findIndex((v,i)=>i>=K&&v>bar);
+ let st={look:-1,line:-1,leap:-1,t0:0};
+ Deck.on("s04",{enter(){st={look:-1,line:-1,leap:-1,t0:performance.now()}},cue:{look(){st.look=performance.now()},line(){st.line=performance.now()},leap(){st.leap=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const now=performance.now(),n=V.length,gap=Math.max(3,w/120),bw=(w-gap*(n-1))/n,base=h-26,top=14;
+  const kL=st.look<0?0:ease.out(cl((now-st.look)/900));
+  if(kL>0){g.fillStyle="rgba(125,211,252,"+(.08*kL)+")";g.fillRect(0,0,(bw+gap)*K-gap/2,base);g.fillStyle="rgba(125,211,252,"+kL+")";g.font="600 11px JetBrains Mono";g.fillText("LOOK",6,top+4)}
+  V.forEach((v,i)=>{const a=ease.out(cl((now-st.t0-i*60)/700));const bh=(v/100)*(base-top)*a,x=i*(bw+gap);
+   let col="#3a3d45";if(kL>0&&i<K)col=COL.look;
+   const lp=st.leap<0?0:cl((now-st.leap-(i-K)*180)/400);
+   if(st.leap>=0&&i>=K&&i<pick&&lp>0)col="#555a64";if(st.leap>=0&&i===pick&&lp>0)col=COL.leap;if(st.leap>=0&&i>pick)col="#25272c";
+   g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(x,base-bh,bw,bh,[5,5,2,2]):g.rect(x,base-bh,bw,bh);g.fill();
+   if(i===pick&&st.leap>=0&&lp>=1){g.save();g.shadowColor=COL.leap;g.shadowBlur=24;g.fill();g.restore();g.fillStyle=COL.leap;g.font="700 13px JetBrains Mono";g.textAlign="center";g.fillText("LEAP",x+bw/2,base-bh-10);g.textAlign="left"}});
+  if(st.line>=0){const k=ease.out(cl((now-st.line)/800)),y=base-(bar/100)*(base-top);g.strokeStyle="#fff";g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(0,y);g.lineTo(w*k,y);g.stroke();g.setLineDash([]);g.fillStyle="#fff";g.font="600 12px JetBrains Mono";g.fillText("BAR TO BEAT",Math.min(w*k,w-110)-0,y-8)}
+  g.fillStyle=COL.lab;g.font="12px JetBrains Mono";g.fillText("options, in the order you see them →",0,h-6)})})();
+
+/* ---------- Monte Carlo backdrop + ticker ---------- */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");const rows=26,cols=60;let grid=[];const fill=()=>{grid=[];for(let r=0;r<rows;r++){const p=shuffle(cols);grid.push(p)}};fill();let last=0;
+ loop(s,t=>{const{g,w,h}=canvas(c);if(t-last>.12&&!reduce){last=t;const r=Math.floor(Math.random()*rows);grid[r]=shuffle(cols)}g.clearRect(0,0,w,h);const cw=w/cols,rh=h/rows;
+  grid.forEach((row,r)=>row.forEach((v,ci)=>{const best=v===cols-1;g.globalAlpha=best?.9:.05+.18*(v/cols);g.fillStyle=best?COL.best:ci<cols*.37?COL.look:"#d1d5db";g.fillRect(ci*cw+1,r*rh+1,cw-2,rh-2)}));g.globalAlpha=1})})();
+Deck.on("s05",{enter(){$("#mcN").textContent="0";$("#mcW").textContent="0"},cue:{count(){count($("#mcN"),1980000,{dur:2600});count($("#mcW"),412000,{dur:2600})}}});
+
+/* ---------- result 1: the curve ---------- */
+(function(){const c=$("#cvRes"),s=c.closest(".slide"),n=100,P=[];for(let k=0;k<n;k++)P.push(pBest(n,k));
+ let st={climb:-1,peak:-1,fall:-1};
+ Deck.on("s06",{enter(){st={climb:-1,peak:-1,fall:-1};$("#pk").classList.remove("on");$("#pkN").textContent="0%"},cue:{climb(){st.climb=performance.now()},peak(){st.peak=performance.now();$("#pk").classList.add("on");count($("#pkN"),37,{suf:"%",dur:1400})},fall(){st.fall=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:14,t:20,b:30},X=k=>m.l+k/(n-1)*(w-m.l-m.r),Y=p=>m.t+(1-p/.45)*(h-m.t-m.b),now=performance.now();
+  g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.font="11px JetBrains Mono";[0,.1,.2,.3,.4].forEach(p=>{g.beginPath();g.moveTo(m.l,Y(p));g.lineTo(w-m.r,Y(p));g.stroke();g.fillText(Math.round(p*100)+"%",4,Y(p)+4)});
+  [0,25,50,75,100].forEach(x=>{g.fillText(x+"%",X(x*(n-1)/100)-10,h-8)});
+  let upto=0;if(st.climb>=0)upto=37*ease.inOut(cl((now-st.climb)/2200));if(st.peak>=0)upto=Math.max(upto,37);if(st.fall>=0)upto=37+62*ease.inOut(cl((now-st.fall)/1800));
+  if(upto>0){g.beginPath();for(let k=1;k<=upto;k++){k===1?g.moveTo(X(k),Y(P[k])):g.lineTo(X(k),Y(P[k]))}
+   const grad=g.createLinearGradient(X(0),0,X(n),0);grad.addColorStop(0,COL.look);grad.addColorStop(.37,COL.leap);grad.addColorStop(1,"#6b7280");
+   g.strokeStyle=grad;g.lineWidth=4;g.lineCap="round";g.shadowColor=COL.leap;g.shadowBlur=12;g.stroke();g.shadowBlur=0;
+   const kk=Math.max(1,Math.floor(upto));g.fillStyle="#fff";g.beginPath();g.arc(X(kk),Y(P[kk]),6,0,7);g.fill()}
+  if(st.peak>=0){const a=cl((now-st.peak)/600);g.globalAlpha=a;g.strokeStyle=COL.leap;g.setLineDash([4,6]);g.beginPath();g.moveTo(X(37),Y(P[37]));g.lineTo(X(37),h-m.b);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+   }})})();
+
+/* ---------- result 2: curves for different sizes ---------- */
+(function(){const c=$("#cvSz"),s=c.closest(".slide"),NS=[5,10,25,100,1000],CC=["#475569","#64748b","#7dd3fc","#38bdf8","#fbbf24"];
+ const curves=NS.map(n=>{const pts=[];const step=Math.max(1,Math.floor(n/120));for(let k=1;k<n;k+=step)pts.push([k/n,pBest(n,k)]);return pts});
+ $("#szLeg").innerHTML=NS.map((n,i)=>`<span><i style="background:${CC[i]}"></i>${n} options</span>`).join("");
+ let t0=-1,e0=-1;Deck.on("s07",{enter(){t0=-1;e0=-1},cue:{sizes(){t0=performance.now()},e(){e0=performance.now()}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:36,r:10,t:14,b:26},X=x=>m.l+x*(w-m.l-m.r),Y=p=>m.t+(1-p/.5)*(h-m.t-m.b),now=performance.now();
+  g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.font="11px JetBrains Mono";[0,.2,.4].forEach(p=>{g.beginPath();g.moveTo(m.l,Y(p));g.lineTo(w-m.r,Y(p));g.stroke();g.fillText(p*100+"%",2,Y(p)+4)});
+  if(t0<0)return;curves.forEach((pts,i)=>{const k=ease.inOut(cl((now-t0-i*450)/1300));if(k<=0)return;g.beginPath();pts.slice(0,Math.max(2,Math.floor(pts.length*k))).forEach((p,j)=>j?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.strokeStyle=CC[i];g.lineWidth=i===4?3.5:2;g.stroke()});
+  if(e0>=0){const a=cl((now-e0)/700);g.globalAlpha=a;g.strokeStyle="#fff";g.setLineDash([4,6]);g.beginPath();g.moveTo(X(.368),m.t);g.lineTo(X(.368),h-m.b);g.moveTo(m.l,Y(.368));g.lineTo(w-m.r,Y(.368));g.stroke();g.setLineDash([]);
+   g.fillStyle="#fff";g.beginPath();g.arc(X(.368),Y(.368),6+2*Math.sin(now/300),0,7);g.fill();g.globalAlpha=1}})})();
+
+/* ---------- result 3: good enough ---------- */
+const GC={};const getG=g=>GC[g]||(GC[g]=g===1?Float64Array.from({length:100},(_,k)=>pBest(100,k)):simCurve(100,g/100,2500));
+(function(){const c=$("#cvG"),s=c.closest(".slide");let goal=1,from=null,t0=0;
+ const setGoal=g=>{from=getG(goal);goal=g;t0=performance.now();$$("#gSeg .chip").forEach(b=>b.classList.toggle("on",+b.dataset.g===g));const cv=getG(g);let bk=1;for(let k=1;k<100;k++)if(cv[k]>cv[bk])bk=k;
+  const fixed={1:[37,37],10:[15,82],25:[8,92]}[g];count($("#gK"),fixed[0],{suf:"%",dur:800});count($("#gP"),fixed[1],{suf:"%",dur:800})};
+ $$("#gSeg .chip").forEach(b=>b.onclick=()=>setGoal(+b.dataset.g));
+ Deck.on("s08",{enter(){if(goal!==1)setGoal(1)},cue:{top10(){setGoal(10)},top25(){setGoal(25)}}});
+ loop(s,()=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:36,r:10,t:14,b:26},X=k=>m.l+k/99*(w-m.l-m.r),Y=p=>m.t+(1-p)*(h-m.t-m.b),now=performance.now();
+  g.strokeStyle=COL.grid;g.fillStyle=COL.lab;g.font="11px JetBrains Mono";[0,.5,1].forEach(p=>{g.beginPath();g.moveTo(m.l,Y(p));g.lineTo(w-m.r,Y(p));g.stroke();g.fillText(p*100+"%",2,Y(p)+4)});
+  const B=getG(goal),A=from||B,e=ease.inOut(cl((now-t0)/900));let bk=1,bv=0;g.beginPath();
+  for(let k=1;k<100;k++){const v=A[k]+(B[k]-A[k])*e;if(v>bv){bv=v;bk=k}k===1?g.moveTo(X(k),Y(v)):g.lineTo(X(k),Y(v))}
+  g.strokeStyle=COL.best;g.lineWidth=3.5;g.shadowColor=COL.best;g.shadowBlur=10;g.stroke();g.shadowBlur=0;
+  g.fillStyle=COL.look;g.beginPath();g.arc(X(bk),Y(bv),7,0,7);g.fill();g.fillStyle=COL.lab;g.fillText("look at x% first →",w-150,h-6)})})();
+
+/* ---------- tool teaser: the strip fills look-then-leap ---------- */
+(function(){const st=$("#tsStrip");st.innerHTML=Array.from({length:20},()=>"<i></i>").join("");const cells=[...st.children];let T=[];
+ const play=()=>{T.forEach(clearTimeout);T=[];cells.forEach(c=>c.className="");cells.forEach((c,i)=>T.push(setTimeout(()=>{c.className=i<7?"l":i===7?"k":""},reduce?0:200+i*90)));count($("#tsOdds"),38,{suf:"%",dur:1400})};
+ Deck.on("tool",{enter(){},cue:{pick:play}})})();
+
+/* ---------- end backdrop ---------- */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,s:.2+Math.random()*.6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const x=(p.x+t*.01*p.s*(reduce?0:1))%1*w,y=(p.y*h+Math.sin(t*p.s+i)*8);g.globalAlpha=.25+.3*Math.sin(t+i);g.fillStyle=x<w*.37?COL.look:i%9?"#e5e7eb":COL.leap;g.beginPath();g.arc(x,y,p.r,0,7);g.fill()});g.globalAlpha=1})})();
+})();
+</script>
+</body>
+</html>

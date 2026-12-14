@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-02T06:55:00-05:00",
+ "updated": "2026-12-13T06:36:09-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 10,
-  "l": 1
+  "l": 2
  },
- "standing": "Leads the AFC East by 4 games",
- "pf": 326,
- "pa": 218,
+ "standing": "Leads the AFC East by 3 games",
+ "pf": 350,
+ "pa": 244,
  "results": [
   {
    "wk": 1,
@@ -103,18 +103,27 @@
    "os": 10,
    "res": "W",
    "note": "Thanksgiving night, 57-yard FG at the buzzer"
+  },
+  {
+   "wk": 12,
+   "date": "Dec 6",
+   "opp": "at New England",
+   "bs": 24,
+   "os": 26,
+   "res": "L",
+   "note": "Allen stopped on 4th-down QB sneak at the 1 in the final two minutes; Patriots complete season sweep"
   }
  ],
  "afcEast": [
   {
    "team": "Buffalo Bills",
    "w": 10,
-   "l": 1,
+   "l": 2,
    "me": true
   },
   {
    "team": "New England Patriots",
-   "w": 6,
+   "w": 7,
    "l": 5
   },
   {
@@ -125,45 +134,38 @@
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 10
+   "l": 11
   }
  ],
  "lastGame": {
-  "title": "Bills 13, Chiefs 10",
+  "title": "Patriots 26, Bills 24",
   "stats": [
-   "Tyler Bass: 54-yard FG to tie it 10-10, then a 57-yard game-winner as time expired (28.8% make probability per Next Gen Stats)",
-   "James Cook III: 32 carries, 117 yards, 5-yard TD; career-high 108 yards after contact",
-   "Josh Allen: 10-of-21, 81 yards, 2 INT (18.3 passer rating, second-lowest of his career); 7 carries for 43 yards",
-   "Greg Dortch: 17-yard punt return to the KC 39 with 4 seconds left set up the winning kick",
-   "Defense: Patrick Mahomes held to 16-of-29 for 174 yards; Greg Rousseau's 11th sack of the season; Harrison Butker missed from 46"
+   "Josh Allen: 18/31, 217 yds, 2 TD, 1 INT; 8 rush, 70 yds",
+   "James Cook III: 15 rush, 53 yds, 1 TD",
+   "Khalil Shakir: 5 rec, 90 yds, 1 TD (61-yd TD)",
+   "Dalton Kincaid: 4 rec, 41 yds, 1 TD",
+   "Defense: 6 sacks (Ed Oliver 1.5, TJ Parker 1.5)"
   ]
  },
  "news": [
   {
-   "h": "Bills 10-1, best start since 1991",
-   "b": "Tyler Bass's 57-yard field goal at the buzzer beat Kansas City 13-10 on Thanksgiving for Buffalo's seventh straight win. The Bills lead the AFC East by four games."
+   "h": "Rousseau ruled out at Green Bay",
+   "b": "Greg Rousseau (knee) is the only Bill ruled out for Sunday night; he did not practice all week and will miss his first game of the season."
   },
   {
-   "h": "Knox a Bart Starr Award finalist",
-   "b": "Tight end Dawson Knox is a finalist for the 2027 Bart Starr Award, which honors character and leadership; current NFL players vote on the winner."
+   "h": "First primetime meeting at Lambeau",
+   "b": "Tonight is the first primetime game between the Bills and Packers at Lambeau Field and their first meeting since Buffalo's 27-17 win in October 2022."
   },
   {
-   "h": "Andre Reed's No. 83 to be retired",
-   "b": "The Bills will retire Hall of Fame receiver Andre Reed's No. 83 during the 2027 season, the first number retired at the new Highmark Stadium."
+   "h": "Road teams have struggled",
+   "b": "Neither team has won a road game in the series since the Bills' 34-24 win in 1991, and Green Bay has won its last four regular-season home games against Buffalo."
   },
   {
-   "h": "Next up: at New England Sunday",
-   "b": "Buffalo plays at the 6-5 Patriots on Sunday, Dec. 6 at 4:25 p.m. on CBS. DraftKings has the Bills favored by 9.5. CB Christian Benford is listed as questionable."
+   "h": "Packers rule out two, five questionable",
+   "b": "Green Bay ruled out Skyy Moore (rib) and Collin Oliver (calf); Josh Jacobs, Sean Rhyan, Aaron Banks, Jonathan Ford and Jacob Monk are questionable."
   }
  ],
  "schedule": [
-  {
-   "kick": "2026-12-06T16:25-05:00",
-   "opp": "New England Patriots",
-   "home": false,
-   "venue": "Gillette Stadium",
-   "note": "CBS"
-  },
   {
    "kick": "2026-12-13T20:20-05:00",
    "opp": "Green Bay Packers",
@@ -200,5 +202,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Thanksgiving recap from buffalobills.com, NFL.com and AP (Nov 26); AFC East records from ESPN (Nov 30); odds and injuries via SI/DraftKings (Dec 1); team news from buffalobills.com (Dec 2)."
+ "source": "Packers.com preview and injury report, SI, NBC Sports, buffalobills.com; Dec 13, 2026"
 }

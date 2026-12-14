@@ -1,0 +1,68 @@
+[
+ {
+  "date": "2026-12-13",
+  "title": "The thousand-pack album",
+  "topic": "The coupon collector problem: what a 980-sticker World Cup album really costs",
+  "blurb": "Perfect luck fills the album in 140 packs. The average collector needs about 1,040, and two moves cut the bill by two thirds.",
+  "tool": "Album Planner",
+  "minutes": 4,
+  "url": "/present/2026-12-13/",
+  "toolBlurb": "Set your album, pack price, swap group and singles price; it gives the real bill and when to stop buying packs.",
+  "toolUrl": "/present/tools/album-planner/"
+ },
+ {
+  "date": "2026-12-12",
+  "title": "Go for it",
+  "topic": "Fourth down: why football coaches still punt too much",
+  "blurb": "Seven NFL seasons say fourth and short near midfield is a go, and wrong calls cost the average team about a point a game.",
+  "tool": "Fourth Down Call",
+  "minutes": 5,
+  "url": "/present/2026-12-12/",
+  "toolBlurb": "Spot the ball, set the yards to go and your team; it prices go, kick and punt and makes the call.",
+  "toolUrl": "/present/tools/fourth-down/"
+ },
+ {
+  "date": "2026-12-11",
+  "title": "Why the bus is always late",
+  "topic": "The inspection paradox: why the wait you get is longer than the wait you were promised",
+  "blurb": "A bus every 10 minutes should mean a 5-minute wait. Uneven gaps can double it, and the same trick hides in class sizes and friend counts.",
+  "tool": "Wait or Walk",
+  "minutes": 4,
+  "url": "/present/2026-12-11/",
+  "toolBlurb": "Set how often your bus comes and how reliable it is; 4,000 simulated trips say wait or start walking.",
+  "toolUrl": "/present/tools/wait-or-walk/"
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Is the hot hand real?",
+  "topic": "The hot hand: a hidden counting bias that turned a famous 'fallacy' around",
+  "blurb": "For 30 years streaks were called an illusion. A coin puzzle showed the scientists had miscounted.",
+  "tool": "Streak Test",
+  "minutes": 4,
+  "url": "/present/2026-12-10/",
+  "toolBlurb": "Log your makes and misses; 5,000 shuffles of your record tell you if your streaks beat luck.",
+  "toolUrl": "/present/tools/streak-test/"
+ },
+ {
+  "date": "2026-12-09",
+  "title": "How much to bet",
+  "topic": "The Kelly criterion: sizing a bet when the odds favour you",
+  "blurb": "Even with a rigged coin, most people go broke. The math of exactly how much to risk.",
+  "tool": "Bet Sizer",
+  "minutes": 4,
+  "url": "/present/2026-12-09/",
+  "toolBlurb": "Enter the odds and your win chance; get the exact stake and a thousand simulated seasons.",
+  "toolUrl": "/present/tools/bet-sizer/"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "When to stop looking",
+  "topic": "Optimal stopping: the 37% rule",
+  "blurb": "Apartments, parking spots, flight deals: the math of the perfect moment to commit.",
+  "tool": "Stopping Coach",
+  "minutes": 4,
+  "url": "/present/2026-12-08/",
+  "toolBlurb": "Tells you exactly when to stop looking and commit, then coaches you live.",
+  "toolUrl": "/present/tools/stopping-coach/"
+ }
+]

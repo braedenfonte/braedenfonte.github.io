@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T06:55:00-05:00",
+ "updated": "2026-12-13T06:36:09-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,294 +453,202 @@
   }
  ],
  "football": {
-  "label": "Week 14 recap",
+  "label": "Army-Navy week recap",
   "results": [
    {
-    "away": "Auburn",
-    "home": "Alabama",
-    "as": 30,
-    "hs": 23,
-    "homeRank": 6,
-    "blurb": "Auburn won the Iron Bowl and likely knocked Alabama out of the College Football Playoff.",
-    "stats": [
-     "Byrum Brown (AUB): 8/11, 134 yds, TD, INT; 27 car, 127 yds, 2 TD",
-     "Daniel Hill (ALA): 14 car, 141 yds, TD",
-     "Keelon Russell (ALA): 19/31, 216 yds, TD, INT"
-    ]
-   },
-   {
-    "away": "Michigan",
-    "home": "Ohio State",
-    "as": 0,
-    "hs": 45,
-    "homeRank": 25,
-    "blurb": "Ohio State shut out Michigan as Jeremiah Smith set a Big Ten touchdown record.",
-    "stats": [
-     "Jeremiah Smith: 8 rec, 90 yds, 3 TD",
-     "Bo Jackson: 24 car, 170 yds, 3 TD",
-     "Luke Fahey: 18/36, 253 yds, 3 TD"
-    ]
-   },
-   {
-    "away": "Washington",
-    "home": "Oregon",
-    "as": 33,
-    "hs": 27,
-    "homeRank": 14,
-    "blurb": "Washington won in double overtime at Autzen and kept Oregon out of the Big Ten title game.",
-    "stats": [
-     "Demond Williams Jr.: 28/39, 270 yds, 3 TD, plus a rushing TD",
-     "Chris Lawson: 7 rec, 147 yds, TD",
-     "Dylan Raiola (ORE): 21/35, 214 yds, TD"
-    ]
-   },
-   {
-    "away": "Georgia Tech",
-    "home": "Georgia",
-    "as": 0,
-    "hs": 63,
-    "homeRank": 1,
-    "blurb": "Georgia scored on its first four drives in the biggest rout in the rivalry's history.",
-    "stats": [
-     "Gunner Stockton: 20/26, 233 yds, 4 TD, plus a rushing TD"
-    ]
-   },
-   {
-    "away": "West Virginia",
-    "home": "Utah",
-    "as": 28,
-    "hs": 52,
-    "homeRank": 2,
-    "blurb": "Unbeaten Utah rolled West Virginia behind a near-perfect night from Devon Dampier.",
-    "stats": [
-     "Devon Dampier: 17/21, 393 yds, 5 TD",
-     "Braden Pegan: 5 rec, 134 yds, 2 TD",
-     "Scotty Fox Jr. (WVU): 15/27, 253 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "Army",
-    "home": "Rice",
-    "as": 35,
-    "hs": 17,
-    "blurb": "Army beat Rice in Houston to become bowl-eligible.",
-    "stats": [
-     "Cale Hellums: 21 car, 101 yds, 2 TD",
-     "Colin Leahey (RICE): 9 car, 69 yds, TD"
-    ]
-   },
-   {
     "away": "Navy",
-    "home": "Charlotte",
-    "as": 28,
-    "hs": 26,
-    "blurb": "Navy held off Charlotte by two points behind Jackson Gutierrez.",
+    "home": "Army",
+    "as": 24,
+    "hs": 27,
+    "blurb": "Army rallied from a touchdown down in the fourth quarter at MetLife Stadium to win the 127th Army-Navy Game and finish the regular season 7-5.",
     "stats": [
-     "Jackson Gutierrez: 33 car, 166 yds, 3 TD; 7/11, 90 yds, TD",
-     "Derrick Eley (CLT): 8 rec, 199 yds, 2 TD"
-    ]
-   },
-   {
-    "away": "Air Force",
-    "home": "New Mexico",
-    "as": 19,
-    "hs": 42,
-    "blurb": "Air Force fell at New Mexico on Friday in Albuquerque.",
-    "stats": [
-     "Evan Medders: 11/22, 193 yds, INT; 22 car, 57 yds, 2 TD",
-     "Kiefer Sibley (UNM): 16 car, 115 yds, 2 TD"
+     "Bryson Luter: 19 car, 188 yds, TD (57-yd run)",
+     "Cale Hellums: 4/4, 68 yds, 2 TD"
     ]
    }
   ],
   "upcoming": [
    {
-    "away": "Jacksonville State",
-    "home": "Liberty",
-    "kick": "2026-12-04T23:00:00Z",
-    "note": "CBSSN · Conference USA Championship, Williams Stadium",
-    "homeRank": 22
-   },
-   {
-    "away": "Texas Tech",
-    "home": "Utah",
-    "kick": "2026-12-05T01:00:00Z",
-    "note": "ABC · Big 12 Championship, AT&T Stadium (Arlington)",
-    "awayRank": 8,
-    "homeRank": 2
-   },
-   {
-    "away": "San Diego State",
-    "home": "Boise State",
-    "kick": "2026-12-05T01:00:00Z",
-    "note": "CBS · Pac-12 Championship, Albertsons Stadium",
-    "homeRank": 23
-   },
-   {
-    "away": "Wake Forest",
-    "home": "Miami",
-    "kick": "2026-12-05T17:00:00Z",
-    "note": "ABC · ACC Championship, Bank of America Stadium (Charlotte)",
-    "awayRank": 7,
-    "homeRank": 4
-   },
-   {
-    "away": "Texas",
-    "home": "Georgia",
-    "kick": "2026-12-05T21:00:00Z",
-    "note": "ABC · SEC Championship, Mercedes-Benz Stadium (Atlanta)",
-    "awayRank": 5,
-    "homeRank": 1
+    "away": "Alabama",
+    "home": "Cincinnati",
+    "kick": "2026-12-18T19:30:00Z",
+    "note": "Gasparilla Bowl · ESPN · Raymond James Stadium, Tampa",
+    "awayRank": 13
    },
    {
     "away": "Indiana",
-    "home": "UCLA",
-    "kick": "2026-12-06T01:00:00Z",
-    "note": "Fox · Big Ten Championship, Lucas Oil Stadium (Indianapolis)",
-    "awayRank": 10,
-    "homeRank": 15
+    "home": "BYU",
+    "kick": "2026-12-19T01:00:00Z",
+    "note": "CFP First Round · ESPN · LaVell Edwards Stadium, Provo",
+    "awayRank": 8,
+    "homeRank": 10
    },
    {
-    "away": "Navy",
-    "home": "Army",
-    "kick": "2026-12-12T20:00:00Z",
-    "note": "Home (designated) at MetLife Stadium · CBS · Sat Dec 12 (Army's next game)",
+    "away": "Iowa",
+    "home": "Tennessee",
+    "kick": "2026-12-19T17:00:00Z",
+    "note": "CFP First Round · ABC/ESPN · Neyland Stadium, Knoxville",
+    "awayRank": 11,
+    "homeRank": 7
+   },
+   {
+    "away": "Boise State",
+    "home": "Texas",
+    "kick": "2026-12-19T20:30:00Z",
+    "note": "CFP First Round · TNT/truTV/HBO Max · DKR-Texas Memorial Stadium, Austin",
+    "awayRank": 21,
+    "homeRank": 5
+   },
+   {
+    "away": "Texas Tech",
+    "home": "Miami",
+    "kick": "2026-12-20T00:30:00Z",
+    "note": "CFP First Round · TNT/truTV/HBO Max · Hard Rock Stadium",
+    "awayRank": 9,
+    "homeRank": 6
+   },
+   {
+    "away": "Army",
+    "home": "Virginia Tech",
+    "kick": "2026-12-28T19:00:00Z",
+    "note": "Military Bowl · ESPN · Annapolis, Md. · Mon Dec 28 (Army's next game)",
     "army": true
    }
   ],
-  "poll": "AP Top 25, Week 14 (Nov 29)"
+  "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Wadi Rum",
-  "wiki": "Wadi_Rum",
-  "country": "Jordan",
-  "region": "Aqaba Governorate, southern Jordan",
-  "lat": 29.593,
-  "lon": 35.42,
-  "tagline": "Jordan's Valley of the Moon, red sandstone desert where Hollywood films Mars",
-  "intro": "Wadi Rum is a 720 km² valley cut into sandstone and granite in southern Jordan, about 60 km east of Aqaba near the Saudi border. Its red sand, sheer rock towers and canyons hold petroglyphs and Nabataean and Thamudic inscriptions. T. E. Lawrence passed through it during the Arab Revolt of 1917-18, and today it is a UNESCO World Heritage Site.",
+  "name": "Chefchaouen",
+  "wiki": "Chefchaouen",
+  "country": "Morocco",
+  "region": "Rif Mountains, northwest Morocco",
+  "lat": 35.1714,
+  "lon": -5.2697,
+  "tagline": "Morocco's \"Blue Pearl\": a mountain town of blue-and-white houses in the Rif.",
+  "intro": "Chefchaouen sits in the foothills of the Rif Mountains in northwest Morocco, between Tétouan and Ouazzane. It began as a small fortress in 1471 and grew into a walled medina whose houses and narrow alleys are painted in shades of blue. Today it is one of Morocco's most photographed towns.",
   "stats": [
    {
-    "label": "Area",
-    "value": "About 720 km²"
+    "label": "Founded",
+    "value": "1471"
    },
    {
-    "label": "Jabal Ram",
-    "value": "1,734 m (Jordan's 2nd-highest peak)"
+    "label": "Elevation",
+    "value": "about 600 m (2,000 ft)"
    },
    {
-    "label": "Average rainfall",
-    "value": "About 74 mm a year"
+    "label": "Population",
+    "value": "46,168 (2024 census)"
    },
    {
-    "label": "UNESCO listing",
-    "value": "2011 (natural and cultural)"
+    "label": "Nickname",
+    "value": "\"The Blue Pearl\""
    }
   ],
   "facts": [
-   "It is the largest wadi (desert valley) in Jordan.",
-   "The Martian, Prometheus, Rogue One, Dune and Dune: Part Two all used it as an alien world.",
-   "David Lean shot much of Lawrence of Arabia (1962) here, which helped kick-start Jordan's tourism industry.",
-   "A rock formation was renamed \"The Seven Pillars of Wisdom\" after Lawrence's book in the 1980s, even though the book's title has nothing to do with Rum.",
-   "In 2025, archaeologists announced a royal inscription bearing two cartouches of the Egyptian pharaoh Ramesses III."
+   "The name means 'look at the horns', a nod to the two mountain peaks above the town.",
+   "It was founded as a kasbah by Ali ibn Rashid al-Alami to defend northern Morocco against Portuguese attacks.",
+   "Muslim and Jewish refugees from Spain settled here after the Reconquista and built quarters in a style very close to old Granada.",
+   "The Spanish Mosque on a hill east of town was built by the Spanish in the 1920s and is now the town's favorite lookout.",
+   "In 2020 Chefchaouen joined UNESCO's Global Network of Learning Cities."
   ],
-  "bestTime": "March to May and September to November: warm days and cool nights. Summer highs average about 35 °C in July, and winter nights can drop near freezing.",
-  "gettingThere": "Royal Jordanian flies nonstop from JFK to Amman (about 11-12 hours). From Amman it is about a 4-hour drive south on the Desert Highway; Aqaba's airport is about an hour away.",
-  "tip": "Spend at least one night in a Bedouin camp: jeep tours by day, then one of the darkest, starriest skies you'll ever see."
+  "bestTime": "April to June and September to October: mild and dry. Summers are hot, and winters in the mountains are cool and wet.",
+  "gettingThere": "From New York, fly to Casablanca (Royal Air Maroc flies nonstop from JFK), then connect to Tangier or Fes. From Tangier it is about 2 to 3 hours by road; buses and shared taxis run from Tangier, Tétouan and Fes.",
+  "tip": "Walk up to the Spanish Mosque about an hour before sunset for the best view over the blue medina."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Tue Dec 1 close",
-  "story": "Tech and AI stocks kept recovering from their recent sell-off, led by Nvidia, and the Nasdaq rose 1.3%. Stronger-than-expected U.S. economic data and a jump in oil prices pushed bond yields up and held back broader gains.",
+  "asOf": "Fri Dec 11 close",
+  "story": "The S&P 500 bounced 0.3% after Thursday's 2.9% drop as oil prices fell and AI chip stocks rebounded, but it still lost about 3.2% for the week.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,404",
-    "chg": 0.81
+    "value": "7,066",
+    "chg": 0.28
    }
   ],
   "movers": [
    {
-    "sym": "NVDA",
-    "move": "+3%",
+    "sym": "UAL",
+    "move": "+10.81%",
     "dir": 1,
-    "why": "Rose as CEO Jensen Huang appeared before Congress and it launched new Nemotron models"
+    "why": "Airlines rallied as lower oil prices cut fuel costs"
    },
    {
-    "sym": "AMD",
-    "move": "+7%",
+    "sym": "AVGO",
+    "move": "+8.72%",
     "dir": 1,
-    "why": "Rallied with AI-buildout stocks to start December"
+    "why": "Broadcom's upbeat AI chip sales outlook revived confidence in chip stocks"
    },
    {
-    "sym": "GTLB",
-    "move": "+20%",
+    "sym": "SFIX",
+    "move": "+18%",
     "dir": 1,
-    "why": "Beat Q3 estimates and raised full-year guidance"
+    "why": "Stitch Fix beat first-quarter expectations and raised sales guidance"
    },
    {
-    "sym": "OKTA",
-    "move": "−8%",
+    "sym": "DELL",
+    "move": "−8.85%",
     "dir": -1,
-    "why": "Weak Q4 profit guidance outweighed a Q3 beat"
+    "why": "Reports of supply-chain changes weighed on Dell"
    },
    {
-    "sym": "CAH",
-    "move": "−4.8%",
+    "sym": "CVX",
+    "move": "−5.53%",
     "dir": -1,
-    "why": "Said earnings growth will moderate for the rest of the fiscal year"
+    "why": "Falling crude prices pressured energy stocks"
    }
   ],
   "lines": [
    {
-    "game": "Buffalo Bills @ New England Patriots",
-    "kick": "2026-12-06T21:25:00Z",
-    "spread": "BUF −9.5",
-    "total": "42.5",
-    "ml": "BUF −488 / NE +376",
+    "game": "Buffalo Bills @ Green Bay Packers",
+    "kick": "2026-12-14T01:20:00Z",
+    "spread": "BUF −2.5",
+    "total": "49.5",
+    "ml": "BUF −145 / GB +122",
     "bills": true
    },
    {
-    "game": "Texas @ Georgia",
-    "kick": "2026-12-05T21:00:00Z",
-    "spread": "UGA −9.5",
-    "total": "44.5",
-    "ml": "UGA −340 / TEX +270"
+    "game": "Kansas City Chiefs @ Cincinnati Bengals",
+    "kick": "2026-12-13T18:00:00Z",
+    "spread": "KC −3",
+    "total": "47.5",
+    "ml": "KC −146 / CIN +123"
    },
    {
-    "game": "Texas Tech @ Utah",
-    "kick": "2026-12-05T01:00:00Z",
-    "spread": "UTAH −2.5",
-    "total": "61.5",
-    "ml": "UTAH −142 / TTU +120"
+    "game": "Indiana @ BYU",
+    "kick": "2026-12-19T01:00:00Z",
+    "spread": "BYU −1.5",
+    "total": "43.5",
+    "ml": "BYU −126 / IND +106"
    }
   ],
   "probs": [
    {
-    "game": "San Diego State @ Boise State",
-    "fav": "Boise State",
-    "p": 91
+    "game": "Bears @ Dolphins",
+    "fav": "Bears",
+    "p": 89
    },
    {
-    "game": "Indiana @ UCLA",
-    "fav": "Indiana",
-    "p": 83
+    "game": "Titans @ Lions",
+    "fav": "Lions",
+    "p": 86
    },
    {
-    "game": "Bills @ Patriots",
-    "fav": "Bills",
-    "p": 82
+    "game": "Giants @ Seahawks",
+    "fav": "Seahawks",
+    "p": 78
    },
    {
-    "game": "Jacksonville State @ Liberty",
-    "fav": "Liberty",
-    "p": 81
+    "game": "Saints @ Panthers",
+    "fav": "Panthers",
+    "p": 72
    },
    {
-    "game": "Texas @ Georgia",
-    "fav": "Georgia",
-    "p": 67
+    "game": "Broncos @ Jets",
+    "fav": "Broncos",
+    "p": 70
    }
   ],
-  "sources": "S&P 500 close and story: AP via WTOP (Dec 1); movers: CNBC (Dec 1); Bills odds: DraftKings via SI (Dec 1); college odds: DraftKings via ESPN (Nov 30); win probabilities: ESPN FPI (Nov 30)."
+  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); Bills-Packers: SI Betting/DraftKings (Dec 7); Chiefs-Bengals: DraftKings via ESPN (Dec 8); Indiana-BYU: FanDuel via SI (Dec 8); win probabilities: ESPN Matchup Predictor (Dec 8)."
  }
 }

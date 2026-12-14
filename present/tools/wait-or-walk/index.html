@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Wait or Walk · the real wait for your bus</title>
+<meta name="description" content="Tell it how often your bus comes and how reliable it is. It simulates thousands of trips and tells you whether to wait or start walking.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--bus:#fbbf24;--wait:#fb7185;--tick:#34d399;--rand:#a78bfa;--ink2:#f5e9c8;--brd:#3a321c;--dim:#9b8a5a;--pnl:#0d0c08;--pnl2:#16140d}
+.bus{color:var(--bus)} .wait{color:var(--wait)} .tick{color:var(--tick)} .rand{color:var(--rand)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:24px auto 0;color:var(--mute);font-size:14.5px}
+.how b{color:var(--soft)}
+#app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:940px){#app{grid-template-columns:1fr}}
+/* the ticket: inputs */
+.ticket{background:var(--pnl);border:1px solid var(--brd);border-radius:6px;color:var(--ink2);font-family:var(--mono);position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;top:112px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--brd)}
+.ticket:before{left:-10px;clip-path:inset(0 0 0 50%)} .ticket:after{right:-10px;clip-path:inset(0 50% 0 0)}
+.tk{padding:15px 18px;border-bottom:1px dashed var(--brd)}
+.tk:last-child{border-bottom:0}
+.lbl{font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lbl output{font:700 17px/1 var(--mono);color:var(--ink2);letter-spacing:0;text-transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 12.5px/1 var(--mono);padding:9px 11px;min-height:36px;border:1px solid var(--brd);border-radius:3px;color:var(--ink2)}
+.tabs button.on{background:var(--bus);color:#1a1200;border-color:var(--bus)}
+.rel{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--brd);border-radius:3px;overflow:hidden}
+.rel button{font:700 11px/1.15 var(--mono);min-height:46px;color:var(--ink2);padding:4px 2px}
+.rel button+button{border-left:1px solid var(--brd)}
+.rel button.on{background:var(--ink2);color:var(--pnl)}
+.relnote{font:500 12px/1.4 var(--mono);color:var(--dim);margin-top:8px}
+.ticket input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--bus) var(--p,50%),var(--brd) var(--p,50%))}
+.ticket input[type=range]::-webkit-slider-thumb{background:var(--ink2)}
+/* the board: results */
+.board{background:var(--pnl);border:1px solid var(--brd);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:16px;font-family:var(--mono);color:var(--ink2)}
+.bh{display:flex;justify-content:space-between;gap:8px;font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.verdict{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.flaps{display:flex;gap:5px}
+.flaps span{width:clamp(38px,8vw,56px);height:clamp(52px,11vw,76px);border-radius:5px;background:var(--pnl2);display:grid;place-items:center;font:800 clamp(28px,6vw,44px)/1 var(--mono);color:var(--bus);position:relative;overflow:hidden}
+.flaps span:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#050506}
+.flaps.walk span{color:var(--tick)} .flaps.toss span{color:var(--ink2)}
+.flaps span.flip{animation:flip .1s linear}
+@keyframes flip{50%{transform:scaleY(.08)}}
+.why{flex:1;min-width:200px;font:500 14px/1.45 Inter,sans-serif;color:#d8cfb4}
+.why b{color:#fff}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--brd)}
+.rows div{padding:12px 10px 12px 0;border-bottom:1px solid var(--brd)}
+.rows div:nth-child(2n){padding-left:14px;border-left:1px solid var(--brd)}
+.rows .v{font:700 clamp(24px,4vw,36px)/1.05 var(--mono);letter-spacing:-.02em}
+.rows .k{font:500 11.5px/1.35 var(--mono);color:var(--dim);margin-top:4px}
+.plot{position:relative;height:min(30svh,240px);min-height:170px}
+.plot canvas,.stop canvas{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:relative;height:84px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:500 11.5px/1.3 var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:4px;background:var(--bus);color:#1a1200;font:700 14px/1 var(--mono)}
+.btn.ghost{background:none;color:var(--ink2);border:1px solid var(--brd)}
+.toast{font:500 12px/1 var(--mono);color:var(--tick);align-self:center}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-11/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Fri 11 Dec 2026</p><h1>Wait <span class="mute">or</span> <span class="bus">Walk</span></h1><p class="lead">How often does your bus come, and how reliable is it? This simulates thousands of trips and tells you whether to wait or start walking.</p></div>
+
+<div id="app">
+ <div class="ticket">
+  <div class="tk"><p class="lbl"><span>Start from</span></p><div class="tabs" id="pre"></div></div>
+  <div class="tk"><p class="lbl"><span>It comes every</span><output id="oG">10 min</output></p><input type="range" id="iG" min="2" max="60" step="1" aria-label="Average minutes between buses"></div>
+  <div class="tk"><p class="lbl"><span>How reliable</span></p><div class="rel" id="rel"></div><p class="relnote" id="relNote"></p></div>
+  <div class="tk"><p class="lbl"><span>Ride once aboard</span><output id="oR">9 min</output></p><input type="range" id="iR" min="1" max="60" step="1" aria-label="Ride time in minutes">
+   <p class="lbl" style="margin-top:14px"><span>Or walk the whole way</span><output id="oW">18 min</output></p><input type="range" id="iW" min="1" max="120" step="1" aria-label="Walk time in minutes"></div>
+  <div class="tk"><p class="lbl"><span>Already waited</span><output id="oA">0 min</output></p><input type="range" id="iA" min="0" max="40" step="1" aria-label="Minutes already waited"><p class="relnote" id="aNote">Standing at the stop already? Slide this to see if you should give up.</p></div>
+ </div>
+
+ <div class="board">
+  <div class="bh"><span id="bTitle">City bus</span><span id="bTime"></span></div>
+  <div class="verdict"><div class="flaps" id="flaps"><span>-</span><span>-</span><span>-</span><span>-</span></div><p class="why" id="why"></p></div>
+  <div class="stop"><canvas id="stop"></canvas></div>
+  <div class="rows">
+   <div><p class="v wait" id="vWait">–</p><p class="k">average wait (the sign implies <span id="vHalf">–</span>)</p></div>
+   <div><p class="v" id="vP90">–</p><p class="k">1 trip in 10 waits longer than this</p></div>
+   <div><p class="v bus" id="vWin">–</p><p class="k">of trips the bus beats walking</p></div>
+   <div><p class="v" id="vDoor">–</p><p class="k">average door to door by bus (walk: <span id="vWalk">–</span>)</p></div>
+  </div>
+  <div class="plot"><canvas id="plot"></canvas></div>
+  <div class="legend"><span><i style="background:var(--bus)"></i>bus trips faster than walking</span><span><i style="background:var(--wait)"></i>bus trips slower</span><span><i style="background:#fff;width:3px"></i>walking</span></div>
+  <div class="row2"><button class="btn ghost" id="again" type="button">Run 4,000 more trips</button><button class="btn" id="share" type="button">Share this</button><span class="toast" id="toast"></span></div>
+ </div>
+</div>
+<p class="how"><b>How it works.</b> Buses arrive with gaps that average your "every" time. Reliability sets how much those gaps vary: Clockwork has no variation, Random is like cars on a quiet road (gap spread 1), and Bunching is worse than random (spread 1.3), the way buses travel in pairs on a busy line. The tool builds thousands of gaps from a gamma distribution with that average and spread, drops you in at a random moment, and times your wait plus the ride, 4,000 times. Because you are more likely to arrive during a long gap, your average wait is half the gap times one plus the spread squared, not simply half the gap: this is the inspection paradox from the brief. "Already waited" keeps only the trips where you had waited that long with no bus: with clockwork buses your bus gets closer, with random ones nothing changes, and with bunching buses a long wait means you are probably stuck in a big gap. Planned arrival (timing a timetable or using a live app) beats all of this. Your settings are saved on this device only.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ease=t=>1-Math.pow(1-t,3),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const REL=[["0","Clock-<br>work",0,"Leaves exactly on schedule. Your wait averages half the gap."],["1","Mostly<br>on time",.3,"A minute or two off now and then."],["2","Wobbly",.6,"Runs early and late. Some gaps run long."],["3","Random",1,"No pattern at all, like cars on a quiet road."],["4","Bunches",1.3,"Comes in pairs, then nothing for ages."]];
+const PRE=[["bus","City bus",10,4,9,18],["sub","Subway",6,1,12,45],["shuttle","Campus shuttle",15,2,5,14],["air","Airport shuttle",20,3,15,50],["lift","Elevator vs stairs",1.5,3,.5,2],["mine","My route"]];
+const DEF={pre:"bus",g:10,rel:4,r:9,w:18,a:0};
+let S=Object.assign({},DEF),mine=null;
+try{const sv=JSON.parse(localStorage.getItem("wait-or-walk"));if(sv&&sv.S){Object.assign(S,sv.S);mine=sv.mine||null}}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.has("g")){S={pre:"mine",g:+q.get("g")||10,rel:cl(+q.get("rel")||0,0,4),r:+q.get("r")||9,w:+q.get("w")||18,a:+q.get("a")||0};mine=Object.assign({},S)}
+const save=()=>{try{localStorage.setItem("wait-or-walk",JSON.stringify({S,mine}))}catch(e){}};
+
+/* ---------- random numbers ---------- */
+let sd=(Date.now()%2147483646)+1;const rnd=()=>{sd=(sd*48271)%2147483647;return sd/2147483647};
+const norm=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.283185*rnd());
+function gam(k){if(k<1)return gam(k+1)*Math.pow(rnd(),1/k);const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=norm();v=1+c*x}while(v<=0);v=v*v*v;const u=rnd();if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v}}
+const gap=(m,cv)=>cv===0?m:gam(1/(cv*cv))*m*cv*cv;
+
+/* ---------- the simulation ---------- */
+let R=null;
+function simulate(){const m=S.g,cv=REL[S.rel][2],N=4000;
+ // a long run of gaps, then riders arriving at random moments
+ const G=[],C=[];let t=0;const nG=Math.max(3000,N*3);for(let i=0;i<nG;i++){const x=gap(m,cv);G.push(x);t+=x;C.push(t)}
+ const waits=[];let tries=0;
+ while(waits.length<N&&tries<N*400){tries++;const r=C[0]+rnd()*(t-C[0]-m*4);let lo=0,hi=C.length-1;while(lo<hi){const k=(lo+hi)>>1;C[k]<r?lo=k+1:hi=k}const w=C[lo]-r;if(w<S.a)continue;waits.push(w-S.a)}
+ const n=waits.length;if(!n)return null;
+ const trips=waits.map(w=>w+S.r).sort((a,b)=>a-b),ws=waits.slice().sort((a,b)=>a-b);
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ return{n,wait:mean(waits),p90:ws[Math.floor(.9*(n-1))],win:trips.filter(x=>x<S.w).length/n,door:mean(trips),trips,cv,m,G:G.slice(0,400)}}
+
+/* ---------- UI ---------- */
+$("#pre").innerHTML=PRE.map(p=>`<button type="button" data-p="${p[0]}">${p[1]}</button>`).join("");
+$("#rel").innerHTML=REL.map(r=>`<button type="button" data-r="${r[0]}">${r[1]}</button>`).join("");
+$$("#pre button").forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.p);if(S.pre==="mine")mine=Object.assign({},S);
+ if(p[0]==="mine"){S=Object.assign({},mine||DEF,{pre:"mine"})}else{S={pre:p[0],g:p[2],rel:p[3],r:p[4],w:p[5],a:0}}sync();run()});
+$$("#rel button").forEach(b=>b.onclick=()=>{S.rel=+b.dataset.r;toMine();sync();run()});
+const toMine=()=>{if(S.pre!=="mine"){S.pre="mine"}mine=Object.assign({},S)};
+const fmt=v=>v<10?(Math.round(v*10)/10).toString():Math.round(v).toString();
+const mins=v=>fmt(v)+" min";
+[["#iG","g"],["#iR","r"],["#iW","w"],["#iA","a"]].forEach(([id,k])=>{const el=$(id);el.oninput=()=>{S[k]=+el.value;toMine();paint();sliderFill(el);clearTimeout(el._t);el._t=setTimeout(run,140)}});
+function sliderFill(el){el.style.setProperty("--p",((el.value-el.min)/(el.max-el.min)*100)+"%")}
+function paint(){$("#oG").textContent=mins(S.g);$("#oR").textContent=mins(S.r);$("#oW").textContent=mins(S.w);$("#oA").textContent=mins(S.a);
+ $$("#pre button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.pre));$$("#rel button").forEach(b=>b.classList.toggle("on",+b.dataset.r===S.rel));
+ $("#relNote").textContent=REL[S.rel][3]+"  Gap spread "+REL[S.rel][2]+".";
+ const p=PRE.find(x=>x[0]===S.pre);$("#bTitle").textContent=(p?p[1]:"My route")+" · every "+mins(S.g);}
+function sync(){$("#iG").value=Math.round(S.g);$("#iR").value=Math.max(1,Math.round(S.r));$("#iW").value=Math.max(1,Math.round(S.w));$("#iA").value=S.a;$$(".ticket input").forEach(sliderFill);paint()}
+
+/* departure board flaps */
+const F=$$("#flaps span"),AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ",reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let FT=[],shown="";
+function flapTo(word,cls){if(word===shown)return;shown=word;FT.forEach(clearTimeout);FT=[];$("#flaps").className="flaps "+cls;
+ F.forEach((f,i)=>{let n=0;const steps=reduce?0:5+i*3;const st=()=>{if(n>=steps){f.textContent=word[i]||" ";return}f.textContent=AB[Math.floor(Math.random()*26)];f.classList.remove("flip");void f.offsetWidth;f.classList.add("flip");n++;FT.push(setTimeout(st,60))};st()})}
+
+let anim={t0:0,from:null};
+function run(){paint();save();const r=simulate();if(!r){R=null;flapTo("----","toss");$("#why").innerHTML="<b>Never happens.</b> On this line nobody waits that long. Slide <b>Already waited</b> down.";return}anim={t0:performance.now(),from:R};R=r;
+ $("#vWait").textContent=mins(r.wait);$("#vHalf").textContent=mins(S.a>0?Math.max(0,S.g/2-S.a):S.g/2);$("#vP90").textContent=mins(r.p90);
+ $("#vWin").textContent=Math.round(r.win*100)+"%";$("#vDoor").textContent=mins(r.door);$("#vWalk").textContent=mins(S.w);
+ const diff=S.w-r.door;let word,cls,why;
+ if(r.win>=.6&&diff>0){word="WAIT";cls="";why=`<b>Wait.</b> The bus wins ${Math.round(r.win*100)} trips in 100 and saves about ${mins(diff)} on average.`}
+ else if(r.win<=.4||diff<-1){word="WALK";cls="walk";why=`<b>Start walking.</b> The bus only wins ${Math.round(r.win*100)} trips in 100; on average it costs you ${mins(Math.max(0,-diff))} more.`}
+ else{word="TOSS";cls="toss";why=`<b>Toss-up.</b> The bus wins ${Math.round(r.win*100)} trips in 100. Walk if you hate standing still; check the app if there is one.`}
+ if(S.a>0){const r0=REL[S.rel][2];why+=r0>1?` Bad sign: on a bunching line, a long wait usually means a long gap.`:r0===1?` On a random line, waiting longer doesn't bring the bus closer.`:` Good sign: on a steadier line, the bus is getting closer.`}
+ flapTo(word,cls);$("#why").innerHTML=why}
+$("#again").onclick=run;
+$("#share").onclick=async()=>{const u=new URL(location.href.split("?")[0]);["g","rel","r","w","a"].forEach(k=>u.searchParams.set(k,S[k]));
+ const txt=`Wait or Walk: bus every ${mins(S.g)} (${REL[S.rel][1].replace("<br>","").replace("-","")}), real average wait ${R?mins(R.wait):"?"}. Bus beats walking ${R?Math.round(R.win*100):"?"}% of trips. ${u}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#toast").textContent="Link copied";setTimeout(()=>$("#toast").textContent="",2200)}catch(e){}};
+
+/* ---------- canvases ---------- */
+function cv(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);return{g,w,h}}
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+function draw(now){
+ if(!R){const{g,w,h}=cv($("#plot"));g.clearRect(0,0,w,h)}
+ if(R){/* histogram of door-to-door bus times */
+  const{g,w,h}=cv($("#plot"));g.clearRect(0,0,w,h);const mx=Math.max(S.w*1.6,R.trips[Math.floor(R.trips.length*.97)]*1.05),B=40,bw=(w-20)/B,bins=new Array(B).fill(0);
+  R.trips.forEach(x=>{const i=Math.floor(x/mx*B);if(i<B)bins[i]++});const top=Math.max(...bins),k=reduce?1:ease(cl((now-anim.t0)/700)),base=h-22;
+  g.strokeStyle=getComputedStyle(document.body).getPropertyValue("--brd")||"#3a321c";g.beginPath();g.moveTo(10,base);g.lineTo(w-10,base);g.stroke();
+  bins.forEach((n,i)=>{const x0=10+i*bw,mid=(i+.5)/B*mx;g.fillStyle=mid<S.w?"rgba(251,191,36,.85)":"rgba(251,113,133,.7)";const bh=n/top*(base-14)*k;rr(g,x0+1,base-bh,bw-2,bh,2)});
+  const xw=10+S.w/mx*(w-20);g.fillStyle="#fff";g.fillRect(xw-1,6,2,base-6);g.font="700 11px JetBrains Mono";g.textAlign=xw>w-70?"right":"left";g.fillText("walk "+mins(S.w),xw+(xw>w-70?-6:6),16);
+  g.fillStyle="#9b8a5a";g.textAlign="center";g.font="10.5px JetBrains Mono";[0,.25,.5,.75,1].forEach(f=>g.fillText(fmt(f*mx),10+f*(w-20),h-6));g.textAlign="left"}
+ {/* the stop: buses rolling in with this reliability */
+  const{g,w,h}=cv($("#stop"));g.clearRect(0,0,w,h);if(R){const y=h*.55,spm=w/(S.g*6),t=reduce?0:(now/1000)*S.g*.9;let acc=0;
+   g.fillStyle="rgba(245,233,200,.12)";g.fillRect(0,y+9,w,1);
+   const sx=w*.82;g.fillStyle="rgba(245,233,200,.5)";g.fillRect(sx,y-30,2,40);g.font="700 9.5px JetBrains Mono";g.fillStyle="#9b8a5a";g.fillText("STOP",sx+5,y-22);
+   const per=R.G.reduce((a,b)=>a+b,0);const off=t%per;
+   for(let i=0;i<R.G.length;i++){acc+=R.G[i];let x=sx-(acc-off)*spm;if(x<-40)break;if(x>w+30)continue;g.fillStyle=x>sx?"rgba(251,191,36,.25)":"#fbbf24";rr(g,x-14,y-7,28,15,3);g.fillStyle="#0d0c08";g.fillRect(x-10,y-4,5,4);g.fillRect(x-2,y-4,5,4);g.fillRect(x+6,y-4,5,4)}
+   // rider waiting
+   g.fillStyle="#fff";g.beginPath();g.arc(sx+12,y-2,4,0,7);g.fill();g.fillRect(sx+10.5,y+2,3,7)}}
+ requestAnimationFrame(draw)}
+
+sync();run();requestAnimationFrame(draw);
+addEventListener("resize",()=>{});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Fourth Down Call · go, kick or punt</title>
+<meta name="description" content="Put the ball on the field, set the yards to go and your team. It prices going for it, kicking and punting from seven NFL seasons of data and makes the call.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--go:#34d399;--fg:#fbbf24;--pt:#7dd3fc;--opp:#fb7185;--turf:#0c1510;--turf2:#11201a;--chalk:#e9efe9;--brd:#23402f;--dim:#7fa58c}
+.go{color:var(--go)} .fg{color:var(--fg)} .pt{color:var(--pt)} .opp{color:var(--opp)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:24px auto 0;color:var(--mute);font-size:14.5px}
+.how b{color:var(--soft)}
+#app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:22px;align-items:start}
+@media (max-width:940px){#app{grid-template-columns:1fr}}
+.pane{background:var(--turf);border:1px solid var(--brd);border-radius:6px;font-family:var(--mono);color:var(--chalk)}
+.sec{padding:14px 16px;border-bottom:1px solid var(--brd)}
+.sec:last-child{border-bottom:0}
+.lbl{font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lbl output{font:700 16px/1 var(--mono);color:var(--chalk);letter-spacing:0;text-transform:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 12.5px/1 var(--mono);padding:9px 11px;min-height:36px;border:1px solid var(--brd);border-radius:3px;color:var(--chalk)}
+.tabs button.on{background:var(--chalk);color:var(--turf);border-color:var(--chalk)}
+.dn{display:grid;grid-template-columns:repeat(8,1fr);border:1px solid var(--brd);border-radius:3px;overflow:hidden}
+.dn button{font:700 14px/1 var(--mono);min-height:42px;color:var(--chalk)}
+.dn button+button{border-left:1px solid var(--brd)}
+.dn button.on{background:var(--fg);color:#1a1200}
+.note{font:500 12px/1.4 var(--mono);color:var(--dim);margin-top:8px}
+.pane input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--go) var(--p,50%),var(--brd) var(--p,50%))}
+.pane input[type=range]::-webkit-slider-thumb{background:var(--chalk)}
+/* the field */
+.fieldwrap{position:relative;height:clamp(120px,22vw,170px);cursor:pointer;touch-action:none}
+.fieldwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the call */
+.call{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.board{background:#050806;border:1px solid var(--brd);border-radius:4px;padding:10px 14px;min-width:10ch;text-align:center}
+.board .w{font:800 clamp(40px,8vw,60px)/1 var(--mono);letter-spacing:.08em}
+.board .s{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--dim);margin-top:6px;text-transform:uppercase}
+.why{flex:1;min-width:200px;font:500 14px/1.45 Inter,sans-serif;color:#cfe0d4}
+.why b{color:#fff}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt .k{display:flex;justify-content:space-between;font:600 12.5px/1.2 var(--mono);color:#b9cfbf;margin-bottom:5px}
+.opt .k b{font:700 17px/1 var(--mono)}
+.otrk{position:relative;height:16px;border-radius:3px;background:var(--turf2)}
+.otrk:before{content:"";position:absolute;left:40%;top:-3px;bottom:-3px;width:2px;background:rgba(233,239,233,.5)}
+.otrk i{position:absolute;top:0;bottom:0;border-radius:3px;transition:left .5s,width .5s}
+.be{position:relative;height:22px;margin-top:4px}
+.be .t{position:absolute;left:0;right:0;top:8px;height:6px;border-radius:3px;background:var(--turf2)}
+.be .f{position:absolute;left:0;top:8px;height:6px;border-radius:3px;background:var(--go);transition:width .5s}
+.be .m{position:absolute;top:0;width:3px;height:22px;background:#fff;transition:left .5s}
+.map{position:relative;height:clamp(150px,26vw,210px)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font:500 11.5px/1.3 var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:4px;background:var(--go);color:#03140c;font:700 14px/1 var(--mono)}
+.btn.ghost{background:none;color:var(--chalk);border:1px solid var(--brd)}
+.toast{font:500 12px/1 var(--mono);color:var(--go)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-12/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Sat 12 Dec 2026</p><h1>Fourth <span class="go">Down Call</span></h1><p class="lead">Tap the field to spot the ball, set the yards to go and your team. It prices going for it, kicking and punting, and makes the call.</p></div>
+
+<div id="app">
+ <div class="pane">
+  <div class="sec"><p class="lbl"><span>Ball on</span><output id="oY">own 45</output></p><div class="fieldwrap" id="fw"><canvas id="field"></canvas></div><p class="note">Tap or drag on the field. You drive left to right, toward the posts.</p></div>
+  <div class="sec"><p class="lbl"><span>Fourth and</span><output id="oD">2</output></p><div class="dn" id="dn"></div>
+   <input type="range" id="iD" min="1" max="15" step="1" aria-label="Yards to go" style="margin-top:12px"></div>
+  <div class="sec"><p class="lbl"><span>The call</span><span id="oSit"></span></p>
+   <div class="call"><div class="board"><div class="w" id="word">--</div><div class="s" id="wsub">expected points</div></div><p class="why" id="why"></p></div></div>
+  <div class="sec"><p class="lbl"><span>What each choice is worth</span><span>net points</span></p>
+   <div class="opts">
+    <div class="opt"><p class="k"><span>Go for it · <span id="pc">–</span> to convert</span><b class="go" id="vG">–</b></p><div class="otrk"><i id="bG" style="background:var(--go)"></i></div></div>
+    <div class="opt"><p class="k"><span>Field goal · <span id="fd">–</span></span><b class="fg" id="vF">–</b></p><div class="otrk"><i id="bF" style="background:var(--fg)"></i></div></div>
+    <div class="opt"><p class="k"><span>Punt</span><b class="pt" id="vP">–</b></p><div class="otrk"><i id="bP" style="background:var(--pt)"></i></div></div>
+   </div>
+   <p class="lbl" style="margin-top:16px"><span>Break-even to go</span><output id="oBE">–</output></p>
+   <div class="be"><div class="t"></div><div class="f" id="beF"></div><div class="m" id="beM"></div></div>
+   <p class="note" id="beNote"></p>
+  </div>
+ </div>
+
+ <div class="pane">
+  <div class="sec"><p class="lbl"><span>Your team</span></p><div class="tabs" id="pre"></div></div>
+  <div class="sec"><p class="lbl"><span>Short-yardage offense</span><output id="oC">average</output></p><input type="range" id="iC" min="-15" max="15" step="1" aria-label="Conversion rate adjustment">
+   <p class="note">Percentage points better or worse than an average NFL team at converting.</p></div>
+  <div class="sec"><p class="lbl"><span>Kicker: 50/50 from</span><output id="oK">59 yd</output></p><input type="range" id="iK" min="35" max="66" step="1" aria-label="Kicker fifty-fifty distance">
+   <p class="note" id="kNote"></p></div>
+  <div class="sec"><p class="lbl"><span>Punter vs. average</span><output id="oP">±0 yd</output></p><input type="range" id="iP" min="-15" max="10" step="1" aria-label="Punter yards versus average"></div>
+  <div class="sec"><p class="lbl"><span>The whole field, this team</span></p><div class="map"><canvas id="map"></canvas></div>
+   <div class="legend" style="margin-top:8px"><span><i style="background:var(--go)"></i>go</span><span><i style="background:var(--fg)"></i>kick</span><span><i style="background:var(--pt)"></i>punt</span><span><i style="background:#fff;width:8px;height:8px;border-radius:50%"></i>you</span><span>faded = close</span></div></div>
+  <div class="sec"><div class="row2"><button class="btn" id="share" type="button">Share this call</button><button class="btn ghost" id="reset" type="button">Start over</button><span class="toast" id="toast"></span></div></div>
+ </div>
+</div>
+<p class="how"><b>How it works.</b> Every spot on the field has a price: the average net points a first and ten there leads to, from the nflfastR expected points model averaged over every first down in the 2019–2025 NFL seasons (342,249 plays). Going for it is worth your conversion chance times the price of the new first down, plus the miss chance times the price of handing the other team the ball right there. Conversion chances come from NFL third downs at each distance, where teams always run a play, so there is no cherry picking; your offense slider moves them up or down. A field goal is worth its make chance (fitted to every NFL attempt by distance, kick distance = yards to goal + 17) times three points, minus the other team's next drive, and a miss gives them the ball at the spot of the kick. A punt is worth what real NFL punts from that spot left the other team. Break-even is the conversion rate where going equals the best other choice. College and high-school presets are rough guesses (shorter kickers and punters), not fitted data. The model ignores the clock, the score and weather: late in a close game, play for win chance. Your settings are saved on this device only.</p>
+
+<script>
+const FD=(function(){
+ const CO=[-4.465141722029651e-06,0.0007904825292520618,-0.09196955241425736,5.234534096352965];
+ const EP=y=>{y=Math.max(1,Math.min(99,y));return((CO[0]*y+CO[1])*y+CO[2])*y+CO[3]};
+ const CONV=[.71,.59,.53,.49,.44,.41,.37,.34,.31,.28,.26,.22,.21,.17,.12];
+ const PUNT={25:90,30:86.9,35:89.1,40:88.6,45:88,50:86.1,55:84.1,60:80.9,65:77.5,70:71.6,75:67.1,80:61.8,85:56.2,90:51.5,95:45.5};
+ const EXTRA=[3.9,7.8,8.2,6.8,8.7],FGA=6.128205453598875,FGB=-0.10304287027183576;
+ function calc(y,d,o){o=o||{};const cadd=o.conv||0,R=o.range==null?-FGA/FGB:o.range,padj=o.punt||0;
+  const KO=EP(70),TD=6.95-KO,FG=3-KO;
+  const p=Math.max(.02,Math.min(.98,CONV[Math.min(Math.max(d,1),15)-1]+cadd/100));
+  const nw=y-d-(EXTRA[Math.min(d,5)-1]||8);const succ=(y<=d||nw<=0)?TD:EP(nw);const fail=-EP(100-y);
+  const go=p*succ+(1-p)*fail;
+  const dist=y+17,q=1/(1+Math.exp(-(FGB*(dist-R))));
+  let fg=null;if(dist<=R+6){fg=q*FG+(1-q)*(-EP(Math.max(100-(y+7),80)))}
+  let pt=null;if(y>=30){const k=Math.max(30,Math.min(95,Math.floor(y/5)*5));pt=-EP(Math.min(99,Math.max(1,PUNT[k]+padj)))}
+  const alt=Math.max(fg==null?-99:fg,pt==null?-99:pt),be=Math.max(0,Math.min(1,(alt-fail)/(succ-fail)));
+  const o2={go,fg,punt:pt};let best="go";for(const k in o2)if(o2[k]!=null&&o2[k]>o2[best])best=k;
+  const vals=Object.values(o2).filter(v=>v!=null).sort((a,b)=>b-a);
+  return{go,fg,punt:pt,best,margin:vals.length>1?vals[0]-vals[1]:9,p,be,q,dist}}
+ return{EP,calc};
+})();
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const PRE=[["nfl","Average NFL",0,59,0],["bold","Strong offense",8,59,0],["leg","Big-leg kicker",0,64,0],["ncaa","College",0,52,-4],["hs","High school",-4,40,-12],["mine","My team"]];
+const DEF={pre:"nfl",y:55,d:2,c:0,k:59,p:0};
+let S=Object.assign({},DEF),mine=null;
+try{const sv=JSON.parse(localStorage.getItem("fourth-down"));if(sv&&sv.S){Object.assign(S,sv.S);mine=sv.mine||null}}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.has("y")){S={pre:"mine",y:cl(+q.get("y")||55,1,99),d:cl(+q.get("d")||2,1,15),c:cl(+q.get("c")||0,-15,15),k:cl(+q.get("k")||59,35,66),p:cl(+q.get("p")||0,-15,10)};S.pre=q.get("pre")||"mine";mine=Object.assign({},S)}
+const save=()=>{try{localStorage.setItem("fourth-down",JSON.stringify({S,mine}))}catch(e){}};
+const opt=()=>({conv:S.c,range:S.k,punt:S.p});
+const spot=y=>y===50?"midfield":y>50?"own "+(100-y):"opp "+y;
+const pts=v=>v==null?"n/a":(v>=0?"+":"−")+Math.abs(v).toFixed(2);
+
+$("#pre").innerHTML=PRE.map(p=>`<button type="button" data-p="${p[0]}">${p[1]}</button>`).join("");
+$("#dn").innerHTML=[1,2,3,4,5,7,10,15].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join("");
+$$("#pre button").forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.p);
+ if(p[0]==="mine")S=Object.assign({},S,mine?{c:mine.c,k:mine.k,p:mine.p}:{},{pre:"mine"});else Object.assign(S,{pre:p[0],c:p[2],k:p[3],p:p[4]});sync();run()});
+$$("#dn button").forEach(b=>b.onclick=()=>{S.d=+b.dataset.d;sync();run()});
+const team=()=>{S.pre="mine";mine={c:S.c,k:S.k,p:S.p}};
+function sliderFill(el){el.style.setProperty("--p",((el.value-el.min)/(el.max-el.min)*100)+"%")}
+[["#iD","d",0],["#iC","c",1],["#iK","k",1],["#iP","p",1]].forEach(([id,k,isTeam])=>{const el=$(id);el.oninput=()=>{S[k]=+el.value;if(isTeam)team();sliderFill(el);run()}});
+function sync(){$("#iD").value=S.d;$("#iC").value=S.c;$("#iK").value=S.k;$("#iP").value=S.p;$$(".pane input").forEach(sliderFill)}
+
+/* field: tap/drag to place the ball */
+const fw=$("#fw");let drag=false;
+const place=e=>{const r=fw.getBoundingClientRect(),m=r.width*.07,x=(e.clientX-r.left-m)/(r.width-2*m);S.y=cl(Math.round(100-x*100),1,99);if(S.d>S.y)S.d=S.y;sync();run()};
+fw.addEventListener("pointerdown",e=>{drag=true;fw.setPointerCapture&&fw.setPointerCapture(e.pointerId);place(e)});
+fw.addEventListener("pointermove",e=>{if(drag)place(e)});
+addEventListener("pointerup",()=>drag=false);
+
+let R=null,flash=0;
+function run(){R=FD.calc(S.y,Math.min(S.d,S.y),opt());save();flash=performance.now();
+ $("#oY").textContent=spot(S.y);$("#oD").textContent=S.d>=S.y?"goal":S.d;$("#oSit").textContent="4th & "+(S.d>=S.y?"goal":S.d)+" · "+spot(S.y);
+ $("#oC").textContent=S.c===0?"average":(S.c>0?"+":"−")+Math.abs(S.c)+" pts";$("#oK").textContent=S.k+" yd";$("#oP").textContent=(S.p>0?"+":S.p<0?"−":"±")+Math.abs(S.p)+" yd";
+ $("#kNote").textContent=`Makes ${Math.round(100/(1+Math.exp(-(-0.10304287*(40-S.k)))))}% from 40, ${Math.round(100/(1+Math.exp(-(-0.10304287*(50-S.k)))))}% from 50. Longest try allowed: ${S.k+6} yd.`;
+ $$("#pre button").forEach(b=>b.classList.toggle("on",b.dataset.p===S.pre));$$("#dn button").forEach(b=>b.classList.toggle("on",+b.dataset.d===S.d));
+ const W={go:["GO","go","var(--go)"],fg:["KICK","fg","var(--fg)"],punt:["PUNT","pt","var(--pt)"]}[R.best];
+ const close=R.margin<.15;$("#word").textContent=W[0];$("#word").style.color=W[2];$("#wsub").textContent=close?"close call":"by "+R.margin.toFixed(2)+" pts";
+ $("#pc").textContent=Math.round(R.p*100)+"%";$("#fd").textContent=R.fg==null?"out of range":R.dist+" yd, "+Math.round(R.q*100)+"%";
+ $("#vG").textContent=pts(R.go);$("#vF").textContent=pts(R.fg);$("#vP").textContent=R.punt==null?"too close":pts(R.punt);
+ const sc=v=>v/4*60;[["#bG",R.go],["#bF",R.fg],["#bP",R.punt]].forEach(([id,v])=>{const e=$(id);if(v==null){e.style.width="0";return}const w=Math.min(60,Math.abs(sc(v)));e.style.left=v>=0?"40%":(40-w)+"%";e.style.width=w+"%"});
+ $("#oBE").textContent=Math.round(R.be*100)+"%";$("#beF").style.width=(R.p*100)+"%";$("#beM").style.left="calc("+(R.be*100)+"% - 1px)";
+ $("#beNote").innerHTML=`Going pays if you convert more than <b style="color:#fff">${Math.round(R.be*100)}%</b> of the time. This team converts about <b class="go">${Math.round(R.p*100)}%</b> on 4th and ${S.d>=S.y?"goal":S.d}.`;
+ let why;
+ if(R.best==="go")why=`<b>Go for it.</b> You need ${Math.round(R.be*100)}% and should get about ${Math.round(R.p*100)}%. Going is worth ${(R.go-Math.max(R.fg==null?-99:R.fg,R.punt==null?-99:R.punt)).toFixed(2)} points more than ${R.fg!=null&&(R.punt==null||R.fg>R.punt)?"the kick":"punting"}.`;
+ else if(R.best==="fg")why=`<b>Kick it.</b> A ${R.dist}-yard try goes in about ${Math.round(R.q*100)}% of the time. Going would need ${Math.round(R.be*100)}%, and this team gets ${Math.round(R.p*100)}%.`;
+ else why=`<b>Punt.</b> Converting takes ${Math.round(R.be*100)}%, and this team gets about ${Math.round(R.p*100)}%. Pin them deep instead.`;
+ if(close)why+=" It is close: let the clock and the score decide.";
+ $("#why").innerHTML=why}
+$("#reset").onclick=()=>{S=Object.assign({},DEF);mine=null;sync();run()};
+$("#share").onclick=async()=>{const u=new URL(location.href.split("?")[0]);["y","d","c","k","p","pre"].forEach(k=>u.searchParams.set(k,S[k]));
+ const txt=`4th & ${S.d>=S.y?"goal":S.d} at the ${spot(S.y)}: the math says ${$("#word").textContent}. Go ${pts(R.go)}, kick ${pts(R.fg)}, punt ${R.punt==null?"n/a":pts(R.punt)} points. ${u}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#toast").textContent="Link copied";setTimeout(()=>$("#toast").textContent="",2200)}catch(e){}};
+
+/* canvases */
+function cv(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);return{g,w,h}}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mapKey="",mapImg=null;
+function draw(now){
+ {const{g,w,h}=cv($("#field"));g.clearRect(0,0,w,h);const m=w*.07,X=yd=>m+(100-yd)/100*(w-2*m);
+  g.fillStyle="#0f2a1c";g.fillRect(0,0,w,h);g.fillStyle="#17402a";g.fillRect(0,0,m,h);g.fillRect(w-m,0,m,h);
+  for(let i=0;i<10;i++){if(i%2){g.fillStyle="rgba(255,255,255,.025)";g.fillRect(X(100-i*10),0,(w-2*m)/10,h)}}
+  g.strokeStyle="rgba(233,239,233,.55)";g.lineWidth=1.5;for(let yd=0;yd<=100;yd+=10){g.beginPath();g.moveTo(X(yd),0);g.lineTo(X(yd),h);g.stroke()}g.lineWidth=1;
+  g.strokeStyle="rgba(233,239,233,.25)";for(let yd=5;yd<100;yd+=10){g.beginPath();g.moveTo(X(yd),h*.3);g.lineTo(X(yd),h*.36);g.moveTo(X(yd),h*.64);g.lineTo(X(yd),h*.7);g.stroke()}
+  g.fillStyle="rgba(233,239,233,.55)";g.font="700 "+Math.max(10,Math.min(14,w/48))+"px JetBrains Mono";g.textAlign="center";
+  [10,20,30,40,50,40,30,20,10].forEach((n,i)=>g.fillText(n,X(90-i*10),h-8));
+  // posts on the right
+  g.strokeStyle=getComputedStyle(document.body).getPropertyValue("--fg");g.lineWidth=3;g.beginPath();g.moveTo(w-m*.45,h*.3);g.lineTo(w-m*.45,h*.7);g.stroke();g.lineWidth=1;
+  if(R){const bx=X(S.y),tx=X(Math.max(0,S.y-S.d));g.fillStyle="rgba(52,211,153,.18)";g.fillRect(bx,0,tx-bx,h);
+   g.strokeStyle="#7dd3fc";g.lineWidth=2.5;g.beginPath();g.moveTo(bx,0);g.lineTo(bx,h);g.stroke();g.strokeStyle="#fbbf24";g.beginPath();g.moveTo(tx,0);g.lineTo(tx,h);g.stroke();g.lineWidth=1;
+   const k=reduce?1:cl((now-flash)/600),bob=reduce?0:Math.sin(now/300)*1.5;
+   // option paths
+   if(R.best==="go"){g.strokeStyle="#34d399";g.lineWidth=3;g.beginPath();g.moveTo(bx,h/2);g.lineTo(bx+(tx-bx+8)*k,h/2);g.stroke()}
+   else{const to=R.best==="fg"?w-m*.45:X(Math.max(5,S.y-40));g.strokeStyle=R.best==="fg"?"#fbbf24":"#7dd3fc";g.lineWidth=2.5;g.setLineDash([5,5]);g.beginPath();for(let t=0;t<=k;t+=.02){const x=bx+(to-bx)*t,y=h/2-Math.sin(t*Math.PI)*h*.38;t?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([])}g.lineWidth=1;
+   g.fillStyle="#c2864a";g.beginPath();g.ellipse(bx,h/2+bob,9,5.4,0,0,7);g.fill();g.strokeStyle="#fff";g.beginPath();g.moveTo(bx-4,h/2+bob);g.lineTo(bx+4,h/2+bob);g.stroke()}
+  g.textAlign="left"}
+ {const c=$("#map"),{g,w,h}=cv(c);const key=[S.c,S.k,S.p,w,h].join(",");const m={l:26,r:4,t:4,b:18},D=10,cw=(w-m.l-m.r)/99,ch=(h-m.t-m.b)/D;
+  if(key!==mapKey){mapKey=key;const o=opt();mapImg=[];for(let d=1;d<=D;d++)for(let y=99;y>=1;y--){if(d>y)continue;const r=FD.calc(y,d,o);mapImg.push([y,d,r.best,r.margin])}}
+  g.clearRect(0,0,w,h);mapImg.forEach(([y,d,b,mg])=>{g.globalAlpha=.22+.78*cl(mg/1);g.fillStyle=b==="go"?"#34d399":b==="fg"?"#fbbf24":"#7dd3fc";g.fillRect(m.l+(99-y)*cw,m.t+(d-1)*ch,cw+.6,ch-1.2)});g.globalAlpha=1;
+  g.font="10px JetBrains Mono";g.fillStyle="#7fa58c";g.textAlign="right";[1,5,10].forEach(d=>g.fillText(d,m.l-5,m.t+(d-.5)*ch+3));
+  g.textAlign="center";[[99,"own goal"],[50,"50"],[10,"opp 10"]].forEach(([y,l])=>{g.textAlign=y===99?"left":"center";g.fillText(l,m.l+(99-y)*cw,h-5)});
+  if(S.d<=D){const x=m.l+(99-S.y+.5)*cw,y=m.t+(S.d-.5)*ch,pulse=reduce?0:Math.sin(now/250)*2;g.strokeStyle="#fff";g.lineWidth=2;g.beginPath();g.arc(x,y,6+pulse,0,7);g.stroke();g.fillStyle="#fff";g.beginPath();g.arc(x,y,2.5,0,7);g.fill();g.lineWidth=1}
+  g.textAlign="left"}
+ requestAnimationFrame(draw)}
+sync();run();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,8 @@ It runs twice a day. Which routine to check depends on the time:
      If it errors, note "Re-run of <routine> failed: <short error>".
    - Write the log line `<time> | health-check | RETRY <routine> | <why: missing or the FAIL reason> |`, commit and push.
    - Then finish WITHOUT an alert. The retried routine sends its own alert if it fails again.
+3b. Morning run only: also check for a `daily-presentation` OK line from today and that `present/list.json`'s first
+   entry is today. If not, note "Daily presentation missing today: <reason from its log line, or no run>" (no re-run).
 4. If it did not work and a retry already happened today, don't retry again: note "<routine> failed twice: <reason>".
    If the reason mentions the Canvas key expiring, note: "Canvas key expired: make a new token in Canvas
    (Account > Settings > New Access Token) and replace the 'Canvas' secret in the Routines environment".

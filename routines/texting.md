@@ -9,7 +9,7 @@ Shared rules for `morning-text.md` and `text-inbox.md`. Read `routines/common.md
 - If a send fails, call `inkbox_channel_status_get` once. If iMessage isn't ready, log it and send a
   PushNotification: "Texting is down: open Inkbox and check the iMessage line." Never retry a send whose
   result is uncertain (it may already have gone through).
-- Style: plain text, short lines, no markdown, no links unless asked. Max about 600 characters.
+- Style: plain text, short lines, no markdown, no links except the daily presentation link in the morning text. Max about 600 characters (morning text: about 900).
 - Never text balances, account numbers, passwords or grades. Never text anyone but Braeden.
 
 ## Reading his texts
@@ -23,7 +23,7 @@ Shared rules for `morning-text.md` and `text-inbox.md`. Read `routines/common.md
 
 ## Data the texts use
 - `data/brief.json`: today's day code, classes, what's due in the next 7 days, quizzes/tests, headlines,
-  alerts. Written by the morning update around 6:55 AM.
+  alerts. Written by the morning update around 6:05 AM.
 - `routines/day-codes.json`: date -> Day code ("1-30" = Day 1, lesson 30; "N/A" = no classes).
 - `data/todos.json`: the site's to-do list (format below).
 - Class times: Day 1 = MA376 0740, SS388 0905, EM481 1410. Day 2 = MA486 0740, MA481X 0845, MS300 1035.

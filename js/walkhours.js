@@ -15,7 +15,8 @@ const BREAKS = [             // no walking on weekends that touch these dates
 ];
 const HOLIDAYS = [           // extra walk days (school days off)
   {name:"MLK Day",           d:"2027-01-18"},
-  {name:"Presidents' Day",   d:"2027-02-15"}
+  {name:"Presidents' Day",   d:"2027-02-15"},
+  {name:"Friday walk",       d:"2026-12-11", cap:2}   // 2 hours to walk this Friday
 ];
 
 /* ---------- small helpers ---------- */
@@ -55,7 +56,7 @@ function chances(){
     const sun = addDays(sat,1), br = inBreak(sat) || inBreak(sun);
     out.push({id:key(sat), type:"wk", a:sat, b:sun, cap:PER_WEEKEND, block: br ? br.name : null});
   }
-  HOLIDAYS.forEach(h => { const d = parse(h.d); if (d >= t) out.push({id:h.d, type:"hol", a:d, b:d, cap:PER_HOLIDAY, name:h.name, block: inBreak(d) ? inBreak(d).name : null}); });
+  HOLIDAYS.forEach(h => { const d = parse(h.d); if (d >= t) out.push({id:h.d, type:"hol", a:d, b:d, cap:h.cap || PER_HOLIDAY, name:h.name, block: inBreak(d) ? inBreak(d).name : null}); });
   out.sort((x,y) => x.a - y.a);
   // hours already logged inside a chance use up part of it
   out.forEach(c => {
