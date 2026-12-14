@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0a3d5c">
+<title>Puerto Rico · Seven days around the island</title>
+<meta name="description" content="Seven days around Puerto Rico: beaches, waterfalls, mountains, Culebra and New Year's Eve in Old San Juan.">
+<link rel="preload" href="../fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./trip.css?v=26">
+<link rel="stylesheet" href="./end.css?v=26">
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
+<script type="module" src="./trip.js?v=26"></script>
+</head>
+<body>
+<div id="map" aria-hidden="true"></div>
+<div id="light" aria-hidden="true"></div><div id="sun" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="plane" aria-hidden="true"></canvas>
+
+<header>
+  <a class="home" href="/puerto-rico/">← Puerto Rico</a>
+  <nav id="days" aria-label="Jump to a day"></nav>
+  <a class="all" href="#trip">All stops</a>
+</header>
+
+<main id="top">
+  <section class="intro" id="intro">
+    <div>
+      <h1>Puerto Rico</h1>
+      <p>Seven days around the island, December 27 to January 2.</p>
+      <button type="button" id="start">Start the trip</button>
+    </div>
+  </section>
+  <div id="stops"></div>
+  <section id="takeoff" aria-hidden="true"></section>
+  <section class="trip" id="trip" aria-labelledby="trip-title">
+    <h2 id="trip-title">And that was Puerto Rico</h2>
+    <p id="sub"></p>
+
+    <div id="replaybox">
+      <div class="status"><p><b id="now"></b><span id="when"></span></p><span id="far"></span></div>
+      <svg id="replay" role="img" aria-label="Map of the route around Puerto Rico"></svg>
+      <div class="controls"><button type="button" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the trip"><div id="pick" role="group" aria-label="Play one day"></div></div>
+      <p class="key"><i class="car"></i>Car <i class="boat"></i>Ferry <i class="walk"></i>On foot <i class="swim"></i>Swimming</p>
+    </div>
+
+    <div class="pair">
+      <div id="receipt"><div class="paper"><h3>The damage</h3><p>Puerto Rico, Dec 27 to Jan 2</p><ul id="rows"></ul><p class="sum"><span>Total</span><b>Worth it</b></p></div></div>
+      <div id="guess"><p id="count"></p><h3 id="ask"></h3><output id="dialv" for="dial"></output><div class="dial"><input type="range" id="dial" aria-labelledby="ask"><span id="truth" hidden></span></div><p id="verdict" aria-live="polite"></p><button type="button" id="check">Lock it in</button></div>
+    </div>
+
+    <div id="night"><h3>What the nights sound like</h3><p id="hint" aria-live="polite">Tap anywhere in the dark</p><button type="button" id="one">Call a coquí</button></div>
+
+    <h2 class="small">Every stop</h2>
+    <ol id="list"></ol>
+    <button type="button" id="again">Go around again</button>
+    <details id="credits"><summary>Photo and map credits</summary><ul></ul></details>
+  </section>
+</main>
+
+<button type="button" id="next" hidden><span>Next stop</span><b></b></button>
+<noscript><p class="nojs">Turn on JavaScript to see the trip.</p></noscript>
+</body>
+</html>

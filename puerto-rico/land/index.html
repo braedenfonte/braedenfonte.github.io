@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3d5c">
+<title>Operation Squad House · Puerto Rico Land Options</title>
+<meta name="description" content="Ranked land listings in northwest Puerto Rico near Domes and Crash Boat, for a four-way squad house.">
+<style>
+@font-face { font-family: Bagel; src: url(../fonts/bagel.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --deep:#0a3d5c; --ink:#0b2c40; --sea:#12b5bd; --sand:#fff3dc; --coral:#ff5f4a; --sun:#ffc94a; --leaf:#3fb37f; --mute:#5d7686; --line:#e6dcc6; --gut:clamp(16px,4vw,48px); }
+* { box-sizing:border-box; margin:0; }
+html { background:var(--sand); }
+body { font:500 16px/1.5 Figtree, system-ui, sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; padding-bottom:60px; }
+h1,h2,.rank { font-family:Bagel, system-ui, sans-serif; font-weight:400; line-height:.95; }
+a { color:inherit; }
+button { font:inherit; color:inherit; cursor:pointer; }
+:focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
+.top { padding:calc(env(safe-area-inset-top) + 14px) var(--gut) 0; }
+.top a { font-weight:650; text-decoration:none; }
+.top a:hover { text-decoration:underline; }
+.hero { background:linear-gradient(160deg,var(--deep),#0f5a7a 60%,var(--sea)); color:#fff; padding:28px var(--gut) 34px; margin-top:12px; }
+.hero .eb { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:750; color:var(--sun); }
+.hero h1 { font-size:clamp(40px,8vw,76px); margin:8px 0 10px; }
+.hero p { max-width:62ch; color:#d8eef2; }
+.goals { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.goals span { background:rgb(255 255 255 / .12); border:1px solid rgb(255 255 255 / .2); border-radius:99px; padding:5px 12px; font-size:14px; }
+.wrap { max-width:1100px; margin:0 auto; padding:0 var(--gut); }
+.grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:24px; margin-top:24px; align-items:start; }
+@media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; }
+.mapcard { position:sticky; top:12px; }
+@media (max-width:860px){ .mapcard { position:static; } }
+.mapcard h2, .sec h2 { font-size:26px; margin-bottom:4px; }
+.sub { color:var(--mute); font-size:14px; margin-bottom:12px; }
+svg.map { width:100%; height:auto; display:block; border-radius:12px; background:#bfe9ee; }
+.muni { fill:#f4ecd8; stroke:#cbbd9c; stroke-width:1; }
+.mlbl { font:700 16px Figtree, sans-serif; fill:#8a7a58; text-anchor:middle; letter-spacing:.04em; pointer-events:none; }
+.beach circle { fill:var(--sea); stroke:#fff; stroke-width:2; }
+.beach text { font:800 19px Figtree, sans-serif; fill:var(--deep); paint-order:stroke; stroke:#fff; stroke-width:4px; }
+.ring { fill:none; stroke:var(--sea); stroke-width:1.5; stroke-dasharray:4 5; opacity:.7; }
+.pin { cursor:pointer; }
+.pin circle { stroke:#fff; stroke-width:2.5; transition:r .15s; }
+.pin.approx circle { stroke-dasharray:3 2; }
+.pin text { font:800 19px Figtree, sans-serif; fill:#fff; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.pin.on circle { r:24; stroke:var(--ink); }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--mute); margin-top:10px; }
+.legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+.tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+.tools .lbl { font-size:13px; color:var(--mute); margin-right:2px; }
+.chip { border:1.5px solid var(--line); background:#fff; border-radius:99px; padding:6px 13px; font-size:14px; font-weight:650; }
+.chip[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+.list { display:flex; flex-direction:column; gap:14px; }
+.lot { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:16px 16px 14px; scroll-margin-top:16px; transition:border-color .15s, box-shadow .15s; }
+.lot.on { border-color:var(--ink); box-shadow:0 10px 30px -14px rgb(11 44 64 / .45); }
+.lot.top1 { border-color:var(--sun); background:linear-gradient(180deg,#fffaf0,#fff 40%); }
+.head { display:flex; gap:14px; align-items:flex-start; }
+.rank { font-size:34px; width:46px; height:46px; flex:none; border-radius:14px; display:grid; place-items:center; color:#fff; }
+.head h3 { font-size:19px; line-height:1.2; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; padding:3px 8px; border-radius:99px; }
+.t-short { background:#e2f5ec; color:#1d7a50; }
+.t-back { background:#fff1cf; color:#8a5a00; }
+.t-pass { background:#f1ece2; color:#7b6f5d; }
+.t-star { background:var(--sun); color:var(--ink); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:14px 0 10px; }
+@media (max-width:520px){ .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.stat { background:#f8f4ea; border-radius:12px; padding:8px 10px; min-width:0; }
+.stat b { display:block; font-size:17px; font-variant-numeric:tabular-nums; }
+.stat small { color:var(--mute); font-size:12px; }
+.kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:14px; margin-bottom:8px; }
+.kv dt { color:var(--mute); }
+.kv dd { margin:0; font-weight:600; }
+.pros, .cons { font-size:14px; padding-left:20px; margin:6px 0; }
+.pros li::marker { content:"+  "; color:var(--leaf); font-weight:900; }
+.cons li::marker { content:"!  "; color:var(--coral); font-weight:900; }
+.links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.links a { font-size:13px; font-weight:700; text-decoration:none; border:1.5px solid var(--line); border-radius:10px; padding:6px 10px; }
+.links a:hover { border-color:var(--ink); }
+.note { font-size:12px; color:var(--mute); margin-top:6px; }
+.sec { margin-top:34px; }
+.steps { columns:2 280px; column-gap:24px; font-size:15px; padding-left:20px; }
+.steps li { margin-bottom:6px; break-inside:avoid; }
+.foot { font-size:13px; color:var(--mute); margin-top:28px; }
+.split { display:flex; flex-wrap:wrap; gap:10px; }
+.split div { flex:1 1 160px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+.split b { display:block; font-family:Bagel, sans-serif; font-weight:400; font-size:26px; }
+.split small { color:var(--mute); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/puerto-rico/">← Puerto Rico</a></div>
+
+<header class="hero">
+  <div class="wrap" style="padding:0">
+    <div class="eb">Operation Squad House · Puerto Rico</div>
+    <h1>Land near the surf</h1>
+    <p>Hilly pasture in northwest Puerto Rico, 15–25 minutes from Domes (Rincón) and Crash Boat (Aguadilla). Best options first. Asking prices as of December 2026, so check each listing is still up before calling.</p>
+    <div class="goals"><span>$100k–200k cash</span><span>5–10 cuerdas</span><span>Garden, fruit trees, 2–5 cattle</span><span>Creek a plus</span><span>Near PR-2 / 111 / 115</span><span>Not oceanfront</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <section class="card mapcard" aria-labelledby="maph">
+      <h2 id="maph">Where they are</h2>
+      <p class="sub">Tap a number to jump to that listing. Dashed pins are neighborhood-level, not the exact parcel.</p>
+      <svg class="map" id="map" role="img" aria-label="Map of northwest Puerto Rico with land listings"></svg>
+      <div class="legend"><span><i style="background:var(--leaf)"></i>Shortlist</span><span><i style="background:#e0a200"></i>Backup</span><span><i style="background:#a59a88"></i>Pass</span><span><i style="background:var(--sea)"></i>Surf spot (ring ≈ 20 min)</span></div>
+    </section>
+
+    <section aria-labelledby="listh">
+      <h2 id="listh" class="sr" style="position:absolute;left:-9999px">Listings</h2>
+      <div class="tools" role="group" aria-label="Filter and sort">
+        <span class="lbl">Show</span>
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="short" aria-pressed="false">Shortlist</button>
+        <button class="chip" data-f="back" aria-pressed="false">Backups</button>
+        <button class="chip" data-f="pass" aria-pressed="false">Passes</button>
+        <span class="lbl" style="margin-left:8px">Sort</span>
+        <button class="chip" data-s="rank" aria-pressed="true">Best</button>
+        <button class="chip" data-s="price" aria-pressed="false">Price</button>
+        <button class="chip" data-s="size" aria-pressed="false">Size</button>
+        <button class="chip" data-s="surf" aria-pressed="false">Surf</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+
+  <section class="sec" aria-labelledby="splith">
+    <h2 id="splith">Split four ways</h2>
+    <p class="sub">Asking price ÷ 4, plus about 4% closing costs. Taxes (CRIM) are very low; plan on $100–200 a month for a caretaker.</p>
+    <div class="split" id="split"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="nexth">
+    <h2 id="nexth">Before making an offer</h2>
+    <ol class="steps">
+      <li>Get exact pins, CRIM tax IDs and the survey plan (plano de mensura) for #1, and check #2's pin on satellite.</li>
+      <li>Drive #1–#4 in one weekend; they're all within about 30 minutes of each other. Go after heavy rain.</li>
+      <li>Ask every agent: whose name is on the deed, are all heirs signing, is each lot legally split off, how much is usable (under ~30% slope), does the creek run year-round?</li>
+      <li>Confirm zoning on the Planning Board map before clearing any trees.</li>
+      <li>Check legal access (road frontage or recorded easement), FEMA flood zone, water and power at the road.</li>
+      <li>Sign an option contract (1–5% deposit) for a 60–90 day due-diligence window, and hire a local attorney-notario for the title study.</li>
+    </ol>
+  </section>
+
+  <p class="foot">From the squad's land-search briefing (Claude research, Dec 2026). Listings from ClasificadosOnline and Encuentra24. Drive times are estimates; check them in Google Maps. 1 cuerda ≈ 0.97 acre.</p>
+</div>
+
+<script>
+const MAP = {"W":900,"H":560,"munis":[{"n":"Santa Isabel","d":"M1511.8,926.8L1558.0,865.7L1552.3,826.4L1662.1,836.6L1702.6,871.5L1691.0,938.4L1615.9,1002.4Z","c":null},{"n":"Caguas","d":"M2049.4,542.5L2089.9,513.4L2130.3,385.2L2170.8,369.2L2205.5,382.3L2217.0,516.3L2240.2,548.4L2199.7,616.8L2205.5,654.7L2153.5,707.1L2130.3,647.4L2084.1,612.4Z","c":null},{"n":"Cataño","d":"M1980.0,130.1L2032.1,98.0L2061.0,154.9L2026.3,178.2L1962.7,168.0Z","c":null},{"n":"Morovis","d":"M1494.5,268.6L1523.4,270.0L1598.5,268.6L1633.2,315.2L1650.5,334.2L1627.4,401.2L1610.1,436.2L1506.0,462.4Z","c":null},{"n":"Florida","d":"M1292.1,238.0L1361.5,211.7L1378.8,303.6L1286.4,325.4Z","c":null},{"n":"Jayuya","d":"M1326.8,392.5L1326.8,487.2L1378.8,558.6L1361.5,622.6L1355.7,640.1L1349.9,641.6L1286.4,606.6L1193.9,629.9L1228.5,481.4L1263.2,494.5L1274.8,417.3Z","c":null},{"n":"Aibonito","d":"M1731.5,641.6L1847.1,593.5L1887.5,656.1L1876.0,737.6L1824.0,769.7L1719.9,685.2Z","c":null},{"n":"San Lorenzo","d":"M2153.5,707.1L2205.5,654.7L2199.7,616.8L2240.2,548.4L2315.3,510.5L2350.0,564.4L2355.8,656.1L2355.8,695.4L2344.2,740.6L2274.9,739.1L2222.8,771.1L2217.0,736.2L2153.5,712.9Z","c":null},{"n":"Vega Alta","d":"M1673.7,74.6L1731.5,93.6L1754.6,179.6L1748.8,248.2L1725.7,275.9L1667.9,287.5L1650.5,334.2L1633.2,315.2Z","c":null},{"n":"Maricao","d":"M592.7,567.3L662.0,546.9L789.2,580.4L887.5,609.5L858.6,663.4L743.0,643.0L662.0,654.7L546.4,603.7Z","c":null},{"n":"Rincón","d":"M240.0,262.8L332.5,367.7L263.2,395.4L188.0,284.6Z","c":[260,329]},{"n":"Cayey","d":"M1887.5,656.1L2026.3,673.6L2084.1,612.4L2130.3,647.4L2153.5,707.1L2153.5,712.9L2153.5,717.3L2072.5,721.6L2032.1,749.3L2014.7,836.6L1968.5,813.3L1910.7,820.6L1876.0,737.6Z","c":null},{"n":"Guaynabo","d":"M2026.3,178.2L2061.0,154.9L2066.7,249.6L2095.6,293.4L2107.2,395.4L2066.7,427.5L2003.2,424.5L2008.9,286.1L2043.6,255.5Z","c":null},{"n":"Canóvanas","d":"M2367.3,216.1L2448.3,205.9L2448.3,258.4L2448.3,401.2L2500.3,431.8L2477.2,466.8L2367.3,440.6L2396.2,356.0Z","c":null},{"n":"Corozal","d":"M1627.4,401.2L1650.5,334.2L1667.9,287.5L1725.7,275.9L1789.3,340.0L1760.4,462.4L1731.5,477.0L1673.7,490.1L1621.6,431.8Z","c":null},{"n":"Humacao","d":"M2436.7,698.3L2471.4,597.9L2517.6,558.6L2569.7,548.4L2656.4,605.2L2598.6,679.4L2563.9,781.3Z","c":null},{"n":"Arroyo","d":"M2107.2,842.4L2147.7,830.8L2205.5,935.5L2165.0,974.8L2124.6,955.9Z","c":null},{"n":"Barranquitas","d":"M1673.7,490.1L1731.5,477.0L1806.6,482.8L1812.4,584.8L1852.9,586.2L1847.1,593.5L1731.5,641.6L1633.2,605.2L1673.7,570.2Z","c":null},{"n":"Juncos","d":"M2315.3,510.5L2367.3,440.6L2477.2,466.8L2407.8,555.6L2355.8,656.1L2350.0,564.4Z","c":null},{"n":"Sabana Grande","d":"M662.0,654.7L743.0,643.0L789.2,830.8L812.3,857.0L690.9,843.9L656.3,810.4Z","c":null},{"n":"Comerío","d":"M1806.6,482.8L1870.2,468.2L1904.9,430.4L1928.0,459.5L1962.7,519.2L1904.9,565.8L1899.1,605.2L1852.9,586.2L1812.4,584.8Z","c":null},{"n":"Maunabo","d":"M2257.5,798.8L2477.2,878.8L2378.9,931.2L2326.9,910.8L2315.3,859.9Z","c":null},{"n":"Juana Díaz","d":"M1349.9,641.6L1355.7,640.1L1396.2,641.6L1402.0,755.1L1442.4,731.8L1546.5,759.5L1552.3,826.4L1558.0,865.7L1511.8,926.8L1448.2,915.2L1367.3,939.9L1384.6,893.3L1326.8,661.9Z","c":null},{"n":"Loíza","d":"M2511.9,181.1L2448.3,258.4L2448.3,205.9L2367.3,216.1L2350.0,172.4L2292.2,165.1L2251.7,122.8L2390.5,134.4Z","c":null},{"n":"Cabo Rojo","d":"M338.3,613.9L367.2,638.7L465.5,718.7L453.9,803.1L459.7,941.4L448.2,990.8L355.7,961.7L286.3,979.2L292.1,902.1L349.9,857.0L286.3,839.5L303.6,744.9L332.5,723.1Z","c":null},{"n":"Naranjito","d":"M1731.5,477.0L1760.4,462.4L1789.3,340.0L1910.7,363.3L1904.9,430.4L1870.2,468.2L1806.6,482.8Z","c":null},{"n":"Hormigueros","d":"M367.2,638.7L488.6,644.5L465.5,718.7Z","c":null},{"n":"Guayama","d":"M1968.5,813.3L2014.7,836.6L2032.1,749.3L2072.5,721.6L2153.5,717.3L2095.6,803.1L2107.2,842.4L2124.6,955.9L1985.8,1018.4L1928.0,1005.3L1887.5,1041.7L1904.9,877.3Z","c":null},{"n":"Vega Baja","d":"M1529.1,74.6L1673.7,74.6L1633.2,315.2L1598.5,268.6L1523.4,270.0Z","c":null},{"n":"Villalba","d":"M1396.2,641.6L1477.1,597.9L1523.4,599.3L1563.8,653.2L1546.5,759.5L1442.4,731.8L1402.0,755.1Z","c":null},{"n":"Toa Baja","d":"M1916.4,108.2L1980.0,130.1L1962.7,168.0L1916.4,195.7L1922.2,239.4L1829.7,230.7L1824.0,127.1Z","c":null},{"n":"San Germán","d":"M465.5,718.7L488.6,644.5L546.4,603.7L662.0,654.7L656.3,810.4L517.5,787.1L453.9,803.1Z","c":null},{"n":"Río Grande","d":"M2448.3,258.4L2511.9,181.1L2569.7,182.6L2639.0,246.7L2610.1,277.3L2633.3,319.6L2627.5,405.6L2615.9,424.5L2540.8,407.1L2523.4,436.2L2500.3,431.8L2448.3,401.2Z","c":null},{"n":"Ponce","d":"M1118.7,678.0L1159.2,640.1L1193.9,629.9L1286.4,606.6L1349.9,641.6L1326.8,661.9L1384.6,893.3L1367.3,939.9L1303.7,963.2L1222.8,928.3L1153.4,955.9L1112.9,937.0L1147.6,728.9Z","c":null},{"n":"Lajas","d":"M453.9,803.1L517.5,787.1L656.3,810.4L690.9,843.9L690.9,913.7L656.3,979.2L650.5,954.4L529.1,942.8L448.2,990.8L459.7,941.4Z","c":null},{"n":"San Sebastián","d":"M540.6,379.4L581.1,232.1L731.4,259.8L754.5,232.1L789.2,278.8L800.8,275.9L771.9,385.2L777.7,469.7L714.1,443.5L563.8,423.1L563.8,408.5Z","c":[671,351]},{"n":"Utuado","d":"M904.8,350.2L997.3,347.3L1055.1,306.5L1084.0,363.3L1257.4,342.9L1326.8,392.5L1274.8,417.3L1263.2,494.5L1228.5,481.4L1193.9,629.9L1159.2,640.1L1165.0,602.2L1118.7,530.9L1014.7,516.3L980.0,474.1L922.2,509.0L904.8,485.7Z","c":null},{"n":"Aguada","d":"M240.0,262.8L367.2,194.2L413.5,238.0L419.2,360.4L332.5,367.7Z","c":[330,281]},{"n":"Adjuntas","d":"M922.2,509.0L980.0,474.1L1014.7,516.3L1118.7,530.9L1165.0,602.2L1159.2,640.1L1118.7,678.0L1032.0,705.6L997.3,670.7L951.1,672.1L904.8,608.1L899.0,510.5Z","c":null},{"n":"Aguas Buenas","d":"M1928.0,459.5L2003.2,424.5L2066.7,427.5L2107.2,395.4L2130.3,385.2L2089.9,513.4L2049.4,542.5L2008.9,562.9L2003.2,512.0L1962.7,519.2Z","c":null},{"n":"Orocovis","d":"M1355.7,640.1L1361.5,622.6L1413.5,596.4L1402.0,516.3L1430.9,463.9L1506.0,462.4L1610.1,436.2L1627.4,401.2L1621.6,431.8L1673.7,490.1L1673.7,570.2L1633.2,605.2L1569.6,622.6L1523.4,599.3L1477.1,597.9L1396.2,641.6Z","c":null},{"n":"Ceiba","d":"M2627.5,405.6L2633.3,395.4L2691.1,444.9L2731.5,414.3L2847.1,410.0L2922.3,475.5L2881.8,538.2L2818.2,510.5L2835.6,551.3L2783.6,548.4L2789.3,522.1L2615.9,424.5Z","c":null},{"n":"Ciales","d":"M1257.4,342.9L1286.4,325.4L1378.8,303.6L1494.5,268.6L1506.0,462.4L1430.9,463.9L1402.0,516.3L1413.5,596.4L1361.5,622.6L1378.8,558.6L1326.8,487.2L1326.8,392.5Z","c":null},{"n":"Guánica","d":"M656.3,979.2L690.9,913.7L690.9,843.9L812.3,857.0L847.0,902.1L852.8,976.3L766.1,987.9L743.0,1022.8Z","c":null},{"n":"Culebra","d":"M3303.8,308L3367.4,338.6L3436.8,319.6L3488.8,372.1L3390.5,424.5L3321.2,396.9Z","c":null},{"n":"Arecibo","d":"M1003.1,77.5L1095.6,98.0L1234.3,60.0L1292.1,76.1L1292.1,238.0L1286.4,325.4L1257.4,342.9L1084.0,363.3L1055.1,306.5L997.3,347.3Z","c":null},{"n":"Naguabo","d":"M2523.4,436.2L2540.8,407.1L2615.9,424.5L2789.3,522.1L2783.6,548.4L2737.3,595.0L2691.1,576.0L2656.4,605.2L2569.7,548.4L2517.6,558.6Z","c":null},{"n":"Guayanilla","d":"M864.4,974.8L945.3,744.9L951.1,672.1L997.3,670.7L1003.1,832.2L1049.3,826.4L1055.1,868.6L1014.7,902.1L887.5,983.5Z","c":null},{"n":"Añasco","d":"M332.5,367.7L419.2,360.4L540.6,379.4L563.8,408.5L563.8,437.7L494.4,466.8L407.7,481.4L396.1,440.6L326.8,446.4L263.2,395.4Z","c":[414,421]},{"n":"Mayagüez","d":"M326.8,446.4L396.1,440.6L407.7,481.4L494.4,466.8L534.9,482.8L592.7,567.3L546.4,603.7L488.6,644.5L367.2,638.7L338.3,613.9L378.8,568.8ZM-875.5,710.0L-759.9,692.5L-731.0,755.1L-817.7,810.4L-887.1,763.8Z","c":[-147,626]},{"n":"San Juan","d":"M2176.6,135.9L2188.1,173.8L2251.7,214.6L2240.2,254.0L2182.4,271.5L2170.8,369.2L2130.3,385.2L2107.2,395.4L2095.6,293.4L2066.7,249.6L2061.0,154.9L2032.1,98.0Z","c":null},{"n":"Trujillo Alto","d":"M2240.2,254.0L2332.7,401.2L2286.4,373.5L2205.5,382.3L2170.8,369.2L2182.4,271.5Z","c":null},{"n":"Isabela","d":"M696.7,68.8L679.4,135.9L754.5,232.1L731.4,259.8L581.1,232.1L534.9,116.9L534.9,84.8L459.7,26.5L592.7,32.3Z","c":[607,143]},{"n":"Las Marías","d":"M563.8,408.5L563.8,423.1L714.1,443.5L777.7,469.7L789.2,580.4L662.0,546.9L592.7,567.3L534.9,482.8L494.4,466.8L563.8,437.7Z","c":[642,495]},{"n":"Quebradillas","d":"M696.7,68.8L783.4,77.5L789.2,278.8L754.5,232.1L679.4,135.9Z","c":null},{"n":"Lares","d":"M777.7,469.7L771.9,385.2L800.8,275.9L910.6,316.7L904.8,350.2L904.8,485.7L922.2,509.0L899.0,510.5L904.8,608.1L887.5,609.5L789.2,580.4Z","c":null},{"n":"Luquillo","d":"M2639.0,246.7L2772.0,283.2L2743.1,340.0L2667.9,410.0L2633.3,395.4L2627.5,405.6L2633.3,319.6L2610.1,277.3Z","c":null},{"n":"Peñuelas","d":"M997.3,670.7L1032.0,705.6L1118.7,678.0L1147.6,728.9L1112.9,937.0L1014.7,902.1L1055.1,868.6L1049.3,826.4L1003.1,832.2Z","c":null},{"n":"Las Piedras","d":"M2355.8,656.1L2407.8,555.6L2477.2,466.8L2500.3,431.8L2523.4,436.2L2517.6,558.6L2471.4,597.9L2436.7,698.3L2355.8,695.4Z","c":null},{"n":"Patillas","d":"M2153.5,717.3L2153.5,712.9L2217.0,736.2L2222.8,771.1L2257.5,798.8L2315.3,859.9L2326.9,910.8L2378.9,931.2L2274.9,953.0L2205.5,935.5L2147.7,830.8L2107.2,842.4L2095.6,803.1Z","c":null},{"n":"Barceloneta","d":"M1292.1,76.1L1378.8,81.9L1396.2,166.5L1361.5,211.7L1292.1,238.0Z","c":null},{"n":"Vieques","d":"M2922.3,702.7L3205.5,624.1L3407.9,670.7L3303.8,708.5L3182.4,718.7L3118.8,753.7L3072.6,736.2L2974.3,760.9Z","c":null},{"n":"Gurabo","d":"M2205.5,382.3L2286.4,373.5L2332.7,401.2L2367.3,440.6L2315.3,510.5L2240.2,548.4L2217.0,516.3Z","c":null},{"n":"Yauco","d":"M743.0,643.0L858.6,663.4L887.5,609.5L904.8,608.1L951.1,672.1L945.3,744.9L864.4,974.8L852.8,976.3L847.0,902.1L812.3,857.0L789.2,830.8Z","c":null},{"n":"Aguadilla","d":"M459.7,26.5L534.9,84.8L534.9,116.9L465.5,157.8L413.5,238.0L367.2,194.2L355.7,87.8L396.1,41.1Z","c":[445,132]},{"n":"Carolina","d":"M2176.6,135.9L2251.7,122.8L2292.2,165.1L2350.0,172.4L2367.3,216.1L2396.2,356.0L2367.3,440.6L2332.7,401.2L2240.2,254.0L2251.7,214.6L2188.1,173.8Z","c":null},{"n":"Hatillo","d":"M887.5,71.7L1003.1,77.5L997.3,347.3L904.8,350.2L910.6,316.7L933.7,243.8L910.6,200.1Z","c":null},{"n":"Yabucoa","d":"M2222.8,771.1L2274.9,739.1L2344.2,740.6L2355.8,695.4L2436.7,698.3L2563.9,781.3L2511.9,809.0L2477.2,878.8L2257.5,798.8Z","c":null},{"n":"Bayamón","d":"M1910.7,363.3L1922.2,239.4L1916.4,195.7L1962.7,168.0L2026.3,178.2L2043.6,255.5L2008.9,286.1L2003.2,424.5L1928.0,459.5L1904.9,430.4Z","c":null},{"n":"Cidra","d":"M1852.9,586.2L1899.1,605.2L1904.9,565.8L1962.7,519.2L2003.2,512.0L2008.9,562.9L2049.4,542.5L2084.1,612.4L2026.3,673.6L1887.5,656.1L1847.1,593.5Z","c":null},{"n":"Moca","d":"M413.5,238.0L465.5,157.8L534.9,116.9L581.1,232.1L540.6,379.4L419.2,360.4Z","c":[497,248]},{"n":"Toa Alta","d":"M1748.8,248.2L1829.7,230.7L1922.2,239.4L1910.7,363.3L1789.3,340.0L1725.7,275.9Z","c":null},{"n":"Manatí","d":"M1378.8,81.9L1482.9,103.8L1529.1,74.6L1523.4,270.0L1494.5,268.6L1378.8,303.6L1361.5,211.7L1396.2,166.5Z","c":null},{"n":"Camuy","d":"M783.4,77.5L887.5,71.7L910.6,200.1L933.7,243.8L910.6,316.7L800.8,275.9L789.2,278.8Z","c":null},{"n":"Coamo","d":"M1523.4,599.3L1569.6,622.6L1633.2,605.2L1731.5,641.6L1719.9,685.2L1824.0,769.7L1760.4,801.7L1702.6,871.5L1662.1,836.6L1552.3,826.4L1546.5,759.5L1563.8,653.2Z","c":null},{"n":"Dorado","d":"M1731.5,93.6L1800.8,84.8L1916.4,108.2L1824.0,127.1L1829.7,230.7L1748.8,248.2L1754.6,179.6Z","c":null},{"n":"Fajardo","d":"M2893.4,233.6L2933.8,254.0L2933.8,318.2ZM2633.3,395.4L2667.9,410.0L2743.1,340.0L2772.0,283.2L2841.4,242.3L2829.8,309.4L2847.1,410.0L2731.5,414.3L2691.1,444.9Z","c":null},{"n":"Salinas","d":"M1702.6,871.5L1760.4,801.7L1824.0,769.7L1876.0,737.6L1910.7,820.6L1968.5,813.3L1904.9,877.3L1887.5,1041.7L1847.1,1044.6L1812.4,992.3L1691.0,938.4Z","c":null}],"pts":{"domes":[194.2,276.4],"crash":[358.5,119.4],"voladoras":[489,256.5],"rioarriba":[544.2,429.6],"jaguey":[280.9,334.4],"marias":[435,350.8],"piedras":[651.3,297.1],"victoria":[417.6,205.9],"miraflores":[466.1,441.3],"llanadas":[611.1,135.9],"cidral":[702.5,342.8],"humatas":[514.4,475.2],"capa":[466.1,271.6],"aguacate":[450,101.9]}};
+const T = { short:{c:"#3fb37f",t:"Shortlist",k:"t-short"}, back:{c:"#e0a200",t:"Backup",k:"t-back"}, pass:{c:"#a59a88",t:"Pass",k:"t-pass"} };
+/* To add a listing: copy one object below. rank decides "Best" order. tier is short, back or pass. */
+const LOTS = [
+  {id:"voladoras", rank:1, tier:"short", star:"Top pick", name:"Moca, Bo. Voladoras", cda:6, price:159000, domes:35, crash:20, water:"Creek on the east and south sides", zoning:"R-G (farm + a house later)", cattle:"3–4 head",
+   pros:["Hilly with views, creek on two sides","About 2 min to PR-111, ~20 min to Crash Boat","Two separate 3-cuerda lots, so one could be resold"],
+   cons:["How much is steep vs. usable?","Road frontage or only an easement?","Pin is the neighborhood, not the parcel"],
+   agent:"Ricardo Pérez Tomás, Keller Williams Mayagüez", approx:true, lat:18.3789162, lon:-67.085824,
+   url:"https://www.encuentra24.com/puerto-rico-en/real-estate-for-sale-lots-land/bo-voladoras-terreno-en-moca/33363504"},
+  {id:"rioarriba", rank:2, tier:"short", star:"Best wish-list match", name:"Añasco, Bo. Río Arriba", cda:10, price:169000, domes:28, crash:30, water:"Creek on the east side + a spring", zoning:"SREP-A (protected farmland)", cattle:"5 head easily",
+   pros:["Two broad flat areas, ready pasture","Spring means year-round water","Views over the Río Grande de Añasco"],
+   cons:["House needs a farm-dwelling permit","Slightly past the 25-minute limit","Pin not yet checked on satellite"],
+   agent:"Ricardo Pérez Tomás, KW Mayagüez", approx:false, lat:18.27690523, lon:-67.05152265},
+  {id:"jaguey", rank:3, tier:"short", name:"Rincón, Bo. Jagüey", cda:9, price:200000, domes:12, crash:25, water:"None mentioned", zoning:"Ask the agent", cattle:"Maybe; neighbors may object",
+   pros:["Closest to Domes, ~12 min","Private dead-end street","Panoramic country and ocean views"],
+   cons:["At the top of the budget","No creek or utilities mentioned","Rincón neighbors may push back on cattle"],
+   agent:"Lymari Beniqué Morales, Beniqué Real Estate", approx:true, lat:18.333, lon:-67.215},
+  {id:"marias", rank:4, tier:"short", star:"Best cattle value", name:"Moca, Bo. Marías (PR-4403)", cda:12, price:125000, domes:28, crash:28, water:"None mentioned", zoning:"A-P (agricultural)", cattle:"5+ head",
+   pros:["Cheapest per cuerda on the shortlist","Wide, fully flat front on PR-4403","Room for 5+ head"],
+   cons:["Flatter and more visible than 'isolated'","A-P limits building and subdividing","No water mentioned"],
+   agent:"Pedro Omar González Silva, Pedro Omar Realty", approx:false, lat:18.3233321, lon:-67.1193215},
+  {id:"piedras", rank:5, tier:"short", star:"Title project", name:"San Sebastián, Bo. Piedras Blancas", cda:30, price:152200, domes:40, crash:28, water:"Ask", zoning:"Farmland (currently leased)", cattle:"Lots of room",
+   pros:["~30 cuerdas for about $5k each","Three parcels with separate tax IDs","Near the PR-111 expressway"],
+   cons:["Sold as-is; 1990s survey may not match records","Current tenant has first option to buy","About 40 min to Domes"],
+   agent:"Fernando Jusino Laboy, Jusino Realty", approx:true, lat:18.355, lon:-66.985},
+  {id:"victoria", rank:6, tier:"short", name:"Aguadilla, Bo. Victoria (PR-443 km 5)", cda:19.5, price:229000, domes:25, crash:12, water:"None mentioned", zoning:"C-R (conservation)", cattle:"Only if clearing is allowed",
+   pros:["~12 min to Crash Boat","Ridge with a view to Desecheo Island","Big: 16.3 + 3.5 cuerdas"],
+   cons:["$29k over budget","Conservation zoning may block clearing","Next to a shooting club (noise)"],
+   agent:"Carmen J. Montero Rossy, Monterossy Real Estate", approx:false, lat:18.40876, lon:-67.13011839},
+  {id:"miraflores", rank:7, tier:"back", name:"Añasco, Bo. Miraflores (PR-109 km 10.2)", cda:4.15, price:90000, domes:30, crash:30, water:"Creek on the boundary; water and power at the road", zoning:"—", cattle:"About 2 head",
+   pros:["Old coffee farm with fruit trees","Utilities at the road","Cheapest real option"], cons:["Small for cattle","~30 min to the beaches"], approx:true, lat:18.27, lon:-67.10},
+  {id:"llanadas", rank:8, tier:"back", name:"Isabela, Bo. Llanadas (PR-475 km 5.9)", cda:7.76, price:189900, domes:45, crash:25, water:"A water canal crosses it", zoning:"—", cattle:"Probably fine",
+   pros:["Water on the land","~25 min to Crash Boat"], cons:["~45 min to Domes","Probably flat, not hilly"], approx:true, lat:18.45, lon:-67.01},
+  {id:"cidral", rank:9, tier:"pass", name:"San Sebastián, Bo. Cidral (PR-111)", cda:6.25, price:116900, domes:40, crash:35, water:"Streams and a spring", zoning:"—", cattle:"Fine",
+   pros:["Streams and a spring"], cons:["35–40 min to the beaches"], approx:true, lat:18.3281, lon:-66.9532},
+  {id:"cidral2", rank:10, tier:"pass", name:"San Sebastián, Bo. Cidral (near PR-111 km 24)", cda:6.5, price:125000, domes:40, crash:35, water:"—", zoning:"—", cattle:"Fine",
+   pros:["Fertile land, resting from farming"], cons:["Too far from the surf"], approx:false, lat:18.328080, lon:-66.953197, nomap:true},
+  {id:"humatas", rank:11, tier:"pass", name:"Añasco, Bo. Humatas", cda:5.14, price:70000, domes:35, crash:38, water:"—", zoning:"—", cattle:"2–3 head",
+   pros:["Cheap and hilly"], cons:["35+ min away"], approx:true, lat:18.25, lon:-67.07},
+  {id:"capa", rank:12, tier:"pass", name:"Moca, Bo. Capá", cda:3.47, price:85000, domes:32, crash:20, water:"—", zoning:"—", cattle:"Too small",
+   pros:["Close to PR-111"], cons:["Too small for cattle"], approx:true, lat:18.37, lon:-67.10},
+  {id:"aguacate", rank:13, tier:"pass", name:"Aguadilla, Bo. Aguacate", cda:10, price:650000, domes:35, crash:10, water:"—", zoning:"—", cattle:"—",
+   pros:["Near Ramey"], cons:["$650k, flat developer land"], approx:true, lat:18.47, lon:-67.11},
+];
+const $ = s => document.querySelector(s);
+const money = n => "$" + Math.round(n).toLocaleString();
+const k = n => "$" + (n/1000).toFixed(n >= 100000 ? 0 : 1) + "k";
+const NS = "http://www.w3.org/2000/svg";
+const S = (t, a={}) => { const e = document.createElementNS(NS, t); for (const x in a) e.setAttribute(x, a[x]); return e; };
+
+/* map */
+const svg = $("#map"); svg.setAttribute("viewBox", `0 0 ${MAP.W} ${MAP.H}`);
+for (const m of MAP.munis) svg.append(S("path", {d:m.d, class:"muni"}));
+for (const m of MAP.munis) if (m.c) { const t = S("text", {x:m.c[0], y:m.c[1], class:"mlbl"}); t.textContent = m.n.toUpperCase(); svg.append(t); }
+const pxPerKm = Math.hypot(MAP.pts.domes[0]-MAP.pts.crash[0], MAP.pts.domes[1]-MAP.pts.crash[1]) / 19.4; // Domes–Crash Boat ≈ 19.4 km
+for (const [id, name] of [["domes","Domes"],["crash","Crash Boat"]]) {
+  const [x,y] = MAP.pts[id];
+  svg.append(S("circle", {cx:x, cy:y, r:(20/1.8)*pxPerKm, class:"ring"}));
+  const g = S("g", {class:"beach"}); g.append(S("circle", {cx:x, cy:y, r:10}));
+  const t = S("text", {x:x+11, y:y+(id==="crash"?-8:-10)}); t.textContent = "🏄 " + name; g.append(t); svg.append(g);
+}
+const pins = {};
+for (const l of [...LOTS].sort((a,b)=>b.rank-a.rank)) {
+  const p = MAP.pts[l.id]; if (!p || l.nomap) continue;
+  const g = S("g", {class:"pin"+(l.approx?" approx":""), tabindex:"0", role:"button", "aria-label":`#${l.rank} ${l.name}`});
+  g.append(S("circle", {cx:p[0], cy:p[1], r:19, fill:T[l.tier].c}));
+  const t = S("text", {x:p[0], y:p[1]+1}); t.textContent = l.rank; g.append(t);
+  g.addEventListener("click", () => focusLot(l.id, true));
+  g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); focusLot(l.id, true); } });
+  svg.append(g); pins[l.id] = g;
+}
+
+/* list */
+let filter = "all", sort = "rank";
+function card(l) {
+  const ppc = l.price / l.cda;
+  const box = document.createElement("article");
+  box.className = "lot" + (l.rank===1 ? " top1" : ""); box.id = "lot-" + l.id;
+  const gmaps = `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lon}`;
+  box.innerHTML = `
+    <div class="head"><div class="rank" style="background:${T[l.tier].c}">${l.rank}</div>
+      <div><h3>${l.name}</h3><div class="tags"><span class="tag ${T[l.tier].k}">${T[l.tier].t}</span>${l.star?`<span class="tag t-star">${l.star}</span>`:""}</div></div></div>
+    <div class="stats">
+      <div class="stat"><b>${money(l.price)}</b><small>asking</small></div>
+      <div class="stat"><b>${l.cda} cda</b><small>${k(ppc)} per cuerda</small></div>
+      <div class="stat"><b>${money(l.price/4)}</b><small>each, split 4 ways</small></div>
+      <div class="stat"><b>~${l.domes} / ~${l.crash}</b><small>min to Domes / Crash Boat</small></div>
+    </div>
+    <dl class="kv"><dt>Water</dt><dd>${l.water}</dd><dt>Zoning</dt><dd>${l.zoning}</dd><dt>Cattle</dt><dd>${l.cattle}</dd>${l.agent?`<dt>Agent</dt><dd>${l.agent}</dd>`:""}</dl>
+    <ul class="pros">${l.pros.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <ul class="cons">${l.cons.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="links"><a href="${gmaps}" target="_blank" rel="noopener">${l.approx?"Approx. area":"Listing pin"} in Google Maps ↗</a>${l.url?`<a href="${l.url}" target="_blank" rel="noopener">Listing ↗</a>`:""}</div>`;
+  box.addEventListener("mouseenter", () => focusLot(l.id, false));
+  return box;
+}
+function render() {
+  const keyf = {rank:l=>l.rank, price:l=>l.price, size:l=>-l.cda, surf:l=>Math.min(l.domes,l.crash)}[sort];
+  const list = LOTS.filter(l => filter==="all" || l.tier===filter).sort((a,b)=>keyf(a)-keyf(b) || a.rank-b.rank);
+  $("#list").replaceChildren(...list.map(card));
+  for (const id in pins) pins[id].style.opacity = (filter==="all" || LOTS.find(l=>l.id===id).tier===filter) ? 1 : .25;
+}
+function focusLot(id, scroll) {
+  document.querySelectorAll(".lot.on").forEach(e=>e.classList.remove("on"));
+  Object.values(pins).forEach(p=>p.classList.remove("on"));
+  let el = document.getElementById("lot-"+id);
+  if (!el && scroll) { filter = "all"; setPressed("f","all"); render(); el = document.getElementById("lot-"+id); }
+  if (el) { el.classList.add("on"); if (scroll) el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  if (pins[id]) { pins[id].classList.add("on"); pins[id].parentNode.append(pins[id]); }
+}
+function setPressed(attr, v) { document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute("aria-pressed", b.dataset[attr]===v)); }
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{ filter=b.dataset.f; setPressed("f",filter); render(); });
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ sort=b.dataset.s; setPressed("s",sort); render(); });
+render();
+
+/* split */
+$("#split").replaceChildren(...LOTS.filter(l=>l.tier==="short").slice(0,4).map(l=>{ const d=document.createElement("div"); d.innerHTML=`<small>#${l.rank} ${l.name.split(",")[0]}</small><b>${money(l.price*1.04/4)}</b><small>each, all-in</small>`; return d; }));
+</script>
+</body>
+</html>
