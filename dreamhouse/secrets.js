@@ -20,7 +20,13 @@ export const ROOMS = [
   { name: "Foyer", at: [.9, 0, 4], look: [0, 1.75, -3] },
   { name: "Living room", at: [-4.9, 0, -7.9], look: [-11, 1, -4.4] },
   { name: "Kitchen", at: [-2.9, 0, -4.5], look: [3.4, 1.1, -7.2] },
+  { name: "Dining room", at: [5.2, 0, 5], look: [9, .9, -.4] },
+  { name: "Library", at: [-4.9, 0, 3.9], look: [-11, 1.3, 1.6] },
+  { name: "Gym", at: [11.2, 0, -6.2], look: [7.4, 1, -7.8] },
   { name: "Main bedroom", at: [-5.3, 3.3, 2.9], look: [-8.4, 4, -3.4] },
+  { name: "Pool table", at: [5.2, 3.3, 4.6], look: [9, 4.2, -.6] },
+  { name: "Guest room", at: [10.9, 3.3, -5.6], look: [5, 4.1, -7.2] },
+  { name: "Bathroom", at: [1.2, 3.3, -5.4], look: [-1.4, 4.2, -8.6] },
   { name: "Basketball court", at: [21, 0, -4], look: [21, 2, -17] },
   { name: "Pool", at: [4.6, 0, -28.5], look: [8, 1.2, -14] },
   { name: "Fire pit", at: [-3.6, -.15, -21.6], look: [-7.6, .9, -17] }

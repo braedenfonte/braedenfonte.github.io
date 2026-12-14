@@ -277,7 +277,10 @@ Where this differs from older notes above, this section wins.
 - `dreamhouse/house.js` + `kit.js` = the model (meters). `textures.js` paints every surface in code. `water.js` = pool, tub, fire, sky, far trees. No photos or downloads are used; the rental listing was reference only, so never add its photos.
 - **To add a joke:** add one line to `SECRETS` in `dreamhouse/secrets.js` (place, size, optional close-up and caption). `dot: true` = small glowing marker; leave it out for a hidden one. The "Found x of y" total updates by itself. On localhost, press P in the house to print where you stand and what you look at.
 - **After any change to `house.js` or `kit.js`, run `node dreamhouse/src/bake.mjs 160`** (about 3 minutes). It works out the light into `light.bin`. If you forget, the house shows flat gray light and the console says so.
+- Rooms added later (library, dining room, gym, upstairs hall, pool-table room, guest room, bathroom) are in `dreamhouse/rooms.js`; their outer walls and windows are in `house.js`. A new room also needs entries in `PROBE`, `EXP`, `SEE` and `roomAt` in `app.js` and in `ROOMS` in `secrets.js`.
+- Wall mirrors (gym, bathroom) are the `WALLM` list in `app.js`. Phones skip them.
+- The mouse turns the view without dragging; a click hides the cursor, Esc frees it, R opens Rooms.
 - Surfaces ship as images in `dreamhouse/tex/`. After changing the `F` functions in `textures.js`, run `src/paint.mjs` then `src/paint.py` (steps are at the top of paint.mjs).
 - Bump the `?v=` tags in `dreamhouse/*.js` and `js/shell.js` together.
 - Public: no last names and no addresses.
-- Not built yet: dining rooms, library, other bedrooms, pool-table room, gym.
+- Not built: any third-floor or extra bedrooms.
