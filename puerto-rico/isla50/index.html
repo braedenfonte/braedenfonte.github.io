@@ -176,6 +176,9 @@ body.locked .wrap, body.locked .fabs { visibility:hidden; }
 .fx.kiss .big { color:#fff; text-shadow:0 0 30px #ff4fa0, 0 6px 0 #b0105a; }
 .fx.makeout { background:radial-gradient(circle, rgba(255,140,40,.6), rgba(110,10,0,.9)); animation:quake .12s linear 8; }
 .fx.makeout .big { color:#ffe14a; text-shadow:0 0 40px #ff5a00, 0 7px 0 #a01800; }
+.fx.domepiece { background:radial-gradient(circle, rgba(200,107,255,.55), rgba(60,0,80,.9)); animation:quake .11s linear 10; }
+.fx.domepiece .big { color:#fff; font-size:clamp(64px,17vw,210px); text-shadow:0 0 40px #c86bff, 0 7px 0 #6a1f9a; }
+.fx.domepiece .inner { margin-bottom:28vh; }
 .fx.cracked { background:rgba(10,20,30,.55); animation:quake .1s linear 12; }
 .fx.cracked .big { color:#fff; font-size:clamp(80px,22vw,260px); text-shadow:0 0 50px #fff, 0 8px 0 #9fb6c4, 0 16px 40px rgba(0,0,0,.5); }
 .fx.cracked .who { color:#fff; text-shadow:0 2px 10px #000; }
@@ -220,7 +223,7 @@ body.locked .wrap, body.locked .fabs { visibility:hidden; }
   </section>
   <div class="grid2">
     <section class="card"><h2>Leaderboard</h2><p class="sub">Ranked by points. Team goal is still 50 states.</p>
-      <div class="rules"><span>New state = 1</span><span>💋 Kiss = 2×</span><span>🔥 Make out = 3×</span><span>🥛 Cracked = 5×</span></div>
+      <div class="rules"><span>New state = 1</span><span>💋 Kiss = 2×</span><span>🔥 Make out = 3×</span><span>👄 Domepiece = 4×</span><span>🥛 Cracked = 5×</span></div>
       <div class="lb" id="lb"></div></section>
     <section class="card"><h2>The Race</h2><p class="sub">Running points for each guy over the trip.</p><div id="race"></div></section>
   </div>
@@ -246,6 +249,7 @@ const P = Object.fromEntries(PLAYERS.map(p=>[p.id,p]));
 const LEVELS = {
   kiss:    {em:"💋", name:"Kiss",     pts:2, hex:"#ff5aa0", shout:"SMOOCH CONFIRMED"},
   makeout: {em:"🔥", name:"Make out", pts:3, hex:"#ff8a2a", shout:"MAKE-OUT CONFIRMED"},
+  domepiece:{em:"👄", name:"Domepiece", pts:4, hex:"#c86bff", shout:"DOMEPIECE"},
   cracked: {em:"🥛", name:"Cracked",  pts:5, hex:"#e8f4fb", shout:"CRACKED"},
 };
 const TINY = new Set(["RI","DE","CT","NJ","MD","VT","NH","MA","HI"]);
@@ -510,15 +514,15 @@ function runFx(kind, by, state){
     const text = L ? L.shout : kind==="claim" ? `${NAMES[state]} CLAIMED` : "LOGGED. NO CLAIM.";
     const sub = L ? `${p.short} · +${L.pts} points` : kind==="claim" ? `${p.short} takes the state` : `${NAMES[state]} still belongs to ${P[claims[state]?.by]?.short || "someone else"}`;
     const cv = el("canvas"), fx = el("div",{class:"fx "+kind,role:"status","aria-live":"assertive"}, cv, el("div",{class:"inner"}, el("div",{class:"big"}, text), el("div",{class:"who",style:`color:${kind==="cracked"?"#fff":p.hex}`}, sub)));
-    if (kind==="cracked" || kind==="makeout") fx.append(el("div",{class:"flash"}));
+    if (kind==="cracked" || kind==="makeout" || kind==="domepiece") fx.append(el("div",{class:"flash"}));
     document.body.append(fx);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stop = reduce ? ()=>{} : particles(cv, kind, p.hex);
-    const len = {cracked:5200, makeout:3800, kiss:3400, claim:2600, dupe:1800}[kind];
+    const len = {cracked:5200, domepiece:4600, makeout:3800, kiss:3400, claim:2600, dupe:1800}[kind];
     let gone = false;
     const end = () => { if (gone) return; gone = true; fx.classList.add("out"); setTimeout(()=>{ stop(); fx.remove(); done(); }, 480); };
     fx.addEventListener("click", end); setTimeout(end, len);
-    if (navigator.vibrate && L) navigator.vibrate(kind==="cracked" ? [80,40,80,40,300] : [60,40,60]);
+    if (navigator.vibrate && L) navigator.vibrate(kind==="cracked" || kind==="domepiece" ? [80,40,80,40,300] : [60,40,60]);
   });
 }
 /* Canvas effects: emoji bursts, confetti, and the milk explosion. */
@@ -526,8 +530,8 @@ function particles(cv, kind, hex){
   const dpr = Math.min(2, devicePixelRatio||1), W = innerWidth, H = innerHeight;
   cv.width = W*dpr; cv.height = H*dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr);
   const parts = [], splats = [], cx = W/2, cy = H/2, rnd = (a,b)=>a+Math.random()*(b-a);
-  const emojis = {kiss:["💋","💋","💖","😘"], makeout:["🔥","🔥","💦","😮‍💨"], cracked:["🥛","🥛","🍼"], claim:["🎉","⭐","🏝️"], dupe:["📸"]}[kind];
-  const emojiCount = {kiss:70, makeout:80, cracked:24, claim:50, dupe:10}[kind];
+  const emojis = {kiss:["💋","💋","💖","😘"], makeout:["🔥","🔥","💦","😮‍💨"], domepiece:["👄","👄","👄","💋","👅"], cracked:["🥛","🥛","🍼"], claim:["🎉","⭐","🏝️"], dupe:["📸"]}[kind];
+  const emojiCount = {kiss:70, makeout:80, domepiece:110, cracked:24, claim:50, dupe:10}[kind];
   for (let i=0;i<emojiCount;i++) { const a = rnd(0, Math.PI*2), v = rnd(6, kind==="dupe"?8:22); parts.push({type:"emoji", ch:emojis[i%emojis.length], x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v-6, r:rnd(0,6), vr:rnd(-.2,.2), s:rnd(26,64), life:1}); }
   if (kind==="claim") for (let i=0;i<140;i++) { const a = rnd(0,Math.PI*2), v = rnd(4,18); parts.push({type:"conf", x:cx, y:cy, vx:Math.cos(a)*v, vy:Math.sin(a)*v-8, c:[hex,"#ffc94a","#fff","#4be3c1"][i%4], w:rnd(6,12), h:rnd(10,18), r:rnd(0,6), vr:rnd(-.3,.3), life:1}); }
   if (kind==="cracked") {
@@ -538,13 +542,19 @@ function particles(cv, kind, hex){
     setTimeout(()=>{ blast(cx, cy, 160, 40); }, 800);
     setTimeout(()=>{ blast(0, 0, 70, 26); blast(W, 0, 70, 26); }, 1250);
   }
+  // Domepiece: one giant pair of lips at the bottom spitting all over the screen
+  const lips = {x:cx, y:H*.8, s:Math.min(W,H)*.32};
+  if (kind==="domepiece") {
+    let n = 0; const spray = setInterval(()=>{ if (++n > 60) return clearInterval(spray);
+      for (let i=0;i<14;i++) { const a = -Math.PI/2 + rnd(-1.2,1.2), v = rnd(10,30); parts.push({type:"spit", x:lips.x+rnd(-lips.s*.2,lips.s*.2), y:lips.y-lips.s*.05, vx:Math.cos(a)*v, vy:Math.sin(a)*v, s:rnd(3,13), life:1}); } }, 45);
+  }
   let raf, t0 = performance.now();
   const milkBlob = (x, y, s) => { g.beginPath(); g.arc(x, y, s, 0, Math.PI*2); g.fill(); };
   function frame(now){
     const t = (now - t0)/1000; g.clearRect(0, 0, W, H);
     // stuck splats + drips (milk on the screen)
-    g.fillStyle = "#fbfdff";
     for (const s of splats) {
+      g.fillStyle = s.col || "#fbfdff";
       s.drip = Math.min(s.max, s.drip + s.speed);
       milkBlob(s.x, s.y, s.s);
       for (const b of s.blobs) milkBlob(s.x+b[0], s.y+b[1], b[2]);
@@ -560,8 +570,13 @@ function particles(cv, kind, hex){
         // some blobs splat onto the "glass" of the screen and start dripping
         if (Math.random() < .035 && splats.length < 140) { splats.push({x:q.x, y:q.y, s:q.s*rnd(1.2,2.4), drip:0, max:rnd(40,260), speed:rnd(.6,2.4), dw:q.s*rnd(.35,.6), blobs:Array.from({length:5},()=>[rnd(-1,1)*q.s*1.8, rnd(-1,1)*q.s*1.8, q.s*rnd(.3,.8)])}); parts.splice(i,1); continue; }
       }
+      else if (q.type==="spit") {
+        g.fillStyle = "rgba(200,235,255,.85)"; milkBlob(q.x, q.y, q.s); g.fillStyle = "rgba(255,255,255,.9)"; milkBlob(q.x - q.s*.3, q.y - q.s*.3, q.s*.35);
+        if (Math.random() < .03 && splats.length < 160) { splats.push({col:"rgba(200,235,255,.75)", x:q.x, y:q.y, s:q.s*rnd(1.3,2.2), drip:0, max:rnd(20,140), speed:rnd(.5,1.8), dw:q.s*.45, blobs:Array.from({length:3},()=>[rnd(-1,1)*q.s*1.5, rnd(-1,1)*q.s*1.5, q.s*rnd(.3,.7)])}); parts.splice(i,1); continue; }
+      }
       if (q.y > H + 120 || q.x < -200 || q.x > W + 200) parts.splice(i,1);
     }
+    if (kind==="domepiece" && t < 3.6) { const pulse = 1 + Math.sin(t*22)*.08; g.save(); g.translate(lips.x, lips.y); g.scale(pulse, 1/pulse); g.font = `${lips.s}px serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("👄", 0, 0); g.restore(); }
     if (t < 8) raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);
