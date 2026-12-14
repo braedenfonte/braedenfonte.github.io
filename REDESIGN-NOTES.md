@@ -271,3 +271,12 @@ Where this differs from older notes above, this section wins.
   footbridge 45.7 m; Cullum Road raised deck about 40-41 m over the lower road to Thayer (about 33 m), from 3 m samples in the code;
   pedestrian bridge from Cullum Road to Thayer 46.3 -> 45.0 m; roof parking entrance 47.8 -> 49.4 m.
 - All 10 named barracks use the "barracks" wall style: gray granite, one window per bay. The window grid is unchanged, so the party windows still line up.
+
+## Josh's House (dream house, Dec 2026)
+- Opens from the "Josh's House" sign on the map. `js/shell.js` `openHouse()` flies the map over the river (`flyAway` in `js/westpoint3d.js`), shows clouds while it loads, then hands over to `dreamhouse/app.js`.
+- `dreamhouse/house.js` + `kit.js` = the model (meters). `textures.js` paints every surface in code. `water.js` = pool, tub, fire, sky, far trees. No photos or downloads are used; the rental listing was reference only, so never add its photos.
+- **To add a joke:** add one line to `SECRETS` in `dreamhouse/secrets.js` (place, size, optional close-up and caption). `dot: true` = small glowing marker; leave it out for a hidden one. The "Found x of y" total updates by itself. On localhost, press P in the house to print where you stand and what you look at.
+- **After any change to `house.js` or `kit.js`, run `node dreamhouse/src/bake.mjs 160`** (about 3 minutes). It works out the light into `light.bin`. If you forget, the house shows flat gray light and the console says so.
+- Bump the `?v=` tags in `dreamhouse/*.js` and `js/shell.js` together.
+- Public: no last names and no addresses.
+- Not built yet: dining rooms, library, other bedrooms, pool-table room, gym.
