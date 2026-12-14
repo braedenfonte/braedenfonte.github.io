@@ -672,9 +672,9 @@ export async function create(o){
   const ease = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
   const homeFor = () => { const H = tilesOn ? HOME3D : HOME; return Object.assign({}, H, { dist: H.dist*Math.max(1, 1.7/(vw/vh)) }); };
   function applyCam(){ const s = Math.sin(cur.pol); cam.position.set(cur.tx + cur.dist*s*Math.sin(cur.az), cur.ty + cur.dist*Math.cos(cur.pol), cur.tz + cur.dist*s*Math.cos(cur.az)); cam.lookAt(cur.tx, cur.ty, cur.tz); }
-  function fly(to, dur, done){ if (tween && tween.done){ const d = tween.done; tween = null; d(); }
+  function fly(to, dur, done, curve){ if (tween && tween.done){ const d = tween.done; tween = null; d(); }
     if (!dur){ Object.assign(cur, to); tween = null; invalidate(); if (done) done(); return; }
-    tween = { from: Object.assign({}, cur), to, t0: performance.now(), dur, done, frames: 0, slowMs: 0 }; invalidate(); }
+    tween = { from: Object.assign({}, cur), to, t0: performance.now(), dur, done, curve, frames: 0, slowMs: 0 }; invalidate(); }
   function skip(){ if (!tween) return; const t = tween; tween = null; Object.assign(cur, t.to); invalidate(); if (t.done) t.done(); }
 
   /* ---------- labels ---------- */
@@ -698,7 +698,7 @@ export async function create(o){
   let watched = false, lastT = 0;
   function frame(now){
     raf = 0; if (dead || !active) return;
-    if (tween){ const k = Math.min(1, (now - tween.t0)/tween.dur), q = ease(k), f = tween.from, t = tween.to;
+    if (tween){ const k = Math.min(1, (now - tween.t0)/tween.dur), q = (tween.curve || ease)(k), f = tween.from, t = tween.to;
       for (const key in t) cur[key] = f[key] + (t[key] - f[key])*q;
       if (lastT && tween.frames++ > 4) tween.slowMs += now - lastT;
       if (o.watch && !watched && tween.frames > 34){ watched = true; if (tween.slowMs/(tween.frames - 5) > 45){ if (tween.done) tween.done(); tween = null; o.onSlow(); return; } }
@@ -1227,7 +1227,7 @@ export async function create(o){
     flyHome(instant){ atHome = true; fly(homeFor(), instant ? 0 : 520); },
     focus(id, done){ const l = o.landmarks.find(q => q.id === id); if (!l){ if (done) done(); return; } atHome = false; const p = V(l.x, l.y, (l.h || 0)/2);
       fly(tilesOn ? { tx: p.x, ty: p.y, tz: p.z, az: HOME3D.az + 0.35, pol: 1.22, dist: 9 } : { tx: p.x, ty: p.y, tz: p.z, az: HOME.az + 0.4, pol: 1.08, dist: 17 }, 650, done); },
-    flyAway(ms, done){ atHome = false; const a = -1.035, az = cur.az + Math.atan2(Math.sin(a - cur.az), Math.cos(a - cur.az)), p = V(1500, 1330, 0); fly({ tx: p.x, ty: 5, tz: p.z, az, pol: 1.3, dist: 70 }, ms, done); },   // lift off toward the Josh's House sign, over the river
+    flyAway(ms, done){ atHome = false; const a = -1.035, az = cur.az + Math.atan2(Math.sin(a - cur.az), Math.cos(a - cur.az)), p = V(1500, 1330, 0); fly({ tx: p.x, ty: 8, tz: p.z, az, pol: 1.3, dist: 46 }, ms, done, k => k*k*(1.35 - .35*k)); },   // lift off toward the Josh's House sign, over the river
     playIntro(done){ const to = homeFor(), p = V(650, 1250, 0); atHome = true; Object.assign(cur, { tx: p.x, ty: 0, tz: p.z, az: 0.15, pol: 1.44, dist: 200 }); fly(to, 4600, done); },
     dispose(){ dead = true; if (aerial) aerial.dispose(); world.panel.remove(); if (card) card.remove(); stage.querySelectorAll(".legend-banner").forEach(q => q.remove()); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
   };

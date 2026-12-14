@@ -2,7 +2,7 @@
 .dh,.dh-cloud{position:fixed;inset:0;z-index:400}
 .dh{background:#141a26;opacity:0;pointer-events:none;transition:opacity .9s ease;outline:none;overflow:hidden;font-family:inherit;color:#fff;-webkit-user-select:none;user-select:none}
 .dh.in{opacity:1;pointer-events:auto}
-.dh-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.dh-c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
 .dh::after{content:"";position:absolute;inset:0;background:#0b0d12;opacity:0;pointer-events:none;transition:opacity .25s}
 .dh.fade::after{opacity:1}
 .dh-b{appearance:none;border:0;background:rgba(14,16,22,.78);color:#fff;font:600 14px/1 inherit;font-family:inherit;padding:0 14px;min-height:44px;border-radius:8px;display:inline-flex;align-items:center;white-space:nowrap}
@@ -27,8 +27,13 @@ button.dh-b{cursor:pointer}button.dh-b:hover{background:rgba(30,33,42,.92)}
 .dh:not(.live) .dh-n,.dh:not(.live) .dh-rooms{visibility:hidden}
 .dh-stick{position:absolute;left:0;top:0;width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(14,16,22,.25);pointer-events:none;z-index:1}
 .dh-stick i{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.55)}
-.dh-cloud{z-index:399;pointer-events:none;opacity:0;transition:opacity 1.6s ease-in;background:radial-gradient(60% 50% at 30% 40%,#e9dfe8,transparent 70%),radial-gradient(55% 60% at 72% 62%,#d8cfe0,transparent 70%),radial-gradient(40% 40% at 60% 20%,#f3e3e0,transparent 70%),#b9b4c8;display:flex;align-items:flex-end;justify-content:center;color:#2a2c38}
+.dh-aim{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 3px rgba(0,0,0,.6);pointer-events:none;z-index:1;transition:transform .15s,background .15s}
+.dh-aim[hidden]{display:none}.dh-aim.on{transform:scale(2.6);background:#e0243c}
+/* flying through clouds: only transform and opacity move, so it stays smooth while the house loads behind it */
+.dh-cloud{z-index:399;pointer-events:none;opacity:0;transition:opacity .75s ease-in;background:radial-gradient(70% 60% at 50% 52%,#f0c9bd 0,#b99bb4 34%,#6a6590 68%,#3c4068 100%);overflow:hidden;perspective:700px;perspective-origin:50% 50%;color:#fff}
 .dh-cloud.in{opacity:1;pointer-events:auto}
-.dh-cloud p{margin:0 0 12vh;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s}
+.dh-cloud i{position:absolute;left:50%;top:50%;width:1500px;height:1050px;margin:-525px 0 0 -750px;background-size:100% 100%;will-change:transform,opacity;animation:dhfly var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes dhfly{0%{transform:translate3d(var(--x),var(--y),-4200px) rotate(var(--r));opacity:0}22%{opacity:.95}82%{opacity:.95}100%{transform:translate3d(var(--x),var(--y),640px) rotate(var(--r));opacity:0}}
+.dh-cloud p{position:absolute;left:0;right:0;bottom:12vh;text-align:center;margin:0;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .dh-cloud.wait p{opacity:1}
-@media (prefers-reduced-motion:reduce){.dh,.dh-cloud{transition-duration:.2s}.dh-say.in,.dh-n.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.dh,.dh-cloud{transition-duration:.2s}.dh-say.in,.dh-n.pop{animation:none}.dh-cloud i{display:none}}
