@@ -1,11 +1,11 @@
 /* Josh's House: the dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { buildHouse, UP } from "./house.js?v=20261213c";
-import { PIC } from "./textures.js?v=20261213c";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261213c";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261213c";
-const V = "20261213c", PI = Math.PI;
+import { buildHouse, UP } from "./house.js?v=20261213d";
+import { PIC } from "./textures.js?v=20261213d";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261213d";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261213d";
+const V = "20261213d", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   brick: { t: "brick", m: 1.2, r: .9, b: 1.1 }, slate: { t: "slate", m: 1.3, r: .7, b: 1.2 }, trimw: { c: 0xf2efe8, r: .55 }, paint: { c: 0xf1eee8, r: .5 }, wall: { c: 0xd6cfc4, r: .88 }, ceil: { c: 0xf2efea, r: .9 }, bead: { t: "bead", m: .8, r: .5, b: .6 }, black: { c: 0x17181b, r: .38 },
@@ -63,7 +63,7 @@ export async function open(o){
   /* ---------- moving props: basketball, shot glass of milk, TV picture ---------- */
   const ball = new THREE.Mesh(keep(new THREE.SphereGeometry(.12, 32, 20)), movable(new THREE.MeshStandardMaterial({ map: pics.ball, roughness: .6, envMap: env.court, envMapIntensity: 2.6 }))), B0 = [21, .12, -10.8]; ball.position.set(...B0); ball.rotation.set(.4, .3, 1); scene.add(ball);
   const shadow = new THREE.Mesh(keep(new THREE.CircleGeometry(.2, 24)), keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: .6 } }, vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }", fragmentShader: "varying vec2 u; uniform float k; void main(){ float d = length(u - .5)*2.; gl_FragColor = vec4(0., 0., 0., k*pow(max(0., 1. - d), 1.6)); }" }))); shadow.rotation.x = -PI/2; shadow.position.set(21, .004, -10.8); scene.add(shadow);
-  const MILK = [.15, .941, -6], shot = new THREE.Group(), prof = [[.001, 0], [.019, 0], [.0205, .004], [.028, .074], [.0262, .074], [.0198, .013], [.001, .013]].map(p => new THREE.Vector2(...p)), gl = keep(new THREE.LatheGeometry(prof, 28)), gm = clearMat(env.kitchen); gm.opacity = .22; gm.envMapIntensity = 3; shot.add(new THREE.Mesh(gl, gm)); const rim = new THREE.Mesh(keep(new THREE.TorusGeometry(.0271, .0011, 8, 36)), gm); rim.rotation.x = PI/2; rim.position.y = .074; shot.add(rim);
+  const MILK = [.15, .941, -6], shot = new THREE.Group(), prof = [[.001, 0], [.019, 0], [.0205, .004], [.028, .074], [.0262, .074], [.0198, .013], [.001, .013]].map(p => new THREE.Vector2(...p)), gl = keep(new THREE.LatheGeometry(prof, 28)), gm = clearMat(env.kitchen); gm.opacity = .12; gm.envMapIntensity = 1.2; shot.add(new THREE.Mesh(gl, gm)); const rim = new THREE.Mesh(keep(new THREE.TorusGeometry(.0271, .0011, 8, 36)), gm); rim.rotation.x = PI/2; rim.position.y = .074; shot.add(rim);
   const milk = new THREE.Mesh(keep(new THREE.CylinderGeometry(.0237, .0196, .046, 28)), movable(new THREE.MeshStandardMaterial({ color: 0xfffdf6, roughness: .35, envMap: env.kitchen, envMapIntensity: 2.4, emissive: 0x6b655c, emissiveIntensity: .5 }))); milk.position.y = .0375; shot.add(milk); shot.position.set(...MILK); shot.scale.setScalar(1.25); scene.add(shot); const ms = shadow.clone(); ms.material = shadow.material.clone(); bag.push(ms.material); ms.scale.setScalar(.28); ms.position.set(MILK[0], .942, MILK[2]); scene.add(ms); prop([.9, 1.9, -6.2], 0xffd9a8, .5);
   const tv = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.54, .86)), keep(new THREE.MeshBasicMaterial({ map: pics.tv, color: 0xdddddd }))); tv.position.set(-11.225, 1.945, -4.75); tv.rotation.set(0, PI/2, 0); tv.rotateX(.12); tv.visible = false; scene.add(tv);
 

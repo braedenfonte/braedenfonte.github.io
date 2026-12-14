@@ -281,7 +281,7 @@ async function start3D(){
   loading = true;
   try{
     await MAP.load(); resolveLandmarks();
-    const mod = await import("/js/westpoint3d.js?v=20261213c");
+    const mod = await import("/js/westpoint3d.js?v=20261213d");
     if (!want3D) { loading = false; return; }
     const made = await mod.create({
       stage, canvas: $("#campus3d"),
@@ -327,7 +327,7 @@ async function openHouse(){
   if (house || stage.classList.contains("playing")) return;
   if (!webglOK()){ toast("Josh's House needs 3D, and this browser can't show it."); return; }   // low-power mode still opens it (they asked), just without the map flight
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, ms)), me = house = { gone: false };
-  if (!document.querySelector("link[data-dh]")){ const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/dreamhouse/house.css?v=20261213c"; c.dataset.dh = ""; document.head.appendChild(c); await Promise.race([new Promise(r => { c.onload = r; }), wait(1500)]); }
+  if (!document.querySelector("link[data-dh]")){ const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/dreamhouse/house.css?v=20261213d"; c.dataset.dh = ""; document.head.appendChild(c); await Promise.race([new Promise(r => { c.onload = r; }), wait(1500)]); }
   const cloud = document.createElement("div"); cloud.className = "dh-cloud"; cloud.innerHTML = "<p>Almost there…</p>"; document.body.appendChild(cloud);
   const back = focusEl => { if (me.gone) return; me.gone = true; house = null; removeEventListener("popstate", onPop); cloud.remove(); stage.classList.remove("flying"); document.documentElement.style.overflow = ""; if (campus && me.to2D) to2D(); else if (campus){ campus.setActive(BF.view === "map"); campus.flyHome(); } const b = focusEl && LANDMARKS.find(l => l.go === "house").el.querySelector(".lm-b"); if (b) b.focus({ preventScroll: true }); };
   const onPop = () => { const a = me.api; if (a) a.close(); else back(true); };
@@ -336,7 +336,7 @@ async function openHouse(){
   const was2D = !campus;
   if (!campus && !calm && root.getAttribute("data-mode") !== "lite"){ want3D = true; await Promise.race([start3D(), wait(9000)]); if (me.gone) return; if (campus){ if (introEnd) introEnd(); await wait(250); } me.to2D = was2D; }   // the flight starts from the 3D map
   const flown = campus && !calm ? new Promise(r => { campus.flyAway(5600, r); setTimeout(r, 6400); }) : wait(0);
-  const opened = import("/dreamhouse/app.js?v=20261213c").then(m => me.gone ? null : m.open({ soundOn: () => Sound.on(), onClose: () => { if (history.state && history.state.house) history.back(); back(true); } }));
+  const opened = import("/dreamhouse/app.js?v=20261213d").then(m => me.gone ? null : m.open({ soundOn: () => Sound.on(), onClose: () => { if (history.state && history.state.house) history.back(); back(true); } }));
   opened.catch(() => {});
   if (campus && !calm) await wait(3900);
   cloud.classList.add("in");
