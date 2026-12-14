@@ -17,7 +17,7 @@ export const SECRETS = [
 // places in the Rooms menu: where you stand and what you face
 export const ROOMS = [
   { name: "Front door", at: [0, -.15, 14.5], look: [0, 2.2, 6] },
-  { name: "Foyer", at: [-.6, 0, 5], look: [.8, 1.7, -2] },
+  { name: "Foyer", at: [.9, 0, 4], look: [0, 1.75, -3] },
   { name: "Living room", at: [-4.9, 0, -7.9], look: [-11, 1, -4.4] },
   { name: "Kitchen", at: [-2.9, 0, -4.5], look: [3.4, 1.1, -7.2] },
   { name: "Main bedroom", at: [-5.3, 3.3, 2.9], look: [-8.4, 4, -3.4] },
