@@ -1,0 +1,129 @@
+{
+ "goz": {
+  "alt": "Gozalandia waterfall pouring into a swimming hole",
+  "by": "cavenaghi9",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg"
+ },
+ "crash": {
+  "alt": "Crash Boat beach and its old pier over clear blue-green water",
+  "by": "kx0101",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/23944599@N02/3682912686",
+  "pos": "78% 60%"
+ },
+ "rin": {
+  "alt": "Sunset behind palm trees on the beach in Rincón",
+  "by": "Bulaclac Paruparu",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/18156955@N00/411852652",
+  "pos": "25% 50%"
+ },
+ "osj": {
+  "alt": "Painted buildings in Old San Juan with a Puerto Rican flag",
+  "by": "H. Michael Miley",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/44082489@N00/47505080522",
+  "pos": "72% 50%"
+ },
+ "nye": {
+  "alt": "Holiday lights strung over a street in Old San Juan at night",
+  "by": "Harry Pujols",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/59689442@N00/388751960",
+  "pos": "38% 40%"
+ },
+ "flam": {
+  "alt": "White sand and turquoise water at Flamenco Beach",
+  "by": "Marco Zanferrari",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/13808203@N02/15584144756",
+  "pos": "42% 60%"
+ },
+ "ceiba": {
+  "alt": "The wake behind the ferry to Culebra",
+  "by": "sbeam",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/59222592@N00/12846458783"
+ },
+ "cul": {
+  "alt": "Playa Tortuga and its bay seen from the Culebrita lighthouse",
+  "by": "JRick1",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:North_Anchorage_View_From_Faro_Tower.JPG",
+  "pos": "50% 25%"
+ },
+ "home": {
+  "alt": "Old San Juan seen from the air",
+  "by": "Prayitno",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/34128007@N04/8665106060"
+ },
+ "sju": {
+  "alt": "San Juan from a plane window, with the engine and the ocean in view",
+  "by": "Prayitno",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/34128007@N04/22275730743"
+ },
+ "indio": {
+  "alt": "Limestone arch at Cueva del Indio above the Atlantic",
+  "by": "Yueyuemia",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cueva_del_Indio%2C_sea_view_on_the_cave%2C_March_17th_2018.jpg",
+  "pos": "35% 50%"
+ },
+ "pena": {
+  "alt": "Blue water and green cliffs along the Aguadilla shore",
+  "by": "Arturo Donate",
+  "lic": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=110152039",
+  "pos": "35% 50%"
+ },
+ "par": {
+  "alt": "Mangrove islands off La Parguera",
+  "by": "Hiram A. Gay",
+  "lic": "public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mangroves%2C_La_Parg%C3%BCera.jpg"
+ },
+ "vac": {
+  "alt": "Curved beach at Vacía Talega",
+  "by": "Josefito123",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playa_Baciatalega_20260502_113209.jpg"
+ },
+ "mar": {
+  "alt": "Mar Chiquita cove with waves coming through the gap",
+  "by": "Norma Arbelo Irizarry",
+  "lic": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Playa_Mar_Chiquita_-_Manati,_Puerto_Rico_-_panoramio_(2).jpg",
+  "pos": "30% 50%"
+ },
+ "mime": {
+  "alt": "Grassy ridge path on Cerro Mime with green mountains behind",
+  "by": "Abnel-gonzalez",
+  "lic": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cerro_Mime_en_Orocovis_Puerto_Rico.jpg"
+ },
+ "may": {
+  "alt": "Columbus statue and fountain in Plaza Colón, Mayagüez",
+  "by": "Todd Van Hoosear",
+  "lic": "public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Plaza_Col%C3%B3n_with_statue_-_Mayag%C3%BCez_Puerto_Rico.jpg",
+  "pos": "50% 0%"
+ },
+ "azul": {
+  "alt": "A raft passing between rock walls on the Río Tanamá, a similar canyon river nearby",
+  "by": "viviandnguyen_",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://www.flickr.com/photos/11849171@N00/8301893945",
+  "note": "A similar river nearby, the Tanamá",
+  "pos": "76% 50%"
+ },
+ "tin": {
+  "alt": "A clear pool below small falls in El Yunque, near Las Tinajas",
+  "by": "jeffgunn",
+  "lic": "CC BY 2.0",
+  "page": "https://www.flickr.com/photos/25483059@N08/5217023528",
+  "note": "A similar pool nearby in El Yunque"
+ }
+}
