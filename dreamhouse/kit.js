@@ -1,6 +1,7 @@
 /* Small geometry kit for the dream house. No three.js and no page access, so the same code runs in the browser (to draw the house)
    and in node (src/bake.mjs, which works out the light). Order and counts must be identical in both, so: only seeded randomness here. */
-export function makeKit(MATS){
+// props = small scanned models (props.bin); LMZ = the zone that also gets a light picture, so its flat pieces are listed as charts
+export function makeKit(MATS, props, LMZ){
   const groups = new Map(), colliders = [], lights = [], floors = []; let Z = "out", sd = 7;
   const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647, seed = n => { sd = n; };
   let M = [1,0,0, 0,1,0, 0,0,1, 0,0,0];   // current frame: 3x3 (rows) + offset
@@ -14,13 +15,17 @@ export function makeKit(MATS){
   const zone = (z, fn) => { const s = Z; Z = z; fn(); Z = s; };
   const W = [1,1,1];
   function vtx(g, x, y, z, nx, ny, nz, u, v, t){ const p = P(x, y, z), n = D(nx, ny, nz), l = Math.hypot(n[0], n[1], n[2]) || 1; g.p.push(p[0], p[1], p[2]); g.n.push(n[0]/l, n[1]/l, n[2]/l); g.u.push(u, v); g.c.push(t[0], t[1], t[2]); return g.p.length/3 - 1; }
+  // charts: a grid of points (m wide, k high, first point b) that can be painted as a rectangle in the light picture; us/vs = how far along each column/row is
+  const charts = [], chart = (g, b, m, k) => { if (g.zone !== LMZ || /glow|clear|glass|flower|leaf/.test(g.mat)) return; const d = (i, j) => Math.hypot(g.p[i*3] - g.p[j*3], g.p[i*3 + 1] - g.p[j*3 + 1], g.p[i*3 + 2] - g.p[j*3 + 2]), run = (n, at) => { const o = [0]; for (let i = 1; i < n; i++) o.push(o[i - 1] + at(i)); return o; }, r = k >> 1, c = m >> 1, us = run(m, i => d(b + r*m + i, b + r*m + i - 1)), vs = run(k, j => d(b + j*m + c, b + (j - 1)*m + c)), w = us[m - 1], h = vs[k - 1]; if (!(w > 1e-5 && h > 1e-5)) return; charts.push({ g, b, m, k, w, h, us: us.map(v => v/w), vs: vs.map(v => v/h) }); };
+  // a scanned model standing at x, y, z
+  function model(name, mat, x, y, z, ry = 0, s = 1){ const o = props[name], g = G(mat), b = g.p.length/3, n = o.p.length/3; at(x, y, z, ry, () => { for (let i = 0; i < n; i++) vtx(g, o.p[i*3]*s, o.p[i*3 + 1]*s, o.p[i*3 + 2]*s, o.n[i*3], o.n[i*3 + 1], o.n[i*3 + 2], o.u[i*2], o.u[i*2 + 1], W); }); for (const i of o.i) g.i.push(b + i); }
   // flat rectangle from corner o along u and v (normal = u x v), split into a grid so the baked light has enough points
   function quad(mat, o, u, v, { step = 0.45, t = W, uv = null, swap = false } = {}){ const g = G(mat), lu = Math.hypot(...u), lv = Math.hypot(...v), nu = Math.max(1, Math.ceil(lu/step - 1e-6)), nv = Math.max(1, Math.ceil(lv/step - 1e-6));
     const n = [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]], a = n.map(Math.abs), b = g.p.length/3;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++){ const s = i/nu, q = j/nv, x = o[0] + u[0]*s + v[0]*q, y = o[1] + u[1]*s + v[1]*q, z = o[2] + u[2]*s + v[2]*q; let U, V;
       if (uv){ U = uv[0] + (uv[2] - uv[0])*s; V = uv[1] + (uv[3] - uv[1])*q; } else if (a[1] >= a[0] && a[1] >= a[2]){ U = x; V = -z; } else if (a[0] >= a[2]){ U = z; V = y; } else { U = x; V = y; }
       vtx(g, x, y, z, n[0], n[1], n[2], swap ? V : U, swap ? U : V, t); }
-    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++){ const q = b + j*(nu + 1) + i, r = q + nu + 1; g.i.push(q, q + 1, r + 1, q, r + 1, r); } }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++){ const q = b + j*(nu + 1) + i, r = q + nu + 1; g.i.push(q, q + 1, r + 1, q, r + 1, r); } chart(g, b, nu + 1, nv + 1); }
   function box(mat, x0, y0, z0, x1, y1, z1, o = {}){ const no = o.no || "", w = x1 - x0, h = y1 - y0, d = z1 - z0;
     if (!no.includes("X")) quad(mat, [x1, y0, z1], [0, 0, -d], [0, h, 0], o); if (!no.includes("x")) quad(mat, [x0, y0, z0], [0, 0, d], [0, h, 0], o);
     if (!no.includes("Z")) quad(mat, [x0, y0, z1], [w, 0, 0], [0, h, 0], o); if (!no.includes("z")) quad(mat, [x1, y0, z0], [-w, 0, 0], [0, h, 0], o);
@@ -34,7 +39,7 @@ export function makeKit(MATS){
       S.forEach(q => S.forEach(s => { const a = f(s, hu), c = f(q, hv); const p = [0, 1, 2].map(k => (n[k] + u[k]*a + v[k]*c)*H[k]), core = p.map((e, k) => Math.max(-(H[k] - r), Math.min(H[k] - r, e))), dv = p.map((e, k) => e - core[k]); let l = Math.hypot(...dv); const nn = l > 1e-6 ? dv.map(e => e/l) : n;
           const bulge = puff*(1 - a*a)*(1 - c*c), q3 = core.map((e, k) => e + nn[k]*r + n[k]*bulge); const nb = [nn[0] + u[0]*a*puff*3 + v[0]*c*puff*3, nn[1] + u[1]*a*puff*3 + v[1]*c*puff*3, nn[2] + u[2]*a*puff*3 + v[2]*c*puff*3];
           const U = a*hu + cx, V = c*hv + (Math.abs(n[1]) > 0.5 ? cz : y); vtx(g, cx + q3[0], y + hh + q3[1], cz + q3[2], nb[0], nb[1], nb[2], swap ? V : U, swap ? U : V, t); }));
-      const m = S.length; for (let j = 0; j < m - 1; j++) for (let i = 0; i < m - 1; i++){ const q = b + j*m + i; g.i.push(q, q + 1, q + m + 1, q, q + m + 1, q + m); } }); }
+      const m = S.length; for (let j = 0; j < m - 1; j++) for (let i = 0; i < m - 1; i++){ const q = b + j*m + i; g.i.push(q, q + 1, q + m + 1, q, q + m + 1, q + m); } if (w*h + h*d + w*d > .12) chart(g, b, m, m); }); }
   // turned shape: profile = [[radius, y], ...] from bottom to top
   function lathe(mat, cx, y, cz, prof, seg = 16, { t = W, sx = 1, sz = 1 } = {}){ const g = G(mat), b = g.p.length/3, m = seg + 1; let len = 0;
     prof.forEach((q, j) => { const a = prof[Math.max(0, j - 1)], c = prof[Math.min(prof.length - 1, j + 1)]; let dr = c[0] - a[0], dy = c[1] - a[1]; const l = Math.hypot(dr, dy) || 1; dr /= l; dy /= l; if (j) len += Math.hypot(q[0] - prof[j - 1][0], q[1] - prof[j - 1][1]);
@@ -49,10 +54,10 @@ export function makeKit(MATS){
       for (let i = 0; i <= seg; i++){ const an = i/seg*Math.PI*2, co = Math.cos(an), si = Math.sin(an)*flat, n = [0, 1, 2].map(k => s[k]*co + w[k]*si); vtx(g, q[0] + n[0]*r, q[1] + n[1]*r, q[2] + n[2]*r, n[0], n[1], n[2], i/seg*r*6.28, len, t); } });
     for (let j = 0; j < pts.length - 1; j++) for (let i = 0; i < seg; i++){ const q = b + j*m + i; g.i.push(q, q + m + 1, q + 1, q, q + m, q + m + 1); } }
   // any surface from a function (s, q in 0..1) -> [x, y, z]; both = draw the back too
-  function sheet(mat, nu, nv, fn, { t = W, uv = null, both = false, flip = false } = {}){ for (const side of both ? [1, -1] : [flip ? -1 : 1]){ const g = G(mat), b = g.p.length/3, m = nu + 1;
+  function sheet(mat, nu, nv, fn, { t = W, uv = null, both = false, flip = false, lm = false, n: fixed = null } = {}){ for (const side of both ? [1, -1] : [flip ? -1 : 1]){ const g = G(mat), b = g.p.length/3, m = nu + 1;
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++){ const s = i/nu, q = j/nv, p = fn(s, q), e = 1e-3, a = fn(Math.min(1, s + e), q), a0 = fn(Math.max(0, s - e), q), c = fn(s, Math.min(1, q + e)), c0 = fn(s, Math.max(0, q - e)), du = [0, 1, 2].map(k => a[k] - a0[k]), dv = [0, 1, 2].map(k => c[k] - c0[k]);
-        const n = [du[1]*dv[2] - du[2]*dv[1], du[2]*dv[0] - du[0]*dv[2], du[0]*dv[1] - du[1]*dv[0]].map(k => k*side), w = uv ? uv(s, q, p) : [p[0], Math.abs(n[1]) > Math.abs(n[2]) ? -p[2] : p[1]]; vtx(g, p[0], p[1], p[2], n[0], n[1], n[2], w[0], w[1], t); }
-      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++){ const q = b + j*m + i; side > 0 ? g.i.push(q, q + 1, q + m + 1, q, q + m + 1, q + m) : g.i.push(q, q + m + 1, q + 1, q, q + m, q + m + 1); } } }
+        const n = [du[1]*dv[2] - du[2]*dv[1], du[2]*dv[0] - du[0]*dv[2], du[0]*dv[1] - du[1]*dv[0]].map(k => k*side), w = uv ? uv(s, q, p) : [p[0], Math.abs(n[1]) > Math.abs(n[2]) ? -p[2] : p[1]]; if (fixed) for (let k = 0; k < 3; k++) n[k] = fixed[k]; vtx(g, p[0], p[1], p[2], n[0], n[1], n[2], w[0], w[1], t); }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++){ const q = b + j*m + i; side > 0 ? g.i.push(q, q + 1, q + m + 1, q, q + m + 1, q + m) : g.i.push(q, q + m + 1, q + 1, q, q + m, q + m + 1); } if (lm) chart(g, b, m, nv + 1); } }
   function tri(mat, a, b, c, t = W){ const g = G(mat), u = [0, 1, 2].map(k => b[k] - a[k]), v = [0, 1, 2].map(k => c[k] - a[k]), n = [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]], ax = Math.abs(n[0]) > Math.abs(n[2]);
     const i = [a, b, c].map(p => vtx(g, p[0], p[1], p[2], n[0], n[1], n[2], ax ? p[2] : p[0], p[1], t)); g.i.push(...i); }
   // things you can't walk through: boxes and posts, each with a height range (world meters)
@@ -69,5 +74,7 @@ export function makeKit(MATS){
         else { if (pos) zone(pos[0], () => quad(pos[1], [c + t/2, r, q], [0, 0, -w], [0, h, 0], { step, t: pos[2] || W })); if (neg) zone(neg[0], () => quad(neg[1], [c - t/2, r, p], [0, 0, w], [0, h, 0], { step, t: neg[2] || W })); if (solid) block(c - t/2, p, c + t/2, q, r, s); } } }
     holes.forEach(([h0, h1, b, e]) => { const z = (neg || pos || ["hall"])[0], w = h1 - h0, h = e - b, f = c - t/2, k = c + t/2, sb = Math.abs(b) < 0.01 ? b + 0.008 : b; zone(z, () => { if (axis === "x"){ quad(rev, [h0, b, k], [0, 0, -t], [0, h, 0]); quad(rev, [h1, b, f], [0, 0, t], [0, h, 0]); quad(rev, [h0, e, f], [w, 0, 0], [0, 0, t]); if (b > y0 + 0.01) quad(rev, [h0, sb, k], [w, 0, 0], [0, 0, -t]); }
         else { quad(rev, [f, b, h0], [t, 0, 0], [0, h, 0]); quad(rev, [k, b, h1], [-t, 0, 0], [0, h, 0]); quad(rev, [f, e, h0], [t, 0, 0], [0, 0, w]); if (b > y0 + 0.01) quad(rev, [f, sb, h1], [t, 0, 0], [0, 0, -w]); } }); }); }
-  return { groups, colliders, lights, floors, rnd, seed, at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, tri, wall, block, blockAt, post, floor, light, P };
+  return { groups, charts, model, colliders, lights, floors, rnd, seed, at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, tri, wall, block, blockAt, post, floor, light, P };
 }
+// unpack props.bin
+export function readProps(buf){ const v = new DataView(buf), l = v.getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, l))), o = {}; for (const h of H){ const s = 4 + l + h.off, n = h.n, p = [], N = [], u = [], i = []; for (let a = 0; a < n; a++){ for (let k = 0; k < 3; k++){ p.push(h.lo[k] + v.getUint16(s + a*6 + k*2, true)/65535*(h.hi[k] - h.lo[k])); N.push(v.getInt8(s + n*10 + a*3 + k)/127); } u.push(v.getUint16(s + n*6 + a*4, true)/65535, v.getUint16(s + n*6 + a*4 + 2, true)/65535); } const e = s + n*13 + (n*13)%2; for (let a = 0; a < h.t; a++) i.push(v.getUint16(e + a*2, true)); o[h.name] = { p, n: N, u, i }; } return o; }
