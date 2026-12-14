@@ -1,5 +1,5 @@
-@font-face { font-family: Bagel; src: url(./fonts/bagel.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Figtree; src: url(./fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: Bagel; src: url(../fonts/bagel.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
 :root { --deep: #0a3d5c; --sea: #12b5bd; --foam: #e3f8f6; --sand: #fff3dc; --coral: #ff5f4a; --sun: #ffc94a; --ink: #0b2c40; --gut: clamp(20px, 5vw, 72px); --top: calc(env(safe-area-inset-top) + 64px); }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--deep); scroll-padding-top: 64px; }

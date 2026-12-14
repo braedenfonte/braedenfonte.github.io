@@ -3,65 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0a3d5c">
-<title>Puerto Rico · Seven days around the island</title>
-<meta name="description" content="Seven days around Puerto Rico: beaches, waterfalls, mountains, Culebra and New Year's Eve in Old San Juan.">
+<title>Puerto Rico · Braeden Fonte</title>
+<meta name="description" content="Everything Puerto Rico: the trip, the brief, Isla 50 and the squad house land search.">
 <link rel="preload" href="./fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="./trip.css?v=26">
-<link rel="stylesheet" href="./end.css?v=26">
-<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
-<script type="module" src="./trip.js?v=26"></script>
+<style>
+@font-face { font-family: Bagel; src: url(./fonts/bagel.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(./fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --deep:#0a3d5c; --sea:#12b5bd; --sand:#fff3dc; --coral:#ff5f4a; --sun:#ffc94a; --ink:#0b2c40; --gut:clamp(18px,5vw,64px); }
+* { box-sizing:border-box; margin:0; }
+html { background:var(--deep); }
+body { font:500 17px/1.5 Figtree, system-ui, sans-serif; color:#fff; min-height:100vh; -webkit-font-smoothing:antialiased;
+  background: radial-gradient(900px 500px at 90% -10%, rgb(255 201 74 / .28), transparent 60%), radial-gradient(800px 600px at -10% 110%, rgb(18 181 189 / .35), transparent 60%), linear-gradient(180deg, #0d4a6e, var(--deep) 60%); }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--sun); outline-offset:3px; }
+.top { padding:calc(env(safe-area-inset-top) + 14px) var(--gut) 0; }
+.top a { font-weight:650; text-decoration:none; opacity:.9; }
+.top a:hover { text-decoration:underline; }
+header { padding:clamp(28px,7vw,72px) var(--gut) 24px; max-width:1180px; margin:0 auto; }
+.eb { font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:750; color:var(--sun); }
+h1 { font-family:Bagel, system-ui, sans-serif; font-weight:400; font-size:clamp(56px,13vw,132px); line-height:.9; margin:10px 0 14px;
+  background:linear-gradient(180deg, #fff 30%, #bff3f1); -webkit-background-clip:text; background-clip:text; color:transparent; }
+header p { max-width:52ch; color:#cfe9ef; }
+#count { display:inline-block; margin-top:16px; font-size:14px; font-weight:700; background:rgb(255 255 255 / .1); border:1px solid rgb(255 255 255 / .2); border-radius:99px; padding:6px 14px; }
+.grid { max-width:1180px; margin:0 auto; padding:8px var(--gut) 60px; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:18px; }
+.tile { position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:250px; padding:22px; border-radius:24px; text-decoration:none; overflow:hidden; isolation:isolate;
+  box-shadow:0 20px 50px -24px rgb(0 0 0 / .6); transition:transform .2s, box-shadow .2s; }
+.tile:hover { transform:translateY(-4px); box-shadow:0 28px 60px -24px rgb(0 0 0 / .7); }
+.tile::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--bg); }
+.tile .ico { position:absolute; top:18px; right:20px; font-size:44px; line-height:1; filter:drop-shadow(0 4px 8px rgb(0 0 0 / .25)); }
+.tile .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; opacity:.85; }
+.tile h2 { font-family:Bagel, system-ui, sans-serif; font-weight:400; font-size:34px; line-height:.95; margin:6px 0 8px; }
+.tile p { font-size:15px; opacity:.92; max-width:36ch; }
+.tile .go { margin-top:14px; font-weight:800; font-size:15px; display:inline-flex; gap:8px; align-items:center; }
+.tile .go span { transition:transform .2s; }
+.tile:hover .go span { transform:translateX(4px); }
+.tile.dark { color:var(--ink); }
+.soon { border:2px dashed rgb(255 255 255 / .25); border-radius:24px; min-height:250px; display:grid; place-items:center; text-align:center; color:#9cc3d0; padding:22px; font-size:15px; }
+@media (prefers-reduced-motion: reduce) { .tile, .tile .go span { transition:none; } }
+</style>
 </head>
 <body>
-<div id="map" aria-hidden="true"></div>
-<div id="light" aria-hidden="true"></div><div id="sun" aria-hidden="true"></div>
-<div id="veil" aria-hidden="true"></div>
-<canvas id="plane" aria-hidden="true"></canvas>
-
+<div class="top"><a href="/">← Braeden Fonte</a></div>
 <header>
-  <a class="home" href="/">Braeden Fonte</a>
-  <nav id="days" aria-label="Jump to a day"></nav>
-  <a class="all" href="#trip">All stops</a>
+  <div class="eb">Isla del Encanto · with the boys</div>
+  <h1>Puerto Rico</h1>
+  <p>The trip, the plan, the Instagram hunt and the long game: a piece of land of our own out west.</p>
+  <span id="count"></span>
 </header>
 
-<main id="top">
-  <section class="intro" id="intro">
-    <div>
-      <h1>Puerto Rico</h1>
-      <p>Seven days around the island, December 27 to January 2.</p>
-      <button type="button" id="start">Start the trip</button>
-    </div>
-  </section>
-  <div id="stops"></div>
-  <section id="takeoff" aria-hidden="true"></section>
-  <section class="trip" id="trip" aria-labelledby="trip-title">
-    <h2 id="trip-title">And that was Puerto Rico</h2>
-    <p id="sub"></p>
+<main class="grid" id="grid" aria-label="Puerto Rico pages"></main>
 
-    <div id="replaybox">
-      <div class="status"><p><b id="now"></b><span id="when"></span></p><span id="far"></span></div>
-      <svg id="replay" role="img" aria-label="Map of the route around Puerto Rico"></svg>
-      <div class="controls"><button type="button" id="play">Play</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the trip"><div id="pick" role="group" aria-label="Play one day"></div></div>
-      <p class="key"><i class="car"></i>Car <i class="boat"></i>Ferry <i class="walk"></i>On foot <i class="swim"></i>Swimming</p>
-    </div>
-
-    <div class="pair">
-      <div id="receipt"><div class="paper"><h3>The damage</h3><p>Puerto Rico, Dec 27 to Jan 2</p><ul id="rows"></ul><p class="sum"><span>Total</span><b>Worth it</b></p></div></div>
-      <div id="guess"><p id="count"></p><h3 id="ask"></h3><output id="dialv" for="dial"></output><div class="dial"><input type="range" id="dial" aria-labelledby="ask"><span id="truth" hidden></span></div><p id="verdict" aria-live="polite"></p><button type="button" id="check">Lock it in</button></div>
-    </div>
-
-    <div id="night"><h3>What the nights sound like</h3><p id="hint" aria-live="polite">Tap anywhere in the dark</p><button type="button" id="one">Call a coquí</button></div>
-
-    <h2 class="small">Every stop</h2>
-    <ol id="list"></ol>
-    <button type="button" id="again">Go around again</button>
-    <details id="credits"><summary>Photo and map credits</summary><ul></ul></details>
-  </section>
-</main>
-
-<button type="button" id="next" hidden><span>Next stop</span><b></b></button>
-<noscript><p class="nojs">Turn on JavaScript to see the trip.</p></noscript>
+<script>
+/* To add something to this tab, add one object to this list. */
+const ITEMS = [
+  { href:"./trip/", kicker:"Dec 27 – Jan 2", title:"The Trip", icon:"🗺️",
+    text:"Seven days around the island, stop by stop on a live map, with the route replay and the damage.",
+    bg:"linear-gradient(150deg,#12b5bd,#0a6f8e 70%)" },
+  { href:"./brief/", kicker:"Narrated briefing", title:"Operation Puerto Freako", icon:"🎙️",
+    text:"The self-playing brief: route, three courses of action around New Year's, lodging and the cost analysis.",
+    bg:"linear-gradient(150deg,#ff5f4a,#b8304f 75%)" },
+  { href:"https://claude.ai/artifact/AtitRvSVWpbmTNfbGR8uk6", external:true, kicker:"Live tracker", title:"Isla 50", icon:"📸",
+    text:"One Instagram from all 50 states, collected on one island. Map, leaderboard and the race.",
+    bg:"linear-gradient(150deg,#22304a,#061826 75%)" },
+  { href:"./land/", kicker:"Operation Squad House", title:"Land Options", icon:"🌴", dark:true,
+    text:"Ranked land listings near Domes and Crash Boat, best first, with the four-way split.",
+    bg:"linear-gradient(150deg,#ffe08a,#ffc94a 55%,#f3a73c)" },
+];
+const grid = document.getElementById("grid");
+for (const it of ITEMS) {
+  const a = document.createElement("a");
+  a.className = "tile" + (it.dark ? " dark" : ""); a.href = it.href; a.style.setProperty("--bg", it.bg);
+  if (it.external) { a.target = "_blank"; a.rel = "noopener"; }
+  a.innerHTML = `<span class="ico" aria-hidden="true">${it.icon}</span><span class="k">${it.kicker}</span><h2>${it.title}</h2><p>${it.text}</p><span class="go">${it.external ? "Open in Claude" : "Open"} <span aria-hidden="true">${it.external ? "↗" : "→"}</span></span>`;
+  grid.append(a);
+}
+const soon = document.createElement("div"); soon.className = "soon"; soon.textContent = "More coming soon"; grid.append(soon);
+const d = Math.ceil((new Date(2026,11,27) - new Date()) / 864e5);
+document.getElementById("count").textContent = d > 0 ? `${d} day${d===1?"":"s"} until wheels down in San Juan` : d > -7 ? "We're on the island" : "Already went. Planning the next one.";
+</script>
 </body>
 </html>
