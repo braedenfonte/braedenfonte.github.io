@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13T06:36:09-05:00",
+ "updated": "2026-12-14T06:55:00-05:00",
  "team": "Buffalo Bills",
  "record": {
-  "w": 10,
+  "w": 11,
   "l": 2
  },
- "standing": "Leads the AFC East by 3 games",
- "pf": 350,
- "pa": 244,
+ "standing": "Leads the AFC East by 4 games",
+ "pf": 390,
+ "pa": 281,
  "results": [
   {
    "wk": 1,
@@ -112,67 +112,69 @@
    "os": 26,
    "res": "L",
    "note": "Allen stopped on 4th-down QB sneak at the 1 in the final two minutes; Patriots complete season sweep"
+  },
+  {
+   "wk": 13,
+   "date": "Dec 13",
+   "opp": "at Green Bay",
+   "bs": 40,
+   "os": 37,
+   "res": "W",
+   "note": "Rallied from 30-13 down; Allen 1-yd sneak with 21 seconds left"
   }
  ],
  "afcEast": [
   {
    "team": "Buffalo Bills",
-   "w": 10,
+   "w": 11,
    "l": 2,
    "me": true
   },
   {
    "team": "New England Patriots",
    "w": 7,
-   "l": 5
+   "l": 6
   },
   {
    "team": "New York Jets",
    "w": 4,
-   "l": 8
+   "l": 9
   },
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 11
+   "l": 12
   }
  ],
  "lastGame": {
-  "title": "Patriots 26, Bills 24",
+  "title": "Bills 40, Packers 37",
   "stats": [
-   "Josh Allen: 18/31, 217 yds, 2 TD, 1 INT; 8 rush, 70 yds",
-   "James Cook III: 15 rush, 53 yds, 1 TD",
-   "Khalil Shakir: 5 rec, 90 yds, 1 TD (61-yd TD)",
-   "Dalton Kincaid: 4 rec, 41 yds, 1 TD",
-   "Defense: 6 sacks (Ed Oliver 1.5, TJ Parker 1.5)"
+   "Josh Allen: 28/34, 256 yds, 4 TD, 1 INT; 10 rush, 49 yds, game-winning TD",
+   "James Cook III: 14 rush, 96 yds, 1 TD (34-yd run); 3 rec, 21 yds, 1 TD",
+   "DJ Moore: 7 rec, 98 yds, 1 TD",
+   "Khalil Shakir: 9 rec, 68 yds, 1 TD",
+   "Ray Davis: 4 kick returns, 141 yds"
   ]
  },
  "news": [
   {
-   "h": "Rousseau ruled out at Green Bay",
-   "b": "Greg Rousseau (knee) is the only Bill ruled out for Sunday night; he did not practice all week and will miss his first game of the season."
+   "h": "Allen breaks Jim Kelly's record",
+   "b": "Allen's four TD passes at Green Bay gave him 240 for his career, passing Jim Kelly (237) for the Bills franchise record."
   },
   {
-   "h": "First primetime meeting at Lambeau",
-   "b": "Tonight is the first primetime game between the Bills and Packers at Lambeau Field and their first meeting since Buffalo's 27-17 win in October 2022."
+   "h": "Five straight TD drives",
+   "b": "Buffalo trailed 30-13 in the third quarter, then scored touchdowns on each of its last five possessions to win 40-37 at Lambeau."
   },
   {
-   "h": "Road teams have struggled",
-   "b": "Neither team has won a road game in the series since the Bills' 34-24 win in 1991, and Green Bay has won its last four regular-season home games against Buffalo."
+   "h": "Cook ties an NFL record",
+   "b": "James Cook has a rushing touchdown in 12 straight games, tying LaDainian Tomlinson and John Riggins for the longest single-season streak."
   },
   {
-   "h": "Packers rule out two, five questionable",
-   "b": "Green Bay ruled out Skyy Moore (rib) and Collin Oliver (calf); Josh Jacobs, Sean Rhyan, Aaron Banks, Jonathan Ford and Jacob Monk are questionable."
+   "h": "Two corners hurt",
+   "b": "Dee Alford (arm) was ruled out in the third quarter and Christian Benford left with a stinger. Next up: the Bears Saturday night at Highmark."
   }
  ],
  "schedule": [
-  {
-   "kick": "2026-12-13T20:20-05:00",
-   "opp": "Green Bay Packers",
-   "home": false,
-   "venue": "Lambeau Field",
-   "note": "Sunday Night Football, NBC"
-  },
   {
    "kick": "2026-12-19T20:20-05:00",
    "opp": "Chicago Bears",
@@ -202,5 +204,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Packers.com preview and injury report, SI, NBC Sports, buffalobills.com; Dec 13, 2026"
+ "source": "AP recap via ESPN, ESPN box score and standings; Dec 14, 2026"
 }

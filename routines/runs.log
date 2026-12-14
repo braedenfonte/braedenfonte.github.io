@@ -1,4 +1,3 @@
-2026-11-07T07:48-05:00 | health-check | RETRY morning-update | no morning-update line today and daily.json not updated today (missing) |
 2026-11-07T18:46-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
 2026-11-07T18:46-05:00 | health-check | RETRY nightly-prep | no nightly-prep line today (missing) |
 2026-11-08T18:05-05:00 | nightly-prep | FAIL | MA376 L30, EM481 L25 built and archived | SS388 not built: Canvas returns 403 on SS388 (course 12510) files so the schedule/lesson number for 2026-11-09 (Quiz 4 day, Homework 4 due) couldn't be read. Fix: check SS388 file access on Canvas or add its schedule
@@ -198,3 +197,4 @@
 2026-12-13T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:49 |
 2026-12-13T19:11-05:00 | text-inbox | OK | 0 texts handled, CIS ping |
 2026-12-14T03:53-05:00 | daily-presentation | OK | The two-dollar question (11 slides, voice ok, tool: Ticket Check) | live 200 check skipped: braedenfonte.com blocked (403 host_not_allowed); fix: set Routines environment network access to Full
+2026-12-14T07:12-05:00 | morning-update | OK | Football poll/upcoming checked (CFP first round, Gasparilla fixed), Bills 11-2 (W 40-37 at GB) results/standings/news/schedule refreshed, place Perito Moreno Glacier, markets Fri Dec 11 close kept (S&P +0.28%), lines (CHI-BUF, IND-BYU, TTU-MIA) and FPI probs updated, study decks kept (MA481X L40 already sealed, MA486 L40 notes not posted, others none in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off; winter leave from Dec 18); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |

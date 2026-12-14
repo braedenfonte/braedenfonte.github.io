@@ -1,8 +1,12 @@
 {
- "date": "2026-12-13",
- "updated": "2026-12-13T06:36:09-05:00",
- "dayCode": "N/A",
- "classes": [],
+ "date": "2026-12-14",
+ "updated": "2026-12-14T07:10:00-05:00",
+ "dayCode": "2-40",
+ "classes": [
+  "MA486 0740",
+  "MA481X 0845",
+  "MS300 1035"
+ ],
  "due": [],
  "tests": [
   {
@@ -22,8 +26,8 @@
   }
  ],
  "headlines": [
-  "Army beat Navy 27-24; Military Bowl vs Virginia Tech Dec 28",
-  "Bills 10-2; at GB tonight 8:20 PM (NBC)",
+  "Bills 11-2 after 40-37 comeback at GB; next vs CHI Sat 8:20 PM (CBS)",
+  "CFP first round starts Fri: Indiana @ BYU 8 PM (ESPN)",
   "S&P 500 +0.28% Fri"
  ],
  "alerts": []
