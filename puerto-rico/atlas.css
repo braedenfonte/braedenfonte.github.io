@@ -74,3 +74,20 @@ main[data-view=map]{display:block}
 #motion{position:absolute;left:.7rem;bottom:1.6rem;margin:0;padding:.45rem .7rem;background:#14231de8;color:white;border-radius:.4rem;font-size:.78rem;pointer-events:none}
 .marker.town::before{border-radius:2px;background:#f6cc79;transform:rotate(45deg)}
 .maplibregl-popup-content{color:var(--ink);background:var(--white)}
+
+#arrival-photo{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:3.5rem clamp(1rem,5vw,4rem) 2.1rem;pointer-events:none}
+.arrival-frame{width:min(100%,730px);height:min(100%,470px);min-height:0;aspect-ratio:unset;border-radius:.85rem;background:#173931;box-shadow:0 20px 65px #0615129c;pointer-events:auto;animation:arrival-expand 680ms cubic-bezier(.16,.79,.23,1) both}
+.arrival-frame::after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;background:linear-gradient(transparent,#101915dc)}
+.arrival-frame img{position:absolute;inset:0;animation:arrival-image 950ms cubic-bezier(.19,.74,.25,1) both}
+.arrival-caption{position:absolute;z-index:1;left:clamp(.85rem,3vw,1.8rem);right:.7rem;bottom:1.65rem;color:white;pointer-events:none;text-shadow:0 2px 12px #111b}
+.arrival-caption h2{font-size:clamp(1.9rem,5vw,4rem);overflow-wrap:anywhere}
+.arrival-caption p{letter-spacing:.13em;font-size:.73rem;text-transform:uppercase;margin:0 0 .28rem}
+#arrival-credit{z-index:1;bottom:.28rem;font-size:.61rem}
+#arrival-credit a{background:transparent}
+#close-photo{position:absolute;z-index:2;right:.55rem;top:.55rem;min-width:44px;padding:0;background:#173129dc;color:white;border:1px solid #fff8;font-size:1.7rem;line-height:1}
+.map-actions,#motion{z-index:3}
+@keyframes arrival-expand{from{opacity:0;transform:scale(.22);clip-path:inset(16% round 15%)} to{opacity:1;transform:scale(1);clip-path:inset(0 round .85rem)}}
+@keyframes arrival-image{from{transform:scale(1.22)} to{transform:scale(1)}}
+@media(max-width:760px){#arrival-photo{padding:3.55rem .7rem 1.5rem}.arrival-frame{border-radius:.65rem}.arrival-caption{bottom:1.55rem}.arrival-caption h2{font-size:clamp(1.55rem,7vw,2.35rem)}}
+@media(max-width:360px){#arrival-photo{padding-top:6rem}}
+@media(prefers-reduced-motion:reduce){.arrival-frame,.arrival-frame img{animation:none}}

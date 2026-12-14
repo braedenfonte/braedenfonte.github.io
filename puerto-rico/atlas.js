@@ -25,6 +25,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer";
 const photoCache = new Map();
 const photos = {
+  "Old San Juan":{"src":"https://commons.wikimedia.org/wiki/Special:FilePath/San_Juan%2C_Plaza_de_Armas_1.jpg?width=960","source":"https://commons.wikimedia.org/wiki/File:San_Juan%2C_Plaza_de_Armas_1.jpg","by":"LBM1948 · CC BY-SA 4.0"},
   "Mar Chiquita": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg/960px-Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg",
@@ -131,6 +132,9 @@ const empty = {type:"FeatureCollection",features:[]};
 let routeRequest;
 let frame;
 let oldTownPopup;
+let revealTarget;
+let revealRevision = 0;
+let revealedThisFlight = false;
 
 function setOverlay(path = [], wake = []) {
   map?.getSource("active-leg")?.setData({
@@ -177,7 +181,7 @@ function commonsPage(file) {
 }
 
 const mediaJobs = new WeakMap();
-function showPhoto(stop, img = $("photo"), credit = $("credit")) {
+function showPhoto(stop, img = $("photo"), credit = $("credit"), onComplete = () => {}) {
   const job = {};
   mediaJobs.set(img, job);
   img.hidden = true;
@@ -194,6 +198,7 @@ function showPhoto(stop, img = $("photo"), credit = $("credit")) {
       link.rel = "noopener";
       link.textContent = media.by;
       credit.replaceChildren(link);
+      onComplete();
     };
     img.onerror = () => {
       if (!active() || aerial) return;
@@ -318,12 +323,63 @@ function showMap(value, destination) {
   window.scrollTo(0,0);
 }
 
-function finishFlight() {
+function hideReveal() {
+  ++revealRevision;
+  $("arrival-photo").hidden = true;
+  $("show-photo").setAttribute("aria-expanded","false");
+}
+
+function showReveal(stop, callback = () => {}) {
+  const revision = ++revealRevision;
+  const pane = $("arrival-photo");
+  const image = $("arrival-image");
+  const caption = $("arrival-credit");
+  $("arrival-name").textContent = stop.title;
+  $("arrival-area").textContent = stop.area || "Plaza de Armas";
+  const display = () => {
+    if (revision !== revealRevision || !mapMode) return;
+    pane.hidden = false;
+    $("show-photo").setAttribute("aria-expanded","true");
+    callback();
+  };
+  const cardImage = $("photo");
+  if (stop === stops[current] && !cardImage.hidden && cardImage.complete && cardImage.naturalWidth) {
+    mediaJobs.delete(image);
+    image.alt = cardImage.alt;
+    image.src = cardImage.currentSrc;
+    image.hidden = false;
+    caption.replaceChildren(...Array.from($("credit").childNodes,node => node.cloneNode(true)));
+    display();
+  } else {
+    showPhoto(stop,image,caption,display);
+  }
+}
+
+function finishFlight(stop = stops[current]) {
   $("skip").hidden = true;
   showMotion();
+  if (!mapMode || !ready) { scheduleNext(); return; }
+  if (revealedThisFlight) return;
+  revealedThisFlight = true;
+  revealTarget = stop;
+  const token = flight;
+  const reveal = () => {
+    if (token !== flight) return;
+    scheduleNext();
+    showReveal(stop,scheduleNext);
+  };
+  if (reduced.matches) { reveal(); return; }
+  frame = requestAnimationFrame(() => {
+    if (token !== flight) return;
+    map.once("moveend",reveal);
+    map.easeTo({center:stop.coords,zoom:Math.min(map.getZoom()+.85,15.15),duration:740});
+  });
+}
+
+function scheduleNext() {
   if (!playing) return;
   clearTimeout(timer);
-  timer = setTimeout(() => current < stops.length-1 ? select(current+1, true) : setPlaying(false), 4400);
+  timer = setTimeout(() => current < stops.length-1 ? select(current+1,true) : setPlaying(false),4500);
 }
 
 function setPlaying(value) {
@@ -335,6 +391,9 @@ function setPlaying(value) {
 
 function stopCamera() {
   const token = ++flight;
+  revealedThisFlight = false;
+  revealTarget = undefined;
+  hideReveal();
   routeRequest?.abort();
   cancelAnimationFrame(frame);
   const lastMarker = markers.at(-1);
@@ -517,6 +576,7 @@ function initMap() {
     map.on("zoomstart",userInteraction);
     map.on("load",() => {
       ready = true;
+      $("show-photo").disabled = false;
       $("map-status").hidden = true;
       map.setTerrain({source:"relief",exaggeration:1.18});
       stops.forEach((stop,i) => {
@@ -533,10 +593,12 @@ function initMap() {
       });
       const town = button("", () => {
         setPlaying(false);
-        stopCamera();
+        const token = stopCamera();
         town.setAttribute("aria-current","true");
         markers.forEach(pin => pin.setAttribute("aria-current","false"));
+        if (!reduced.matches) map.once("moveend", () => { if (token === flight) finishFlight(landmark); });
         map.flyTo({center:landmark.coords,zoom:14.2,pitch:terrain?42:0,duration:reduced.matches?0:1600});
+        if (reduced.matches) finishFlight(landmark);
         const text = document.createElement("span");
         text.textContent = "Plaza de Armas · Old San Juan";
         oldTownPopup = new maplibregl.Popup({offset:19}).setLngLat(landmark.coords).setDOMContent(text).addTo(map);
@@ -626,6 +688,17 @@ $("overview").addEventListener("click",() => {
   if (ready) map.easeTo({center,zoom:islandZoom(),pitch:0,bearing:0,duration:reduced.matches?0:1000});
 });
 $("skip").addEventListener("click",() => arrive(stopCamera(),true));
+$("show-photo").addEventListener("click", () => {
+  if (!$("arrival-photo").hidden) hideReveal();
+  else showReveal(revealTarget || stops[current]);
+});
+$("close-photo").addEventListener("click", () => {
+  hideReveal();
+  $("show-photo").focus({preventScroll:true});
+});
+$("arrival-photo").addEventListener("keydown", event => {
+  if (event.key === "Escape") $("close-photo").click();
+});
 $("terrain").addEventListener("click",() => {
   if (!ready) return;
   terrain = !terrain;

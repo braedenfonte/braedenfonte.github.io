@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <title>Puerto Rico · Island itinerary</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="./atlas.css?v=3">
+<link rel="stylesheet" href="./atlas.css?v=4">
 <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
-<script defer src="./atlas.js?v=3"></script>
+<script defer src="./atlas.js?v=4"></script>
 </head>
 <body>
 <header><a class="home" href="/">← Braeden Fonte</a><h1>Puerto Rico</h1><div class="header-actions"><button id="details" type="button">Trip details</button><button class="primary" id="view" type="button" aria-controls="map-panel">Map</button></div></header>
@@ -19,7 +19,16 @@
       <button id="overview" type="button">Island view</button>
       <button id="terrain" type="button" aria-pressed="true">3D terrain</button>
       <button id="skip" type="button" hidden>Skip flight</button>
+      <button id="show-photo" type="button" aria-controls="arrival-photo" aria-expanded="false" disabled>Photo</button>
     </div>
+    <section id="arrival-photo" aria-label="Destination photo" hidden>
+      <figure class="arrival-frame">
+        <img id="arrival-image" alt="" hidden>
+        <figcaption id="arrival-credit"></figcaption>
+        <div class="arrival-caption"><p id="arrival-area"></p><h2 id="arrival-name"></h2></div>
+        <button type="button" id="close-photo" aria-label="Close destination photo">×</button>
+      </figure>
+    </section>
     <p id="motion" aria-live="polite" hidden></p>
     <p id="map-status" role="status">Loading satellite map…</p>
   </section>
