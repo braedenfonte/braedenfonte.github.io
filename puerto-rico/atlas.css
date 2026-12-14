@@ -70,3 +70,7 @@ main[data-view=map]{display:block}
 .place:not(.featured) figure{aspect-ratio:1.64}
 #card figure{aspect-ratio:2}
 }
+
+#motion{position:absolute;left:.7rem;bottom:1.6rem;margin:0;padding:.45rem .7rem;background:#14231de8;color:white;border-radius:.4rem;font-size:.78rem;pointer-events:none}
+.marker.town::before{border-radius:2px;background:#f6cc79;transform:rotate(45deg)}
+.maplibregl-popup-content{color:var(--ink);background:var(--white)}

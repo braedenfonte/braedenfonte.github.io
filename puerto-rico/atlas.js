@@ -12,9 +12,9 @@ const days = [
    ["Charco Azul","Carite",[-66.0310,18.0914],"A forest pool on the inland drive.","This pin uses the Carite recreation area in Patillas."],
    ["Cerro Mime","Orocovis",[-66.4388,18.2466],"A peak in Puerto Rico’s central mountains.","The pin marks the summit. Check trail access separately."]],
   [["Ceiba ferry terminal","Ceiba",[-65.6366,18.2283],"The mainland ferry departure point.","Check the Culebra timetable for both legs.","Ceiba Ferry Terminal"],
-   ["Flamenco Beach","Culebra",[-65.3195,18.3297],"A turquoise bay on Culebra’s north shore.","Take a ride from the ferry dock and explore the bay.","Flamenco Beach"]],
-  [["Charco Frío","El Yunque foothills",[-65.7254,18.2726],"A shaded bend in the Río Fajardo.","Start at the lower river pools before continuing upstream."],
-   ["Las Tinajas","El Yunque foothills",[-65.73098,18.27378],"Cascades and rock chutes on the Río Fajardo.","An upstream stop on the same outing as Charco Frío."],
+   ["Flamenco Beach","Culebra",[-65.3195,18.3297],"A turquoise bay on Culebra’s north shore.","Take a ride from the ferry dock and explore the bay.","Flamenco Beach"],
+   ["Culebrita","Playa Tortuga",[-65.2282,18.3185],"The crescent beach below Culebrita’s lighthouse.","The animation is a scenic reveal. The U.S. Fish & Wildlife Service lists access by boat.","Culebrita"]],
+  [["Las Tinajas","El Yunque foothills",[-65.73098,18.27378],"Cascades and rock chutes on the Río Fajardo.","An upstream stop on the same outing as Charco Frío."],
    ["Vacía Talega","Piñones, Loíza",[-65.906,18.4503],"A crescent-shaped beach west of the rainforest.","Follow the north coast toward Piñones for a late-afternoon beach stop."]],
   [["Airport departure","Carolina",[-66.003,18.437],"Return to the airport.","Allow time for the rental car return and security.","Luis Muñoz Marín International Airport"]]
 ];
@@ -44,16 +44,16 @@ const photos = {
     "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg"
   },
   "Crash Boat": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg/960px-Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg",
-    "by": "Jorge Gonzalez · CC BY-SA 2.0",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/On_the_pier_at_Crash_Boat_Beach_in_Borinquen%2C_Aguadilla%2C_Puerto_Rico.jpg/960px-On_the_pier_at_Crash_Boat_Beach_in_Borinquen%2C_Aguadilla%2C_Puerto_Rico.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6d/On_the_pier_at_Crash_Boat_Beach_in_Borinquen%2C_Aguadilla%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:On_the_pier_at_Crash_Boat_Beach_in_Borinquen%2C_Aguadilla%2C_Puerto_Rico.jpg",
+    "by": "The Eloquent Peasant · CC BY-SA 4.0"
   },
   "Rincón": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg/960px-Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
-    "by": "Gordon Tarpley · CC BY 2.0",
-    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg"
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Sunset_at_Maria's_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg/960px-Sunset_at_Maria's_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Sunset_at_Maria's_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Maria's_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
+    "by": "M S · CC BY 2.0"
   },
   "Mayagüez": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Plaza_Mayaguez.jpg/960px-Plaza_Mayaguez.jpg",
@@ -96,6 +96,18 @@ const photos = {
     "original": "https://i.ytimg.com/vi/FEunC8J_Yt8/hqdefault.jpg",
     "source": "https://www.youtube.com/watch?v=FEunC8J_Yt8",
     "by": "Watch the waterfall outing · PRDayTrips"
+  },
+  "Peña Blanca": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Small_little_corner_in_Aguadilla_%2C_PR_-_panoramio.jpg/960px-Small_little_corner_in_Aguadilla_%2C_PR_-_panoramio.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Small_little_corner_in_Aguadilla_%2C_PR_-_panoramio.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_little_corner_in_Aguadilla_%2C_PR_-_panoramio.jpg",
+    "by": "Jose L. Dominguez · CC BY-SA 3.0"
+  },
+  "Culebrita": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Culebrita_Island_and_Cayo_Norte%2C_Culebra_Island%2C_Puerto_Rico.jpg/960px-Culebrita_Island_and_Cayo_Norte%2C_Culebra_Island%2C_Puerto_Rico.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Culebrita_Island_and_Cayo_Norte%2C_Culebra_Island%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Culebrita_Island_and_Cayo_Norte%2C_Culebra_Island%2C_Puerto_Rico.jpg",
+    "by": "Breezy Baldwin · CC BY 2.0"
   }
 };
 let mapMode = false;
@@ -112,6 +124,25 @@ let timer;
 let flight = 0;
 let privatePlan;
 const markers = [];
+const roadCache = new Map();
+const landmark = {title:"Old San Juan", coords:[-66.11618,18.46543]};
+const crossing = [[-65.246,18.324],[-65.239,18.3248],[-65.233,18.3242],[-65.229,18.3222],[-65.2282,18.3185]];
+const empty = {type:"FeatureCollection",features:[]};
+let routeRequest;
+let frame;
+let oldTownPopup;
+
+function setOverlay(path = [], wake = []) {
+  map?.getSource("active-leg")?.setData({
+    type:"FeatureCollection",
+    features:[...(path.length > 1 ? [line(path,false)] : []), ...(wake.length > 1 ? [line(wake,true)] : [])]
+  });
+}
+function showMotion(label = "") {
+  $("motion").textContent = label;
+  $("motion").hidden = !label;
+}
+
 
 function button(label, click) {
   const item = document.createElement("button");
@@ -265,7 +296,7 @@ function draw(updatePhoto = false) {
 }
 
 function showMap(value, destination) {
-  if (typeof destination === "number") current = destination;
+  if (typeof destination === "number" && !mapStarted) current = destination;
   mapMode = value;
   $("layout").dataset.view = value ? "map" : "photos";
   $("map-panel").hidden = !value;
@@ -289,6 +320,7 @@ function showMap(value, destination) {
 
 function finishFlight() {
   $("skip").hidden = true;
+  showMotion();
   if (!playing) return;
   clearTimeout(timer);
   timer = setTimeout(() => current < stops.length-1 ? select(current+1, true) : setPlaying(false), 4400);
@@ -303,7 +335,14 @@ function setPlaying(value) {
 
 function stopCamera() {
   const token = ++flight;
+  routeRequest?.abort();
+  cancelAnimationFrame(frame);
+  const lastMarker = markers.at(-1);
+  if (lastMarker?.classList.contains("town")) lastMarker.setAttribute("aria-current","false");
+  oldTownPopup?.remove();
   clearTimeout(timer);
+  showMotion();
+  setOverlay();
   if (map) map.stop();
   $("skip").hidden = true;
   return token;
@@ -322,19 +361,132 @@ function arrive(token, instant = false) {
   map.flyTo({...view,duration:2250,curve:1.15});
 }
 
-function select(index, fromTour = false) {
+function cameraFallback(token) {
+  if (token !== flight) return;
+  const stop = stops[current];
+  if (reduced.matches) { arrive(token,true); return; }
+  showMotion("Scenic flyover");
+  map.once("moveend", () => { if (flight === token) finishFlight(); });
+  map.flyTo({center:stop.coords,zoom:compact()?12.1:12.65,pitch:terrain?48:0,bearing:0,duration:2300,curve:1.5});
+}
+
+function mainIsland(stop) {
+  return stop.coords[0] < -65.61;
+}
+function roadKey(from,to) {
+  return from.title + " / " + to.title;
+}
+async function getRoad(from, to) {
+  const key = roadKey(from,to);
+  if (roadCache.has(key)) return roadCache.get(key);
+  const points = [from.coords];
+  if (from.title === "Cueva del Indio" && to.title === "Gozalandia Falls") points.push([-66.878,18.295]);
+  points.push(to.coords);
+  const url = "https://routing.openstreetmap.de/routed-car/route/v1/driving/" + points.map(point => point.join(",")).join(";") + "?overview=full&geometries=geojson&steps=false";
+  const controller = new AbortController();
+  routeRequest = controller;
+  const timeout = setTimeout(() => controller.abort(), 3600);
+  try {
+    const response = await fetch(url,{signal:controller.signal});
+    if (!response.ok) return null;
+    const geometry = (await response.json()).routes?.[0]?.geometry?.coordinates;
+    if (geometry?.length > 1) roadCache.set(key,geometry);
+    return geometry;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+    if (routeRequest === controller) routeRequest = undefined;
+  }
+}
+
+function pathSampler(coords) {
+  const distance = [0];
+  for (let i = 1; i < coords.length; i++) {
+    const a = coords[i-1], b = coords[i];
+    distance.push(distance[i-1] + Math.hypot((b[0]-a[0])*.95,b[1]-a[1]));
+  }
+  const length = distance.at(-1);
+  function at(progress) {
+    const target = Math.max(0,Math.min(1,progress))*length;
+    let low = 0, high = coords.length-1;
+    while (high-low > 1) {
+      const mid = (low+high)>>1;
+      if (distance[mid] <= target) low = mid;
+      else high = mid;
+    }
+    const fraction = (target-distance[low])/(distance[high]-distance[low] || 1);
+    return coords[low].map((value,axis) => value + (coords[high][axis]-value)*fraction);
+  }
+  return {length,at};
+}
+function heading(a,b) {
+  return Math.atan2((b[0]-a[0])*.95,b[1]-a[1])*180/Math.PI;
+}
+function runPath(token, coords, water = false) {
+  if (token !== flight) return;
+  const path = pathSampler(coords);
+  if (!path.length) { cameraFallback(token); return; }
+  const duration = water ? 6700 : Math.min(10500, 5200 + path.length * 8000);
+  const zoom = water ? (compact()?13.1:13.65) : (path.length>.22 ? 12.35 : 13.65);
+  const pitch = terrain ? (water ? 63 : 55) : 24;
+  const initialBearing = heading(path.at(0),path.at(.04));
+  let bearing = initialBearing;
+  let startedAt;
+  let lastWake = -1;
+  showMotion(water ? "Culebrita · cinematic crossing" : "Following the roads");
+  if (!water) setOverlay(coords);
+  map.once("moveend", () => {
+    if (token === flight) frame = requestAnimationFrame(step);
+  });
+  map.easeTo({center:path.at(0),zoom,pitch,bearing,duration:1000});
+  function step(now) {
+    if (token !== flight) return;
+    startedAt ??= now;
+    const t = Math.min(1,(now-startedAt)/duration);
+    const progress = t*t*(3-2*t);
+    const point = path.at(progress);
+    const nextBearing = heading(path.at(progress-.012),path.at(progress+.024));
+    bearing += (((nextBearing-bearing+540)%360)-180) * .11;
+    const reveal = water ? Math.max(0,(progress-.64)/.36) : 0;
+    map.jumpTo({center:point,zoom:zoom-.8*reveal,pitch:pitch-31*reveal,bearing});
+    if (water && now-lastWake>65 && progress>.01) {
+      const tail = Math.max(0,progress-.17);
+      setOverlay([],Array.from({length:12},(_,i) => path.at(tail+(progress-tail)*i/11)));
+      lastWake = now;
+    }
+    if (t < 1) frame = requestAnimationFrame(step);
+    else {
+      if (water) setOverlay();
+      map.once("moveend", () => { if (flight === token) finishFlight(); });
+      const target = stops[current];
+      map.easeTo({center:target.coords,zoom:water?zoom-.8:(compact()?12.8:13.25),pitch:water?30:(terrain?45:0),bearing,duration:850});
+    }
+  }
+}
+
+async function select(index, fromTour = false) {
   if (!stops[index]) return;
   if (!fromTour) setPlaying(false);
+  const from = stops[current];
   const token = stopCamera();
   current = index;
+  const target = stops[current];
   draw(true);
   if (!mapMode || !ready) { finishFlight(); return; }
   if (reduced.matches) { arrive(token,true); return; }
   $("skip").hidden = false;
-  map.once("moveend", () => {
-    if (flight === token) requestAnimationFrame(() => arrive(token));
-  });
-  map.easeTo({center,zoom:islandZoom(),pitch:terrain?18:0,bearing:0,duration:1150});
+  if (target.title === "Culebrita") {
+    runPath(token,crossing,true);
+    return;
+  }
+  if (from !== target && mainIsland(from) && mainIsland(target)) {
+    showMotion("Loading road route…");
+    const road = await getRoad(from,target);
+    if (flight !== token) return;
+    if (road?.length > 1) { runPath(token,road); return; }
+  }
+  cameraFallback(token);
 }
 
 function line(coords, ferry = false) {
@@ -347,13 +499,12 @@ function initMap() {
       style:{version:8,sources:{
         satellite:{type:"raster",tiles:[esri+"/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:18,attribution:"Imagery © Esri, Maxar, Earthstar Geographics and contributors"},
         relief:{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],tileSize:256,maxzoom:14,encoding:"terrarium",attribution:"Elevation © AWS Open Data contributors"},
-        trail:{type:"geojson",data:{type:"FeatureCollection",features:[
-          line([stops[2].coords,[-66.726,18.439],[-66.824,18.293],[-66.879,18.31],[-66.966,18.33],stops[3].coords]),
-          line([stops[11].coords,[-65.58,18.238],[-65.41,18.267],[-65.302,18.305]],true)
-        ]}}
+        "active-leg":{type:"geojson",data:empty,attribution:"Road routing © OpenStreetMap contributors · FOSSGIS"}
       },layers:[
         {id:"imagery",source:"satellite",type:"raster"},
-        {id:"corridor",source:"trail",type:"line",paint:{"line-color":"#ffdda1","line-width":2,"line-opacity":.9,"line-dasharray":[2,2]}}
+        {id:"route",source:"active-leg",type:"line",filter:["==",["get","ferry"],false],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffe5aa","line-width":3,"line-opacity":.86}},
+        {id:"wake-glow",source:"active-leg",type:"line",filter:["==",["get","ferry"],true],layout:{"line-cap":"round"},paint:{"line-color":"#a9fff2","line-width":12,"line-blur":6,"line-opacity":.55}},
+        {id:"wake-core",source:"active-leg",type:"line",filter:["==",["get","ferry"],true],layout:{"line-cap":"round"},paint:{"line-color":"#f3ffff","line-width":3,"line-opacity":.85}}
       ]}});
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
     const userInteraction = event => {
@@ -380,8 +531,29 @@ function initMap() {
         markers.push(pin);
         new maplibregl.Marker({element:pin,offset}).setLngLat(stop.coords).addTo(map);
       });
+      const town = button("", () => {
+        setPlaying(false);
+        stopCamera();
+        town.setAttribute("aria-current","true");
+        markers.forEach(pin => pin.setAttribute("aria-current","false"));
+        map.flyTo({center:landmark.coords,zoom:14.2,pitch:terrain?42:0,duration:reduced.matches?0:1600});
+        const text = document.createElement("span");
+        text.textContent = "Plaza de Armas · Old San Juan";
+        oldTownPopup = new maplibregl.Popup({offset:19}).setLngLat(landmark.coords).setDOMContent(text).addTo(map);
+      });
+      town.className = "marker town";
+      town.setAttribute("aria-label","Old San Juan · Plaza de Armas");
+      const townLabel = document.createElement("span");
+      townLabel.textContent = landmark.title;
+      town.append(townLabel);
+      new maplibregl.Marker({element:town}).setLngLat(landmark.coords).addTo(map);
+      markers.push(town);
       draw();
-      if (!reduced.matches && mapMode) {
+      if (current !== 0 && stops[current].title === "Culebrita" && !reduced.matches) {
+        const token = stopCamera();
+        $("skip").hidden = false;
+        runPath(token,crossing,true);
+      } else if (!reduced.matches && mapMode) {
         const token = stopCamera();
         $("skip").hidden = false;
         map.once("moveend",() => { if (token === flight) arrive(token); });
@@ -462,6 +634,5 @@ $("terrain").addEventListener("click",() => {
   if (!terrain) map.setPitch(0);
 });
 $("view").addEventListener("click", () => showMap(!mapMode));
-if (compact()) draw(true);
-else showMap(true);
+showMap(true);
 unlock().catch(() => {});
