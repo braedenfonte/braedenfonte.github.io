@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>Puerto Rico · Island itinerary</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./atlas.css?v=2">
 <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
-<script defer src="./atlas.js"></script>
+<script defer src="./atlas.js?v=2"></script>
 </head>
 <body>
-<header><a href="/">← Braeden Fonte</a><h1>Puerto Rico</h1><button id="details" type="button">Trip details</button></header>
-<main>
-  <section class="stage" aria-label="Satellite map of Puerto Rico">
+<header><a class="home" href="/">← Braeden Fonte</a><h1>Puerto Rico</h1><div class="header-actions"><button id="details" type="button">Trip details</button><button class="primary" id="view" type="button" aria-controls="map-panel">Map</button></div></header>
+<main id="layout" data-view="photos">
+  <section class="stage" id="map-panel" aria-label="Satellite map of Puerto Rico" hidden>
     <div id="map"></div>
     <div class="map-actions">
       <button id="overview" type="button">Island view</button>
@@ -26,7 +26,9 @@
     <nav id="days" aria-label="Choose a day"></nav>
     <div class="transit"><button id="prev" type="button">← Previous</button><button id="play" type="button" aria-pressed="false">▶ Play tour</button><button id="next" type="button">Next →</button></div>
     <div id="stops" aria-label="Choose a stop"></div>
-    <article id="card" aria-live="polite">
+    <div id="gallery"></div>
+    <p id="night" class="night" hidden></p>
+    <article id="card" aria-live="polite" hidden>
       <figure><img id="photo" alt="" hidden><figcaption id="credit"></figcaption></figure>
       <div class="copy"><p id="region"></p><h2 id="name"></h2><p id="summary"></p><p id="tip"></p><p id="overnight" hidden></p><a id="directions" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
     </article>

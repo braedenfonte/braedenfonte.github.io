@@ -13,7 +13,8 @@ const days = [
    ["Cerro Mime","Orocovis",[-66.4388,18.2466],"A peak in Puerto Rico’s central mountains.","The pin marks the summit. Check trail access separately."]],
   [["Ceiba ferry terminal","Ceiba",[-65.6366,18.2283],"The mainland ferry departure point.","Check the Culebra timetable for both legs.","Ceiba Ferry Terminal"],
    ["Flamenco Beach","Culebra",[-65.3195,18.3297],"A turquoise bay on Culebra’s north shore.","Take a ride from the ferry dock and explore the bay.","Flamenco Beach"]],
-  [["El Yunque","Río Grande",[-65.7855,18.3396],"A rainforest morning in the Luquillo Mountains.","Start at El Portal and choose a trail based on access and weather.","El Yunque National Forest"],
+  [["Charco Frío","El Yunque foothills",[-65.7254,18.2726],"A shaded bend in the Río Fajardo.","Start at the lower river pools before continuing upstream."],
+   ["Las Tinajas","El Yunque foothills",[-65.73098,18.27378],"Cascades and rock chutes on the Río Fajardo.","An upstream stop on the same outing as Charco Frío."],
    ["Vacía Talega","Piñones, Loíza",[-65.906,18.4503],"A crescent-shaped beach west of the rainforest.","Follow the north coast toward Piñones for a late-afternoon beach stop."]],
   [["Airport departure","Carolina",[-66.003,18.437],"Return to the airport.","Allow time for the rental car return and security.","Luis Muñoz Marín International Airport"]]
 ];
@@ -23,6 +24,83 @@ const center = [-66.38, 18.22];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer";
 const photoCache = new Map();
+const photos = {
+  "Mar Chiquita": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg/960px-Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg",
+    "by": "Norma Arbelo Irizarry · CC BY-SA 3.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mar_Chiquita_-_Manati%2C_Puerto_Rico_-_panoramio_(1).jpg"
+  },
+  "Cueva del Indio": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Cueva_del_Indio%2C_sea_view_on_the_cave%2C_March_17th_2018.jpg/960px-Cueva_del_Indio%2C_sea_view_on_the_cave%2C_March_17th_2018.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cueva_del_Indio%2C_sea_view_on_the_cave%2C_March_17th_2018.jpg",
+    "by": "Yueyuemia · CC BY-SA 4.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Cueva_del_Indio%2C_sea_view_on_the_cave%2C_March_17th_2018.jpg"
+  },
+  "Gozalandia Falls": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg/960px-Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg",
+    "by": "cavenaghi9 · CC BY-SA 2.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Gozalandia_Falls_in_San_Sebasti%C3%A1n%2C_Puerto_Rico.jpg"
+  },
+  "Crash Boat": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg/960px-Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg",
+    "by": "Jorge Gonzalez · CC BY-SA 2.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Diving_off_the_pier_at_Crash_Boat_Beach_in_Aguadilla%2C_Puerto_Rico.jpg"
+  },
+  "Rincón": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg/960px-Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg",
+    "by": "Gordon Tarpley · CC BY 2.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Close_up_of_dome_at_Domes_Beach_in_Rinc%C3%B3n%2C_Puerto_Rico.jpg"
+  },
+  "Mayagüez": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Plaza_Mayaguez.jpg/960px-Plaza_Mayaguez.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Plaza_Mayaguez.jpg",
+    "by": "Joseacaraballo · CC BY-SA 4.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Plaza_Mayaguez.jpg"
+  },
+  "La Parguera": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Mangroves%2C_La_Parg%C3%BCera.jpg/960px-Mangroves%2C_La_Parg%C3%BCera.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mangroves%2C_La_Parg%C3%BCera.jpg",
+    "by": "Hiram A. Gay · Public domain",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mangroves%2C_La_Parg%C3%BCera.jpg"
+  },
+  "Cerro Mime": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/2_Cerro_Mime%2C_Orocovis.jpg/960px-2_Cerro_Mime%2C_Orocovis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2_Cerro_Mime%2C_Orocovis.jpg",
+    "by": "Ligocsicnarf89 · CC BY-SA 4.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7a/2_Cerro_Mime%2C_Orocovis.jpg"
+  },
+  "Ceiba ferry terminal": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Ferry_in_Culebra%2C_Puerto_Rico.jpg/960px-Ferry_in_Culebra%2C_Puerto_Rico.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferry_in_Culebra%2C_Puerto_Rico.jpg",
+    "by": "Culebra ferry · Jirka Matousek · CC BY 2.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ferry_in_Culebra%2C_Puerto_Rico.jpg"
+  },
+  "Flamenco Beach": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Playa_Flamenco.jpg/960px-Playa_Flamenco.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Playa_Flamenco.jpg",
+    "by": "SuspiciousMind · CC BY-SA 4.0",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Playa_Flamenco.jpg"
+  },
+  "Vacía Talega": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Playa_Baciatalega_20260502_113209.jpg/960px-Playa_Baciatalega_20260502_113209.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Playa_Baciatalega_20260502_113209.jpg",
+    "by": "Photo & license",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Playa_Baciatalega_20260502_113209.jpg"
+  },
+  "Las Tinajas": {
+    "src": "https://i.ytimg.com/vi/FEunC8J_Yt8/maxresdefault.jpg",
+    "original": "https://i.ytimg.com/vi/FEunC8J_Yt8/hqdefault.jpg",
+    "source": "https://www.youtube.com/watch?v=FEunC8J_Yt8",
+    "by": "Watch the waterfall outing · PRDayTrips"
+  }
+};
+let mapMode = false;
+let mapStarted = false;
+const dayNames = ["Arrival","Waterfalls","West coast","South & mountains","Culebra","Rainforest & coast","Departure"];
 const compact = () => innerWidth <= 760;
 const islandZoom = () => compact() ? 6.65 : 7.55;
 let current = 0;
@@ -44,12 +122,18 @@ function button(label, click) {
 }
 
 function imageFor(stop) {
+  const curated = photos[stop.title];
+  if (curated) return Promise.resolve(curated);
   if (!stop.article) return Promise.resolve(null);
   if (photoCache.has(stop.article)) return photoCache.get(stop.article);
   const url = new URL("https://en.wikipedia.org/w/api.php");
-  url.search = new URLSearchParams({action:"query", prop:"pageimages", pithumbsize:"900", redirects:"1", origin:"*", format:"json", formatversion:"2", titles:stop.article});
-  const request = fetch(url, {signal:AbortSignal.timeout(5500)}).then(r => r.json()).then(data => data.query?.pages?.[0]?.thumbnail?.source).catch(() => null);
-  photoCache.set(stop.article,request);
+  url.search = new URLSearchParams({action:"query", prop:"pageimages", piprop:"thumbnail|name", pilicense:"free", pithumbsize:"960", redirects:"1", origin:"*", format:"json", formatversion:"2", titles:stop.article});
+  const request = fetch(url, {signal:AbortSignal.timeout(5500)}).then(r => r.json()).then(data => {
+    const page = data.query?.pages?.[0];
+    if (!page?.thumbnail || !page.pageimage) return null;
+    return {src:page.thumbnail.source, source:commonsPage(page.pageimage), by:"Photo & license"};
+  }).catch(() => null);
+  photoCache.set(stop.article, request);
   return request;
 }
 
@@ -57,58 +141,150 @@ function satellitePhoto([lon, lat]) {
   return esri + "/export?" + new URLSearchParams({bbox:[lon-.012,lat-.007,lon+.012,lat+.007].join(","),bboxSR:"4326",imageSR:"3857",size:"820,440",format:"jpg",f:"image"});
 }
 
-function showPhoto(stop) {
-  const img = $("photo");
-  const credit = $("credit");
-  const fallback = () => {
-    img.onerror = () => { img.hidden = true; credit.replaceChildren(); };
-    img.alt = "Satellite view around " + stop.title;
-    img.src = satellitePhoto(stop.coords);
-    credit.textContent = "Satellite imagery © Esri and contributors";
+function commonsPage(file) {
+  return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replaceAll(" ","_"));
+}
+
+const mediaJobs = new WeakMap();
+function showPhoto(stop, img = $("photo"), credit = $("credit")) {
+  const job = {};
+  mediaJobs.set(img, job);
+  img.hidden = true;
+  img.removeAttribute("src");
+  credit.replaceChildren();
+  const active = () => mediaJobs.get(img) === job && img.isConnected;
+  const display = (media, aerial = false) => {
+    img.onload = () => {
+      if (!active()) return;
+      img.hidden = false;
+      const link = document.createElement("a");
+      link.href = media.source;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = media.by;
+      credit.replaceChildren(link);
+    };
+    img.onerror = () => {
+      if (!active() || aerial) return;
+      if (media.original && img.src !== media.original) img.src = media.original;
+      else fallback();
+    };
+    img.alt = aerial ? "Satellite view around " + stop.title : stop.title;
+    img.src = media.src;
   };
-  img.hidden = false;
-  fallback();
-  imageFor(stop).then(src => {
-    if (!src || stops[current] !== stop) return;
-    img.hidden = false;
-    img.onerror = fallback;
-    img.alt = stop.title;
-    img.src = src;
-    const link = document.createElement("a");
-    link.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(stop.article.replaceAll(" ","_"));
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Photo source";
-    credit.replaceChildren(link);
+  function fallback() {
+    display({src:satellitePhoto(stop.coords),source:esri,by:"Satellite · Esri"},true);
+  }
+  imageFor(stop).then(photo => {
+    if (!active()) return;
+    if (photo) display(photo);
+    else fallback();
   });
+}
+
+function directions(stop) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stop.coords.slice().reverse().join(","));
+}
+
+function renderGallery(day) {
+  const gallery = $("gallery");
+  const featured = [1,3,4,8,12,14,stops.length-1][day];
+  const group = stops.map((stop,i) => ({stop,i})).filter(item => item.stop.day === day);
+  group.sort((a,b) => Number(b.i === featured)-Number(a.i === featured));
+  const cards = group.map(({stop,i}) => {
+    const card = document.createElement("article");
+    card.className = i === featured ? "place featured" : "place";
+    const figure = document.createElement("figure");
+    const img = document.createElement("img");
+    img.decoding = "async";
+    const credit = document.createElement("figcaption");
+    figure.append(img,credit);
+    const copy = document.createElement("div");
+    copy.className = "copy";
+    const area = document.createElement("p");
+    area.className = "region";
+    area.textContent = stop.area;
+    const title = document.createElement("h2");
+    title.textContent = stop.title;
+    const text = document.createElement("p");
+    text.textContent = privatePlan?.notes?.[i] || stop.tip;
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const fly = button("Fly here", () => showMap(true,i));
+    const route = document.createElement("a");
+    route.href = directions(stop);
+    route.target = "_blank";
+    route.rel = "noopener";
+    route.textContent = "Directions ↗";
+    actions.append(fly,route);
+    copy.append(area,title,text,actions);
+    card.append(figure,copy);
+    return {card,stop,img,credit};
+  });
+  gallery.replaceChildren(...cards.map(item => item.card));
+  cards.forEach(({stop,img,credit}) => showPhoto(stop,img,credit));
 }
 
 function draw(updatePhoto = false) {
   const stop = stops[current];
-  $("days").replaceChildren(...days.map((_, day) => {
-    const item = button(privatePlan?.days[day] || "Day " + (day+1), () => select(stops.findIndex(s => s.day === day)));
+  const dayList = $("days");
+  const focusDay = dayList.contains(document.activeElement);
+  dayList.replaceChildren(...days.map((_, day) => {
+    const item = button("", () => select(stops.findIndex(s => s.day === day)));
+    const label = document.createElement("small");
+    label.textContent = privatePlan?.days[day] || "Day " + (day+1);
+    item.append(label,document.createTextNode(dayNames[day]));
     item.setAttribute("aria-current", day === stop.day);
     return item;
   }));
+  const selectedDay = dayList.querySelector('[aria-current="true"]');
+  if (focusDay) selectedDay.focus({preventScroll:true});
+  dayList.scrollLeft += Math.max(0,selectedDay.offsetLeft+selectedDay.offsetWidth-dayList.scrollLeft-dayList.clientWidth)
+    || Math.min(0,selectedDay.offsetLeft-dayList.scrollLeft);
   $("stops").replaceChildren(...stops.flatMap((place, i) => {
     if (place.day !== stop.day) return [];
     const item = button(place.title, () => select(i));
     item.setAttribute("aria-current", i === current);
     return [item];
   }));
-  $("days").querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
   $("region").textContent = stop.area;
   $("name").textContent = stop.title;
   $("summary").textContent = stop.summary;
   $("tip").textContent = privatePlan?.notes?.[current] || stop.tip;
   const stay = privatePlan?.stays[stop.day];
-  $("overnight").hidden = !stay;
-  $("overnight").textContent = stay ? "Overnight in " + stay : "";
-  $("directions").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stop.coords.slice().reverse().join(","));
+  for (const id of ["overnight","night"]) {
+    $(id).hidden = !stay;
+    $(id).textContent = stay ? "Overnight · " + stay : "";
+  }
+  $("directions").href = directions(stop);
   $("prev").disabled = current === 0;
   $("next").disabled = current === stops.length-1;
   markers.forEach((item,i) => item.setAttribute("aria-current",i === current));
-  if (updatePhoto) showPhoto(stop);
+  if (mapMode && updatePhoto) showPhoto(stop);
+  if (!mapMode) renderGallery(stop.day);
+}
+
+function showMap(value, destination) {
+  if (typeof destination === "number") current = destination;
+  mapMode = value;
+  $("layout").dataset.view = value ? "map" : "photos";
+  $("map-panel").hidden = !value;
+  $("card").hidden = !value;
+  $("view").textContent = value ? "Itinerary" : "Map";
+  if (value) {
+    if (!mapStarted) {
+      mapStarted = true;
+      initMap();
+    } else {
+      map?.resize();
+      if (typeof destination === "number") select(destination);
+    }
+  } else {
+    setPlaying(false);
+    stopCamera();
+  }
+  draw(true);
+  window.scrollTo(0,0);
 }
 
 function finishFlight() {
@@ -152,7 +328,7 @@ function select(index, fromTour = false) {
   const token = stopCamera();
   current = index;
   draw(true);
-  if (!ready) { finishFlight(); return; }
+  if (!mapMode || !ready) { finishFlight(); return; }
   if (reduced.matches) { arrive(token,true); return; }
   $("skip").hidden = false;
   map.once("moveend", () => {
@@ -194,7 +370,10 @@ function initMap() {
       map.setTerrain({source:"relief",exaggeration:1.18});
       stops.forEach((stop,i) => {
         const offset = i === stops.length-1 ? [23,0] : i === 0 ? [-23,0] : [0,0];
-        const pin = button(String(stop.day+1),() => select(i));
+        const pin = button("",() => select(i));
+        const label = document.createElement("span");
+        label.textContent = stop.title;
+        pin.append(label);
         pin.className = "marker";
         pin.title = stop.title;
         pin.setAttribute("aria-label",stop.title);
@@ -202,12 +381,12 @@ function initMap() {
         new maplibregl.Marker({element:pin,offset}).setLngLat(stop.coords).addTo(map);
       });
       draw();
-      if (!reduced.matches && current === 0) {
+      if (!reduced.matches && mapMode) {
         const token = stopCamera();
         $("skip").hidden = false;
         map.once("moveend",() => { if (token === flight) arrive(token); });
         map.easeTo({center,zoom:islandZoom()+.35,pitch:36,bearing:14,duration:1800});
-      } else if (current !== 0) arrive(flight,true);
+      } else if (mapMode) arrive(flight,true);
     });
     setTimeout(() => {
       if (!ready) $("map-status").textContent = "Satellite map is taking longer to load. The itinerary is ready below.";
@@ -282,6 +461,7 @@ $("terrain").addEventListener("click",() => {
   map.setTerrain(terrain ? {source:"relief",exaggeration:1.18} : null);
   if (!terrain) map.setPitch(0);
 });
-draw(true);
-initMap();
+$("view").addEventListener("click", () => showMap(!mapMode));
+if (compact()) draw(true);
+else showMap(true);
 unlock().catch(() => {});
