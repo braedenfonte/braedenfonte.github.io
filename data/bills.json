@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:55:00-05:00",
+ "updated": "2026-12-15T06:50:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 11,
@@ -158,20 +158,20 @@
  },
  "news": [
   {
+   "h": "A win clinches the AFC East",
+   "b": "At 11-2 with a four-game lead and four games left, Buffalo locks up the division with a win over Chicago on Saturday."
+  },
+  {
+   "h": "Bears bring an eight-game streak",
+   "b": "Chicago is also 11-2 and has won eight straight. DraftKings opened Buffalo as a 2.5-point home favorite with a 53.5 total."
+  },
+  {
+   "h": "Defense under fire",
+   "b": "The Bills allowed 361 yards at New England and 420 at Green Bay, with seven offensive touchdowns over those two games."
+  },
+  {
    "h": "Allen breaks Jim Kelly's record",
    "b": "Allen's four TD passes at Green Bay gave him 240 for his career, passing Jim Kelly (237) for the Bills franchise record."
-  },
-  {
-   "h": "Five straight TD drives",
-   "b": "Buffalo trailed 30-13 in the third quarter, then scored touchdowns on each of its last five possessions to win 40-37 at Lambeau."
-  },
-  {
-   "h": "Cook ties an NFL record",
-   "b": "James Cook has a rushing touchdown in 12 straight games, tying LaDainian Tomlinson and John Riggins for the longest single-season streak."
-  },
-  {
-   "h": "Two corners hurt",
-   "b": "Dee Alford (arm) was ruled out in the third quarter and Christian Benford left with a stinger. Next up: the Bears Saturday night at Highmark."
   }
  ],
  "schedule": [
@@ -180,7 +180,7 @@
    "opp": "Chicago Bears",
    "home": true,
    "venue": "Highmark Stadium",
-   "note": "Saturday night, CBS"
+   "note": "Saturday night, NBC"
   },
   {
    "kick": "2026-12-25T16:30-05:00",
@@ -204,5 +204,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "AP recap via ESPN, ESPN box score and standings; Dec 14, 2026"
+ "source": "AP recap via ESPN, ESPN standings, Sports Illustrated (odds, schedule, defense); Dec 15, 2026"
 }

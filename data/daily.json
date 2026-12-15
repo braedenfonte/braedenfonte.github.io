@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:05:00-05:00",
+ "updated": "2026-12-15T06:50:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -518,84 +518,78 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Perito Moreno Glacier",
-  "wiki": "Perito_Moreno_Glacier",
-  "country": "Argentina",
-  "region": "Los Glaciares National Park, Santa Cruz Province, Patagonia",
-  "lat": -50.5,
-  "lon": -73.133,
-  "tagline": "A wall of blue ice in Patagonia that grinds into Lake Argentino and every few years bursts its own dam.",
-  "intro": "Perito Moreno is a 30 km tongue of ice flowing out of the Southern Patagonian Ice Field into Lake Argentino, inside Argentina's Los Glaciares National Park. Its front is 5 km wide and rises about 74 m above the water, and chunks of it crash into the lake as visitors watch from walkways across the channel. It is one of the most visited sights in Argentine Patagonia.",
+  "name": "Huangshan",
+  "wiki": "Huangshan",
+  "country": "China",
+  "region": "Southern Anhui Province, eastern China",
+  "lat": 30.125,
+  "lon": 118.167,
+  "tagline": "China's Yellow Mountain: granite peaks, twisted pines and a sea of clouds that painters have chased for centuries.",
+  "intro": "Huangshan, the Yellow Mountain, is a range of granite peaks in southern Anhui Province in eastern China. Its pines clinging to bare rock, its hot springs and the clouds that fill the valleys below the summits have made it one of China's most famous landscapes. It became a UNESCO World Heritage Site in 1990.",
   "stats": [
    {
-    "label": "Area",
-    "value": "250 km² (97 sq mi)"
+    "label": "Highest peak",
+    "value": "Lotus Peak, 1,864 m (6,115 ft)"
    },
    {
-    "label": "Length",
-    "value": "30 km (19 mi)"
+    "label": "UNESCO World Heritage",
+    "value": "Since 1990"
    },
    {
-    "label": "Ice front",
-    "value": "5 km wide, about 74 m (240 ft) high"
+    "label": "Stone steps",
+    "value": "More than 60,000"
    },
    {
-    "label": "From El Calafate",
-    "value": "78 km (48 mi)"
+    "label": "Hot springs",
+    "value": "42 °C (107.6 °F) all year"
    }
   ],
   "facts": [
-   "The glacier pushes across Lake Argentino and can dam off its Brazo Rico arm, whose water can rise as much as 30 m above the rest of the lake.",
-   "When that ice dam finally breaks, the outflow can peak around 8,000 cubic meters of water per second.",
-   "Tree rings on the shore suggest no damming-and-rupture events from about 1635 until the first recorded rupture in 1917.",
-   "About 10,000 people are estimated to have watched the 2004 rupture.",
-   "It is fed by the Southern Patagonian Ice Field, the world's third-largest reserve of fresh water, and a small part of its source lies in Chile."
+   "It was called Yishan until 747 AD, when an imperial decree renamed it Huangshan, a name commonly linked to the legendary Yellow Emperor.",
+   "The Welcoming-Guests Pine (Ying Ke Pine) is thought to be more than 1,500 years old.",
+   "Visitors climb on more than 60,000 stone steps carved into the mountain, some said to be over 1,500 years old.",
+   "A rainbow halo called Buddha's Light, a glory around your own shadow on the clouds, appears on average a couple of times a month.",
+   "The Huangshan pine (Pinus hwangshanensis) is named after the mountain."
   ],
-  "bestTime": "October to April, the southern spring and summer: long days, and boat tours and ice treks run. It is cold and windy any time of year, so pack layers.",
-  "gettingThere": "From New York, fly nonstop to Buenos Aires, then take a domestic flight of about 3 hours to El Calafate. The glacier is 78 km (48 mi) from town by road; buses and tours run daily.",
-  "tip": "Take a guided mini-trek (about 1.5 hours, crampons provided) to walk on the ice, then spend time on the walkways waiting for a big piece to calve."
+  "bestTime": "Spring and fall for clear views; winter for snow and the best sea of clouds. Avoid China's early-October Golden Week crowds.",
+  "gettingThere": "Fly nonstop from JFK to Shanghai (about 15 hours), take a high-speed train to Huangshan North, then a bus to Tangkou at the foot of the mountain and a cable car up.",
+  "tip": "Sleep in one of the summit hotels so you can catch sunrise over the sea of clouds without a pre-dawn climb."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Fri Dec 11 close",
-  "story": "The S&P 500 bounced 0.3% after Thursday's 2.9% drop as oil prices fell and AI chip stocks rebounded, but it still lost about 3.2% for the week.",
+  "asOf": "Mon Dec 14 close",
+  "story": "The S&P 500 gave up an early gain of nearly 1% and fell 1.2% as banks and big tech stocks slid on worries that higher interest rates will slow the economy.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,066",
-    "chg": 0.28
+    "value": "6,985",
+    "chg": -1.15
    }
   ],
   "movers": [
    {
-    "sym": "UAL",
-    "move": "+10.81%",
+    "sym": "DDOG",
+    "move": "+6.44%",
     "dir": 1,
-    "why": "Airlines rallied as lower oil prices cut fuel costs"
+    "why": "Investors returned to high-growth software stocks"
    },
    {
-    "sym": "AVGO",
-    "move": "+8.72%",
+    "sym": "TSLA",
+    "move": "+3.84%",
     "dir": 1,
-    "why": "Broadcom's upbeat AI chip sales outlook revived confidence in chip stocks"
+    "why": "Reports of expanded Full Self-Driving capabilities in China"
    },
    {
-    "sym": "SFIX",
-    "move": "+18%",
-    "dir": 1,
-    "why": "Stitch Fix beat first-quarter expectations and raised sales guidance"
-   },
-   {
-    "sym": "DELL",
-    "move": "−8.85%",
+    "sym": "LCID",
+    "move": "−7.38%",
     "dir": -1,
-    "why": "Reports of supply-chain changes weighed on Dell"
+    "why": "Recall of nearly 28,000 vehicles over airbag defects"
    },
    {
-    "sym": "CVX",
-    "move": "−5.53%",
+    "sym": "BA",
+    "move": "−5.44%",
     "dir": -1,
-    "why": "Falling crude prices pressured energy stocks"
+    "why": "A proposed engine fix failed validation testing, raising 777X delay worries"
    }
   ],
   "lines": [
@@ -649,6 +643,6 @@
     "p": 86
    }
   ],
-  "sources": "S&P 500 close and story: AP via Yahoo Finance (Dec 11); movers: The Motley Fool and CNBC (Dec 11); lines: DraftKings via ESPN (Dec 14); win probabilities: ESPN FPI matchup predictor (Dec 14)."
+  "sources": "S&P 500 close and story: AP via WTOP (Dec 14); movers: The Motley Fool (Dec 14); lines: DraftKings via ESPN (Dec 14); win probabilities: ESPN FPI matchup predictor (Dec 14)."
  }
 }

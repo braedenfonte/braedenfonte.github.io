@@ -1,4 +1,3 @@
-2026-11-09T07:58-05:00 | morning-update | FAIL | re-run: Nov 8 data still current (daily/bills/place/markets/EM481+MA481X decks kept); Army has Nov 14 bye, next game Nov 21 vs East Carolina (time unconfirmed) | finance skipped (Era returned no accounts); flights and trip tracker skipped (Chrome not available); MA376 L30 notes still not posted; SS388 Canvas 403; MA486 no lesson dates
 2026-11-09T15:05-05:00 | morning-update | OK | manual catch-up: place Antelope Canyon, flights (31 Kayak searches, 25 fares), San Juan trip tracker; saved SS388 schedule (routines/ss388-schedule.json) | finance skipped (Era plan hides accounts); study decks not rebuilt (today's classes already over)
 2026-11-09T15:25-05:00 | morning-update | OK | manual: study decks rebuilt for MA486 L30, MA376 L30, EM481 L26, SS388 L24 (MA481X L30 kept) |
 2026-11-09T17:48-05:00 | nightly-prep | OK | Day 2: MA486 L30, MA481X L30 | 
@@ -198,3 +197,4 @@
 2026-12-14T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-15); night/night2/sleep/days rebuilt |
 2026-12-14T18:33-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
 2026-12-15T03:56-05:00 | daily-presentation | OK | Steal the gift (11 slides, voice ok, tool: Steal or Open); GitHub Pages deploy succeeded | live 200 check skipped: braedenfonte.com blocked (403 host_not_allowed); fix: set Routines environment network access to Full
+2026-12-15T06:55-05:00 | morning-update | OK | Football kept (no new games; CFP first round/bowls, Army Military Bowl Dec 28), Bills 11-2 news refreshed (vs CHI Sat, NBC), place Huangshan, markets Mon Dec 14 close (S&P −1.15%), lines/probs kept, study decks kept (TEE week, no lessons in 7 days), brief/alarm/tonight/song written; flights skipped (laptop off; winter leave from Dec 18); trip tracker skipped (Chrome off, trip.enc kept; new Google Flights email not sealed) |
