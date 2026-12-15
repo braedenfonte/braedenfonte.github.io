@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Steal the Gift · Daily Brief</title>
+<meta name="description" content="White elephant, simulated hundreds of thousands of times: when to steal, which number to draw, the rule that flips the whole game, and a coach you can use at the party.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: gold = a wrapped box, coral = stealing, sky = being polite, green = a gift you like, violet = the last-swap rule */
+:root{--box:#fbbf24;--steal:#fb7185;--polite:#7dd3fc;--like:#34d399;--swap:#a78bfa;--kraft:#d9b98a;--kraft2:#2b1d0c}
+.box{color:var(--box)} .steal{color:var(--steal)} .polite{color:var(--polite)} .like{color:var(--like)} .swap{color:var(--swap)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(30px,5.6vw,58px)}
+.fig.f1{height:min(34svh,300px);min-height:150px}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font:700 14px/1 var(--mono)}
+.formula{font:700 clamp(14px,2.1vw,19px)/1.3 var(--mono);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);align-self:flex-start}
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTags{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--steal);color:#2a0710;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,113,133,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#2a0710;color:var(--steal);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,113,133,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:20px}
+ .fig.f1{height:25svh;min-height:120px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:28px}
+ #s04 .card{padding:9px 13px} #s04 .card p{font-size:13px;line-height:1.35} #s04 h3{font-size:15.5px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.f1{height:21svh;min-height:100px} .fig.cv{height:31svh;min-height:125px}
+ #cvTags{height:26svh;min-height:130px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Steal the gift",sub:"White elephant season. Is it better to steal or to open a box? Which number do you want to draw? Hundreds of thousands of simulated parties, one rule that flips the whole game, and a coach for your phone.",date:"Tue 15 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. It's white elephant season. Everyone brings a wrapped gift, and on your turn you either open a new one or steal someone else's. Most people treat it as pure luck, and feel a little guilty about stealing. I simulated hundreds of thousands of these parties. There is a right way to play, and politeness isn't it.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Party strategy</p>
+ <h1 class="rv" style="--d:1"><span class="steal glow">Steal</span> the gift.</h1>
+ <p class="lead rv" style="--d:2">White elephant, solved by simulation: when to steal, which number to draw, and the house rule that changes everything.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The game"
+ data-say="Here's the game. [[open]] Player one opens a gift. [[steal]] Player two likes it, and steals it. [[again]] Player one isn't out. They simply go again, and open another. [[chain]] It carries on like that, one new box per turn. [[lock]] In the version I tested, a gift locks after its third steal, and whoever holds it keeps it.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the rules in motion</p>
+ <h2 class="rv" style="--d:1">Open a <span class="box">box</span>, or <span class="steal">take one.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGame"></canvas></div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. Score every gift by how much you like it, from zero to ten. [[box]] A wrapped box is a mystery, so on average it's a five. [[seven]] If there's a seven on the table, taking it beats the box. [[robbed]] And if someone steals it from you later? You aren't left empty handed. You get another turn, with more gifts to choose from.">
+<div class="wrap">
+ <p class="kick rv">The intuition · what a wrapped box is worth</p>
+ <h2 class="rv" style="--d:1">Every wrapped box <span class="box">is a five.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFive"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Methodology"
+ data-say="Here's how I tested it. [[taste]] I gave ten guests their own taste for ten gifts. Half of it is shared, because everyone likes a good blanket. Half is personal. [[play]] Then I let them play by the rules, each stealing their favorite gift on the table if it beats a five. [[repeat]] Then I did that three hundred thousand times, changing one thing at a time.">
+<canvas class="bgcv" id="cvMC" style="opacity:.5"></canvas>
+<div class="wrap">
+ <p class="kick rv">Methodology · a party, over and over</p>
+ <h2 class="rv" style="--d:1">Ten guests. Ten gifts. <span class="box">Play it again.</span></h2>
+ <div class="g3">
+  <div class="card step rv" data-cue="taste"><b>1</b><div><h3>Give them taste</h3><p class="mute">Each guest scores each gift 0 to 10. Half shared, half personal.</p></div></div>
+  <div class="card step rv" data-cue="play"><b>2</b><div><h3>Let them play</h3><p class="mute">Steal your favorite if it beats a 5. Otherwise open a box.</p></div></div>
+  <div class="card step rv" data-cue="repeat"><b>3</b><div><h3>Change one thing</h3><p class="mute">Manners, pickiness, seat number, house rules.</p></div></div>
+ </div>
+ <p class="formula rv" data-cue="repeat"><span class="box" id="mcN">0</span> parties simulated</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Result: manners"
+ data-say="Bottom line first: steal. [[none]] If nobody steals, the average guest goes home with a five. [[all]] If everybody steals, the average rises to six point four, because gifts drift toward the people who like them. [[one]] But be the one polite guest in a room of thieves, sir, and you average three point eight. That's worse than a random box, because only the rejects are left alone.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · bottom line first</p>
+ <h2 class="rv" style="--d:1">The <span class="polite">polite guest</span> loses.</h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvManners"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="none"><p class="num" id="n5a">0</p><p class="small">nobody<br>steals</p></div>
+  <div class="rv" data-cue="all"><p class="num steal" id="n5b">0</p><p class="small">everybody<br>steals</p></div>
+  <div class="rv" data-cue="one"><p class="num polite" id="n5c">0</p><p class="small">only you<br>don't steal</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: how picky"
+ data-say="So how good must a gift be before you steal it? [[curve]] I tried every standard, from grabbing anything to grabbing nothing. [[peak]] The best results come from stealing anything you'd rate about a four and a half or better. [[picky]] Hold out for an eight, and you drop a full point. [[flat]] The top of the curve is nearly flat. So don't agonize. If it's better than average, take it.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · how picky to be</p>
+ <h2 class="rv" style="--d:1">Better than average? <span class="steal">Take it.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPicky"></canvas></div>
+ <p class="small rv note" style="--d:3">Your average final gift, by the lowest score you are willing to steal. The other nine guests steal anything above a 5.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Your number"
+ data-say="Next: which number do you want? [[bars]] The later you go, the better you do. [[first]] Player one averages five. All that stealing, and they end up no better than a random box. [[last]] Player ten averages eight. [[fav]] The last player goes home with their favorite gift in the house thirty-eight percent of the time. For player one, it's nine percent.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · the number you draw</p>
+ <h2 class="rv" style="--d:1">You want to <span class="like">go last.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvSeats"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="fav"><p class="num steal" id="n7a">0%</p><p class="small">number 1 gets<br>their favorite</p></div>
+  <div class="rv" data-cue="fav"><p class="num like" id="n7b">0%</p><p class="small">number 10 gets<br>their favorite</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="The last swap"
+ data-say="Many houses know the first player has it rough. So they add a rule: at the very end, player one may swap with anyone. [[swap]] Watch what happens. [[jump]] Player one leaps from five to nine point one. They simply take their favorite gift in the room, every time. [[two]] The unluckiest seat becomes number two. [[ask]] So before you draw, sir, ask one question. Is there a last swap?">
+<div class="wrap">
+ <p class="kick rv">Result 4 · the house rule</p>
+ <h2 class="rv" style="--d:1">The fair fix <span class="swap">overshoots.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSwap"></canvas></div>
+ <p class="small rv note" style="--d:3">Average final gift by number drawn. Outlines: without the last swap. Solid: with it.</p>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[taste]] If everyone wants the same things, going last matters even more. If tastes differ, it matters less. Without a last swap, going last came out best in every version I ran. [[clever]] I also built a player who thinks several moves ahead. It gained only two tenths of a point, so simple is fine. [[people]] And real people hold grudges. My simulated guests don't have to work with you on Monday.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">Where it bends.</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="taste"><h3>Shared taste</h3><canvas class="mini" id="mn1"></canvas><p class="mute">The more alike your tastes, the more a late number is worth.</p></div>
+  <div class="card rv" data-cue="clever"><h3>Being clever</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Thinking ahead adds about 0.2 points. Grabbing your favorite is nearly as good.</p></div>
+  <div class="card rv" data-cue="people"><h3>Real people</h3><canvas class="mini" id="mn3"></canvas><p class="mute">The model has no grudges, no guilt, and no boss holding the gift.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] If you like a gift on the table better than average, steal it. [[b2]] Draw a late number, unless player one gets a last swap. Then number one is the best seat in the house. [[b3]] And don't feel bad. When everyone steals, the whole room goes home happier.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.55"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Stealing is <span class="steal glow">good manners.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>Like it better than average? Steal it.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Go last. If there's a last swap, go first.</p>
+  <p class="rv" data-cue="b3"><span>03</span>Everyone steals, everyone gains: 5.0 becomes 6.4.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing. [[tags]] I built you a coach for the party. Add the gifts on the table, and how much you like each one. [[think]] It plays out the rest of the party more than a thousand times, [[call]] and tells you whether to steal, what to steal, and your odds of keeping it. [[btn]] It also rates every number for your group's rules. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Steal <span class="steal">or Open.</span></h2>
+ <p class="lead rv" style="--d:2">Keep it on your phone at the party. It makes the call on your turn.</p>
+ <canvas id="cvTags" class="rv" data-cue="tags"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/steal-or-open/"><span>Open Steal or Open</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: all results are my own simulation (10 players, 3-steal limit, 100,000 to 300,000 parties per result). Rules and earlier models that also favor stealing: Wikipedia, "White elephant gift exchange"; J. Gilmore, "The gift-stealing game", phys.org, Dec 2022; bobbiec.github.io/white-elephant.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={box:"#fbbf24",steal:"#fb7185",polite:"#7dd3fc",like:"#34d399",swap:"#a78bfa",grid:"rgba(255,255,255,.08)",lab:"#8d919b",dim:"#2a2c33"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,Math.max(0,h),r):g.rect(x,y,w,h)};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+/* a small gift box, centred on x,y */
+function gift(g,x,y,s,col,o={}){g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);const h=s/2;
+ g.fillStyle=col;rr(g,-h,-h*.45,s,s*.72,s*.07);g.fill();g.fillStyle="rgba(0,0,0,.16)";g.fillRect(-h,-h*.45,s,s*.07);
+ g.fillStyle=col;rr(g,-h*1.12,-h*.82,s*1.12,s*.23,s*.06);g.fill();
+ g.fillStyle=o.rib||"rgba(5,5,6,.55)";g.fillRect(-s*.07,-h*.82,s*.14,s*.91);
+ g.strokeStyle=o.rib||"rgba(5,5,6,.55)";if(!o.rib)g.strokeStyle=col;g.lineWidth=Math.max(1.5,s*.07);g.beginPath();g.ellipse(-s*.15,-h*1.06,s*.15,s*.09,.45,0,7);g.stroke();g.beginPath();g.ellipse(s*.15,-h*1.06,s*.15,s*.09,-.45,0,7);g.stroke();
+ g.restore();g.lineWidth=1}
+/* analysis output: 10 players, 3-steal limit, 300,000 parties (100,000 for curves) */
+const BASE=[4.98,5.5,5.71,6.3,6.49,6.6,6.68,6.8,7.05,8],SWAP=[9.09,5.24,5.45,5.86,6.02,6.13,6.22,6.34,6.58,7.18];
+const CUT=[5.98,6.06,6.14,6.21,6.28,6.34,6.39,6.43,6.45,6.45,6.42,6.35,6.26,6.13,5.94,5.71,5.42,5.08,4.69,4.26,3.83];
+const POL=[[0,null,6.41],[1,3.82,6.65],[2,3.92,6.88],[3,4.04,7.08],[4,4.15,7.25],[5,4.28,7.4],[6,4.42,7.52],[7,4.56,7.61],[8,4.7,7.7],[9,4.84,7.76],[10,5,null]];
+
+/* title: boxes drifting down, one now and then snatched sideways */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const C=[COL.box,COL.steal,COL.like,COL.polite,COL.swap];const P=Array.from({length:24},(_,i)=>({x:(i%6+.15+.7*((i*.477)%1))/6,y:((i*.5698+.13*(i%6))%1)*1.2,v:.02+.03*((i*.73)%1),c:C[i%5],z:.7+.8*((i*.29)%1)}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const b=Math.max(20,Math.min(w,h)*.05);P.forEach((p,i)=>{const y=((p.y+(reduce?0:t)*p.v)%1.2-.1)*h;let x=p.x*w;if(i%4===0){const ph=(t*.16+i*.21)%1;x+=ph>.8&&!reduce?ease.inOut((ph-.8)/.2)*w*.5:0;g.globalAlpha=.24*(ph>.95?1-(ph-.95)/.05:ph<.1?ph*10:1)}else g.globalAlpha=.2;gift(g,x,y,b*p.z,p.c,{rot:Math.sin(t*.6+i)*.16})});g.globalAlpha=1})})();
+
+/* s02: scripted little party */
+(function(){const c=$("#cvGame"),s=c.closest(".slide");const G=()=>[0,1,2,3,4].map(i=>({own:-1,x:null,y:null,n:0}));let gs=G(),timers=[],turn=-1,msg="",locked=false,flash=-1;
+ const take=(p,k,steal)=>{if(steal)gs[k].n++;gs[k].own=p;gs[k].t=now();turn=p;flash=steal?now():-1};
+ const acts={open(){take(0,0);msg="1 opens a gift"},steal(){take(1,0,1);msg="2 steals it"},again(){take(0,1);msg="1 goes again"},
+  chain(){take(2,0,1);msg="3 steals it too";timers.push(setTimeout(()=>{take(1,2);msg="2 goes again"},reduce?0:1200))},
+  lock(){timers.forEach(clearTimeout);timers=[];if(gs[2].own<0)take(1,2);take(3,0,1);msg="third steal: locked";locked=true;timers.push(setTimeout(()=>{take(2,3);turn=3},reduce?0:1000))}};
+ const order=["open","steal","again","chain","lock"];let done=0;
+ Deck.on("s02",{enter(){timers.forEach(clearTimeout);timers=[];gs=G();turn=-1;msg="";locked=false;done=0},cue:Object.fromEntries(order.map((k,i)=>[k,()=>{while(done<i){acts[order[done]]();done++}acts[k]();done=i+1}]))});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const N=5,px=i=>w*(i+.5)/N,gy=h*.62,py=h*.88,b=Math.min(w/N*.5,h*.2);
+  g.strokeStyle=COL.grid;g.beginPath();g.moveTo(0,h*.36);g.lineTo(w,h*.36);g.stroke();
+  for(let i=0;i<N;i++){const on=i===turn;g.fillStyle=on?"#fff":"#17181c";g.strokeStyle=on?"#fff":"#3a3d46";const r=Math.min(17,h*.065);g.beginPath();g.arc(px(i),py,r+(on?1.5*Math.sin(t*5):0),0,7);g.fill();g.stroke();g.fillStyle=on?"#050506":COL.lab;F(g,13,700);g.textAlign="center";g.fillText(i+1,px(i),py+4.5)}
+  F(g,11);g.fillStyle=COL.lab;g.textAlign="left";g.fillText("wrapped",0,12);
+  gs.forEach((q,k)=>{const tx=q.own<0?w*(.5+k*.11):px(q.own),ty=q.own<0?h*.2:gy;if(q.x==null||reduce){q.x=tx;q.y=ty}q.x+=(tx-q.x)*.1;q.y+=(ty-q.y)*.1;const mv=Math.abs(tx-q.x);const lift=Math.min(h*.1,mv*.25);
+   const star=k===0;gift(g,q.x,q.y-lift,b*(star&&q.own>=0?1.12:1),q.own<0?COL.box:star?COL.like:"#6b7280",{rot:mv>2?Math.sin(t*14)*.08:0});
+   if(q.own<0){g.fillStyle="#1a1200";F(g,Math.round(b*.34),800);g.textAlign="center"}
+   if(star&&q.own>=0){for(let j=0;j<3;j++){g.beginPath();g.arc(q.x+(j-1)*12,q.y+b*.52+8-lift,3.6,0,7);g.fillStyle=j<q.n?COL.steal:COL.dim;g.fill()}
+    if(locked){g.strokeStyle=COL.steal;g.lineWidth=2.5;rr(g,q.x-b*.75,q.y-b*.84-lift,b*1.5,b*1.6+12,10);g.stroke();g.lineWidth=1}}});
+  if(msg){g.fillStyle=flash>0?COL.steal:"#fff";F(g,Math.min(15,w*.04),700);g.textAlign="left";g.fillText(msg,0,h*.36-9)}
+  g.textAlign="left"})})();
+
+/* s03: the score line */
+(function(){const c=$("#cvFive"),s=c.closest(".slide");let st={b:-1,v:-1,r:-1};
+ Deck.on("s03",{enter(){st={b:-1,v:-1,r:-1}},cue:{box(){st.b=now()},seven(){if(st.b<0)st.b=now()-2000;st.v=now()},robbed(){if(st.b<0)st.b=now()-2000;if(st.v<0)st.v=now()-2000;st.r=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const L=16,X=v=>L+v/10*(w-2*L),y=h*.74,b=Math.min(58,h*.24,w*.14);
+  const gr=g.createLinearGradient(L,0,w-L,0);gr.addColorStop(0,"#3a3d46");gr.addColorStop(.5,"#6b7280");gr.addColorStop(1,COL.like);g.strokeStyle=gr;g.lineWidth=4;g.lineCap="round";g.beginPath();g.moveTo(X(0),y);g.lineTo(X(10),y);g.stroke();g.lineWidth=1;g.lineCap="butt";
+  F(g,12);g.textAlign="center";for(let i=0;i<=10;i++){g.fillStyle=COL.lab;g.fillRect(X(i)-.5,y+6,1,5);g.fillText(i,X(i),y+25)}
+  g.fillText("leave it",X(1),Math.min(h-3,y+44));g.fillText("love it",X(9),Math.min(h-3,y+44));
+  const kb=prog(st.b,900,ease.back);
+  if(st.b>=0){/* the range a box could be */g.globalAlpha=.22*Math.min(1,kb);g.fillStyle=COL.box;const hw=(X(5)-X(0))*Math.min(1,kb);g.fillRect(X(5)-hw,y-5,hw*2,10);g.globalAlpha=1;
+   const roll=reduce?5:5+5*Math.sin(t*1.7)*Math.cos(t*.61);g.fillStyle=COL.box;g.globalAlpha=.8;g.beginPath();g.arc(X(roll),y,4.5,0,7);g.fill();g.globalAlpha=1;
+   gift(g,X(5),y-b*.8+Math.sin(t*2)*2,Math.max(1,b*kb),COL.box);g.fillStyle=COL.box;F(g,12,700);g.fillText("average 5",X(5)-(st.v>=0?w*.06:0),y-b*1.65)}
+  if(st.v>=0){const k=prog(st.v,700,ease.back);gift(g,X(7),y-b*.8,Math.max(1,b*k),COL.like);g.fillStyle=COL.like;F(g,12,700);g.fillText("a 7, right here",Math.min(X(7.6),w-58),y-b*1.65)}
+  if(st.r>=0){const k=prog(st.r,1200,ease.inOut);g.strokeStyle=COL.steal;g.lineWidth=2.5;g.setLineDash([6,5]);g.lineDashOffset=reduce?0:-t*16;const x0=X(7),x1=X(3),top=y-b*2.0;const yy=Math.max(26,top);
+   g.beginPath();const n=40;for(let i=0;i<=n*k;i++){const u=i/n,x=x0+(x1-x0)*u,ay=yy-4*u*(1-u)*Math.min(yy-18,h*.12);i?g.lineTo(x,ay):g.moveTo(x,ay)}g.stroke();g.setLineDash([]);g.lineWidth=1;
+   if(k>.95){g.fillStyle=COL.steal;g.beginPath();g.moveTo(x1-4,yy+9);g.lineTo(x1-5,yy-5);g.lineTo(x1+9,yy+1);g.fill();F(g,12,700);g.textAlign="center";g.fillText("robbed?",X(1.7),yy-2);g.fillText("go again",X(1.7),yy+14)}}
+  g.textAlign="left"})})();
+
+/* s04: grid of tiny parties, flipping from boxes to results */
+(function(){const c=$("#cvMC"),s=c.closest(".slide");loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const st=46,nx=Math.ceil(w/st),ny=Math.ceil(h/st);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const q=(i*7+j*13)%11,ph=reduce?.3:(t*.35+q/11+i*.03)%1;g.globalAlpha=.1+.22*Math.max(0,Math.sin(ph*Math.PI));const C=ph<.5?COL.box:[COL.like,COL.steal,COL.polite][q%3];gift(g,(i+.5)*st,(j+.5)*st,13,C)}g.globalAlpha=1})})();
+Deck.on("s04",{enter(){$("#mcN").textContent="0"},cue:{repeat(){count($("#mcN"),300000,{dur:2200})}}});
+
+/* s05: thieves and polite guests, by how many polite guests are in the room */
+(function(){const c=$("#cvManners"),s=c.closest(".slide");let st={n:-1,a:-1,o:-1};
+ Deck.on("s05",{enter(){st={n:-1,a:-1,o:-1};["a","b","c"].forEach(k=>$("#n5"+k).textContent="0")},cue:{none(){st.n=now();count($("#n5a"),5,{dec:1})},all(){if(st.n<0)st.n=now()-2000;st.a=now();count($("#n5b"),6.4,{dec:1})},one(){if(st.n<0)st.n=now()-2000;if(st.a<0)st.a=now()-2000;st.o=now();count($("#n5c"),3.8,{dec:1})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:28,r:14,t:18,b:22},X=v=>m.l+v/10*(w-m.l-m.r),Y=v=>h-m.b-(v-3)/5.4*(h-m.t-m.b);
+  F(g,11);g.textAlign="right";[4,5,6,7,8].forEach(v=>{g.strokeStyle=v===5?"rgba(251,191,36,.35)":COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillStyle=COL.lab;g.fillText(v,m.l-8,Y(v)+4)});
+  g.textAlign="left";g.fillText("0",X(0),h-5);g.textAlign="center";g.fillText("guests out of 10 who never steal",X(5),h-5);g.textAlign="right";g.fillText("10",X(10)+6,h-5);
+  const line=(col,a,b,idx,k,rev)=>{if(k<=0)return;g.save();g.beginPath();const x0=X(a),x1=X(b),ww=(x1-x0)*k;rev?g.rect(x1-ww-9,0,ww+20,h):g.rect(x0-9,0,ww+14,h);g.clip();g.strokeStyle=col;g.lineWidth=3;g.beginPath();for(let i=a;i<=b;i++){i===a?g.moveTo(X(i),Y(POL[i][idx])):g.lineTo(X(i),Y(POL[i][idx]))}g.stroke();for(let i=a;i<=b;i++){g.fillStyle=col;g.beginPath();g.arc(X(i),Y(POL[i][idx]),3.6,0,7);g.fill()}g.restore();g.lineWidth=1};
+  line(COL.steal,0,9,2,prog(st.a,1600,ease.inOut));line(COL.polite,1,10,1,prog(st.o,1600,ease.inOut),false);
+  const dot=(x,y,col,k)=>{if(k<=0)return;g.fillStyle=col;g.beginPath();g.arc(x,y,Math.max(0,6*k),0,7);g.fill();g.strokeStyle=col;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,Math.max(0,11*k),0,7);g.stroke();g.globalAlpha=1};
+  dot(X(10),Y(5),"#fff",prog(st.n,600,ease.back));dot(X(0),Y(6.41),COL.steal,prog(st.a,600,ease.back));dot(X(1),Y(3.82),COL.polite,prog(st.o,600,ease.back));
+  F(g,12,700);if(prog(st.a,1600)>.9){g.fillStyle=COL.steal;g.textAlign="center";g.fillText("the thieves",X(5.5),Y(7.45)-13)}if(prog(st.o,1600)>.9){g.fillStyle=COL.polite;g.textAlign="center";g.fillText("the polite",X(5.5),Y(4.35)+20)}
+  g.textAlign="left"})})();
+
+/* s06: how picky */
+(function(){const c=$("#cvPicky"),s=c.closest(".slide");let st={c:-1,p:-1,k:-1,f:-1};const at=v=>{const i=cl(v*2,0,20),a=Math.floor(i),b=Math.min(20,a+1);return CUT[a]+(CUT[b]-CUT[a])*(i-a)};
+ Deck.on("s06",{enter(){st={c:-1,p:-1,k:-1,f:-1}},cue:{curve(){st.c=now()},peak(){if(st.c<0)st.c=now()-3000;st.p=now()},picky(){if(st.c<0)st.c=now()-3000;st.k=now()},flat(){if(st.c<0)st.c=now()-3000;st.f=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:28,r:14,t:30,b:38},X=v=>m.l+v/10*(w-m.l-m.r),Y=v=>h-m.b-(v-3.5)/3.2*(h-m.t-m.b);
+  F(g,11);[4,5,6].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillStyle=COL.lab;g.textAlign="right";g.fillText(v,m.l-8,Y(v)+4)});
+  g.textAlign="center";[0,2,4,6,8,10].forEach(v=>g.fillText(v,X(v),h-21));g.textAlign="left";g.fillText("steal anything",m.l,h-5);g.textAlign="right";g.fillText("never steal",w-m.r,h-5);
+  if(st.f>=0){const k=prog(st.f,900);g.fillStyle=COL.like;g.globalAlpha=.13*k;g.fillRect(X(3),m.t-8,X(6)-X(3),h-m.t-m.b+8);g.globalAlpha=k;F(g,12,700);g.textAlign="center";g.fillText("all about as good",X(4.5),h-m.b-9);g.globalAlpha=1}
+  const k=prog(st.c,2600,ease.inOut);if(st.c>=0){const e=10*k;g.lineWidth=3.5;for(let v=0;v<e;v+=.1){g.strokeStyle=v<6?COL.like:v<7.5?COL.box:COL.steal;g.beginPath();g.moveTo(X(v),Y(at(v)));g.lineTo(X(Math.min(e,v+.12)),Y(at(Math.min(e,v+.12))));g.stroke()}g.lineWidth=1;if(k<1)gift(g,X(e),Y(at(e))-4,20,COL.box)}
+  const mark=(v,txt,col,t0,dy,al)=>{const a=prog(t0,600,ease.back);if(a<=0)return;g.fillStyle=col;g.beginPath();g.arc(X(v),Y(at(v)),Math.max(0,7*a),0,7);g.fill();g.strokeStyle=col;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(X(v),Y(at(v)),Math.max(0,13*a),0,7);g.stroke();g.globalAlpha=1;F(g,12.5,700);g.textAlign=al;g.fillText(txt,X(v)+(al==="right"?-16:0),Y(at(v))+dy)};
+  mark(4.5,"steal at 4.5 and up: 6.5",COL.like,st.p,-19,"center");mark(8,"hold out for 8: 5.4",COL.steal,st.k,18,"right");g.textAlign="left"})})();
+
+/* s07 + s08: bars by number drawn */
+function bars(g,w,h,t,vals,o){const m={l:4,r:4,t:24,b:22},bw=(w-m.l-m.r)/10,Y=v=>h-m.b-v/9.6*(h-m.t-m.b);
+ vals.forEach((v,i)=>{const x=m.l+i*bw+bw*.14,ww=bw*.72,y=Y(v);
+  if(o.ghost){g.strokeStyle="rgba(255,255,255,.4)";g.setLineDash([4,3]);rr(g,x,Y(o.ghost[i]),ww,h-m.b-Y(o.ghost[i]),4);g.stroke();g.setLineDash([])}
+  g.fillStyle=o.col(i);g.globalAlpha=o.al?o.al(i):1;rr(g,x,y,ww,h-m.b-y,4);g.fill();g.globalAlpha=1;
+  if(v>1){g.fillStyle="#fff";F(g,Math.min(13,bw*.36),700);g.textAlign="center";g.fillText(v.toFixed(1),x+ww/2,Math.min(y,o.ghost?Y(o.ghost[i]):y)-6)}
+  g.fillStyle=COL.lab;F(g,12,600);g.textAlign="center";g.fillText(i+1,x+ww/2,h-6)});
+ g.strokeStyle="rgba(251,191,36,.6)";g.setLineDash([6,5]);g.beginPath();g.moveTo(0,Y(5));g.lineTo(w,Y(5));g.stroke();g.setLineDash([]);g.textAlign="left";return{m,bw,Y}}
+(function(){const c=$("#cvSeats"),s=c.closest(".slide");let st={b:-1,f:-1,l:-1};
+ Deck.on("s07",{enter(){st={b:-1,f:-1,l:-1};$("#n7a").textContent="0%";$("#n7b").textContent="0%"},cue:{bars(){st.b=now()},first(){if(st.b<0)st.b=now()-3000;st.f=now()},last(){if(st.b<0)st.b=now()-3000;st.l=now()},fav(){count($("#n7a"),9,{suf:"%"});count($("#n7b"),38,{suf:"%"})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const v=BASE.map((x,i)=>x*(st.b<0?0:reduce?1:ease.out(cl((now()-st.b-i*130)/800))));
+  const q=bars(g,w,h,t,v,{col:i=>i===0&&st.f>=0?COL.steal:i===9&&st.l>=0?COL.like:"#4b5563"});
+  F(g,11,700);g.fillStyle=COL.box;g.fillText("random box = 5",6,q.m.t-12>10?12:10);
+  if(st.l>=0){const a=prog(st.l,700,ease.back);gift(g,w-q.m.r-q.bw/2,q.Y(8)+ (h-q.m.b-q.Y(8))*.4+Math.sin(t*3)*2,Math.max(1,q.bw*.46*a),COL.box)}})})();
+(function(){const c=$("#cvSwap"),s=c.closest(".slide");let st={s:-1,j:-1,t:-1,a:-1};
+ Deck.on("s08",{enter(){st={s:-1,j:-1,t:-1,a:-1}},cue:{swap(){st.s=now()},jump(){if(st.s<0)st.s=now()-2000;st.j=now()},two(){if(st.s<0)st.s=now()-2000;if(st.j<0)st.j=now()-2000;st.t=now()},ask(){st.a=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const k=prog(st.s,1400,ease.inOut),kj=prog(st.j>=0?st.j:st.s,1000,ease.back);
+  const v=BASE.map((x,i)=>x+(SWAP[i]-x)*(i===0?(st.s<0?0:kj):k));
+  const q=bars(g,w,h,t,v,{ghost:st.s>=0?BASE:null,col:i=>i===0?(st.s>=0?COL.swap:COL.steal):i===1&&st.t>=0?COL.steal:i===9&&st.s<0?COL.like:"#4b5563"});
+  if(st.s>=0&&!reduce){/* gifts flowing to seat one */for(let i=0;i<6;i++){const ph=(t*.35+i/6)%1,from=q.m.l+(2+i*1.35)*q.bw,x=from+(q.m.l+q.bw/2-from)*ease.inOut(ph);g.globalAlpha=Math.sin(ph*Math.PI)*.7;gift(g,x,q.m.t+10+h*.06-Math.sin(ph*Math.PI)*h*.05,12,COL.swap)}g.globalAlpha=1}
+  if(st.j>=0){g.globalAlpha=prog(st.j,600);g.fillStyle=COL.swap;F(g,13,700);g.textAlign="left";g.fillText("always their favorite",q.m.l+q.bw+4,12);g.globalAlpha=1}
+  g.textAlign="left"})})();
+
+/* s09 minis */
+(function(){const s=$("#s09");loop(s,t=>{
+ {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k=.5+.5*Math.sin(t*1.1);for(let i=0;i<10;i++){const a=.62+.02*i,b=.3+.055*i,v=(a+(b-a)*k)*h;g.fillStyle=i===9?COL.like:i===0?COL.steal:"#4b5563";g.fillRect(i/10*w+2,h-v,w/10-4,v)}}
+ {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const bh=Math.min(12,h*.36),k=reduce?1:cl((t%4)/1.2),W=w-44;g.fillStyle="#6b7280";rr(g,0,h/2-bh-2,W*.644*k,bh,4);g.fill();g.fillStyle=COL.like;rr(g,0,h/2+2,W*.6625*k,bh,4);g.fill();F(g,11,700);g.fillStyle="#fff";g.fillText("6.4",W*.644*k+6,h/2-3);g.fillText("6.6",W*.6625*k+6,h/2+bh)}
+ {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const ph=reduce?.3:(t*.22)%1,tri=ph<.5?ph*2:2-ph*2,r=h*.2;[.14,.86].forEach((x,i)=>{g.fillStyle=i?COL.polite:COL.steal;g.beginPath();g.arc(x*w,h*.55,r,0,7);g.fill()});gift(g,w*(.26+.48*ease.inOut(tri)),h*.58-Math.sin(tri*Math.PI)*h*.14,h*.42,COL.box)}
+})})();
+
+/* s10: boxes circling */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");const C=[COL.steal,COL.like,COL.box];loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const R=Math.min(w,h)*.42,cx=w*.8,cy=h*.3;for(let k=0;k<2;k++)for(let i=0;i<10;i++){const a=i/10*6.283+(reduce?0:t*.12*(k?-1:1)),r=R*(k?.55:1);g.globalAlpha=.22;gift(g,cx+Math.cos(a)*r,cy+Math.sin(a)*r,k?18:26,C[(i+k)%3])}g.globalAlpha=1})})();
+
+/* tool preview: kraft gift tags, then the call */
+(function(){const c=$("#cvTags"),s=c.closest(".slide");let st={t:-1,k:-1,c:-1};const T=[["Wool blanket",7.5,2],["Mug set",4,0],["Headlamp",6.5,1]],RES=[["Steal blanket","7.5",1],["Steal mug set","6.0",.8],["Open a box","5.9",.79]];
+ Deck.on("tool",{enter(){st={t:-1,k:-1,c:-1}},cue:{tags(){st.t=now()},think(){if(st.t<0)st.t=now()-2000;st.k=now()},call(){if(st.t<0)st.t=now()-2000;if(st.k<0)st.k=now()-2000;st.c=now()},btn(){}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const n=3,tw=(w-16)/n,th=h*.5;
+  T.forEach(([nm,v,u],i)=>{const a=st.t<0?0:reduce?1:ease.back(cl((now()-st.t-i*220)/600));if(a<=0)return;const win=i===0&&st.c>=0;g.save();g.translate(i*(tw+8)+tw/2,4+th/2+(1-a)*30);g.rotate((reduce?0:Math.sin(t*1.3+i)*.012)+(i-1)*.012);g.globalAlpha=cl(a);
+   g.fillStyle=win?"#fb7185":"#d9b98a";g.beginPath();const x=-tw/2+3,y=-th/2+3,W=tw-6,H=th-6,k=14;g.moveTo(x+k,y);g.lineTo(x+W-k,y);g.lineTo(x+W,y+k);g.lineTo(x+W,y+H);g.lineTo(x,y+H);g.lineTo(x,y+k);g.closePath();g.fill();g.fillStyle="#050506";g.beginPath();g.arc(0,y+11,4,0,7);g.fill();
+   g.fillStyle="#2b1d0c";g.textAlign="center";g.font="700 "+Math.min(14,tw*.125)+"px Inter";g.fillText(nm,0,y+H*.45);g.font="800 "+Math.round(Math.min(26,H*.27))+"px Inter";g.fillText(v,0,y+H*.72);for(let j=0;j<3;j++){g.beginPath();g.arc((j-1)*11,y+H*.87,3.2,0,7);g.strokeStyle="#2b1d0c";g.stroke();if(j<u)g.fill()}g.restore()});
+  g.globalAlpha=1;if(st.k>=0){const rh=(h-th-12)/3;RES.forEach(([l,val,f],i)=>{const k=prog(st.k,1600,ease.inOut),y=th+12+i*rh,lw=Math.min(128,w*.37);F(g,12,700);g.fillStyle=i===0&&st.c>=0?COL.steal:COL.lab;g.textAlign="left";g.fillText(l,2,y+rh*.62);const jit=st.c<0&&!reduce?Math.sin(t*9+i*2)*.04:0;g.fillStyle=i===0&&st.c>=0?COL.steal:"#4b5563";rr(g,lw,y+rh*.2,(w-lw-38)*cl(f*k+jit*k,0,1),rh*.56,4);g.fill();if(st.c>=0){g.fillStyle="#fff";g.textAlign="right";g.fillText(val,w-2,y+rh*.62)}})}
+  g.textAlign="left"})})();
+})();
+</script>
+</body>
+</html>

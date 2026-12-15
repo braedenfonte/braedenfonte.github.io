@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1411">
+<title>Steal or Open · a white elephant coach</title>
+<meta name="description" content="Add the gifts on the table and how much you like each one. It plays out the rest of the party and tells you whether to steal, what to steal, and which number to draw.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none;background:#0d1411}
+body{padding:max(22px,4svh) max(16px,5vw) 60px;background:#0d1411}
+:root{--box:#fbbf24;--steal:#fb7185;--like:#34d399;--swap:#a78bfa;--kraft:#d9b98a;--kraft2:#c9a671;--inkk:#2b1d0c;--felt:#131d18;--brd:#28382f;--dim:#8fa597}
+.steal{color:var(--steal)} .kick,.mute,.small{color:var(--dim)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1100px}
+.top a{color:var(--dim);text-decoration:none;font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.head,.setup,.grid,.seats,.how{max-width:1100px;margin-left:auto;margin-right:auto}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.setup{margin-top:22px;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);display:grid;gap:0 34px;padding:6px 0}
+@media (min-width:800px){.setup{grid-template-columns:1fr 1fr}}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;font-size:15.5px}
+.line>span small{display:block;font-weight:500;font-size:12.5px;color:var(--dim);line-height:1.3}
+.stepr{display:flex;align-items:center;gap:4px;flex:none}
+.stepr button{width:44px;height:44px;border:1px solid var(--brd);border-radius:8px;font:600 20px/1 var(--mono);background:var(--felt)}
+.stepr output{min-width:44px;text-align:center;font:750 21px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex:none;border:1px solid var(--brd);border-radius:8px;overflow:hidden}
+.seg button{min-height:42px;padding:0 12px;font-weight:600;font-size:13.5px;color:var(--dim);border-left:1px solid var(--brd)} .seg button:first-child{border-left:0}
+.seg button.on{background:var(--ink);color:#0d1411}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pre .chip{border-radius:8px;background:none;border-color:var(--brd);min-height:42px;padding:8px 14px;font-size:14px}
+.pre .chip.on{background:var(--kraft);border-color:var(--kraft);color:var(--inkk)}
+.grid{display:grid;gap:26px;margin-top:26px}
+@media (min-width:940px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.call{position:sticky;top:20px}}
+/* the call */
+.call{order:-1}
+@media (min-width:940px){.call{order:1}}
+.say{font-size:clamp(38px,9vw,68px);font-weight:800;line-height:1;letter-spacing:-.045em;margin:10px 0 10px;overflow-wrap:anywhere;text-wrap:balance}
+.why{color:var(--soft);font-size:16.5px;max-width:48ch;min-height:3.1em}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:3px 12px;padding:11px 0;border-top:1px solid var(--brd);align-items:center}
+.opts{margin-top:14px}
+.opt .n{font-weight:650;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.opt .k{font:500 12px/1.3 var(--mono);color:var(--dim)}
+.opt .v{grid-row:span 3;font:800 22px/1 Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.opt .bar{height:8px;background:#1d2a23;border-radius:2px;position:relative}.opt .bar i{position:absolute;inset:0 auto 0 0;background:#5d7266;border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.opt.best .bar i{background:var(--steal)}.opt.best.o .bar i{background:var(--box)}
+/* gift tags */
+.tbl h2,.seats h2{font-size:clamp(22px,4vw,30px)}
+.tagrow{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.tag{position:relative;background:var(--kraft);color:var(--inkk);padding:12px 14px 12px 46px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+.tag:before{content:"";position:absolute;left:15px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#0d1411;box-shadow:0 0 0 3px #b8935c}
+.tag.off{background:#8e7b5e}
+.tag .r1{display:flex;gap:8px;align-items:center}
+.tag input[type=text]{flex:1;width:100%;background:none;border:0;border-bottom:1.5px dashed #a5834f;font:700 17px/1.3 Inter,sans-serif;color:var(--inkk);padding:5px 0;border-radius:0;outline-offset:3px}
+.tag .x{width:38px;height:38px;flex:none;display:grid;place-items:center;color:#6a4f29}
+.tag .r2{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:10px;align-items:center}
+.tag .sc{font:800 24px/1 Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.tag input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--inkk) var(--p,50%),#b8935c var(--p,50%))}
+.tag input[type=range]::-webkit-slider-thumb{background:var(--inkk);box-shadow:none;border:3px solid var(--kraft)}
+.tag input[type=range]::-moz-range-track{background:#b8935c}.tag input[type=range]::-moz-range-thumb{background:var(--inkk)}
+.tag .r3{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tag .r3 button{min-height:38px;font:600 12.5px/1.2 var(--mono);color:#4a3517;display:flex;gap:7px;align-items:center}
+.tag .dots{display:inline-flex;gap:4px}.tag .dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--inkk)}.tag .dots i.f{background:var(--inkk)}
+.tag .jt{border-bottom:1.5px solid transparent}.tag .jt.on{border-color:var(--inkk);font-weight:800}
+.add{margin-top:12px;width:100%;min-height:52px;border:1.5px dashed #5d7266;border-radius:8px;font-weight:700;color:var(--soft)}
+.row3{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 20px;border-radius:8px;background:var(--steal);color:#2a0710;font-weight:800}
+.btn.ghost{background:none;border:1px solid var(--brd);color:var(--soft);font-weight:600}
+.toast{font:600 12.5px/1.4 var(--mono);color:var(--like);overflow-wrap:anywhere}
+.seats{margin-top:44px;border-top:1px solid var(--brd);padding-top:26px}
+.seats canvas{width:100%;height:230px;display:block;margin-top:14px;touch-action:manipulation;cursor:pointer}
+.seats .rd{font-size:16.5px;color:var(--soft);margin-top:12px;min-height:3.1em}
+.how{margin-top:34px;color:var(--dim);font-size:14.5px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-15/">Watch the brief</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Tue 15 Dec 2026</p><h1>Steal <span class="steal">or Open</span></h1><p class="lead">It's your turn at the white elephant table. Rate the opened gifts, and this plays out the rest of the party 1,200 times to make the call.</p>
+<div class="pre" id="pre"><button type="button" class="chip" data-p="office">Office party, 10</button><button type="button" class="chip" data-p="family">Family, 7</button><button type="button" class="chip" data-p="big">Big crew, 16</button></div></div>
+
+<div class="setup">
+ <div class="line"><span>Players</span><div class="stepr"><button type="button" id="nM" aria-label="Fewer players">−</button><output id="nO">10</output><button type="button" id="nP" aria-label="More players">+</button></div></div>
+ <div class="line"><span>Steals before a gift locks</span><div class="seg" id="cap"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="99">No limit</button></div></div>
+ <div class="line"><span>Number 1 gets a last swap<small>with any gift, even a locked one</small></span><div class="seg" id="sw"><button type="button" data-v="0">No</button><button type="button" data-v="1">Yes</button></div></div>
+ <div class="line"><span>I am number 1<small>only matters with a last swap</small></span><div class="seg" id="me"><button type="button" data-v="0">No</button><button type="button" data-v="1">Yes</button></div></div>
+ <div class="line"><span>Your crowd's taste</span><div class="seg" id="taste"><button type="button" data-v="0.2">Varied</button><button type="button" data-v="0.5">Mixed</button><button type="button" data-v="0.8">Alike</button></div></div>
+ <div class="line"><span>Their manners</span><div class="seg" id="pol"><button type="button" data-v="0.6">Polite</button><button type="button" data-v="0.3">Some steal</button><button type="button" data-v="0">Thieves</button></div></div>
+</div>
+
+<div class="grid">
+ <div class="tbl"><h2>On the table</h2><p class="small" id="cnt"></p>
+  <div class="tagrow" id="tags"></div>
+  <button type="button" class="add" id="add">+ Add an opened gift</button>
+ </div>
+ <div class="call" aria-live="polite"><p class="kick">The call</p><p class="say" id="say">…</p><p class="why" id="why"></p>
+  <div class="opts" id="opts"></div>
+  <div class="row3"><button type="button" class="btn" id="share">Share this</button><button type="button" class="btn ghost" id="clear">Clear table</button><span class="toast" id="toast"></span></div>
+ </div>
+</div>
+
+<div class="seats"><h2>Which number do you want?</h2><p class="small">Average final gift by number drawn, under the rules above. Tap a bar.</p>
+ <canvas id="cv" role="img" aria-label="Average final gift score for each number drawn"></canvas><p class="rd" id="rd"></p></div>
+
+<p class="how"><b>How it works.</b> Scores run from 0 to 10 and mean "better than this share of gifts, for me", so an unopened box averages 5. The tool deals random tastes to everyone else, partly shared with yours (20%, 50% or 80%), then plays each of your options to the end of the party 1,200 times. The other guests steal their favorite available gift if it beats a 5, except the polite ones (60%, 30% or none of the room), who always open. A gift can't be stolen twice in the same turn, and whoever is robbed goes again. The number beside each option is the average score of the gift you end up with. It can't see friendships, grudges, or what anyone says out loud. The number chart plays 3,000 to 8,000 full parties. Your settings stay on this device.</p>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---- simulator (same rules as the brief) ---- */
+let a0=1,spare=null;const R=()=>{a0=a0+0x6D2B79F5|0;let t=Math.imul(a0^a0>>>15,1|a0);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},seed=s=>{a0=s;spare=null};
+const gs=()=>{if(spare!==null){const x=spare;spare=null;return x}let u=0;while(!u)u=R();const m=Math.sqrt(-2*Math.log(u)),v=6.283185307*R();spare=m*Math.sin(v);return m*Math.cos(v)};
+const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.39894228*Math.exp(-x*x/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p};
+const inv=p=>{let lo=-3,hi=3;for(let i=0;i<30;i++){const m=(lo+hi)/2;Phi(m)<p?lo=m:hi=m}return(lo+hi)/2};
+const pick=(S,p,used)=>{if(S.pol[p])return -1;let b=-1,bv=5;const v=S.V[p];for(let g=0;g<S.u;g++)if(v[g]>bv&&S.st[g]<S.cap&&!(used>>g&1)&&S.hold[g]!==p){bv=v[g];b=g}return b};
+function go(S,p,used,force){for(;;){let c;if(force!==undefined){c=force;force=undefined}else c=pick(S,p,used);
+ if(c<0){const g=S.u++;S.own[p]=g;S.hold[g]=p;return}const q=S.hold[c];S.st[c]++;used|=1<<c;S.own[p]=c;S.hold[c]=p;S.own[q]=-1;p=q}}
+function swap0(S){const v=S.V[0],o=S.own[0];let b=o;for(let g=0;g<S.N;g++)if(v[g]>v[b])b=g;if(b!==o){const q=S.hold[b];S.own[0]=b;S.hold[b]=0;S.own[q]=o;S.hold[o]=q}}
+/* ---- state ---- */
+const PRE={office:{n:10,cap:3,sw:0,me:0,taste:.5,pol:0,tags:[["Wool blanket",7.5,2,0],["Mug set",4,0,0],["Headlamp",6.5,1,0]]},
+ family:{n:7,cap:3,sw:1,me:0,taste:.2,pol:.3,tags:[["Waffle maker",8,1,0],["Puzzle",5.5,0,0]]},
+ big:{n:16,cap:2,sw:0,me:0,taste:.5,pol:0,tags:[["Whiskey stones",3,0,0],["Bluetooth speaker",8.5,1,0],["Scented candle",4.5,0,0],["Cast iron pan",7,1,0],["Desk plant",5.5,0,0]]}};
+let S=JSON.parse(JSON.stringify(PRE.office)),sel=null;
+const valid=o=>o&&o.n>=3&&o.n<=24&&Array.isArray(o.tags)&&o.tags.length<o.n&&o.tags.every(t=>Array.isArray(t)&&t.length===4&&isFinite(t[1])&&isFinite(t[2]))&&[1,2,3,99].includes(o.cap)&&[.2,.5,.8].includes(o.taste)&&[0,.3,.6].includes(o.pol);
+const clean=o=>({n:Math.round(o.n),cap:o.cap,sw:o.sw?1:0,me:o.me?1:0,taste:o.taste,pol:o.pol,tags:o.tags.map(t=>[String(t[0]).slice(0,28),Math.max(0,Math.min(10,+t[1])),Math.max(0,Math.min(9,Math.round(t[2]))),t[3]?1:0])});
+try{const v=JSON.parse(localStorage.getItem("steal-or-open"));if(valid(v))S=clean(v)}catch(e){}
+try{const q=new URLSearchParams(location.search).get("t");if(q){const v=JSON.parse(q);if(valid(v))S=clean(v)}}catch(e){}
+const save=()=>{try{localStorage.setItem("steal-or-open",JSON.stringify(S))}catch(e){}};
+const nm=(t,i)=>t[0].trim()||"Gift "+(i+1);
+
+/* ---- the call ---- */
+function evaluate(M){const N=S.n,k=S.tags.length,p=S.sw&&S.me?0:k,a=Math.sqrt(S.taste),b=Math.sqrt(1-S.taste),z=S.tags.map(t=>inv(Math.max(.002,Math.min(.998,t[1]/10))));
+ let used=0;S.tags.forEach((t,i)=>{if(t[3])used|=1<<i});const opts=[-1];S.tags.forEach((t,i)=>{if(!t[3]&&t[2]<S.cap)opts.push(i)});
+ const tot=opts.map(()=>0),keep=opts.map(()=>0);seed(20261215);
+ const others=[];for(let i=0;i<=k;i++)if(i!==p)others.push(i);
+ for(let m=0;m<M;m++){const C=[];for(let g=0;g<N;g++)C.push(g<k?a*z[g]+b*gs():gs());const V=[],pol=[];
+  for(let i=0;i<N;i++){const r=new Float64Array(N);for(let g=0;g<N;g++)r[g]=i===p&&g<k?S.tags[g][1]:10*Phi(a*C[g]+b*gs());V.push(r);pol.push(i!==p&&R()<S.pol?1:0)}
+  for(let i=others.length-1;i>0;i--){const j=Math.floor(R()*(i+1)),x=others[i];others[i]=others[j];others[j]=x}
+  opts.forEach((o,oi)=>{const Q={N,V,pol,cap:S.cap,u:k,own:new Int8Array(N).fill(-1),hold:new Int8Array(N).fill(-1),st:new Int8Array(N)};
+   for(let g=0;g<k;g++){Q.own[others[g]]=g;Q.hold[g]=others[g];Q.st[g]=S.tags[g][2]}
+   go(Q,p,used,o);for(let t=k+1;t<N;t++)go(Q,t,0);if(S.sw)swap0(Q);
+   tot[oi]+=V[p][Q.own[p]];if(o>=0&&Q.own[p]===o)keep[oi]++})}
+ return opts.map((o,i)=>({o,v:tot[i]/M,k:keep[i]/M})).sort((x,y)=>y.v-x.v)}
+function render(){const k=S.tags.length,left=S.n-k;
+ $("#cnt").textContent=k?k+" opened, "+left+" still wrapped"+(k===S.n-1?". This is the last turn of the party.":"."):"Nothing opened yet. You're up first.";
+ const L=evaluate(1200),B=L[0],open=L.find(x=>x.o<0),say=$("#say"),why=$("#why");
+ const n=i=>nm(S.tags[i],i),close=L[1]&&B.v-L[1].v<.12;
+ if(!k){say.textContent="Open a box";why.textContent="There's nothing to steal yet. Open one, then add gifts here as the party goes on."}
+ else if(L.length===1){say.textContent="Open a box";why.textContent="Every gift on the table is locked or off limits this turn."}
+ else if(B.o<0){say.textContent="Open a box";why.textContent=(close?"It's close. ":"")+"Opening ends at "+B.v.toFixed(1)+" on average. The best steal, "+n(L[1].o)+", ends at "+L[1].v.toFixed(1)+"."}
+ else{say.textContent="Steal the "+n(B.o);const pc=Math.round(B.k*100),lock=S.tags[B.o][2]+1>=S.cap;
+  why.textContent=(close?"It's close, but ":"")+(lock?(S.sw&&!S.me?(close?"t":"T")+"his steal locks it, so only number 1's last swap can take it. You keep it "+pc+"% of the time.":(close?"t":"T")+"his steal locks it, so it's yours for good."):(close?"y":"Y")+"ou keep it "+pc+"% of the time, and if you're robbed you go again.")+" Opening a box instead ends at "+open.v.toFixed(1)+"."}
+ if(k&&S.sw&&S.me&&L.length>1&&B.v-L[L.length-1].v<.3)why.textContent="You're number 1 and you get the last swap, so this turn hardly matters. Whatever you hold, you can trade for your favorite at the end: about "+B.v.toFixed(1)+".";
+ say.style.color=B.o<0?"var(--box)":"var(--steal)";
+ const O=$("#opts");O.textContent="";L.slice(0,6).forEach((x,i)=>{const d=document.createElement("div");d.className="opt"+(i===0?" best":"")+(x.o<0?" o":"");d.innerHTML='<span class="n"></span><span class="v"></span><span class="bar"><i></i></span><span class="k"></span>';
+  d.querySelector(".n").textContent=x.o<0?"Open a new box":"Steal the "+n(x.o);d.querySelector(".v").textContent=x.v.toFixed(1);d.querySelector(".k").textContent=x.o<0?"average final gift":"you rate it "+S.tags[x.o][1]+" · keep it "+Math.round(x.k*100)+"%";d.querySelector("i").style.width=x.v*10+"%";O.appendChild(d)});
+ save()}
+/* ---- tags ---- */
+function drawTags(){const T=$("#tags");T.textContent="";S.tags.forEach((t,i)=>{const d=document.createElement("div"),lk=t[2]>=S.cap;d.className="tag"+(lk||t[3]?" off":"");const nd=Math.min(S.cap,3);
+ d.innerHTML='<div class="r1"><input type="text" maxlength="28" aria-label="Gift name"><button type="button" class="x" aria-label="Remove gift"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="r2"><input type="range" min="0" max="10" step="0.5" aria-label="How much you like it"><span class="sc"></span></div><div class="r3"><button type="button" class="stl"><span class="dots"></span><span class="sl"></span></button><button type="button" class="jt"></button></div>';
+ const tx=d.querySelector("input[type=text]"),rg=d.querySelector("input[type=range]"),sc=d.querySelector(".sc");tx.value=t[0];tx.placeholder="Gift "+(i+1);tx.oninput=()=>{t[0]=tx.value;soon()};
+ const sp=()=>{rg.style.setProperty("--p",t[1]*10+"%");sc.textContent=t[1]};rg.value=t[1];sp();rg.oninput=()=>{t[1]=+rg.value;sp();soon()};
+ d.querySelector(".dots").innerHTML=S.cap>9?"":Array.from({length:nd},(_,j)=>'<i class="'+(j<t[2]?"f":"")+'"></i>').join("");
+ d.querySelector(".sl").textContent=lk?"locked":t[2]===0?"0 steals":"stolen "+t[2]+"×";d.querySelector(".stl").title="Tap to count a steal";
+ d.querySelector(".stl").onclick=()=>{t[2]=t[2]>=Math.min(S.cap,5)?0:t[2]+1;drawTags();render()};
+ const j=d.querySelector(".jt");j.textContent=t[3]?"off limits now":"took it from me?";j.classList.toggle("on",!!t[3]);j.onclick=()=>{t[3]=t[3]?0:1;drawTags();render()};
+ d.querySelector(".x").onclick=()=>{S.tags.splice(i,1);drawTags();render()};T.appendChild(d)});
+ $("#add").hidden=S.tags.length>=S.n-1}
+let rt=null;const soon=()=>{clearTimeout(rt);rt=setTimeout(render,90)};
+$("#add").onclick=()=>{if(S.tags.length>=S.n-1)return;S.tags.push(["",5,0,0]);drawTags();render();const x=$$("#tags input[type=text]").pop();if(x)x.focus({preventScroll:false})};
+/* ---- numbers chart ---- */
+let seat=null,shown=null,af=0;
+function seats(){const N=S.n,M=N>12?3000:8000,m=Array(N).fill(0),f=Array(N).fill(0),a=Math.sqrt(S.taste),b=Math.sqrt(1-S.taste);seed(4242);
+ for(let k=0;k<M;k++){const C=Array.from({length:N},gs),V=[],pol=[];for(let i=0;i<N;i++){const r=new Float64Array(N);for(let g=0;g<N;g++)r[g]=10*Phi(a*C[g]+b*gs());V.push(r);pol.push(R()<S.pol?1:0)}
+  const Q={N,V,pol,cap:S.cap,u:0,own:new Int8Array(N).fill(-1),hold:new Int8Array(N).fill(-1),st:new Int8Array(N)};
+  for(let t=0;t<N;t++)go(Q,t,0);if(S.sw)swap0(Q);for(let i=0;i<N;i++){const x=V[i][Q.own[i]];m[i]+=x/M;let mx=0;for(let g=0;g<N;g++)if(V[i][g]>mx)mx=V[i][g];if(x>=mx)f[i]+=1/M}}
+ seat={m,f};if(sel==null||sel>=N)sel=m.indexOf(Math.max(...m));const from=shown&&shown.length===N?shown:Array(N).fill(0),t0=performance.now();cancelAnimationFrame(af);
+ const step=()=>{const k=Math.min(1,(performance.now()-t0)/600),e=1-Math.pow(1-k,3);shown=from.map((x,i)=>x+(m[i]-x)*e);draw();if(k<1)af=requestAnimationFrame(step)};step();read()}
+function draw(){if(!shown)return;const c=$("#cv"),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);const w=r.width,h=r.height,N=shown.length,bw=w/N,Y=v=>h-24-v/10*(h-50),best=seat.m.indexOf(Math.max(...seat.m));
+ g.clearRect(0,0,w,h);shown.forEach((v,i)=>{const on=i===sel;g.fillStyle=on?"#d9b98a":i===best?"#34d399":"#31443a";g.fillRect(i*bw+bw*.1,Y(v),bw*.8,h-24-Y(v));g.textAlign="center";g.fillStyle=on?"#fff":"#8fa597";g.font="600 "+Math.min(13,Math.max(9,bw*.5))+"px JetBrains Mono";g.fillText(i+1,i*bw+bw/2,h-7);if(bw>26||on){g.font="700 "+(on?13:Math.min(12,bw*.38))+"px JetBrains Mono";g.fillText(v.toFixed(1),Math.max(14,Math.min(w-14,i*bw+bw/2)),Y(v)-6)}});
+ g.strokeStyle="#fbbf24";g.globalAlpha=.6;g.setLineDash([6,5]);g.beginPath();g.moveTo(0,Y(5));g.lineTo(w,Y(5));g.stroke();g.setLineDash([]);g.globalAlpha=1}
+function read(){const m=seat.m,b=m.indexOf(Math.max(...m)),w=m.indexOf(Math.min(...m));$("#rd").textContent="Number "+(sel+1)+" averages "+m[sel].toFixed(1)+" and gets their favorite gift in the house "+Math.round(seat.f[sel]*100)+"% of the time. Best number: "+(b+1)+". Worst: "+(w+1)+". Yellow line: a random box."}
+$("#cv").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();sel=Math.max(0,Math.min(S.n-1,Math.floor((e.clientX-r.left)/r.width*S.n)));draw();read()};
+let st=null;const seatSoon=()=>{clearTimeout(st);st=setTimeout(seats,160)};
+/* ---- rules ---- */
+function rules(){$("#nO").textContent=S.n;["cap","sw","me","taste","pol"].forEach(k=>$$("#"+k+" button").forEach(b=>{const on=+b.dataset.v===S[k];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}));
+ $$("#pre .chip").forEach(c=>{const q=PRE[c.dataset.p];c.classList.toggle("on",["n","cap","sw","me","taste","pol"].every(k=>q[k]===S[k])&&JSON.stringify(q.tags)===JSON.stringify(S.tags))})}
+const all=()=>{rules();drawTags();render();seatSoon()};
+["cap","sw","me","taste","pol"].forEach(k=>$$("#"+k+" button").forEach(b=>b.onclick=()=>{S[k]=+b.dataset.v;if(k==="cap")S.tags.forEach(t=>t[2]=Math.min(t[2],S.cap));all()}));
+$("#nM").onclick=()=>{if(S.n>Math.max(3,S.tags.length+1)){S.n--;sel=null;all()}};$("#nP").onclick=()=>{if(S.n<24){S.n++;sel=null;all()}};
+$$("#pre .chip").forEach(c=>c.onclick=()=>{S=JSON.parse(JSON.stringify(PRE[c.dataset.p]));sel=null;all()});
+$("#clear").onclick=()=>{S.tags=[];all()};
+$("#share").onclick=async()=>{const u=location.origin+location.pathname+"?t="+encodeURIComponent(JSON.stringify(S)),txt="White elephant: "+$("#say").textContent+".";
+ try{if(navigator.share){await navigator.share({title:"Steal or Open",text:txt,url:u});return}await navigator.clipboard.writeText(txt+" "+u);$("#toast").textContent="Link copied"}catch(e){if(e&&e.name==="AbortError")return;$("#toast").textContent="Copy this: "+u}setTimeout(()=>$("#toast").textContent="",4000)};
+addEventListener("resize",draw);
+rules();drawTags();render();seats();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

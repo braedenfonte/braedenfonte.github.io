@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-15",
+  "title": "Steal the gift",
+  "topic": "White elephant strategy: when to steal, which number to draw, and the rule that flips the game",
+  "blurb": "In 300,000 simulated parties the polite guest did worse than a random box, and the rule meant to help player one made it the best seat in the house.",
+  "tool": "Steal or Open",
+  "toolBlurb": "Rate the gifts on the table; it plays out the rest of the party and says steal or open, plus which number to draw.",
+  "toolUrl": "/present/tools/steal-or-open/",
+  "minutes": 4,
+  "url": "/present/2026-12-15/"
+ },
+ {
   "date": "2026-12-14",
   "title": "The two-dollar question",
   "topic": "Is a Powerball ticket ever worth $2?",
