@@ -282,6 +282,7 @@ Where this differs from older notes above, this section wins.
 - The mouse turns the view without dragging; a click hides the cursor, Esc frees it, R opens Rooms.
 - Surfaces ship as images in `dreamhouse/tex/`. After changing the `F` functions in `textures.js`, run `src/paint.mjs` then `src/paint.py` (steps are at the top of paint.mjs).
 - Bump the `?v=` tags in `dreamhouse/*.js` and `js/shell.js` together.
+- Loading happens behind the cloud screen, so it must never block the page for long: shaders are built with `compileAsync`, shapes and pictures go to the graphics card in small batches, and slow steps end with `await breathe()` (one real frame). During the flight in, only the front rooms (`FLYSEE`) are drawn and the pool reflection updates every third frame.
 - Public: no last names and no addresses.
 - Not built: any third-floor or extra bedrooms.
 
