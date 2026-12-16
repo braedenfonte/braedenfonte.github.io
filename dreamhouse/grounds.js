@@ -36,7 +36,7 @@ export function addGrounds(K, h){
       // roll-up doors standing open (the slats sit up in the ceiling), a timber fascia over them, a metal roof
       for (const [a, b] of doors) { box("metal", a, 3, G.z1 - .5, b, 3.35, G.z1 - .15); for (const x of [a, b]) box("metal", x - .06, 0, G.z1 - .2, x + .06, 3, G.z1 + .05); }
       box("timber", G.x0 - .4, G.h - .2, G.z1 + .15, G.x1 + .4, G.h + .2, G.z1 + 1.4); box("metal", G.x0 - .5, G.h, G.z0 - .5, G.x1 + .5, G.h + .25, G.z1 + 1.5, { step: 1.4 }); for (const d of doors) can((d[0] + d[1])/2, G.h - .2, G.z1 + .8, 3); });
-    fl("garage", "stone", G.x0, G.z0, G.x1, G.z1, 0); zone("garage", () => quad("ceil", [G.x0, G.h - .3, G.z0], [G.x1 - G.x0, 0, 0], [0, 0, G.z1 - G.z0], { step: .8 }));
+    fl("garage", "stone", G.x0, G.z0, LX, G.z1, 0); zone("garage", () => quad("ceil", [G.x0, G.h - .3, G.z0], [G.x1 - G.x0, 0, 0], [0, 0, G.z1 - G.z0], { step: .8 }));
     asph(G.x0, G.z1, G.x1, G.z1 + .2); Z(G.x0, G.z0, G.x1, G.z1, -1, G.h, "garage"); }
   const CARS = [[1.2, .1, .08], [.04, .05, .06], [.9, .9, .92], [.1, .2, .55], [.95, .62, .05], [.12, .3, .16], [.55, .05, .06], [.3, .3, .32], [.9, .4, .06], [.05, .4, .6], [.75, .75, .7], [.2, .12, .4]];
   const car = (x, z, ry, c, truck, y = 0) => at(x, y, z, ry, () => { const L = truck ? 2.5 : 2.3, Hb = truck ? .75 : .52, Wd = 1.0;
@@ -58,7 +58,7 @@ export function addGrounds(K, h){
     quad("led", [LX - .2, 3.3, 14], [0, 0, 10], [0, .12, 0], { t: [1, .25, .15] }); light(LX - 1, 3.2, 19, 2, [1, .3, .2], { r: .3 }); });
   // the glass lounge: sofa facing the cars, a bar fridge, a TV, steps down for the tunnel later
   wall("z", LX, .12, G.z0, G.z1, 0, G.h - .3, [[15, 17, 0, 2.5]], room("glounge", "wall"), room("garage", "wall"), { solid: true });
-  zone("glounge", () => { quad("glass", [LX + .07, .1, 9], [0, 0, 5.5], [0, 3.2, 0], { step: 9 }); fl("glounge", "wood", LX, G.z0, G.x1, G.z1, .01);
+  zone("glounge", () => { quad("glass", [LX + .07, .1, 9], [0, 0, 5.5], [0, 3.2, 0], { step: 9 }); fl("glounge", "wood", LX, G.z0, 35.4, G.z1, .01); fl("glounge", "wood", 37, G.z0, G.x1, G.z1, .01); fl("glounge", "wood", 35.4, 14.4, 37, G.z1, .01);
     soft("leather", LX + 2.4, .08, 21, 1, .42, 4.2, .08, { seg: 6 }); soft("leather", LX + 2.75, .5, 21, .3, .5, 4.2, .07, { seg: 6 }); block(LX + 1.8, 18.8, LX + 3, 23.2, 0, .9);
     box("black", G.x1 - .25, 1.2, 18.6, G.x1 - .2, 2.4, 22.8); box("steel", G.x1 - .9, 0, 26.5, G.x1 - .2, 1.6, 27.4); block(G.x1 - .95, 26.4, G.x1, 27.5, 0, 1.7);
     soft("rug", LX + 3.5, .01, 21, 4, .02, 5, .01, { seg: 8, t: [.6, .5, .45] }); for (const z of [12, 20, 27]) can(LX + 3.5, G.h - .3, z, 2.5); });

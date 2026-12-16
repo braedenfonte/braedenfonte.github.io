@@ -46,7 +46,7 @@ export function addLodge(K, h){
   /* ---------- land, lake edge, plantings ---------- */
   zone("out", () => {
     const grass = (x0, z0, x1, z1, st = 2.2, mat = "grass") => { const nu = Math.max(1, Math.round((x1 - x0)/st)), nv = Math.max(1, Math.round((z1 - z0)/st)); sheet(mat, nu, nv, (s, q) => { const x = x0 + (x1 - x0)*s, z = z1 - (z1 - z0)*q; return [x, land(x, z), z]; }, { uv: (s, q, p) => [p[0]*.4, -p[2]*.4] }); };
-    grass(-150, -170, 130, -96, 2.6); grass(-150, -96, 130, -36.3, 1.6, "rock"); grass(-150, 5, 130, 130); grass(-150, -36.3, -44, 5); grass(16, -36.3, 130, 5);
+    grass(-150, -170, 130, -96, 2.6); grass(-150, -96, 130, -36.3, 1.6, "rock"); grass(-150, 5, 35.4, 130); grass(37, 5, 130, 130); grass(35.4, 5, 37, 8); grass(35.4, 14.4, 37, 130); grass(-150, -36.3, -44, 5); grass(16, -36.3, 130, 5);
     // stone terrace and pool deck along the lake side, and around the tower
     const pave = (x0, z0, x1, z1, y = -.02) => { quad("stone", [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .9 }); floor(x0, z0, x1, z1, y); };
     pave(-44, -36, 16, -33.9); pave(-44, -25.6, 16, -20); pave(-44, -33.9, -19.4, -25.6); pave(5.4, -33.9, 16, -25.6); pave(-44, -20, -41, 5); pave(-41, -20, -22, -17); pave(-25, -17, -22, 5); pave(12, -20, 16, 5); pave(-44, 1, -25, 5);
@@ -113,7 +113,7 @@ export function addLodge(K, h){
   /* ---------- ground floor inside ---------- */
   // floors and ceilings
   slab("great", "wood", null, -22, -20, -3.9, -5, 0); fl("great", "wood", -8, -5, -3.9, -3.1, 0); slab("foyer", "lstone", null, -18, -5, -8, 5, 0); fl("foyer", "wood", -22, -5, -18, 5, 0);
-  fl("din", "wood", -3.9, -20, 12, -9.15, 0); fl("hall", "wood", 5.9, -9.15, 12, -3.1, 0); fl("lib", "wood", -8, -3.1, 12, 5, 0);
+  fl("din", "wood", -3.9, -20, 12, -9.15, 0); fl("hall", "wood", 5.9, -9.15, 12, -3.1, 0); fl("lib", "wood", -8, -3.1, 10.55, 5, 0); fl("lib", "wood", 11.85, -3.1, 12, 5, 0); fl("lib", "wood", 10.55, 3.4, 11.85, 5, 0); fl("lib", "wood", 10.55, -3.1, 11.85, -1.6, 0);
   cl("great", "ceilwood", -22, -20, -4.2, -5.5, R2 - .3); cl("foyer", "ceilwood", -18, -3.4, -8, 5, R2 - .3); cl("foyer", "ceil", -22, -5, -18, 5, UP - .3); 
   cl("din", "ceil", -4.2, -20, 12, -8.85, UP - .3); cl("hall", "ceil", 5.9, -8.85, 12, -3.1, UP - .3); cl("lib", "ceil", -8, -3.1, 12, 5, UP - .3);
   Z(-22, -20, -3.9, -3.1, -1, R2 - .3, "great"); Z(-22, -5, -8, 5, -1, R2 - .3, "foyer"); Z(-4.2, -20, 12, -8.85, -1, UP - .1, "din"); Z(-3.9, -8.85, 5.9, -3.1, -1, UP - .1, "kitchen"); Z(5.9, -8.85, 12, -3.1, -1, UP - .1, "hall"); Z(-8, -3.1, 12, 5, -1, UP - .1, "lib");
