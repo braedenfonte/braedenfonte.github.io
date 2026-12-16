@@ -3,7 +3,7 @@
    a walk-in closet behind a wall that rises into the ceiling, light scenes, one master remote).
    Called by buildHouse() in house.js. The moving parts (TV picture, blinds, closet wall, name plates) are made in app.js from H.wing.
    After any change run: node dreamhouse/src/bake.mjs 160 */
-import { addBoyProps } from "./boys.js?v=20261215d";
+import { addBoyProps } from "./boys.js?v=20261216a";
 export const WING = { ceil: 3 };
 // who lives where in the tower: floor 0 = ground, 1, 2; slot 0 = west room, 1 = east room. c = room color
 export const BOYS = [
