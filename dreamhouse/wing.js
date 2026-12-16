@@ -3,7 +3,7 @@
    a walk-in closet behind a wall that rises into the ceiling, light scenes, one master remote).
    Called by buildHouse() in house.js. The moving parts (TV picture, blinds, closet wall, name plates) are made in app.js from H.wing.
    After any change run: node dreamhouse/src/bake.mjs 160 */
-import { addBoyProps } from "./boys.js?v=20261217i";
+import { addBoyProps } from "./boys.js?v=20261217k";
 export const WING = { ceil: 3 };
 // who lives where in the tower: floor 0 = ground, 1, 2; slot 0 = west room, 1 = east room. c = room color
 export const BOYS = [
@@ -16,7 +16,7 @@ export const BOYS = [
 ];
 // T = the tower: { xs: [west, party wall, east], z0: lake glass, zd: door wall (room side), zh: door wall (stair side) }; its walls, floors and glass are made in lodge.js
 export function addWing(K, H, TW){
-  const { at, zone, quad, box, soft, cyl, tube, sheet, block, blockAt, light } = K, { UP, can, trimLine, LAMP } = H, PI = Math.PI;
+  const { at, zone, quad, box, soft, cyl, tube, sheet, block, blockAt, light } = K, { UP, can, trimLine, LAMP, tableLamp } = H, PI = Math.PI;
   const CH = WING.ceil, mix = (c, k) => c.map(v => v*(1 - k) + k), out = [];
   /* ---------- bedrooms (each built facing north: the door is on the hallway side) ---------- */
   for (const B of BOYS){ const xa = TW.xs[B.slot] + (B.slot ? .1 : .15), xb = TW.xs[B.slot + 1] - (B.slot ? .15 : .1), xc = (xa + xb)/2, hw = (xb - xa)/2, y = B.floor*UP;
@@ -35,8 +35,20 @@ export function addWing(K, H, TW){
         // floating bed: dark platform on a glowing pedestal, upholstered headboard
         at(bx, 0, -D, 0, () => { box("darkwood", -.95, .16, .05, .95, .36, 2.25); box("black", -.5, 0, .4, .5, .16, 1.9);
           quad("led", [-.5, .02, 1.901], [1, 0, 0], [0, .12, 0]); quad("led", [.5, .02, .399], [-1, 0, 0], [0, .12, 0]); quad("led", [.501, .02, 1.9], [0, 0, -1.5], [0, .12, 0]); quad("led", [-.501, .02, .4], [0, 0, 1.5], [0, .12, 0]);
-          soft("white", 0, .36, 1.16, 1.7, .26, 2.1, .07, { seg: 7 }); soft("plush", 0, .5, 1.5, 1.78, .13, 1.4, .05, { t: pale, seg: 9, puff: .02 }); soft("plush", 0, .3, .08, 2.1, 1.05, .14, .05, { t: ac, seg: 6, puff: .02 });
-          for (const s of [-.42, .42]) at(s, .72, .34, 0, () => soft("white", 0, 0, 0, .66, .4, .14, .07, { puff: .06, seg: 6 }), -.45);
+          /* mattress, a duvet that drapes over the sides and foot with its top folded back, a channel-tufted headboard, layered pillows and a knit throw */
+          soft("white", 0, .36, 1.16, 1.72, .24, 2.12, .06, { seg: 7 });
+          soft("white", 0, .58, 1.52, 1.86, .1, 1.5, .045, { t: pale, seg: 9, puff: .012 }); for (const s of [-1, 1]) soft("white", s*.915, .3, 1.52, .045, .34, 1.5, .02, { t: pale }); soft("white", 0, .3, 2.255, 1.86, .34, .045, .02, { t: pale });
+          soft("white", 0, .6, .84, 1.84, .07, .26, .03, { seg: 6 });
+          for (let k = 0; k < 8; k++) soft("plush", -.95 + .119 + k*.2375, .3, .1, .225, 1.02, .14, .06, { t: ac, seg: 6, puff: .015 }); box("darkwood", -1.0, .28, .02, 1.0, .31, .19);
+          for (const s of [-.45, .45]) at(s, .64, .22, 0, () => soft("plush", 0, 0, 0, .62, .6, .15, .08, { t: mix(ac, .25), puff: .04, seg: 6 }), -.18);
+          for (const s of [-.42, .42]) at(s, .66, .4, 0, () => soft("white", 0, 0, 0, .66, .42, .15, .08, { puff: .06, seg: 6 }), -.45);
+          at(0, .66, .56, 0, () => soft("linen", 0, 0, 0, .56, .26, .13, .06, { t: B.c.map(v => .35 + v*.6), puff: .04, seg: 6 }), -.35);
+          soft("linen", 0, .66, 1.98, 1.9, .035, .42, .015, { t: ac.map(v => v*.9), seg: 6 }); soft("linen", 0, .36, 2.27, 1.9, .3, .035, .015, { t: ac.map(v => v*.9) });
+          /* reading lamps on the nightstands */
+          for (const s of [-1, 1]) tableLamp(s*1.4, .58, .2, .8, 1.2);
+          /* floor-length linen drapes on a black rod, either side of the lake window (the rear speakers sit behind them) */
+          tube("black", [[-2.05, CH - .1, .24], [2.05, CH - .1, .24]], .014, 6); for (const s of [-1, 1]) cyl("black", s*2.07, CH - .12, .24, .025, .04, 10);
+          for (const s of [-1, 1]) sheet("linen", 28, 2, (u, q) => [s*(1.58 + u*.42), .03 + q*(CH - .17), .22 + Math.sin(u*PI*6)*.035], { both: true, t: [.93, .9, .85], uv: (u, q) => [u*2, q*6] });
           // floating nightstands; the master remote sits on the right one
           for (const s of [-1, 1]){ box("darkwood", s*1.3 - .25, .5, .05, s*1.3 + .25, .58, .45); quad("led", [s*1.3 - .22, .495, .08], [.44, 0, 0], [0, 0, .34], { step: 9 }); }
           soft("black", 1.25, .58, .3, .06, .022, .18, .01); quad("led", [1.235, .603, .3], [.03, 0, 0], [0, 0, -.05]);
@@ -53,7 +65,7 @@ export function addWing(K, H, TW){
           box("black", -.22, .76, -.22, .22, .78, -.06); box("black", .42, .76, -.24, .62, .77, -.08); box("black", .62, 0, -.25, .84, .5, .25); quad("led", [.841, .05, .2], [0, 0, -.4], [0, .4, 0]);
           at(0, 0, -.75, 0, () => { soft("black", 0, .45, 0, .55, .12, .55, .05); soft("black", 0, .55, -.28, .52, .75, .1, .05); quad("led", [.2, 1.18, -.335], [-.4, 0, 0], [0, .025, 0]); cyl("chrome", 0, .08, 0, .03, .37, 8); for (let k = 0; k < 5; k++){ const a = k/5*2*PI; tube("black", [[0, .1, 0], [Math.cos(a)*.3, .06, Math.sin(a)*.3]], .02, 5); } });
           blockAt(1.9, .8, 1); });
-        soft("rug", bx, 0, -D/2 - .4, 2.6, .02, 3, .01, { t: mix(B.c, .75) });
+        soft("plush", bx, 0, -D/2 - .4, 2.6, .018, 3, .008, { t: mix(B.c, .62).map(v => v*.95) }); for (const [x0, z0, x1, z1] of [[-1.3, -1.5, 1.3, -1.42], [-1.3, 1.42, 1.3, 1.5], [-1.3, -1.42, -1.22, 1.42], [1.22, -1.42, 1.3, 1.42]]) box("linen", bx + x0, 0, -D/2 - .4 + z0, bx + x1, .02, -D/2 - .4 + z1, { t: ac.map(v => v*.7) });   /* wool rug with a bound edge */
         // closet: the fixed frame around the wall that rises (app.js); inside: hanging rail, shelves, drawers, mirror
         box("paint", cx0 - .06, 0, -D, cx0 + .06, CH, -D + .3); box("paint", cx0 - .06, 0, -.3, cx0 + .06, CH, 0); box("paint", cx0 - .06, 2.75, -D + .3, cx0 + .06, CH, -.3);
         const cX = hw - .35; tube("chrome", [[cX, 1.85, -D + .35], [cX, 1.85, -.55]], .015, 6); box("oak", hw - .55, 2.1, -D, hw, 2.14, -.05); box("oak", hw - .55, 0, -D, hw, .45, -.05); quad("led", [hw - .56, 2.09, -.1], [0, 0, -D + .2], [.5, 0, 0], { step: 9 });

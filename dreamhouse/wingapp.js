@@ -1,7 +1,7 @@
 /* The bedroom wing's moving parts and buttons (geometry is in wing.js): TV pictures, roller blinds, closet walls that rise into the
    ceiling, door name plates, light scenes, each room's master remote, and the elevator. Called once from app.js:
    const wp = wingParts({...}); then wp.tools go into the "E" list, wp.step(dt, T) runs every frame. */
-import { decorate } from "./decor.js?v=20261217i";
+import { decorate } from "./decor.js?v=20261217k";
 const SCENES = {
   bright: { name: "Bright", tint: [1, 1, 1], led: [.9, .93, 1] },
   team:   { name: "Team colors" },
@@ -19,7 +19,8 @@ export function wingParts(X){
   const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const hex = c => "#" + c.map(v => Math.round(Math.min(1, v)*255).toString(16).padStart(2, "0")).join("");
   // fluted wood for the closet walls
-  const flute = canvasTex(256, 64, (x, w, h) => { for (let i = 0; i < w; i++){ const k = .5 + .5*Math.cos(i/w*2*PI*8); x.fillStyle = `rgb(${120 + k*55},${92 + k*40},${66 + k*28})`; x.fillRect(i, 0, 1, h); } }); flute.wrapS = flute.wrapT = THREE.RepeatWrapping;
+  const flute = canvasTex(512, 64, (x, w, h) => { let seed = 7; const rn = () => (seed = (seed*16807) % 2147483647)/2147483647; const n = 25, sw = w/n; for (let k = 0; k < n; k++){ const tone = .82 + rn()*.3, x0 = Math.round(k*sw); for (let i = 0; i < Math.round(sw); i++){ const g = tone*(.92 + .08*Math.sin(i*1.7 + k*3) + (rn() - .5)*.1), edge = i < 2 || i > sw - 4 ? .55 : i > sw - 6 ? .8 : 1; x.fillStyle = `rgb(${Math.round(150*g*edge)},${Math.round(108*g*edge)},${Math.round(72*g*edge)})`; x.fillRect(x0 + i, 0, 1, h); } x.fillStyle = "rgb(28,20,15)"; x.fillRect(x0 + Math.round(sw) - 3, 0, 3, h); } });   /* slatted oak: 25 slats per 1.2 m with dark reveals between */
+  flute.wrapS = flute.wrapT = THREE.RepeatWrapping;
   const weave = tex.weave && tex.weave.map ? keep(tex.weave.map.clone()) : null; if (weave){ weave.wrapS = weave.wrapT = THREE.RepeatWrapping; weave.repeat.set(16, 10); weave.needsUpdate = true; }
   const tools = [], R = {};
   for (const r of rooms){ const st = R[r.id] = { r, scene: "team", tv: false, blind: 0, blindT: 0, closet: 0, closetT: 0, U: TINT[r.zone] || { value: new THREE.Vector3(1, 1, 1) }, led: mats.get(r.zone + "|led"), ledC: new THREE.Vector3(...r.c) };
@@ -32,8 +33,8 @@ export function wingParts(X){
     const b = r.blind, bg = keep(new THREE.PlaneGeometry(b.w, b.h)); bg.translate(0, -b.h/2, 0); const blind = new THREE.Mesh(bg, keep(new THREE.MeshBasicMaterial({ color: 0x3a3c40, map: weave })));
     blind.position.set(b.x, b.y + b.h + .02, b.z); blind.scale.y = .02; scene.add(blind); st.blindM = blind; st.blindC = new THREE.Color(0x3a3c40);
     // closet wall: fluted wood, rises into the ceiling
-    const c = r.closet, cm = keep(new THREE.MeshBasicMaterial({ color: 0xb9a48e, map: flute })), cw = new THREE.Mesh(keep(new THREE.BoxGeometry(.1, c.h, c.len)), cm); cm.map = flute.clone(); cm.map.repeat.set(c.len/1.2, 1); cm.map.needsUpdate = true; keep(cm.map);
-    cw.position.set(c.x, c.y + c.h/2, c.z); cm.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), c.y + c.h + .01)]; scene.add(cw);   /* cut off at the ceiling, so it disappears into it instead of poking out of the floor above */ st.closetM = cw; st.closetC = new THREE.Color(0xb9a48e);
+    const c = r.closet, cm = keep(new THREE.MeshBasicMaterial({ color: 0xd8c4ae, map: flute })), cw = new THREE.Mesh(keep(new THREE.BoxGeometry(.1, c.h, c.len)), cm); cm.map = flute.clone(); cm.map.repeat.set(c.len/1.2, 1); cm.map.needsUpdate = true; keep(cm.map);
+    cw.position.set(c.x, c.y + c.h/2, c.z); cm.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), c.y + c.h + .01)]; scene.add(cw);   /* cut off at the ceiling, so it disappears into it instead of poking out of the floor above */ st.closetM = cw; st.closetC = new THREE.Color(0xd8c4ae);
     // name plate by the door
     const np = canvasTex(512, 160, (x, w, h) => { x.fillStyle = "#0d0f14"; x.fillRect(0, 0, w, h); x.fillStyle = hex(r.c); x.fillRect(0, 0, 10, h); x.fillStyle = "#fff"; x.font = "800 74px system-ui, sans-serif"; x.fillText(r.name.toUpperCase(), 44, 104); x.fillStyle = "rgba(255,255,255,.45)"; x.font = "600 22px system-ui, sans-serif"; x.fillText(r.floor ? "2ND FLOOR" : "1ST FLOOR", 46, 140); });
     const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(.48, .15)), keep(new THREE.MeshBasicMaterial({ map: np }))); plate.position.set(r.door[0] + .95, r.y + 1.55, r.door[2] - .012); scene.add(plate);

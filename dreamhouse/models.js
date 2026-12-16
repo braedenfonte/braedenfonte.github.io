@@ -1,9 +1,9 @@
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217i";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217k";
 
-const V = "?v=20261217i";
+const V = "?v=20261217k";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -53,6 +53,13 @@ export const PLACES = [
   { m: "sofa_03", p: [-6.4, -3.6, -19.25], z: "bar" }, { m: "coffee_table_round_01", p: [-6.4, -3.6, -17.9], z: "bar" },
   { m: "ArmChair_01", p: [-7.9, -3.6, -17.2], ry: Math.PI*.65, z: "bar" }, { m: "ArmChair_01", p: [-4.9, -3.6, -17.2], ry: -Math.PI*.65, z: "bar" },
   { m: "potted_plant_02", p: [-21.3, -3.6, -8.7], z: "bar" }, { m: "Chandelier_03", p: [-14.4, -.6, -12.4], z: "bar", col: false, hang: true },
+  /* ---------- bedrooms: a big plant in the window corner of each room ---------- */
+  { m: "potted_plant_02", p: [-40.4, 0.0, -16.3], z: "br_josh" },
+  { m: "potted_plant_02", p: [-32.45, 0.0, -16.3], z: "br_braeden" },
+  { m: "potted_plant_02", p: [-40.4, 3.3, -16.3], z: "br_ethan" },
+  { m: "potted_plant_02", p: [-32.45, 3.3, -16.3], z: "br_owen" },
+  { m: "potted_plant_02", p: [-40.4, 6.6, -16.3], z: "br_bridger" },
+  { m: "potted_plant_02", p: [-32.45, 6.6, -16.3], z: "br_jess" },
 ];
 
 export function placeModels({ THREE, scene, H, envFor, renderer, cam, places = PLACES }) {
