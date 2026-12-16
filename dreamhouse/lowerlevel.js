@@ -98,7 +98,7 @@ export function addLower(K, h){
     if (x >= S2.x0 - .02 && x <= S2.x1 + .02 && z >= S2.zb - .02 && z <= S2.zt + .02) v = Math.min(0, Math.max(BY, BY + 3.6*(z - S2.zb)/(S2.zt - S2.zb)));
     return v !== null && v <= y + .55 ? v : null; };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
-  const rooms = [{ name: "Basement game room", at: [8, BY, 3.6], look: [0, BY + 1.2, -3] }, { name: "Home theater", at: [-12.5, BY + .8, -1.5], look: [-21.8, BY + 1.6, -1.5] }, { name: "Golf simulator", at: [4, BY, -11], look: [4, BY + 1.3, -19.8] }];
+  const rooms = [{ name: "Basement game room", at: [2, BY, 3.4], look: [3.5, BY + .9, -1.5] }, { name: "Home theater", at: [-12.5, BY + .8, -1.5], look: [-21.8, BY + 1.6, -1.5] }, { name: "Golf simulator", at: [4, BY, -11], look: [4, BY + 1.3, -19.8] }];
   const zinfo = { game: { probe: [2, BY + 1.6, -1], exp: 1.15 }, thr: { probe: [-15, BY + 1.6, -1.5], exp: 1.3 }, bar: { probe: [-14, BY + 1.6, -13], exp: 1.35 }, gsim: { probe: [4, BY + 1.6, -13], exp: 1.15 }, tun: { probe: [24, BY + 1.4, -5.8], exp: 1.3 } };
   return { zones, rooms, zinfo, stairY, sliders, golfsim: [4, BY + .07, -13.7] };
 }

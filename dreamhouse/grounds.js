@@ -125,7 +125,7 @@ export function addGrounds(K, h){
   zone("out", () => { seed(97); for (const [x, z] of [[74, 20], [73, 5], [72, -10], [70, -30], [54, 40], [8, 46], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
     for (const [x, z] of [[2, 31], [2, 37], [39, 31], [39, 37], [16, -4], [16, -7.6]]) lantern(x, -.1, z, 1, 4); });
   function fl(z, m, x0, z0, x1, z1, y){ zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); }
-  const rooms = [{ name: "Garage", at: [20, 0, 19.5], look: [8, 1, 25] }, { name: "Garage lounge", at: [37, 0, 16], look: [30, 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [12, -.06, 51], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
+  const rooms = [{ name: "Garage", at: [20, 0, 19.5], look: [8, 1, 25] }, { name: "Garage lounge", at: [37, 0, 16], look: [30, 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [17, -.1, 58.6], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
   const zinfo = { garage: { probe: [20, 2, 19], exp: 1.2 }, glounge: { probe: [36, 1.6, 20], exp: 1.2 }, court: { probe: [cm, 2, -9.75], exp: 1.1 }, gym: { probe: [29, 1.6, 2], exp: 1.2 } };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
   return { zones, rooms, zinfo, hoop: [cm, 3.05, C.z0 + .15 + 1.5], ball: [cm + 2, .12, -8], court: { ...C, col: courtCol }, garage: G };
