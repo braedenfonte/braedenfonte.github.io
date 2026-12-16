@@ -74,5 +74,5 @@ export function buildHouse(props){
   const roomAt = (x, y, z) => { for (const q of [...LL.zones, ...GR.zones]) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3] && y >= q[4] && y < q[5]) return q[6]; return L.roomAt(x, y, z); };
   const zinfo = { ...L.zinfo, ...GR.zinfo, ...LL.zinfo }, EXPO = { great: 1.7, lib: 1.8, foyer: 1.05, court: .55, hall: 1.4, tw0: 1.9, tw1: 2.1, tw2: 2.6, br_bridger: 1.8, br_jess: 1.8, glounge: 2, game: 1.5, gsim: 1.4, gym: 1.4, tun: 1.8, thr: 1.5, bar: .9 };
   for (const k in EXPO) if (zinfo[k]) zinfo[k] = { ...zinfo[k], exp: EXPO[k] };
-  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, zinfo, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
+  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, golfsim: LL.golfsim, zinfo, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
 }
