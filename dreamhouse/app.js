@@ -6,6 +6,7 @@ import { buildHouse, UP } from "./house.js?v=20261215d";
 import { PIC } from "./textures.js?v=20261215d";
 import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261215d";
 import { SECRETS, ROOMS } from "./secrets.js?v=20261215d";
+import { wingParts } from "./wingapp.js?v=20261215d";
 const V = "20261215d", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
@@ -160,7 +161,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   const K = { w: "f", arrowup: "f", s: "b", arrowdown: "b", a: "l", d: "r", arrowleft: "tl", arrowright: "tr", shift: "run", c: "crouch", control: "crouch" };
   lis(window, "keydown", e => { const k = e.key.toLowerCase(); if (dead || (e.ctrlKey && !K[k]) || e.metaKey || e.altKey) return; if (e.ctrlKey) e.preventDefault(); if (k === " " && mode === "walk"){ e.preventDefault(); if (!me.air){ me.air = true; me.vy = 3.4; } return; } if (k === "escape"){ e.preventDefault(); if (wing && wing.panelOpen()){ wing.closeRemote(); return; } if (games && games.active()){ games.exit(); return; } if (mode === "fly") skip(); else if (mode === "look") stepBack(); else if (!rl.hidden) closeRooms(); else close(); return; } if (K[k]){ if (mode === "look" && !tween) stepBack(); keys.add(K[k]); if (k.startsWith("arrow")) e.preventDefault(); e.stopPropagation(); help(""); } else if (k === "e" && mode === "walk" && reachable){ e.preventDefault(); use(reachable); } else if ((k === "[" || k === "]") && mode !== "fly"){ sens = Math.round(Math.max(.4, Math.min(3.2, sens*(k === "]" ? 1.15 : 1/1.15)))*100)/100; try{ localStorage.setItem("bf-house-look", sens); }catch(x){} help(`Look speed ${sens.toFixed(1)}×  ·  [ slower  ] faster`); clearTimeout(help.t); help.t = setTimeout(() => { if (!dead) help(""); }, 2200); } else if (k === "r" && mode !== "fly" && mode !== "hold"){ letGo(); rooms(); } else if (k === "p" && /^(localhost|127\.)/.test(location.hostname)){ const d = new THREE.Vector3(); cam.getWorldDirection(d); ray.set(cam.position, d); const h = ray.intersectObjects(solid, false)[0]; console.log("standing", [me.x, me.y, me.z].map(v => +v.toFixed(2)), "looking at", h && h.point.toArray().map(v => +v.toFixed(2)), room); } }, true);
   lis(window, "keyup", e => { const k = K[e.key.toLowerCase()]; if (k) keys.delete(k); }, true); lis(window, "blur", () => keys.clear()); lis(window, "beforeunload", e => { if (keys.has("crouch")){ e.preventDefault(); e.returnValue = ""; } });   // Ctrl+W while crouching asks before closing the tab
-  SECL = SECRETS; ALL = SECL; count(); $(".dh-x").onclick = () => close();
+  wing = wingParts({ THREE, scene, H, tex, mats, keep, el, S, help, me, letGo, TINT, UP, say, envFor: z => env[z] || env.out }); SECL = [...SECRETS, ...wing.secrets]; ALL = [...SECL, ...wing.tools]; count(); $(".dh-x").onclick = () => close();
 
   /* ---------- the flight in: above the clouds, down around the house, up the driveway ---------- */
   const path = new THREE.CatmullRomCurve3(H.fly.path.map(p => new THREE.Vector3(...p)), false, "centripetal"), aim = new THREE.CatmullRomCurve3(H.fly.aim.map(p => new THREE.Vector3(...p)), false, "centripetal"); let flyT = 0; const FLY = 3.1;

@@ -3,6 +3,7 @@
 import { makeKit } from "./kit.js?v=20261215d";
 import { addKitchen } from "./kitchen.js?v=20261215d";
 import { addLodge } from "./lodge.js?v=20261215d";
+import { addWing } from "./wing.js?v=20261215d";
 // material: a = average color for bounced light, occ 0 = casts no shadow (glass, leaves, glowing parts)
 export const MATS = { kfloor: { a: [.058,.031,.021] }, kmarble: { a: [.74,.73,.72] }, koak: { a: [.62,.42,.22] }, kslate: { a: [.06,.062,.068] }, ktile: { a: [.8,.79,.77] }, ksnake: { a: [.22,.19,.16] }, kpaint: { a: [.86,.85,.83] }, kcream: { a: [.72,.67,.6] }, kwall: { a: [.66,.61,.54] }, kbead: { a: [.84,.83,.81] }, kglaze: { a: [.88,.88,.87] }, ksteel: { a: [.42,.42,.42] }, nickel: { a: [.5,.49,.47] }, kdark: { a: [.02,.02,.022] }, kglass: { a: [.01,.01,.01] }, kprops: { a: [.35,.22,.08] }, kleaf: { a: [.06,.14,.03] },  brick: { a: [.36,.19,.14] }, slate: { a: [.12,.13,.15] }, trimw: { a: [.8,.79,.75] }, paint: { a: [.8,.79,.76] }, wall: { a: [.62,.58,.53] }, ceil: { a: [.82,.81,.79] }, bead: { a: [.8,.79,.77] }, black: { a: [.03,.03,.035] },
   wood: { a: [.13,.07,.045] }, oak: { a: [.5,.34,.2] }, teak: { a: [.36,.27,.19] }, marble: { a: [.78,.77,.75] }, soap: { a: [.09,.1,.11] }, steel: { a: [.5,.5,.5] }, brass: { a: [.6,.45,.22] }, chrome: { a: [.7,.7,.7] },
@@ -59,5 +60,8 @@ export function buildHouse(props){
   fl("kitchen", "kfloor", -3.9, -8.85, 5.9, -3.1, 0, { swap: true }); cl("kitchen", "kbead", -3.9, -8.85, 5.9, -3.1, 3);
   addKitchen(K);
   const L = addLodge(K, { UP, fl, cl, can, plant, pine, cards, lantern, sconce, tableLamp, pic, LAMP, WARM });
-  return { ...L, wing: [], levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
+  const W = addWing(K, { UP, can, trimLine, plant, LAMP }, { xs: [-41, -33, -25], z0: -16.85, zd: -9, zh: -8.8 }), ow = W.find(r => r.id === "owen").stain;
+  const rooms = [...L.rooms.slice(0, 9), ...W.map(r => ({ name: r.name + "'s room", at: r.stand, look: r.look })), ...L.rooms.slice(9)];
+  const secrets = [...L.secrets, { id: "stain", label: "Look at the stain", dot: true, at: ow, r: .28, from: [ow[0] + .9, ow[1] + .85, ow[2] + 1], say: "We don't talk about it." }];
+  return { ...L, rooms, secrets, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
 }

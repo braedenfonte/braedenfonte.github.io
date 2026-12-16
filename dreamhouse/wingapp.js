@@ -1,7 +1,6 @@
 /* The bedroom wing's moving parts and buttons (geometry is in wing.js): TV pictures, roller blinds, closet walls that rise into the
    ceiling, door name plates, light scenes, each room's master remote, and the elevator. Called once from app.js:
    const wp = wingParts({...}); then wp.tools go into the "E" list, wp.step(dt, T) runs every frame. */
-import { WING } from "./wing.js?v=20261215d";
 import { decorate } from "./decor.js?v=20261215d";
 const SCENES = {
   bright: { name: "Bright", tint: [1, 1, 1], led: [.9, .93, 1] },
@@ -46,12 +45,12 @@ export function wingParts(X){
     T("closet", [c.x, c.y + 1.4, c.z], .7, () => st.closetT ? "Close the closet" : "Open the closet", () => setCloset(st, !st.closetT), 2.2);
   }
   // elevator buttons, one on each floor
-  const zc = (WING.cz0 + WING.cz1)/2;
-  for (const f of [0, 1]) tools.push({ id: "lift" + f, tool: true, at: [WING.x0 + .22, f*UP + 1.3, zc], r: .25, reach: 2.4, label: f ? "Elevator · go down" : "Elevator · go up", fn: () => ride(f ? -UP : UP) });
+  const L = H.lift; if (L) for (let f = 0; f <= L.top; f++){ if (f < L.top) tools.push({ id: "liftup" + f, tool: true, at: [L.x + L.r + .02, f*UP + 1.25, L.z - .22], r: .2, reach: 2.6, label: "Glass lift · go up", fn: () => ride(UP) });
+    if (f > 0) tools.push({ id: "liftdn" + f, tool: true, at: [L.x + L.r + .02, f*UP + 1.25, L.z + .22], r: .2, reach: 2.6, label: "Glass lift · go down", fn: () => ride(-UP) }); }
 
   function setTV(st, on){ st.tv = on; st.tvM.visible = true; S.tone(on ? 500 : 900, on ? 900 : 260, .07, .05, "square"); }
   function setCloset(st, open){ st.closetT = open ? 1 : 0; S.tone(open ? 90 : 120, open ? 140 : 70, 1.2, .06, "sawtooth"); }
-  function ride(dy){ el.classList.add("fade"); S.tone(880, 880, .25, .06); setTimeout(() => { me.y += dy; me.vx = me.vz = 0; me.x = Math.max(WING.x0 + .5, Math.min(me.x, WING.lift + .6)); setTimeout(() => { el.classList.remove("fade"); S.tone(1320, 1320, .3, .05); }, 420); }, 380); }
+  function ride(dy){ el.classList.add("fade"); S.tone(880, 880, .25, .06); setTimeout(() => { me.y = Math.round((me.y + dy)/UP)*UP; me.vx = me.vz = 0; me.x = H.lift.x + 3.6; me.z = H.lift.z; me.air = false; setTimeout(() => { el.classList.remove("fade"); S.tone(1320, 1320, .3, .05); }, 420); }, 380); }
 
   /* ---------- master remote ---------- */
   const pan = document.createElement("div"); pan.className = "dh-remote"; pan.hidden = true; el.appendChild(pan); let open = null;
