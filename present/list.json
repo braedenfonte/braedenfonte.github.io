@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-16",
+  "title": "Pull the goalie",
+  "topic": "When a losing hockey team should swap its goalie for a sixth attacker",
+  "blurb": "Solved backward from the horn with this season's NHL rates: down one, pull him at 5:20, not 2:00. It usually looks awful, and it's still right.",
+  "tool": "Bench Coach",
+  "toolBlurb": "Set the score, clock and teams: leave him in or pull him now, with the odds. Then run the clock and test your own nerve.",
+  "toolUrl": "/present/tools/pull-the-goalie/",
+  "minutes": 5,
+  "url": "/present/2026-12-16/"
+ },
+ {
   "date": "2026-12-15",
   "title": "Steal the gift",
   "topic": "White elephant strategy: when to steal, which number to draw, and the rule that flips the game",

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Pull the Goalie · Daily Brief</title>
+<meta name="description" content="Down one, clock running: when should a hockey team pull its goalie? Solved backward from the final horn with this season's scoring rates, plus a bench coach you can play.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: ice = your six attackers, red = goals into your empty net, gold = the best moment, grey = goalie stays in / typical coach, green = game saved */
+:root{--us:#7dd3fc;--them:#f87171;--best:#fbbf24;--save:#34d399}
+.us{color:var(--us)} .them{color:var(--them)} .best{color:var(--best)} .save{color:var(--save)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(30px,5.6vw,58px)}
+.fig.f1{height:min(34svh,300px);min-height:150px}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:10px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--best);color:#201600;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#201600;color:var(--best);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:20px}
+ .fig.f1{height:25svh;min-height:120px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:28px}
+ #s10 .card p{font-size:13px;line-height:1.35} #s10 .mini{height:24px} #s10 .card{padding:9px 13px;gap:5px} #s10 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.f1{height:21svh;min-height:100px} .fig.cv{height:31svh;min-height:125px}
+ #cvTool{height:24svh;min-height:125px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Pull the goalie",sub:"Down one, clock running. When do you give up your goalie for an extra attacker? Solved backward from the final horn with this season's NHL scoring rates, plus a bench coach you can play.",date:"Wed 16 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Your hockey team is down by one, with a few minutes left. At some point the coach pulls the goalie, and sends out a sixth attacker in his place. It looks like desperation. It's actually one of the cleanest decisions in sports. I worked out the right moment to do it, and most coaches still wait too long.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Hockey</p>
+ <h1 class="rv" style="--d:1">Pull the <span class="best glow">goalie.</span></h1>
+ <p class="lead rv" style="--d:2">Down one, clock running. The math says do it much sooner than coaches do.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The trade"
+ data-say="Here's the trade. [[bench]] The goalie skates off, and an extra attacker jumps on. Now it's six against five. [[net]] But your own net is empty. [[count]] It's happening more than ever. Goals into an empty net have more than doubled since the early two thousands, to about one every two and a half games. [[now]] When a team is down by one, the typical coach now pulls him with two minutes left.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the trade</p>
+ <h2 class="rv" style="--d:1"><span class="us">Six attackers.</span> <span class="them">No goalie.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvTrade"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="count"><p class="num" id="n2a">0</p><p class="small">empty-net goals a<br>game, early 2000s</p></div>
+  <div class="rv" data-cue="count"><p class="num them" id="n2b">0</p><p class="small">last<br>season</p></div>
+  <div class="rv" data-cue="now"><p class="num">2:00</p><p class="small">typical pull,<br>down one</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. A loss is a loss. [[one]] Lose by one, and you get nothing in the standings. [[five]] Lose by five, and you still get nothing. [[tie]] But tie it up, and you're guaranteed one point, with about a coin flip for a second. So giving up another goal costs you little, and scoring one is worth a lot. That lopsided payoff, sir, is why you gamble.">
+<div class="wrap">
+ <p class="kick rv">The intuition · what it pays</p>
+ <h2 class="rv" style="--d:1">Losing by five costs <span class="best">nothing extra.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPay"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Three numbers"
+ data-say="I needed three numbers. They're the chance of a goal in any ten seconds. [[even]] With both goalies in, each team scores about two thirds of one percent of the time. [[us]] Pull yours, and your chance more than triples, to two and a quarter percent. [[them]] But the other team's chance goes up eightfold, to five and a third percent. It looks like a terrible trade. [[but]] It isn't, because you're the one running out of time.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three numbers</p>
+ <h2 class="rv" style="--d:1">You triple. <span class="them">They go up eightfold.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRates"></canvas></div>
+ <p class="small rv note" style="--d:3">Chance of a goal in any ten seconds. Goalie-out rates: NHL, 2026-27 season so far.</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Working backward"
+ data-say="Then I worked backward from the final horn. [[back]] With ten seconds left and down by one, pulling him is clearly right. So step back ten seconds, and ask again. [[steps]] At every step, the computer compares two futures, goalie in or goalie out, and keeps the better one. This is called dynamic programming. It just means solving the ending first. [[check]] To check it, I also played a million random endings. The answers matched.">
+<div class="wrap">
+ <p class="kick rv">Methodology · ending first</p>
+ <h2 class="rv" style="--d:1">Start at the horn. <span class="best">Walk back.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvBack"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Result: the moment"
+ data-say="Bottom line first: five minutes and twenty seconds. [[curve]] Say you're down one with eight minutes left. This curve shows what your game is worth in standings points, for every moment you could pull him. [[coach]] Here's the typical coach, at two minutes. [[peak]] Here's the best moment, at five twenty. [[flat]] Notice how gentle the top is. A minute early or a minute late costs almost nothing. Waiting until two minutes costs real ground.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · down by one</p>
+ <h2 class="rv" style="--d:1">Pull him at <span class="best">5:20.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCurve"></canvas></div>
+ <p class="small rv note" style="--d:3">Average standings points, down one with 8:00 left, if the goalie comes out at each moment and stays out while you trail.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Result: games saved"
+ data-say="What does that buy you? Take a hundred games where you're down one with six minutes left. [[never]] Never pull him, and you save seventeen of them. Saved means you reach overtime or win. [[coach]] Pull like a typical coach, and you save twenty-six. [[best]] Follow the best plan, and you save twenty-eight. [[season]] Coaches already have most of the gain. The rest is worth about one and a third points in the standings every season, for free.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · down one, 6:00 left</p>
+ <h2 class="rv" style="--d:1">Games <span class="save">saved.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvHund"></canvas></div>
+ <p class="lead rv" data-cue="season">Out of 100 games each. Best plan over coach: <b class="best">about 1⅓ points</b> a season.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="The ugly part"
+ data-say="Here's the part coaches hate. [[them]] Pull him at five twenty, and sixty-five percent of the time the next goal goes into your empty net. [[us]] You tie it up first just twenty-seven percent of the time. [[boo]] So most nights you look foolish, and the crowd lets you know. The right call usually fails. But waiting fails even more often.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · after a 5:20 pull</p>
+ <h2 class="rv" style="--d:1">It usually <span class="them">looks awful.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvUgly"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="them"><p class="num them" id="n8a">0%</p><p class="small">they hit your<br>empty net first</p></div>
+  <div class="rv" data-cue="us"><p class="num us" id="n8b">0%</p><p class="small">you tie it<br>up first</p></div>
+  <div class="rv" data-cue="boo"><p class="num" id="n8c">0%</p><p class="small">nobody<br>scores</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Result: other scores"
+ data-say="The same math covers other scores. [[one]] Down one, it's five twenty. [[two]] Down two, it's eleven twenty, more than half of the final period. The typical coach waits until about three twenty. [[three]] Down three, it's seventeen twenty, almost as soon as the period starts. [[cup]] And in the playoffs, reaching overtime earns you nothing by itself. You need the win, so you go sooner. Down one, that's six ten.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · other scores</p>
+ <h2 class="rv" style="--d:1">Further behind? <span class="best">Far sooner.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRows"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Caveats"
+ data-say="Three caveats. [[range]] This season's numbers are a small sample. Allowing for luck, the best moment is somewhere between four minutes and seven twenty. [[weak]] Those rates also come from short pulls, at moments coaches chose. If your six attackers are a quarter less dangerous, the answer drops to three forty. At half as dangerous, two minutes is right. [[real]] And does the model match real games? It says a two minute pull ties the game eighteen percent of the time. This season, the real number is seventeen.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">How sure am I?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="range"><h3>Small sample</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Allowing for luck: anywhere from 4:00 to 7:20. All earlier than 2:00.</p></div>
+  <div class="card rv" data-cue="weak"><h3>Weaker attack</h3><canvas class="mini" id="mn2"></canvas><p class="mute">A quarter less dangerous: 3:40. Half as dangerous: 2:00.</p></div>
+  <div class="card rv" data-cue="real"><h3>Reality check</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Ties after a 2:00 pull: model 18%, real games 17% (38 of 225).</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s11" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Down one, pull him with about five minutes left, not two. [[b2]] Down two, go with about eleven minutes left. [[b3]] And judge the decision, sir, not the result. Even the right call loses about seven times in ten.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Panic <span class="best glow">earlier.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>Down one: about five minutes left, not two.</p>
+  <p class="rv" data-cue="b2"><span>02</span>Down two: about eleven minutes left.</p>
+  <p class="rv" data-cue="b3"><span>03</span>Right call, and it still loses 7 in 10.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="One more thing. [[board]] I built you a bench coach. Set the score, the clock, and how good each team is. [[call]] It tells you to leave him in or pull him now, with the odds each way. [[play]] You can also run the clock yourself, and pull him when your nerve says so. [[btn]] It scores your timing against the math. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Bench <span class="best">Coach.</span></h2>
+ <p class="lead rv" style="--d:2">For the next close game on TV. Make the call before the coach does.</p>
+ <canvas id="cvTool" class="rv" data-cue="board"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/pull-the-goalie/"><span>Open the Bench Coach</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: goalie-out scoring rates (8.1 for, 19.2 against per 60 min), pull times and tie rate: edgehalla.com pull tracker, 15 Dec 2026. Even-strength rate and method: Asness &amp; Brown, "Pulling the Goalie" (2018; their older rates gave 6:10, and my solver reproduces it). Empty-net history: policyviz.com, Oct 2026. Down-three pull time: puckey.ca, 2026. All results: my own model.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={us:"#7dd3fc",them:"#f87171",best:"#fbbf24",save:"#34d399",keep:"#6b7280",grid:"rgba(255,255,255,.08)",lab:"#8d919b",dim:"#2a2c33"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),r)};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const clk=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+/* ---- the model: chance of a goal per 10 seconds ---- */
+const PE=.0065,PF=8.1/360,PA=19.2/360;
+/* backward solution for "down one": value of goalie in / out at each step */
+const DP=(()=>{const D=8,n=2*D+1;let V=Array.from({length:n},(_,i)=>i>D?2:i===D?1.5:0);const out=[];const st=(V,a,b,i)=>a*V[Math.min(n-1,i+1)]+b*V[Math.max(0,i-1)]+(1-a-b)*V[i];
+ for(let s=1;s<=48;s++){const W=V.map((_,i)=>{const k=st(V,PE,PE,i),p=st(V,PF,PA,i);if(i===D-1)out.push({k,p});return i<D?Math.max(k,p):k});V=W}return out})();
+/* average points, down one at 8:00, by pull moment (0:00 to 8:00, every 10 s) */
+const CURVE=[0.3246, 0.3389, 0.352, 0.3641, 0.3752, 0.3855, 0.395, 0.4038, 0.4118, 0.4193, 0.4261, 0.4324, 0.4382, 0.4435, 0.4483, 0.4527, 0.4568, 0.4605, 0.4638, 0.4669, 0.4696, 0.472, 0.4742, 0.4761, 0.4778, 0.4793, 0.4805, 0.4816, 0.4825, 0.4831, 0.4836, 0.484, 0.4842, 0.4842, 0.4841, 0.4839, 0.4835, 0.483, 0.4824, 0.4816, 0.4808, 0.4798, 0.4787, 0.4775, 0.4763, 0.4749, 0.4734, 0.4719, 0.4702];
+
+/* ---- a rink: attack goes left to right, our net is on the left ---- */
+function rink(g,X,Y,W,H,a=1){g.save();g.globalAlpha=a;g.lineWidth=1.5;g.strokeStyle="#3a3d46";g.fillStyle="rgba(125,211,252,.035)";rr(g,X,Y,W,H,H*.24);g.fill();g.stroke();g.save();rr(g,X,Y,W,H,H*.24);g.clip();
+ const v=(u,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();g.moveTo(X+W*u,Y);g.lineTo(X+W*u,Y+H);g.stroke()};v(.5,"rgba(248,113,113,.4)",3);v(.37,"rgba(96,140,220,.5)",3);v(.63,"rgba(96,140,220,.5)",3);v(.07,"rgba(248,113,113,.35)",1.2);v(.93,"rgba(248,113,113,.35)",1.2);
+ g.lineWidth=1.2;g.strokeStyle="rgba(248,113,113,.25)";[[.2,.26],[.2,.74],[.8,.26],[.8,.74]].forEach(([a,b])=>{g.beginPath();g.arc(X+W*a,Y+H*b,H*.14,0,7);g.stroke()});g.strokeStyle="rgba(96,140,220,.4)";g.beginPath();g.arc(X+W*.5,Y+H*.5,H*.14,0,7);g.stroke();g.restore();
+ g.strokeStyle="#c8cbd2";g.lineWidth=2;g.strokeRect(X+W*.045,Y+H*.42,W*.025,H*.16);g.strokeRect(X+W*.93,Y+H*.42,W*.025,H*.16);g.restore();g.lineWidth=1}
+const SIX=[[.885,.36],[.8,.2],[.83,.8],[.68,.3],[.68,.7],[.79,.52]],FIVE=[[.86,.5],[.83,.3],[.84,.68],[.745,.38],[.745,.62]];
+/* one drawing of the play: o.six 0..1 (extra man arriving), o.goalie 0..1 (1 = in net), puck [u,v] */
+function play(g,X,Y,W,H,t,o){const r=Math.max(4,H*.042),sw=(i,k)=>reduce?0:Math.sin(t*1.3+i*2.1+k)*.013;
+ FIVE.forEach(([u,v],i)=>dot(g,X+W*(u+sw(i,9)),Y+H*(v+sw(i,4)*2),r,COL.them));dot(g,X+W*.918,Y+H*(.5+sw(1,2)),r*1.15,"#b4494b");
+ SIX.forEach(([u,v],i)=>{if(i===5){const k=o.six;if(k<=0)return;const uu=mix(.42,u,k),vv=mix(1.02,v,k);dot(g,X+W*(uu+sw(i,1)*k),Y+H*vv,r*1.2,COL.us);g.strokeStyle=COL.us;g.globalAlpha=.5+.3*Math.sin(t*5);g.beginPath();g.arc(X+W*(uu+sw(i,1)*k),Y+H*vv,r*2,0,7);g.stroke();g.globalAlpha=1}else dot(g,X+W*(u+sw(i,1)),Y+H*(v+sw(i,3)*2),r,COL.us)});
+ if(o.goalie>0){const k=1-o.goalie;dot(g,X+W*mix(.088,.36,k),Y+H*mix(.5,1.03,k),r*1.2*(o.goalie<.06?0:1),COL.best)}
+ if(o.puck){dot(g,X+W*o.puck[0],Y+H*o.puck[1],Math.max(2.6,r*.55),"#fff")}}
+const pass=t=>{t=Math.max(0,t);const n=SIX.length,s=.75,i=Math.floor(t/s),k=ease.inOut(cl((t/s-i)*1.5)),a=SIX[(i*2+(i%3))%n],j=i+1,b=SIX[(j*2+(j%3))%n];return[mix(a[0],b[0],k),mix(a[1],b[1],k)]};
+const box=(w,h,top)=>{const W=Math.min(w-4,(h-top-6)*2.3);return[2,top,W,Math.min(h-top-4,W/2.05)]};
+
+/* title: long streaks of play on dark ice, clock dripping away */
+(function(){const c=$("#cvTitle"),s=c.closest(".slide");const P=Array.from({length:22},(_,i)=>({y:(i*.618+.07)%1,v:.05+.1*((i*.37)%1),p:(i*.29)%1,c:i%4===0?COL.best:i%2?COL.us:COL.them}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const L=Math.max(w,h*.9);rink(g,w*.5-L*.5,h*.06,L,h*.34,.35);
+  P.forEach(p=>{const u=((reduce?.5:t*p.v)+p.p)%1.25-.12,x=u*w,y=(p.y*.9+.05)*h,l=w*.16;const gr=g.createLinearGradient(x-l,0,x,0);gr.addColorStop(0,"transparent");gr.addColorStop(1,p.c);g.globalAlpha=.3;g.strokeStyle=gr;g.lineWidth=2;g.beginPath();g.moveTo(x-l,y+6);g.quadraticCurveTo(x-l*.4,y-5,x,y);g.stroke();g.globalAlpha=.6;dot(g,x,y,3.2,p.c);g.globalAlpha=1});g.lineWidth=1})})();
+
+/* s02 */
+(function(){const c=$("#cvTrade"),s=c.closest(".slide");let st={b:-1,n:-1};
+ Deck.on("s02",{enter(){st={b:-1,n:-1};$("#n2a").textContent="0";$("#n2b").textContent="0"},cue:{bench(){st.b=now()},net(){if(st.b<0)st.b=now()-3000;st.n=now()},count(){count($("#n2a"),.17,{dec:2});count($("#n2b"),.39,{dec:2})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const[X,Y,W,H]=box(w,h,4);rink(g,X,Y,W,H);const k=prog(st.b,2000,ease.inOut);play(g,X,Y,W,H,t,{six:k,goalie:1-k,puck:pass(reduce?.3:t)});
+  if(st.n>=0){const a=.5+.5*Math.sin(t*4);g.strokeStyle=COL.them;g.lineWidth=2.5;g.globalAlpha=.5+.5*a;rr(g,X+W*.03,Y+H*.36,W*.055,H*.28,5);g.stroke();g.globalAlpha=1;g.lineWidth=1;g.fillStyle=COL.them;F(g,12,700);g.textAlign="left";g.fillText("empty",X+W*.1,Y+H*.5+4)}})})();
+
+/* s03: what each margin pays */
+(function(){const c=$("#cvPay"),s=c.closest(".slide");let st={o:-1,f:-1,t:-1};const MG=[-5,-4,-3,-2,-1,0,1,2];
+ Deck.on("s03",{enter(){st={o:-1,f:-1,t:-1}},cue:{one(){st.o=now()},five(){if(st.o<0)st.o=now()-2000;st.f=now()},tie(){if(st.o<0)st.o=now()-2000;if(st.f<0)st.f=now()-2000;st.t=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const bw=w/MG.length,b0=h-40,Y=v=>b0-v/2*(b0-34),X=m=>(m+5.5)*bw;
+  MG.forEach(m=>{const v=m>0?2:m===0?1.5:0,k=m<0?1:m===0?prog(st.t,900,ease.back):1;if(m<0){g.fillStyle=COL.them;g.globalAlpha=.55;g.fillRect(X(m)-bw*.38,b0-3,bw*.76,3);g.globalAlpha=1}
+   else if(m===0){g.strokeStyle=COL.save;g.setLineDash([4,4]);g.globalAlpha=.6;rr(g,X(m)-bw*.38,Y(1.5),bw*.76,b0-Y(1.5),5);g.stroke();g.setLineDash([]);g.globalAlpha=1;if(st.t>=0){g.fillStyle=COL.save;rr(g,X(m)-bw*.38,mix(b0,Y(1),Math.min(1,k)),bw*.76,b0-mix(b0,Y(1),Math.min(1,k)),5);g.fill();g.globalAlpha=.35+.25*Math.sin(t*4);rr(g,X(m)-bw*.38,Y(1.5),bw*.76,(Y(1)-Y(1.5))*k,5);g.fill();g.globalAlpha=1}}
+   else{g.fillStyle="#3a3d46";rr(g,X(m)-bw*.38,Y(2),bw*.76,b0-Y(2),5);g.fill()}
+   g.textAlign="center";F(g,Math.min(14,bw*.36),700);g.fillStyle="#fff";if(m<0)g.fillText("0",X(m),b0-10);else if(m>0)g.fillText("2",X(m),Y(2)-8);else if(st.t>=0)g.fillText("1 or 2",X(0),Y(1.5)-8);
+   g.fillStyle=COL.lab;F(g,Math.min(13,bw*.34));g.fillText(m>0?"+"+m:m===0?"tie":m,X(m),b0+17)});
+  F(g,11.5);g.fillStyle=COL.lab;g.textAlign="left";g.fillText("lose by",4,h-5);g.textAlign="right";g.fillText("win by",w-4,h-5);g.textAlign="left";g.fillText("standings points",2,12);
+  if(st.o>=0){const kf=prog(st.f,1400,ease.inOut),kt=prog(st.t,1000,ease.inOut);let x=mix(X(-1),X(-5),kf),y=b0-40-(reduce?0:Math.abs(Math.sin(kf*Math.PI*4))*18);if(st.t>=0){x=mix(X(-5),X(0),kt);y=mix(b0-40,Y(1)+ (b0-Y(1))*.5,kt)-Math.sin(kt*Math.PI)*h*.2}
+   const a=prog(st.o,500,ease.back),z=Math.min(13,bw*.28)*a;g.fillStyle="#050506";g.strokeStyle=COL.us;g.lineWidth=2.5;g.beginPath();g.ellipse(x,y,z,z*.62,0,0,7);g.fill();g.stroke();g.lineWidth=1;
+   if(kf>.9&&kt<.05&&st.f>=0||kf<.05){g.fillStyle=COL.them;F(g,12.5,700);g.textAlign=kf>.5?"left":"center";g.fillText(kf>.5?"still zero":"zero",kf>.5?x-z:x,y-18)}}
+  g.textAlign="left"})})();
+
+/* s04: the three rates, as 100 ten-second slices each */
+(function(){const c=$("#cvRates"),s=c.closest(".slide");let st=[-1,-1,-1,-1];const R=[["both goalies in, each team",.65,"0.65%",COL.keep],["goalie out: your chance",2.25,"2.25%",COL.us],["goalie out: their chance",5.33,"5.33%",COL.them]];
+ const set=i=>{for(let k=0;k<i;k++)if(st[k]<0)st[k]=now()-3000;st[i]=now()};
+ Deck.on("s04",{enter(){st=[-1,-1,-1,-1]},cue:{even(){set(0)},us(){set(1)},them(){set(2)},but(){set(3)}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const rh=(h-26)/3,mx=w-74;
+  R.forEach(([l,v,tx,col],i)=>{const y=i*rh,k=prog(st[i],1300),bh=Math.min(34,rh*.46);F(g,12.5,600);g.textAlign="left";g.fillStyle=st[i]<0?"#4b4e57":"#c8cbd2";g.fillText(l,0,y+14);g.fillStyle="#15161a";rr(g,0,y+22,mx,bh,5);g.fill();if(st[i]<0)return;const L=mx*v/5.6*k;g.fillStyle=col;rr(g,0,y+22,L,bh,5);g.fill();
+   if(!reduce)for(let j=0;j<Math.round(v*1.4)+1;j++){const ph=(t*.35+j*.23+i*.31)%1;g.globalAlpha=.55*Math.sin(ph*Math.PI);dot(g,L*ph,y+22+bh*(.25+.5*((j*.37)%1)),2.6,"#050506")}g.globalAlpha=1;
+   g.fillStyle="#fff";F(g,Math.min(17,15+w/400),700);g.fillText(tx,L+9,y+22+bh*.5+6)});
+  if(st[3]>=0){const u=reduce?.4:(t*.12)%1;g.fillStyle=COL.dim;rr(g,0,h-9,w,6,3);g.fill();g.fillStyle=COL.best;rr(g,0,h-9,w*(1-u),6,3);g.fill();F(g,12,700);g.textAlign="right";g.fillText("your clock",w,h-15);g.textAlign="left"}})})();
+
+/* s05: walking back from the horn */
+(function(){const c=$("#cvBack"),s=c.closest(".slide");let st={b:-1,s:-1,c:-1};
+ Deck.on("s05",{enter(){st={b:-1,s:-1,c:-1}},cue:{back(){st.b=now()},steps(){if(st.b<0)st.b=now()-3000;st.s=now()},check(){if(st.s<0)st.s=now()-9000;st.c=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const N=DP.length,bw=w/N,ry=h-58,rh=26;
+  const f=st.b<0?0:st.s<0?1+prog(st.b,2600,x=>x)*1.99:3+prog(st.s,6000,ease.inOut)*(N-3),n=Math.min(N,Math.floor(f));
+  for(let i=0;i<N;i++){const x=w-(i+1)*bw,d=DP[i],on=i<n;g.fillStyle=on?(d.p>d.k?COL.best:COL.keep):"#17181c";rr(g,x+.8,ry,bw-1.6,rh,2);g.fill()}
+  g.strokeStyle=COL.them;g.lineWidth=2.5;g.beginPath();g.moveTo(w-1,ry-6);g.lineTo(w-1,ry+rh+6);g.stroke();g.lineWidth=1;
+  F(g,11.5);g.fillStyle=COL.lab;g.textAlign="right";g.fillText("horn",w,h-12);g.textAlign="center";[2,4,6].forEach(m=>g.fillText(m+":00",w-m*6*bw,h-12));g.textAlign="left";g.fillText("8:00 left",0,h-12);
+  if(n>0){const d=DP[n-1],x=w-(n-.5)*bw,top=24,bh=Math.min(30,(ry-top-30)/2-6),mx=w*.62,sc=.52;g.strokeStyle="#fff";g.beginPath();g.moveTo(x,ry-9);g.lineTo(x,ry-2);g.stroke();dot(g,x,ry-11,3.5,"#fff");
+   g.fillStyle="#fff";F(g,13,700);g.textAlign="left";g.fillText("down one, "+clk(n*10)+" left",0,12);
+   [["goalie in",d.k,COL.keep],["goalie out",d.p,COL.best]].forEach(([l,v,col],j)=>{const y=top+j*(bh+9),win=j?d.p>d.k:d.k>=d.p;g.fillStyle="#c8cbd2";F(g,12);g.fillText(l,0,y+bh/2+4);g.fillStyle=col;g.globalAlpha=win?1:.4;rr(g,84,y,mx*v/sc,bh,4);g.fill();g.globalAlpha=1;g.fillStyle=win?"#fff":COL.lab;F(g,13,700);g.fillText(v.toFixed(3),84+mx*v/sc+8,y+bh/2+5);if(win){g.strokeStyle="#fff";g.lineWidth=1.5;rr(g,82,y-2,mx*v/sc+4,bh+4,5);g.stroke();g.lineWidth=1}})}
+  if(st.c>=0&&!reduce){for(let i=0;i<26;i++){const ph=(t*.7+i*.137)%1;g.globalAlpha=.5*(1-ph);dot(g,w-((i*.618)%1)*w,ry+rh*.5-ph*h*.16,2.2,COL.us)}g.globalAlpha=1}})})();
+
+/* s06: value by pull moment */
+(function(){const c=$("#cvCurve"),s=c.closest(".slide");let st={c:-1,o:-1,p:-1,f:-1};const at=x=>{const i=cl(x/10,0,48),a=Math.floor(i),b=Math.min(48,a+1);return mix(CURVE[a],CURVE[b],i-a)};
+ Deck.on("s06",{enter(){st={c:-1,o:-1,p:-1,f:-1}},cue:{curve(){st.c=now()},coach(){if(st.c<0)st.c=now()-3000;st.o=now()},peak(){if(st.c<0)st.c=now()-3000;st.p=now()},flat(){if(st.c<0)st.c=now()-3000;st.f=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:36,r:12,t:32,b:36},X=x=>m.l+(480-x)/480*(w-m.l-m.r),Y=v=>h-m.b-(v-.3)/.2*(h-m.t-m.b);
+  F(g,11);[.3,.4,.5].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillStyle=COL.lab;g.textAlign="right";g.fillText(v.toFixed(1),m.l-7,Y(v)+4)});
+  g.textAlign="center";[8,6,4,2].forEach(v=>g.fillText(v+":00",X(v*60)+(v===8?8:0),h-20));g.textAlign="right";g.fillText("never",w-2,h-20);g.textAlign="center";g.fillText("goalie comes out with this much time left",w/2+10,h-4);
+  if(st.f>=0){const k=prog(st.f,900);g.globalAlpha=.14*k;g.fillStyle=COL.best;g.fillRect(X(380),m.t-6,X(260)-X(380),h-m.t-m.b+6);g.globalAlpha=k;F(g,12,700);g.fillText("all about as good",X(320),h-m.b-10);g.globalAlpha=1}
+  if(st.c>=0){const k=prog(st.c,2600,ease.inOut),e=480*k;g.lineWidth=3.5;g.strokeStyle=COL.us;g.lineJoin="round";g.beginPath();for(let x=480;x>=480-e;x-=4){x===480?g.moveTo(X(x),Y(at(x))):g.lineTo(X(x),Y(at(x)))}g.stroke();g.lineWidth=1;if(k<1)dot(g,X(480-e),Y(at(480-e)),5,"#fff")}
+  const mark=(x,txt,col,t0,dx,dy,al)=>{const a=prog(t0,600,ease.back);if(a<=0)return;g.strokeStyle=col;g.globalAlpha=.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(x),Y(at(x)));g.lineTo(X(x),h-m.b);g.stroke();g.setLineDash([]);g.globalAlpha=1;dot(g,X(x),Y(at(x)),7*a,col);g.strokeStyle=col;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(X(x),Y(at(x)),Math.max(0,13*a),0,7);g.stroke();g.globalAlpha=1;F(g,12.5,700);g.fillStyle=col;g.textAlign=al;g.fillText(txt,X(x)+dx,Y(at(x))+dy)};
+  mark(120,"coach 2:00",  "#e5e7eb",st.o,-16,18,"right");mark(320,"best 5:20",COL.best,st.p,0,-20,"center");g.textAlign="left"})})();
+
+/* s07: three sets of 100 games */
+(function(){const c=$("#cvHund"),s=c.closest(".slide");let st=[-1,-1,-1];const G=[["never pull",17,COL.keep],["coach",26,"#e5e7eb"],["best plan",28,COL.best]];const ord=Array.from({length:100},(_,i)=>(i*37+11)%100);
+ const set=i=>{for(let k=0;k<i;k++)if(st[k]<0)st[k]=now()-4000;st[i]=now()};
+ Deck.on("s07",{enter(){st=[-1,-1,-1]},cue:{never(){set(0)},coach(){set(1)},best(){set(2)}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const gap=w*.045,pw=(w-2*gap)/3,top=50,cell=Math.min(pw/10,(h-top-2)/10);
+  G.forEach(([l,n,col],i)=>{const x0=i*(pw+gap),k=prog(st[i],1800,ease.inOut),on=Math.round(n*k);F(g,Math.min(13,pw*.125));g.textAlign="left";g.fillStyle=col===COL.keep?COL.lab:col;g.fillText(l,x0,12);g.fillStyle="#fff";g.font="750 "+Math.min(30,pw*.28)+"px Inter";g.fillText(st[i]<0?"":on,x0,41);
+   for(let q=0;q<100;q++){const r=Math.floor(q/10),cc=q%10,rank=ord.indexOf(q),hit=st[i]>=0&&rank<on,x=x0+(cc+.5)*cell,y=top+(r+.5)*cell;if(hit){const pu=reduce?0:Math.sin(t*3+q)*.04;dot(g,x,y,cell*(.4+pu),COL.save)}else dot(g,x,y,cell*.27,st[i]<0?"#1b1c21":"#3a2527")}})})})();
+
+/* s08: pull after pull after pull */
+(function(){const c=$("#cvUgly"),s=c.closest(".slide");const seq="AATAANAATAAATAAATAAATAANTAAATA".split("");let t0=-1,log=[],cur=0,dn=false;
+ Deck.on("s08",{enter(){["a","b","c"].forEach(k=>$("#n8"+k).textContent="0%");log=[];cur=0;t0=-1},cue:{them(){count($("#n8a"),65,{suf:"%"})},us(){count($("#n8b"),27,{suf:"%"})},boo(){count($("#n8c"),8,{suf:"%"})}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const[X,Y,W,H]=box(w,h,20);if(t0<0)t0=t;const D=2.4;let u=(t-t0)/D;if(u>=1){log.push(seq[cur%seq.length]);if(log.length>30)log=[];cur++;t0=t;u=0}const o=seq[cur%seq.length];
+  rink(g,X,Y,W,H);let pk;const P0=pass(t0+D*.5);if(u<.5||reduce)pk=pass(t);else{const k=ease.inOut(cl((u-.5)/.28));pk=o==="A"?[mix(P0[0],.055,k),mix(P0[1],.5,k)]:o==="T"?[mix(P0[0],.945,k),mix(P0[1],.5,k)]:pass(t)}
+  play(g,X,Y,W,H,t,{six:1,goalie:0,puck:pk});
+  if(u>.78&&!reduce){const a=1-(u-.78)/.22,col=o==="A"?COL.them:o==="T"?COL.us:COL.lab,nx=o==="T"?.945:.055;if(o!=="N"){g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.arc(X+W*nx,Y+H*.5,H*(.1+.35*(1-a)),0,7);g.stroke();g.lineWidth=1}g.globalAlpha=1;g.fillStyle=col;F(g,Math.max(13,H*.085),700);g.textAlign="center";g.fillText(o==="A"?"empty net":o==="T"?"tied it up":"horn",X+W*.3,Y+H*.53);g.textAlign="left"}
+  const z=Math.min(9,(w-4)/30-3);for(let i=0;i<30;i++){const q=log[i];g.fillStyle=q==="A"?COL.them:q==="T"?COL.us:q==="N"?COL.lab:"#1b1c21";rr(g,2+i*(z+3),3,z,z,2);g.fill()}})})();
+
+/* s09: the period as a strip, one row per score */
+(function(){const c=$("#cvRows"),s=c.closest(".slide");const R=[["down one",320,120],["down two",680,200],["down three",1040,240],["down one, playoffs",370,-1]];let st=[-1,-1,-1,-1];const set=i=>{for(let k=0;k<i;k++)if(st[k]<0)st[k]=now()-3000;st[i]=now()};
+ Deck.on("s09",{enter(){st=[-1,-1,-1,-1]},cue:{one(){set(0)},two(){set(1)},three(){set(2)},cup(){set(3)}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const b=20,rh=(h-b)/4,X=v=>(1200-v)/1200*w,bh=Math.min(26,rh*.42);
+  R.forEach(([l,o,co],i)=>{const y=i*rh+rh-bh-6,on=st[i]>=0,k=prog(st[i],1300,ease.inOut);F(g,12.5,600);g.textAlign="left";g.fillStyle=on?"#c8cbd2":"#4b4e57";g.fillText(l,0,y-5);g.fillStyle="#15161a";rr(g,0,y,w,bh,4);g.fill();if(!on)return;
+   const x=X(o*k);g.fillStyle=COL.best;rr(g,x,y,w-x,bh,4);g.fill();if(!reduce){const ph=(t*.25+i*.2)%1;g.globalAlpha=.35;g.fillStyle="#fff";g.fillRect(mix(x,w,ph),y,2,bh);g.globalAlpha=1}
+   F(g,14,700);g.fillStyle="#fff";g.textAlign="right";const tx=clk(o);if(x>50)g.fillText(tx,x-7,y+bh/2+5);else g.fillText(tx,w,y-5);
+   if(co>0&&k>.95){g.fillStyle="#050506";g.fillRect(X(co)-1.5,y-3,3,bh+6);if(i<3){F(g,11,700);g.fillStyle=i===2?"rgba(0,0,0,.75)":"rgba(0,0,0,.75)";g.textAlign="right";if(X(co)-x>50)g.fillText("coach",X(co)-5,y+bh/2+4)}}});
+  F(g,11);g.fillStyle=COL.lab;g.textAlign="left";g.fillText("20:00 left",0,h-4);g.textAlign="center";g.fillText("10:00",w/2,h-4);g.textAlign="right";g.fillText("horn",w,h-4);g.textAlign="left"})})();
+
+/* s10 minis */
+(function(){const s=$("#s10");loop(s,t=>{
+ {const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const X=v=>(520-v)/520*(w-58)+4,y=h*.5;g.fillStyle="#2a2c33";rr(g,4,y-2,X(120)-4,4,2);g.fill();g.fillStyle=COL.best;g.globalAlpha=.45;rr(g,X(440),y-5,X(240)-X(440),10,5);g.fill();g.globalAlpha=1;dot(g,X(reduce?320:340+96*Math.sin(t*.9)*Math.abs(Math.cos(t*.37))),y,5.5,COL.best);dot(g,X(120),y,4,"#e5e7eb");F(g,10.5,700);g.fillStyle="#e5e7eb";g.textAlign="left";g.fillText("coach 2:00",X(120)+9,y+4)}
+ {const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const B=[[320,1],[220,.75],[120,.5]],bw=w/3;B.forEach(([v,a],i)=>{const k=reduce?1:ease.out(cl((t%5-i*.35)/.9)),H=(h-13)*v/320*k;g.fillStyle=COL.us;g.globalAlpha=a;rr(g,i*bw+3,h-H,bw-6,H,3);g.fill();g.globalAlpha=1;F(g,10.5,700);g.fillStyle="#fff";g.textAlign="center";g.fillText(clk(v),i*bw+bw/2,h-H-3)})}
+ {const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const bh=Math.min(13,h*.4),k=reduce?1:ease.out(cl((t%5)/1.2)),W=w-96;[["model",18.2,COL.us],["real",16.9,COL.save]].forEach(([l,v,col],i)=>{const y=h/2+(i?2:-bh-2);F(g,11,600);g.fillStyle=COL.lab;g.textAlign="left";g.fillText(l,0,y+bh-2);g.fillStyle=col;rr(g,44,y,W*v/18.2*k,bh,3);g.fill();g.fillStyle="#fff";F(g,11,700);g.fillText(Math.round(v)+"%",50+W*v/18.2*k,y+bh-2)})}
+})})();
+
+/* s11: one long shot at an empty net, again and again */
+(function(){const c=$("#cvEnd"),s=c.closest(".slide");loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const W=Math.max(w*1.1,h*.75),H=Math.min(h*(w<721?.21:.36),W/2.1),X=w-W*.97,Y=h*.07;rink(g,X,Y,W,H,.4);g.globalAlpha=.4;play(g,X,Y,W,H,t,{six:1,goalie:0,puck:pass(reduce?.3:t)});g.globalAlpha=1})})();
+
+/* tool preview: scoreboard, call, and a clock running down to a pull */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");let st={b:-1,c:-1,p:-1};
+ Deck.on("tool",{enter(){st={b:-1,c:-1,p:-1}},cue:{board(){st.b=now()},call(){if(st.b<0)st.b=now()-2000;st.c=now()},play(){if(st.b<0)st.b=now()-2000;if(st.c<0)st.c=now()-2000;st.p=now()}}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const bh=h*.5;g.fillStyle="#e9f0f3";rr(g,0,0,w,h,12);g.fill();g.fillStyle="#13222e";rr(g,8,8,w-16,bh-8,7);g.fill();
+  const tm=st.p<0?mix(240,380,(Math.sin((reduce?0:t)*.8)+1)/2):Math.max(0,380-((now()-st.p)/1000*45)%380),sec=Math.round(tm/10)*10,out=sec<=320;
+  const a=prog(st.b,700),cy=8+(bh-8)/2;g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffc24b";g.font="700 "+Math.min(44,bh*.46)+"px JetBrains Mono";g.fillText(clk(sec),w/2,cy+bh*.2);g.fillStyle="#fff";g.font="700 "+Math.min(38,bh*.4)+"px JetBrains Mono";g.fillText("2",w*.14,cy+bh*.2);g.fillText("3",w*.86,cy+bh*.2);g.fillStyle="#8fa6b5";F(g,10.5,600);g.fillText("YOU",w*.14,cy-bh*.2);g.fillText("THIRD",w/2,cy-bh*.25);g.fillText("THEM",w*.86,cy-bh*.2);g.globalAlpha=1;
+  if(st.c>=0){const y=bh+10;g.textAlign="left";g.fillStyle=out?"#c8102e":"#13222e";g.font="800 "+Math.min(27,h*.14)+"px Inter";g.fillText(out?"Pull him now.":"Leave him in.",12,y+h*.13);
+   const i=cl(sec/10-1,0,47),d=DP[i],mx=w-150,y2=y+h*.21,z=Math.min(13,h*.07);[["goalie in",d.k,"#8296a3"],["goalie out",d.p,"#c8102e"]].forEach(([l,v,col],j)=>{const yy=y2+j*(z+5);F(g,11,600);g.fillStyle="#3d5160";g.fillText(l,12,yy+z-2);g.fillStyle=col;rr(g,92,yy,mx*v/.5,z,2);g.fill()})}
+  g.textAlign="left"})})();
+})();
+</script>
+</body>
+</html>

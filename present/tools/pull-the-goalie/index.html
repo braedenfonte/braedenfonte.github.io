@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f0f3">
+<title>Bench Coach · when to pull the goalie</title>
+<meta name="description" content="Set the score, the clock and the teams. It tells you to leave the goalie in or pull him now, with the odds each way. Then run the clock and test your own nerve.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:light;--bg:#e9f0f3;--ink:#13222e;--soft:#2f4352;--mute:#54697a;--line:#bccbd4;--panel:#f7fafb;--red:#c8102e;--blue:#1f4e96;--amber:#ffc24b;--board:#13222e}
+html{scroll-snap-type:none;background:var(--bg)}
+body{padding:max(22px,4svh) max(16px,5vw) 60px;background:var(--bg);color:var(--ink)}
+.top,.head,.board,.main,.zones,.run,.how{max-width:1080px;margin-left:auto;margin-right:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.head h1{font-size:clamp(40px,9vw,88px);margin:10px 0}
+.head .lead{color:var(--soft)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chip{border-radius:4px;background:none;border:1.5px solid var(--line);min-height:44px;padding:8px 14px;font-size:14.5px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* scoreboard */
+.board{background:var(--board);color:#fff;border-radius:10px;padding:16px clamp(12px,3vw,30px) 14px}
+.bd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.bd small{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.12em;color:#9db2c0;margin-bottom:9px}
+.bd b{font:700 clamp(38px,11vw,80px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.bd #ck{color:var(--amber)}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ctl button{width:46px;height:46px;flex:none;border:1.5px solid #3b5162;border-radius:4px;font:600 20px/1 var(--mono);color:#fff}
+.board input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#3b5162 var(--p,50%),var(--amber) var(--p,50%))}
+.board input[type=range]::-webkit-slider-thumb{background:#fff}
+.def{display:flex;border:1.5px solid #3b5162;border-radius:4px;margin-top:12px;overflow:hidden}
+.def button{flex:1;min-height:46px;font-weight:650;font-size:14.5px;color:#c4d3dd}
+.def button+button{border-left:1.5px solid #3b5162}.def button.on{background:#fff;color:var(--ink)}
+/* the call */
+.main{display:grid;gap:30px;margin-top:28px}
+@media (min-width:900px){.main{grid-template-columns:1.15fr .85fr;gap:54px}}
+.say{font-size:clamp(44px,11vw,84px);font-weight:800;line-height:.98;letter-spacing:-.05em;margin:8px 0 12px}
+.why{font-size:17px;color:var(--soft);max-width:46ch;min-height:4.6em}
+.od{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1.5px solid var(--line);align-items:center;font-weight:600;font-size:15.5px}
+.od .v{font:800 23px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.od .bar{grid-column:1/-1;height:9px;background:#d3dee4}.od .bar i{display:block;height:100%;background:#8296a3;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.od.a .bar i{background:var(--red)}
+.sl{padding:12px 0;border-top:1.5px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:650;font-size:15.5px}.sl output{font:700 15px/1.5 var(--mono)}
+.sl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.main input[type=range]::-webkit-slider-thumb{background:var(--ink);box-shadow:none;border:3px solid #fff}
+input[type=range]::-moz-range-thumb{background:var(--ink)}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:50px;padding:0 22px;border-radius:4px;background:var(--ink);color:#fff;font-weight:750}
+.btn.line{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.4}
+.toast{font:600 12.5px/1.4 var(--mono);color:var(--blue);overflow-wrap:anywhere}
+h2{font-size:clamp(26px,5vw,40px)}
+.zones,.run{margin-top:46px;padding-top:26px;border-top:4px solid var(--red)}
+.run{border-color:var(--blue)}
+.zones canvas{display:block;width:100%;height:190px;margin-top:14px;cursor:pointer;touch-action:manipulation}
+.rk{position:relative;margin-top:14px}
+.rk canvas{display:block;width:100%;height:min(48vw,420px);min-height:170px}
+.rs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;font:700 clamp(22px,6vw,34px)/1 var(--mono);font-variant-numeric:tabular-nums}
+.msg{margin-top:12px;font-size:16.5px;color:var(--soft);min-height:4.6em;max-width:60ch}
+.hist{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}.hist p{font-size:13px;color:var(--mute)}.hist b{display:block;font:800 27px/1.1 Inter,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.how{margin-top:40px;color:var(--mute);font-size:14.5px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-16/">Watch the brief</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Wed 16 Dec 2026</p><h1>Bench Coach</h1><p class="lead">You're losing and the clock is running. Set the board, and it tells you whether the goalie stays.</p>
+<div class="pre" id="pre"><button type="button" class="chip" data-p="nhl">NHL game</button><button type="button" class="chip" data-p="cup">Playoff game</button><button type="button" class="chip" data-p="cold">Cold shooters</button><button type="button" class="chip" data-p="open">Wide-open game</button></div></div>
+
+<div class="board">
+ <div class="bd"><div><small>YOU</small><b id="us">2</b></div><div><small>THIRD PERIOD</small><b id="ck">4:00</b></div><div><small>THEM</small><b id="them">3</b></div></div>
+ <div class="ctl"><button type="button" id="cM" aria-label="Ten seconds less">−</button><input type="range" id="cR" min="10" max="1200" step="10" aria-label="Time left"><button type="button" id="cP" aria-label="Ten seconds more">+</button></div>
+ <div class="def" id="def"><button type="button" data-v="1">Down 1</button><button type="button" data-v="2">Down 2</button><button type="button" data-v="3">Down 3</button></div>
+</div>
+
+<div class="main">
+ <div aria-live="polite"><p class="kick">The call</p><p class="say" id="say">…</p><p class="why" id="why"></p>
+  <p class="small" id="ol" style="margin:14px 0 8px"></p><div id="odds"></div>
+  <div class="acts"><button type="button" class="btn" id="share">Share this call</button><span class="toast" id="toast"></span></div></div>
+ <div><p class="kick" style="margin-bottom:14px">The teams</p>
+  <div class="sl"><label for="rA">Your six attackers<output id="oA"></output></label><input type="range" id="rA" min="40" max="160" step="5"><small>How dangerous you are with the extra man</small></div>
+  <div class="sl"><label for="rB">Their empty-net aim<output id="oB"></output></label><input type="range" id="rB" min="40" max="160" step="5"><small>How often they hit your open net</small></div>
+  <div class="sl"><label for="rE">Pace with goalies in<output id="oE"></output></label><input type="range" id="rE" min="50" max="160" step="5"><small>Goals at full strength, both teams. 100% is the NHL average on all three.</small></div>
+  <div class="sl" style="border-bottom:1.5px solid var(--line)"><label>What overtime is worth</label><div class="pre" id="ko" style="margin:10px 0 2px"><button type="button" class="chip" data-v="0">A point (season)</button><button type="button" class="chip" data-v="1">Nothing yet (playoffs)</button></div></div>
+ </div>
+</div>
+
+<div class="zones"><h2>When to pull, by score</h2><p class="small">Red: goalie out. White tick: the typical NHL coach. Dark line: your clock. Tap a row to set the board.</p><canvas id="cz" role="img" aria-label="Time left at which to pull the goalie when down one, two or three"></canvas></div>
+
+<div class="run"><h2>Trust your nerve</h2><p class="small">The clock runs fast. Goals come at the rates above. Pull him when you think it's time.</p>
+ <div class="rs"><span id="rsS">2–3</span><span id="rsC">6:00</span></div>
+ <div class="rk"><canvas id="cr"></canvas></div>
+ <div class="acts"><button type="button" class="btn" id="start">Drop the puck</button><button type="button" class="btn red" id="pull" disabled>Pull him</button></div>
+ <p class="msg" id="msg"></p>
+ <div class="hist" id="hist"></div></div>
+
+<p class="how"><b>How it works.</b> The last period is cut into ten-second steps. In each one, either team may score. With both goalies in, that's 0.65% each. With yours out, it's 2.25% for you and 5.33% for them: the NHL's 2026-27 rates so far (8.1 and 19.2 goals per 60 minutes, edgehalla.com, 15 Dec 2026). The tool works backward from the horn, comparing goalie in with goalie out at every step, and keeps the better one. A win is worth 2 points, and reaching overtime 1.5 on average, or half a win in the playoffs. It assumes the goalie goes back in once you tie it, the other team never pulls theirs, and no penalties. It can't see who has the puck: wait for possession before you send him. The typical coach goes at about 2:00 down one, 3:20 down two and 4:00 down three. Your settings and games stay on this device.</p>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clk=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0"),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k;
+const PRE={nhl:{a:100,b:100,e:100,ko:0},cup:{a:100,b:100,e:100,ko:1},cold:{a:65,b:100,e:100,ko:0},open:{a:115,b:110,e:130,ko:0}};
+const COACH={1:120,2:200,3:240};
+let S={d:1,t:240,a:100,b:100,e:100,ko:0},H=[];
+const num=(v,lo,hi,d)=>isFinite(v)&&v!==null&&v!==""?cl(Math.round(+v),lo,hi):d;
+const clean=o=>({d:num(o.d,1,3,1),t:Math.round(num(o.t,10,1200,240)/10)*10,a:num(o.a,40,160,100),b:num(o.b,40,160,100),e:num(o.e,50,160,100),ko:+o.ko?1:0});
+try{const v=JSON.parse(localStorage.getItem("bench-coach"));if(v&&v.s)S=clean(v.s);if(v&&Array.isArray(v.h))H=v.h.filter(x=>x&&isFinite(x.x)).slice(-200)}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.has("t"))S=clean(Object.fromEntries(q))}catch(e){}
+const save=()=>{try{localStorage.setItem("bench-coach",JSON.stringify({s:S,h:H}))}catch(e){}};
+
+/* ---- the model ---- */
+const D=8,N=2*D+1,T=120;
+const rates=()=>({pe:.0065*S.e/100,pf:8.1/360*S.a/100,pa:19.2/360*S.b/100});
+const step=(V,i,a,b)=>a*V[Math.min(N-1,i+1)]+b*V[Math.max(0,i-1)]+(1-a-b)*V[i];
+/* value of a rule "goalie out when this returns true", for any way of scoring the ending */
+function value(end,rule,R){let V=Array.from({length:N},(_,i)=>end(i-D));const out=[V];for(let n=1;n<=T;n++){const P=V;V=P.map((_,i)=>{const d=D-i;return d>0&&rule(d,n*10)?step(P,i,R.pf,R.pa):step(P,i,R.pe,R.pe)});out.push(V)}return out}
+let M=null;
+function solve(){const R=rates(),end=S.ko?(m=>m>0?1:m===0?.5:0):(m=>m>0?2:m===0?1.5:0),good=S.ko?end:(m=>m>=0?1:0);
+ let V=Array.from({length:N},(_,i)=>end(i-D));const cross=Array(D+1).fill(0);
+ for(let n=1;n<=T;n++){const P=V;V=P.map((_,i)=>{const k=step(P,i,R.pe,R.pe);if(i>=D)return k;const p=step(P,i,R.pf,R.pa),y=p>k+1e-12;if(y&&n*10>cross[D-i])cross[D-i]=n*10;return Math.max(k,p)})}
+ const best=(d,t)=>t<=cross[d];
+ M={R,end,good,cross,best:value(good,best,R),coach:value(good,(d,t)=>t<=(COACH[d]||0),R),never:value(good,()=>false,R)}}
+
+const pc=x=>{const v=x*100;return v>0&&v<1?"<1%":Math.round(v)+"%"};
+
+/* ---- board + call ---- */
+function render(){solve();const c=M.cross[S.d],out=S.t<=c,say=$("#say");
+ $("#us").textContent=S.d===3?1:2;$("#them").textContent=S.d===3?4:2+S.d;$("#ck").textContent=clk(S.t);
+ const r=$("#cR");r.value=1210-S.t;r.style.setProperty("--p",(1200-S.t)/1190*100+"%");r.setAttribute("aria-valuetext",clk(S.t)+" left");
+ $$("#def button").forEach(b=>{const on=+b.dataset.v===S.d;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $$("#ko .chip").forEach(b=>{const on=+b.dataset.v===S.ko;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ [["A","a"],["B","b"],["E","e"]].forEach(([k,p])=>{const i=$("#r"+k);i.value=S[p];i.style.setProperty("--p",(S[p]-i.min)/(i.max-i.min)*100+"%");$("#o"+k).textContent=S[p]+"%"});
+ $$("#pre .chip").forEach(b=>{const q=PRE[b.dataset.p];b.classList.toggle("on",["a","b","e","ko"].every(k=>q[k]===S[k]))});
+ const what=S.ko?"win":"reach overtime or win",i=D-S.d,n=S.t/10,bP=M.best[n][i],cP=M.coach[n][i],nP=M.never[n][i],cc=COACH[S.d];
+ if(!c){say.textContent="Leave him in.";$("#why").textContent="With these teams, an empty net never pays. Your six attackers aren't dangerous enough to cover the risk."}
+ else if(out){say.textContent="Pull him now.";$("#why").textContent=(c>=1200?"At this score it pays all period.":c===S.t?"This is the moment: "+clk(c)+" is the first time it pays.":"It has paid since "+clk(c)+".")+(S.t>cc?" The typical coach would wait until "+clk(cc)+".":" The typical coach has him out by now too.")+" Get the puck first, then send him."}
+ else{say.textContent="Leave him in.";$("#why").textContent="Too early. Pull him at "+clk(c)+", which is "+clk(S.t-c)+" from now."+(c>cc?" That's still "+clk(c-cc)+" sooner than the typical coach.":"")}
+ say.style.color=out&&c?"var(--red)":"var(--ink)";
+ $("#ol").textContent="Your chance to "+what+" from here";
+ const O=[["Follow this plan",bP,1],["Do what the typical coach does",cP,0],["Never pull him",nP,0]],mx=Math.max(bP,cP,nP,.02),box=$("#odds");
+ if(!box.children.length)O.forEach(()=>{const d=document.createElement("div");d.className="od";d.innerHTML='<span class="n"></span><span class="v"></span><span class="bar"><i></i></span>';box.appendChild(d)});
+ O.forEach(([l,v,a],k)=>{const d=box.children[k];d.classList.toggle("a",!!a);d.querySelector(".n").textContent=l;d.querySelector(".v").textContent=pc(v);d.querySelector("i").style.width=v/mx*100+"%"});
+ zones();save();if(!G.on)ready()}
+const setT=t=>{S.t=cl(Math.round(t/10)*10,10,1200);render()};
+$("#cR").oninput=e=>setT(1210-e.target.value);$("#cM").onclick=()=>setT(S.t-10);$("#cP").onclick=()=>setT(S.t+10);
+$$("#def button").forEach(b=>b.onclick=()=>{S.d=+b.dataset.v;stop();render()});
+$$("#ko .chip").forEach(b=>b.onclick=()=>{S.ko=+b.dataset.v;stop();render()});
+[["A","a"],["B","b"],["E","e"]].forEach(([k,p])=>$("#r"+k).oninput=e=>{S[p]=+e.target.value;stop();render()});
+$$("#pre .chip").forEach(b=>b.onclick=()=>{Object.assign(S,PRE[b.dataset.p]);stop();render()});
+$("#share").onclick=async()=>{const u=location.origin+location.pathname+"?"+new URLSearchParams(S),txt="Down "+S.d+" with "+clk(S.t)+" left: "+$("#say").textContent;
+ try{if(navigator.share){await navigator.share({title:"Bench Coach",text:txt,url:u});return}await navigator.clipboard.writeText(txt+" "+u);$("#toast").textContent="Link copied"}catch(e){if(e&&e.name==="AbortError")return;$("#toast").textContent="Copy this: "+u}setTimeout(()=>$("#toast").textContent="",5000)};
+
+/* ---- canvas helpers ---- */
+function cv(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),Hh=Math.round(r.height*d);if(c.width!==W||c.height!==Hh){c.width=W;c.height=Hh}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return{g,w:r.width,h:r.height}}
+function zones(){const{g,w,h}=cv($("#cz")),rh=(h-22)/3,X=t=>(1200-t)/1200*w;g.font="650 13px Inter";
+ [1,2,3].forEach((d,i)=>{const y=i*rh+20,bh=rh-28,c=M.cross[d],on=d===S.d;g.fillStyle=on?"#13222e":"#54697a";g.textAlign="left";g.fillText("Down "+d,0,y-6);g.textAlign="right";g.fillText(c?(c>=1200?"all period":"from "+clk(c)):"never",w,y-6);
+  g.fillStyle="#d3dee4";g.fillRect(0,y,w,bh);g.globalAlpha=on?1:.5;g.fillStyle="#c8102e";g.fillRect(X(c),y,w-X(c),bh);g.globalAlpha=1;g.fillStyle="#fff";g.fillRect(X(COACH[d])-1.5,y,3,bh);if(on){g.fillStyle="#13222e";g.fillRect(X(S.t)-2,y-4,4,bh+8)}});
+ g.fillStyle="#54697a";g.font="600 11.5px JetBrains Mono";g.textAlign="left";g.fillText("20:00",0,h-3);g.textAlign="center";g.fillText("10:00",w/2,h-3);g.textAlign="right";g.fillText("horn",w,h-3)}
+$("#cz").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();S.d=cl(Math.floor((e.clientY-r.top)/((r.height-22)/3)),0,2)+1;stop();setT(1200*(1-(e.clientX-r.left)/r.width))};
+
+/* ---- run the clock ---- */
+const G={on:false,m:-1,t:360,out:false,k:1,first:null,flash:null,last:0};
+const startT=()=>({1:360,2:720,3:1080})[S.d];
+let us=2,them=3;
+function ready(){G.m=-S.d;G.t=startT();G.out=false;us=S.d===3?1:2;them=us+S.d;$("#rsS").textContent=us+"–"+them;$("#rsC").textContent=clk(G.t);$("#start").disabled=false;$("#pull").disabled=true;$("#pull").textContent="Pull him";if(!$("#msg").textContent)$("#msg").textContent="You're down "+S.d+" with "+clk(G.t)+" to play.";hist()}
+function stop(){G.on=false;$("#msg").textContent="";}
+$("#start").onclick=()=>{ready();Object.assign(G,{on:true,first:null,flash:null,last:performance.now(),tied:false});$("#start").disabled=true;$("#pull").disabled=false;$("#msg").textContent="Goalie's in. Your call."};
+$("#pull").onclick=()=>{if(!G.on||G.m>=0)return;G.out=!G.out;if(G.out&&G.first===null&&G.m===-S.d)G.first=G.t;$("#pull").textContent=G.out?"Put him back":"Pull him";$("#msg").textContent=G.out?"Net's empty with "+clk(G.t)+" left.":"He's back in."};
+function tick(){const R=M.R,out=G.out&&G.m<0,a=out?R.pf:R.pe,b=out?R.pa:R.pe,u=Math.random();G.t-=10;
+ if(u<a){G.m++;us++;G.flash={u:1,t:performance.now()};$("#msg").textContent=G.m===0?"Tied with "+clk(G.t)+" left! The goalie goes back in.":G.m>0?"You lead!":"You score. Still down "+-G.m+"."}
+ else if(u<a+b){G.m--;them++;G.flash={u:0,t:performance.now()};$("#msg").textContent=out?"Into the empty net. Down "+-G.m+".":G.m===0?"They tie it.":"They score. Down "+-G.m+"."}
+ if(G.m>=0){G.out=false;$("#pull").textContent="Pull him"}$("#pull").disabled=G.m>=0;
+ $("#rsS").textContent=us+"–"+them;$("#rsC").textContent=clk(G.t);if(G.t<=0)finish()}
+function finish(){G.on=false;$("#pull").disabled=true;$("#start").disabled=false;$("#start").textContent="Play again";
+ let ok=G.m>0?1:0,res=G.m>0?"You win.":G.m===0?"Overtime.":"You lose by "+-G.m+".";if(G.m===0){if(S.ko){ok=Math.random()<.5?1:0;res=ok?"Overtime, and you win it.":"Overtime, and you lose it."}else ok=1}
+ /* luck-free timing grade: value of pulling at that moment, against the best moment and never */
+ const n0=startT()/10,i=D-S.d,val=x=>value(M.end,(d,t)=>t<=x,M.R)[n0][i],nev=val(0);let top=nev,bx=0;for(let x=10;x<=n0*10;x+=10){const v=val(x);if(v>top+1e-9){top=v;bx=x}}
+ let tx=" You never pulled him, so there's no timing grade.",gr=null;
+ if(G.first!==null&&top>nev){gr=Math.round(cl((val(G.first)-nev)/(top-nev))*100);const df=G.first-bx;tx=" You pulled at "+clk(G.first)+". Timing grade: "+gr+" out of 100"+(gr>=97?". That's the math, near enough.":df>0?", a little early.":", too late. The best moment was about "+clk(bx)+".")+(ok?"":gr>=90?" Good call, bad luck.":"")}
+ else if(G.first!==null)tx=" With these teams, pulling him never pays.";
+ $("#msg").textContent=res+tx;H.push({x:G.first===null?-1:G.first,g:gr,k:ok,d:S.d});H=H.slice(-200);save();hist()}
+function hist(){const h=$("#hist");if(!H.length){h.textContent="";return}const gs=H.filter(x=>x.g!=null),p1=H.filter(x=>x.d===S.d&&x.x>0);
+ const it=[[H.length,H.length===1?"game":"games"],[Math.round(H.reduce((s,x)=>s+(x.k?1:0),0)/H.length*100)+"%","saved"]];if(gs.length)it.push([Math.round(gs.reduce((s,x)=>s+x.g,0)/gs.length),"average timing grade"]);if(p1.length)it.push([clk(p1.reduce((s,x)=>s+x.x,0)/p1.length),"your usual pull, down "+S.d]);
+ h.innerHTML=it.map(([a,b])=>"<p><b>"+a+"</b>"+b+"</p>").join("")}
+const SIX=[[.885,.36],[.8,.2],[.83,.8],[.68,.3],[.68,.7],[.79,.52]],FIVE=[[.86,.5],[.83,.3],[.84,.68],[.745,.38],[.745,.62]];let gk=0,seen=0;
+function rink(now){const c=$("#cr"),r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight||!seen){seen=1;const{g,w,h}=cv(c),t=now/1000,W=Math.min(w-4,(h-4)*2.2),Hh=Math.min(h-4,W/2.05),X=2,Y=2,rr=(x,y,a,b,q)=>{g.beginPath();g.roundRect(x,y,a,b,q)};
+ g.fillStyle="#fafdfe";rr(X,Y,W,Hh,Hh*.24);g.fill();g.save();g.clip();const v=(u,cc,lw)=>{g.strokeStyle=cc;g.lineWidth=lw;g.beginPath();g.moveTo(X+W*u,Y);g.lineTo(X+W*u,Y+Hh);g.stroke()};v(.5,"#d9455c",4);v(.37,"#4c78bd",4);v(.63,"#4c78bd",4);v(.07,"#e28a98",1.5);v(.93,"#e28a98",1.5);
+ g.lineWidth=1.5;g.strokeStyle="#e9a9b4";[[.2,.26],[.2,.74],[.8,.26],[.8,.74]].forEach(([a,b])=>{g.beginPath();g.arc(X+W*a,Y+Hh*b,Hh*.14,0,7);g.stroke()});g.strokeStyle="#9db7dd";g.beginPath();g.arc(X+W*.5,Y+Hh*.5,Hh*.14,0,7);g.stroke();g.restore();g.strokeStyle="#13222e";g.lineWidth=2;rr(X,Y,W,Hh,Hh*.24);g.stroke();g.strokeRect(X+W*.045,Y+Hh*.42,W*.025,Hh*.16);g.strokeRect(X+W*.93,Y+Hh*.42,W*.025,Hh*.16);
+ const R=Math.max(5,Hh*.04),sw=(i,k)=>reduce?0:Math.sin(t*1.5+i*2.1+k)*.015,P=(u,vv,q,cc)=>{g.fillStyle=cc;g.beginPath();g.arc(X+W*u,Y+Hh*vv,q,0,7);g.fill()};
+ gk+=((G.out&&G.m<0?1:0)-gk)*(reduce?1:.09);const shift=G.on?0:-.12,off=gk>.5?0:(Math.sin(t*.45)*.5-.5)*.5*(G.on?1:.4);
+ const sx=(u)=>u+off*(u-.1)*.9+shift*.5;FIVE.forEach(([u,vv],i)=>P(sx(u)+sw(i,9),vv+sw(i,4)*2,R,"#c8102e"));P(.918,.5+sw(1,2),R*1.15,"#7d0f22");
+ SIX.forEach(([u,vv],i)=>{if(i<5)P(sx(u)+sw(i,1),vv+sw(i,3)*2,R,"#1f4e96");else if(gk>.03)P(mix(.42,u,gk)+sw(i,1),mix(1.06,vv,gk),R*1.2,"#1f4e96")});
+ if(gk<.95)P(mix(.088,.36,gk),mix(.5,1.07,gk),R*1.2,"#0d2a55");
+ let pu;const s=.6,i=Math.floor(t/s),k=cl((t/s-i)*1.5),A=SIX[(i*2+i%3)%5],B=SIX[((i+1)*2+(i+1)%3)%5];pu=[sx(mix(A[0],B[0],k)),mix(A[1],B[1],k)];
+ if(G.flash){const q=(now-G.flash.t)/700;if(q<1.6){const nx=G.flash.u?.943:.057,z=cl(q*1.6);pu=[mix(G.flash.u?.75:.6,nx,z),mix(.4,.5,z)];if(q>.6){g.globalAlpha=cl(1.6-q);g.strokeStyle=G.flash.u?"#1f4e96":"#c8102e";g.lineWidth=4;g.beginPath();g.arc(X+W*nx,Y+Hh*.5,Hh*(.08+.22*(q-.6)),0,7);g.stroke();g.globalAlpha=1}}else G.flash=null}
+ P(pu[0],pu[1],Math.max(3,R*.55),"#050a0e")}
+ if(G.on){const dt=20000/(startT()/10);let z=0;while(G.on&&now-G.last>=dt&&z++<3){G.last+=dt;tick()}if(now-G.last>dt*4)G.last=now}
+ requestAnimationFrame(rink)}
+addEventListener("resize",zones);
+render();requestAnimationFrame(rink);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(zones);
+})();
+</script>
+</body>
+</html>
