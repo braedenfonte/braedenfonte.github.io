@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "updated": "2026-12-15T06:50:00-05:00",
+ "date": "2026-12-16",
+ "updated": "2026-12-16T06:58:00-05:00",
  "dayCode": "N/A",
  "classes": [],
  "due": [
@@ -8,6 +8,11 @@
    "course": "MA376",
    "title": "TEE",
    "due": "2026-12-16T23:59"
+  },
+  {
+   "course": "MA486",
+   "title": "TEE",
+   "due": "2026-12-18T23:59"
   }
  ],
  "tests": [
@@ -25,7 +30,7 @@
  "headlines": [
   "Bills 11-2, next vs CHI Sat 8:20 PM (NBC); a win clinches the AFC East",
   "CFP first round starts Fri: Indiana @ BYU 8 PM (ESPN)",
-  "S&P 500 −1.15% Mon"
+  "S&P 500 −1.30% Tue"
  ],
  "alerts": []
 }

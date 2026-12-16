@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:50:00-05:00",
+ "updated": "2026-12-16T06:58:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 11,
@@ -159,19 +159,19 @@
  "news": [
   {
    "h": "A win clinches the AFC East",
-   "b": "At 11-2 with a four-game lead and four games left, Buffalo locks up the division with a win over Chicago on Saturday."
+   "b": "At 11-2 with a four-game lead and four games left, Buffalo locks up the division with a win over Chicago on Saturday night."
   },
   {
-   "h": "Bears bring an eight-game streak",
-   "b": "Chicago is also 11-2 and has won eight straight. DraftKings opened Buffalo as a 2.5-point home favorite with a 53.5 total."
+   "h": "Alford to IR, Couch promoted",
+   "b": "Nickel corner Dee Alford went on injured reserve after getting hurt at Green Bay, and the Bills signed DB Te'Cory Couch to the 53-man roster on Tuesday."
   },
   {
-   "h": "Defense under fire",
-   "b": "The Bills allowed 361 yards at New England and 420 at Green Bay, with seven offensive touchdowns over those two games."
+   "h": "Rousseau trending toward Saturday",
+   "b": "Greg Rousseau, who missed the Packers game with a knee injury, was listed as limited in Tuesday's walk-through, an encouraging sign for the Bears game."
   },
   {
-   "h": "Allen breaks Jim Kelly's record",
-   "b": "Allen's four TD passes at Green Bay gave him 240 for his career, passing Jim Kelly (237) for the Bills franchise record."
+   "h": "Bears lose Devin Bush",
+   "b": "Chicago (11-2, eight straight wins) lost linebacker Devin Bush to a reported torn ACL in its win at Miami on Sunday."
   }
  ],
  "schedule": [
@@ -204,5 +204,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "AP recap via ESPN, ESPN standings, Sports Illustrated (odds, schedule, defense); Dec 15, 2026"
+ "source": "buffalobills.com, Yahoo Sports, Yardbarker, ESPN (Dec 16)"
 }
