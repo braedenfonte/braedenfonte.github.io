@@ -1,15 +1,15 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261216b";
-import { buildHouse, UP } from "./house.js?v=20261216b";
-import { PIC } from "./textures.js?v=20261216b";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261216b";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261216b";
-import { wingParts } from "./wingapp.js?v=20261216b";
-import { sportsParts } from "./sportsapp.js?v=20261216b";
-import { placeModels, addTVs } from "./models.js?v=20261216b";
-const V = "20261216b", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261216c";
+import { buildHouse, UP } from "./house.js?v=20261216c";
+import { PIC } from "./textures.js?v=20261216c";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261216c";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261216c";
+import { wingParts } from "./wingapp.js?v=20261216c";
+import { sportsParts } from "./sportsapp.js?v=20261216c";
+import { placeModels, addTVs } from "./models.js?v=20261216c";
+const V = "20261216c", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   // kitchen: rough = has its own shininess picture
@@ -38,7 +38,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   const painting = Promise.all(names.map(async n => { const L = Object.values(LOOK).filter(l => l.t === n), [map, normal, rough] = await Promise.all([bmp(n, true), L.every(l => l.flat) ? null : bmp(n + "-n"), L.some(l => l.rm) ? bmp(n + "-r") : null]); tex[n] = { map, normal, rough }; }));
   const postP = phone ? null : import("/vendor/post.module.min.js?v=20261119d"), lightP = fetch("/dreamhouse/light.bin?v=" + V).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null), tick = () => new Promise(r => setTimeout(r, 0)), breathe = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))), propP = fetch("/dreamhouse/props.bin?v=" + V).then(r => r.arrayBuffer()).then(readProps);
   // the kitchen's light picture (computers only: phones use the lighter per-point light)
-  const KLIGHT = false, lmP = (phone || !KLIGHT) ? null : Promise.all([bmp("klight"), fetch("/dreamhouse/chart.bin?v=" + V).then(r => r.arrayBuffer())]).then(([t, b]) => { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return [t, new Uint16Array(b)]; }).catch(() => null);
+  const KLIGHT = true, lmP = (phone || !KLIGHT) ? null : Promise.all([bmp("klight"), fetch("/dreamhouse/chart.bin?v=" + V).then(r => r.arrayBuffer())]).then(([t, b]) => { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return [t, new Uint16Array(b)]; }).catch(() => null);
   mark("workers started"); const pics = {}; for (const k of ["court", "leaf", "curtglow", "art", "net", "stain", "tv", "puff", "ball"]){ await tick(); const n = (LOOK[k] && LOOK[k].n) || { tv: 512, puff: 256, ball: 512 }[k], t = keep(new THREE.CanvasTexture(PIC[k](phone && n > 1024 ? 1024 : n))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (k === "net") t.wrapS = t.wrapT = THREE.RepeatWrapping; pics[k] = t; }
   mark("pictures"); await tick(); if (o.gate) await o.gate; if (dead) return null; const T1 = performance.now(), H = buildHouse(await propP), [buf, , lmap] = await Promise.all([lightP, painting, lmP]); mark("built+textures ready"); for (const k in PROBE) if (k !== "kitchen") delete PROBE[k]; for (const z in H.zinfo) PROBE[z] = H.zinfo[z].probe; SECRETS.length = 0; SECRETS.push(...H.secrets); ROOMS.length = 0; ROOMS.push(...H.rooms); let nv = 0; H.groups.forEach(g => { nv += g.p.length/3; }); const baked = buf && new DataView(buf).getUint32(0, true) === nv ? new Uint8Array(buf, 4) : null; if (!baked) console.warn("dream house: light.bin doesn't match the model, so the light is flat. Run: node dreamhouse/src/bake.mjs");
 
