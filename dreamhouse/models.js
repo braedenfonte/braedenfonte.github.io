@@ -1,9 +1,9 @@
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261216c";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217a";
 
-const V = "?v=20261216c";
+const V = "?v=20261217a";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -27,11 +27,11 @@ export const PLACES = [
   { m: "dining_chair_02", p: [8.4, 0, 1.6], ry: Math.PI/2, z: "lib" },
   { m: "potted_plant_02", p: [11.5, 0, -2.6], z: "lib" },
   { m: "Chandelier_03", p: [9.4, 2.4, 1.6], z: "lib", col: false, hang: true },
-  /* ---------- back hall: a bench, a plant and a picture ---------- */
-  { m: "sofa_03", p: [11.3, 0, -6], ry: -Math.PI/2, z: "hall" },
-  { m: "side_table_01", p: [11.4, 0, -8], z: "hall" },
-  { m: "potted_plant_04", p: [6.6, 0, -8.3], z: "hall" },
-  { m: "standing_picture_frame_01", p: [11.4, .62, -8], ry: -Math.PI/2, z: "hall", col: false },
+  /* ---------- back hall: a sofa on the kitchen side (the east door to the pavilion walkway stays clear), a plant and a picture ---------- */
+  { m: "sofa_03", p: [6.6, 0, -6.6], ry: Math.PI/2, z: "hall" },
+  { m: "side_table_01", p: [6.55, 0, -8.35], z: "hall" },
+  { m: "potted_plant_04", p: [11.45, 0, -8.35], z: "hall" },
+  { m: "standing_picture_frame_01", p: [6.55, .62, -8.35], ry: Math.PI/2, z: "hall", col: false },
   /* ---------- upstairs bar lounge ---------- */
   { m: "coffee_table_round_01", p: [4, 3.3, -17.5], z: "lounge" },
   { m: "ArmChair_01", p: [2.4, 3.3, -18.8], ry: Math.PI*.15, z: "lounge" },
@@ -115,4 +115,12 @@ export function addTVs({ THREE, scene, list = TVS }) {
     x.fillStyle = "#e33"; x.fillRect(W - 54, 8, 46, 18); x.fillStyle = "#fff"; x.font = "bold 12px Arial"; x.fillText("LIVE", W - 45, 21); chans[k].t.needsUpdate = true; };
   for (let k = 0; k < 5; k++) draw(k);
   return { step(dt){ t += dt; acc += dt; if (acc < .12) return; acc = 0; for (let k = 0; k < 5; k++){ if (Math.random() < .004) score[k][Math.random() < .5 ? 0 : 1] += k === 1 ? 2 : 1; draw(k); } } };
+}
+
+// name plates over each boy's shoe cubby in the mudroom (lodge.js builds the cubbies: x = -24.7, one per .96 m from z -5.15)
+export function addPlates({ THREE, scene }) {
+  const B = [["JOSH", "#fb4f14", "#111"], ["BRAEDEN", "#00338d", "#fff"], ["ETHAN", "#111", "#d4af37"], ["OWEN", "#0d9488", "#fde68a"], ["BRIDGER", "#7a1f2b", "#fff"], ["JESS", "#2563eb", "#fff"]];
+  B.forEach(([n, bg, fg], i) => { const c = document.createElement("canvas"); c.width = 256; c.height = 64; const x = c.getContext("2d"); x.fillStyle = bg; x.fillRect(0, 0, 256, 64); x.fillStyle = fg; x.font = "bold 34px Arial"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(n, 128, 34);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(.78, .19), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); m.material.color.setScalar(.8);
+    m.position.set(-24.425, 2.5, -5.15 + i*.96 + .48); m.rotation.y = Math.PI/2; scene.add(m); });
 }

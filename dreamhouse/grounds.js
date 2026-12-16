@@ -8,23 +8,22 @@ export function addGrounds(K, h){
   const { can, plant, cards, lantern, pine, land, WARM } = h, COOL = [.85, .93, 1], T = .3, GY = -.15, zones = [], Z = (x0, z0, x1, z1, y0, y1, n) => zones.push([x0, z0, x1, z1, y0, y1, n]);
   const STONE = ["out", "lstone"], room = (z, m = "wall", t) => [z, m, t];
   const asph = (x0, z0, x1, z1) => { zone("out", () => quad("asphalt", [x0, GY + .02, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: 1.2 })); floor(x0, z0, x1, z1, GY + .02); };
-  const pave = (x0, z0, x1, z1, y = -.02, m = "stone") => { zone("out", () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .9 })); floor(x0, z0, x1, z1, y); };
+  const pave = (x0, z0, x1, z1, y = -.02, m = "stone") => { zone("out", () => box(m, x0, y - .25, z0, x1, y, z1, { no: "y", step: .9 })); floor(x0, z0, x1, z1, y); };
   const beam = (x0, z0, x1, z1, y, d = .3, w = .25, m = "timber") => Math.abs(x1 - x0) > Math.abs(z1 - z0) ? box(m, x0, y - d, (z0 + z1)/2 - w/2, x1, y, (z0 + z1)/2 + w/2) : box(m, (x0 + x1)/2 - w/2, y - d, z0, (x0 + x1)/2 + w/2, y, z1);
 
   /* ---------- loop driveway: a ring around a fountain island, out to the road ---------- */
-  const LC = [-13, 40], LR0 = 7.5, LR1 = 14;
+  const LC = [-13, 27], LR0 = 8.5, LR1 = 14.5;   // the ring runs under the porte-cochere at the front door (lodge.js), the forecourt and the road join it
   zone("out", () => { sheet("asphalt", 64, 2, (s, q) => { const a = s*2*PI, r = LR0 + (LR1 - LR0)*q; return [LC[0] + Math.cos(a)*r, GY + .03, LC[1] + Math.sin(a)*r]; }, { uv: (s, q, p) => [p[0]*.5, -p[2]*.5] });
-    for (const r of [LR0, LR1]) sheet("cap", 64, 1, (s, q) => { const a = s*2*PI, rr = r + (q - .5)*.3; return [LC[0] + Math.cos(a)*rr, GY + .07, LC[1] + Math.sin(a)*rr]; });
+    for (const r of [LR0]) sheet("cap", 64, 1, (s, q) => { const a = s*2*PI, rr = r + (q - .5)*.3; return [LC[0] + Math.cos(a)*rr, GY + .07, LC[1] + Math.sin(a)*rr]; });
     // the island: lawn, a low stone basin with a three-tier fountain, and a big old pine
     sheet("grass", 40, 2, (s, q) => { const a = s*2*PI, r = (LR0 - .15)*q; return [LC[0] + Math.cos(a)*r, GY + .1, LC[1] + Math.sin(a)*r]; }, { uv: (s, q, p) => [p[0]*.4, -p[2]*.4] });
     lathe("lstone", LC[0], GY, LC[1], [[3.2, 0], [3.2, .55], [2.9, .6], [2.9, .3], [.001, .3]], 48); lathe("pooltile", LC[0], GY + .29, LC[1], [[2.88, .2], [.001, .2]], 40);
     lathe("cap", LC[0], GY + .3, LC[1], [[.35, 0], [.3, 1.1], [1.2, 1.15], [1.15, 1.3], [.2, 1.3], [.16, 2.1], [.7, 2.15], [.65, 2.3], [.1, 2.3], [.06, 2.9], [.001, 3]], 32);
-    for (let i = 0; i < 8; i++){ const a = i/8*2*PI; lantern(LC[0] + Math.cos(a)*(LR1 + 1.3), GY, LC[1] + Math.sin(a)*(LR1 + 1.3), 1, 4); }
+    for (let i = 0; i < 10; i++){ const a = (i + .5)/10*2*PI, x = LC[0] + Math.cos(a)*(LR1 + 1.3), z = LC[1] + Math.sin(a)*(LR1 + 1.3); if (z < LC[1] + 2 || Math.abs(x - LC[0]) < 6 || (x > -3 && z > 33)) continue; lantern(x, GY, z, 1, 4); }
     for (let i = 0; i < 12; i++){ const a = (i + .5)/12*2*PI, r = 5.2; cards(LC[0] + Math.cos(a)*r, GY + .3, LC[1] + Math.sin(a)*r, .6, 30, .3, [.8, 1, .7]); } });
   post(LC[0], LC[1], 3.4, -1, 3);
-  asph(-25, 24, -1, 28);
   // the road out: from the far side of the ring, downhill and away
-  zone("out", () => sheet("asphalt", 2, 30, (s, q) => { const z = 53 + q*80, x = -13 + Math.sin(q*2.6)*12 + (s - .5)*6.6; return [x, land(x, z) + .05, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] }));
+  zone("out", () => sheet("asphalt", 2, 30, (s, q) => { const z = 37 + q*96, x = -13 + Math.sin(q*2.6)*12 + (s - .5)*6.6; return [x, land(x, z) + .05, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] }));
 
   /* ---------- the garage, all underground at the basement's level: 12 cars, a lift in the detailing bay, a lounge at the end.
      Cars come down a ramp from the end of the loop drive (bay 2 is the lane), people come in by the tunnel or the stair by the gym ---------- */
@@ -33,11 +32,13 @@ export function addGrounds(K, h){
   // the ramp: concrete with grooves, stone retaining walls that rise a little above the lawn, a roll-up door at the bottom
   zone("out", () => { sheet("cap", 2, 16, (s, q) => { const z = RP.z0 + (RP.z1 - RP.z0)*q, x = RP.x0 + (RP.x1 - RP.x0)*s; return [x, GB + (GY - GB)*q, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, p[2]*.5] });
     for (let i = 1; i < 32; i++){ const q = i/32, z = RP.z0 + (RP.z1 - RP.z0)*q; quad("black", [RP.x0 + .2, GB + (GY - GB)*q + .006, z], [RP.x1 - RP.x0 - .4, 0, 0], [0, .004, -.04], { step: 9 }); }
-    for (const [x, s] of [[RP.x0, 1], [RP.x1, -1]]){ sheet("lstone", 16, 1, (u, q) => { const z = RP.z0 + (RP.z1 - RP.z0)*u, yb = GB + (GY - GB)*u; return [x, yb + (GY + .6 - yb)*q, z]; }, { flip: s < 0, uv: (u, q, p) => [p[2]*.6, p[1]*.6] }); box("cap", x - (s > 0 ? .3 : 0), GY + .6, RP.z0, x + (s > 0 ? 0 : .3), GY + .68, RP.z1); }
+    for (const [x, s] of [[RP.x0, 1], [RP.x1, -1]]){ sheet("lstone", 16, 1, (u, q) => { const z = RP.z0 + (RP.z1 - RP.z0)*u, yb = GB + (GY - GB)*u; return [x, yb + (GY + .6 - yb)*q, z]; }, { both: true, uv: (u, q, p) => [p[2]*.6, p[1]*.6] }); box("cap", x - (s > 0 ? .3 : 0), GY + .6, RP.z0, x + (s > 0 ? 0 : .3), GY + .68, RP.z1); }
     for (let i = 0; i < 4; i++){ const z = RP.z0 + 2 + i*4, y = GB + (GY - GB)*(z - RP.z0)/(RP.z1 - RP.z0); for (const x of [RP.x0 + .06, RP.x1 - .06]) light(x, y + 1, z, 2, WARM, { r: .1 }); }
     box("metal", RP.x0, GT - .45, G.z1 - .2, RP.x1, GT - .1, G.z1 + .3); for (const x of [RP.x0, RP.x1]) box("metal", x - .08, GB, G.z1 - .1, x + .08, GT - .45, G.z1 + .3); });
   block(RP.x0 - .3, RP.z0, RP.x0, RP.z1, GB, GY + .7); block(RP.x1, RP.z0, RP.x1 + .3, RP.z1, GB, GY + .7);
-  asph(-1, 46, RP.x1 + 1.5, 51); asph(RP.x1, 44, RP.x1 + 1.5, 46);
+  // the lane to the garage: off the road, a smooth bend that lines up square with the top of the ramp
+  { const W = RP.x1 - RP.x0, cx = (RP.x0 + RP.x1)/2 - 8, cz = RP.z1, y = GY + .045; zone("out", () => { sheet("asphalt", 2, 1, (u, q) => [-9 + (cx + 9)*u, y, cz + 8 + (q - .5)*W], { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] });
+      sheet("asphalt", 20, 2, (u, q) => { const a = PI/2*(1 - u), r = 8 + (q - .5)*W; return [cx + Math.cos(a)*r, y, cz + Math.sin(a)*r]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] }); }); }
   // the shell: concrete walls, the ramp door in front, the tunnel door at the back, a door into the lounge
   { wall("x", G.z1, T, G.x0, G.x1, GB, GT, [[RP.x0, RP.x1, GB, GB + 2.8]], ["out", "lstone"], room("garage", "wall"), { step: .6 });
     wall("x", G.z0, T, G.x0, LX, GB, GT, [[12.45, 14.15, GB, GB + 2.4]], room("garage", "wall"), null, { step: .6 }); wall("x", G.z0, T, LX, G.x1, GB, GT, [], room("glounge", "wall"), null, { step: .6 });
@@ -145,7 +146,7 @@ export function addGrounds(K, h){
   zone("out", () => { seed(97); for (const [x, z] of [[74, 20], [73, 5], [72, -10], [70, -30], [54, 40], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
     for (const [x, z] of [[2, 31], [2, 37], [39, 31], [39, 37], [16, -4], [16, -7.6]]) lantern(x, -.1, z, 1, 4); });
   function fl(z, m, x0, z0, x1, z1, y){ zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); }
-  const rooms = [{ name: "Garage", at: [20, GB, 19.5], look: [8, GB + 1, 25] }, { name: "Garage lounge", at: [36.5, GB, 17], look: [30, GB + 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [17, -.1, 58.6], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
+  const rooms = [{ name: "Garage", at: [20, GB, 19.5], look: [8, GB + 1, 25] }, { name: "Garage lounge", at: [36.5, GB, 17], look: [30, GB + 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [17, -.1, 58.6], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 47], look: [-13, 2.5, 18] }];
   const zinfo = { garage: { probe: [14, GB + 1.8, 19], exp: 1.2 }, glounge: { probe: [36, GB + 1.6, 20], exp: 1.2 }, court: { probe: [cm, 2, -9.75], exp: 1.1 }, gym: { probe: [29, 1.6, 2], exp: 1.2 } };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
   return { zones, rooms, zinfo, holes, stairY: gStair, hoop: [cm, 3.05, C.z0 + .15 + 1.5], ball: [cm + 2, .12, -8], court: { ...C, col: courtCol }, garage: G };
