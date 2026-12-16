@@ -4,6 +4,7 @@ import { makeKit } from "./kit.js?v=20261215d";
 import { addKitchen } from "./kitchen.js?v=20261215d";
 import { addRooms } from "./rooms.js?v=20261215d";
 import { addWing } from "./wing.js?v=20261215d";
+import { addLevels } from "./levels.js?v=20261215d";
 // material: a = average color for bounced light, occ 0 = casts no shadow (glass, leaves, glowing parts)
 export const MATS = { kfloor: { a: [.058,.031,.021] }, kmarble: { a: [.74,.73,.72] }, koak: { a: [.62,.42,.22] }, kslate: { a: [.06,.062,.068] }, ktile: { a: [.8,.79,.77] }, ksnake: { a: [.22,.19,.16] }, kpaint: { a: [.86,.85,.83] }, kcream: { a: [.72,.67,.6] }, kwall: { a: [.66,.61,.54] }, kbead: { a: [.84,.83,.81] }, kglaze: { a: [.88,.88,.87] }, ksteel: { a: [.42,.42,.42] }, nickel: { a: [.5,.49,.47] }, kdark: { a: [.02,.02,.022] }, kglass: { a: [.01,.01,.01] }, kprops: { a: [.35,.22,.08] }, kleaf: { a: [.06,.14,.03] },  brick: { a: [.36,.19,.14] }, slate: { a: [.12,.13,.15] }, trimw: { a: [.8,.79,.75] }, paint: { a: [.8,.79,.76] }, wall: { a: [.62,.58,.53] }, ceil: { a: [.82,.81,.79] }, bead: { a: [.8,.79,.77] }, black: { a: [.03,.03,.035] },
   wood: { a: [.13,.07,.045] }, oak: { a: [.5,.34,.2] }, teak: { a: [.36,.27,.19] }, marble: { a: [.78,.77,.75] }, soap: { a: [.09,.1,.11] }, steel: { a: [.5,.5,.5] }, brass: { a: [.6,.45,.22] }, chrome: { a: [.7,.7,.7] },
@@ -244,7 +245,8 @@ export function buildHouse(props){
   // the stairs are a curved ramp, not a flat floor, so the walker asks for it separately
   const stairY = (x, z) => { const dx = x - SC[0], dz = SC[1] - z, r = Math.hypot(dx, dz); if (r < R0 || r > R1 || dz < 0 || dx < -.01) return null; return Math.min(UP, UP*Math.atan2(dz, dx)/(PI/2) + .09); };
   const wing = addWing(K, { UP, fl, cl, can, win, trimLine, room, BR, LAMP, plant });
+  const levels = addLevels(K, { fl, cl, can, room, plant, LAMP, WARM, PX0, PX1, PZ0 });
   addRooms(K, { UP, T2: t2, fl, cl, can, pic, plant, tableLamp, sconce, bouquet, casing, trimLine, room, LAMP, WARM, TINT });
-  return { wing, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors, stairY, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -1, z: -17.2, r: 1, y: .36 },
+  return { wing, levels, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors, stairY, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -1, z: -17.2, r: 1, y: .36 },
     fires: [{ p: [-11.2, .12, -4.75], w: .62, h: .5, zone: "living", id: "hearth", ry: PI/2 }, { p: [-6.2, .44, -12], w: 1, h: .32, zone: "out", id: "table" }, { p: [-7.4, GY + .3, -19.5], w: .7, h: .8, zone: "out", id: "pit" }], hoop: [cm, 3.05, CZ0 + .15 + 1.5] };
 }
