@@ -1,9 +1,9 @@
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261216a";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261216b";
 
-const V = "?v=20261216a";
+const V = "?v=20261216b";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -16,9 +16,9 @@ export const PLACES = [
   { m: "side_table_01", p: [-6.4, 0, 2.7], z: "lib" },
   { m: "potted_plant_04", p: [-7.4, 0, -2.65], z: "lib" },
   /* ---------- library, middle: the existing leather sofa gets a table and chairs ---------- */
-  { m: "round_wooden_table_01", p: [3, 0, -1.3], z: "lib" },
-  { m: "ArmChair_01", p: [1.4, 0, -1.6], ry: Math.PI*.5, z: "lib" },
-  { m: "ArmChair_01", p: [4.6, 0, -1.6], ry: -Math.PI*.5, z: "lib" },
+  { m: "round_wooden_table_01", p: [3, 0, -.9], z: "lib" },
+  { m: "ArmChair_01", p: [.9, 0, -.9], ry: Math.PI*.5, z: "lib" },
+  { m: "ArmChair_01", p: [5.1, 0, -.9], ry: -Math.PI*.5, z: "lib" },
   /* ---------- library, east end: a card table under the window ---------- */
   { m: "round_wooden_table_01", p: [9.4, 0, 1.6], z: "lib" },
   { m: "dining_chair_02", p: [9.4, 0, 2.6], ry: Math.PI, z: "lib" },
@@ -89,7 +89,7 @@ export const TVS = [
   [11.83, BY + 2.45, -5.75, -Math.PI/2, 1.1, .62, 1], [11.83, BY + 2.45, -.65, -Math.PI/2, 1.1, .62, 2],
   [-8.4, BY + 2.4, -7.4, Math.PI/4, 1.25, .7, 3], [11.4, BY + 2.4, -7.4, -Math.PI/4, 1.25, .7, 4], [-8.4, BY + 2.4, 4.4, Math.PI*.75, 1.25, .7, 2],   // up in the corners
   [-8.83, BY + 2.05, 1.6, Math.PI/2, 1.6, .9, 1], [-8.83, BY + 2.05, 3.6, Math.PI/2, 1.1, .62, 4],                        // west wall
-  [-5.4, BY + 2.1, -7.83, 0, 1.5, .85, 3], [-1.6, BY + 2.1, -7.83, 0, 1.5, .85, 0], [1.9, BY + 2.1, -7.83, 0, 1.5, .85, 2], [8.6, BY + 2.1, -7.83, 0, 1.5, .85, 1],   // south wall
+  [-2.6, BY + 2.1, -7.83, 0, 1.5, .85, 3], [.2, BY + 2.1, -7.83, 0, 1.5, .85, 0], [2.9, BY + 2.1, -7.83, 0, 1.5, .85, 2], [8.6, BY + 2.1, -7.83, 0, 1.5, .85, 1],   // south wall
   [5.5, BY + 2.35, 4.83, Math.PI, 1.3, .73, 4], [8.6, BY + 2.35, 4.83, Math.PI, 1.3, .73, 3],                             // north wall, past the neon
 ];
 export function addTVs({ THREE, scene, list = TVS }) {
