@@ -1,7 +1,7 @@
 /* The basketball court's moving parts: the two roof halves slide out over the lawn and the glass side walls sink into the floor,
    so the court becomes an outdoor court. One switch by the walkway door runs both. Called once from app.js with H.court. */
 export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
-  const rides = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), C = H.court; if (!C) return rides;
+  const doors = doorParts({ THREE, scene, H, keep, S, me }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { ...rides0, get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); } }, C = H.court; if (!C) return rides;
   const cm = (C.x0 + C.x1)/2, g = new THREE.Group(); scene.add(g);
   const metal = keep(new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: .45, metalness: 1 })), wood = keep(new THREE.MeshStandardMaterial({ color: 0xb08a62, roughness: .7 }));
   const glass = keep(new THREE.MeshStandardMaterial({ color: 0x0a1012, roughness: .05, transparent: true, opacity: .18, depthWrite: false, side: THREE.DoubleSide }));
@@ -19,8 +19,22 @@ export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say })
   tools.push(...rides.tools);
   return { tools, get open(){ return k; }, get riding(){ return rides.riding; }, step(dt){ rides.step(dt); if (Math.abs(goal - k) < 1e-4) return; k += Math.sign(goal - k)*Math.min(Math.abs(goal - k), dt/6);
     const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2, r = Math.min(1, e*1.6), w = Math.max(0, e*1.6 - .6)/1;
-    roof.forEach((o, i) => { o.position.x = o.userData.x + (i ? 1 : -1)*8*r; }); panels.forEach(p => { p.position.y = -C.h*Math.min(1, w); });
+    roof.forEach((o, i) => { o.position.x = o.userData.x + (i ? 1 : -1)*8*r; }); panels.forEach(p => { p.position.y = -C.h*Math.min(1, w); p.visible = w < .999; });
     col.forEach((c, i) => { c[5] = w > .7 ? -99 : top[i]; }); } };
+}
+
+/* Doors that swing open by themselves as you walk up to them (the big front doors), and swing shut behind you. */
+function doorParts({ THREE, scene, H, keep, S, me }){
+  const list = (H.doors || []).map(d => { const g = new THREE.Group(), W = Math.abs(d.w), s = Math.sign(d.w), wood = keep(new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: .55 })), metal = keep(new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: .35, metalness: .9 })), glass = keep(new THREE.MeshStandardMaterial({ color: 0x0c1214, roughness: .05, transparent: true, opacity: .35 }));
+      const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(keep(geo), m); o.position.set(x, y, z); g.add(o); return o; };
+      add(new THREE.BoxGeometry(W, d.h, .09), wood, s*W/2, d.h/2, 0);
+      for (let i = 0; i < 6; i++) add(new THREE.BoxGeometry(W - .3, .02, .1), wood, s*W/2, .5 + i*.5, 0);   // grooves across the slab
+      add(new THREE.BoxGeometry(.22, d.h - .9, .1), glass, s*(W - .5), d.h/2, 0);   // a tall glass slot by the free edge
+      for (const z of [-.12, .12]) { add(new THREE.BoxGeometry(.04, 1.8, .04), metal, s*(W - .95), 1.15, z); for (const y of [.35, 1.95]) add(new THREE.BoxGeometry(.04, .04, .12), metal, s*(W - .95), y, z*.6); }   // long pull bars both sides
+      g.position.set(d.hinge[0], d.y, d.hinge[1]); scene.add(g); const c = H.colliders[d.col], top = c ? c[5] : 0; return { d, g, c, top, k: 0 }; });
+  return dt => { for (const o of list){ const d = o.d, mx = d.hinge[0] + d.w/2, near = Math.hypot(me.x - mx, me.z - d.hinge[1]) < 3.4 && Math.abs(me.y - d.y) < 1.6, goal = near ? 1 : 0;
+      if (Math.abs(goal - o.k) < 1e-4) continue; if (goal && !o.k) S.tone(160, 120, .5, .03, "triangle"); o.k += Math.sign(goal - o.k)*Math.min(Math.abs(goal - o.k), dt/.7); const e = o.k*o.k*(3 - 2*o.k);
+      o.g.rotation.y = d.open*e*Math.PI*.48; if (o.c) o.c[5] = e > .25 ? -99 : o.top; } };
 }
 
 /* Rides that take over the camera for a while (the slide, a go-kart lap) and two quick toys (a tee shot, the steel plates). */
@@ -42,7 +56,7 @@ function rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
       if (d.kind === "shelf"){ add(w, hh, dd, 0x3b2416, 0, 0, 0); const cols = [0x7a1f1a, 0x1f3a5a, 0x2f4a2a, 0x8a6a3a, 0x3a2a4a, 0xa08060]; for (let r = 0; r < 5; r++){ let x = -w/2 + .08; while (x < w/2 - .1){ const bw = .03 + Math.random()*.05, bh = .25 + Math.random()*.12; add(bw, bh, .2, (r === 2 && x > .3 && x < .4) ? 0xd01010 : cols[Math.floor(Math.random()*cols.length)], x + bw/2, -hh/2 + .12 + r*.44 + bh/2, dd/2 + .1); x += bw + .005; } add(w - .1, .03, .3, 0x2a180e, 0, -hh/2 + .1 + r*.44, dd/2 + .1); } }
       else add(w, hh, dd, 0xd9d4ca, 0, 0, 0);
       g.position.set((x0 + x1)/2, (y0 + y1)/2, (z0 + z1)/2); g.userData.home = g.position.clone(); scene.add(g); const c = H.colliders[d.col], top = c[5]; let goal = 0, k = 0;
-      tools.push({ id: d.id, tool: true, at: d.at, r: .3, reach: 2.4, get label(){ return goal ? d.open : d.label; }, fn(){ goal = goal ? 0 : 1; S.tone(goal ? 140 : 110, goal ? 90 : 150, 1.2, .04, "sawtooth"); if (goal) say(d.say, 3200); } });
+      tools.push({ id: d.id, tool: true, quiet: true, hl: g, at: d.at, r: .45, reach: 2.6, get label(){ return goal ? d.open : d.label; }, fn(){ goal = goal ? 0 : 1; S.tone(goal ? 140 : 110, goal ? 90 : 150, 1.2, .04, "sawtooth"); say(goal ? d.say : d.shut || "It slides back. Nobody saw a thing.", 3200); } });
       return dt => { if (Math.abs(goal - k) < 1e-4) return; k += Math.sign(goal - k)*Math.min(Math.abs(goal - k), dt/1.6); const e = k*k*(3 - 2*k); g.position.set(g.userData.home.x + d.slide[0]*e, g.userData.home.y, g.userData.home.z + d.slide[2]*e); c[5] = e > .8 ? -99 : top; }; });
   return { tools, get riding(){ return !!ride; }, step(dt){ moving.forEach(f => f(dt)); if (typeof gstep === "function") gstep(dt); if (!ride) return; const r = ride; r.t += dt;
     if (r.k === "slide"){ const L = H.slide; if (r.t < r.wait){ const p = L.f(0); cam.position.set(p[0], p[1] + .9, p[2]); look.set(...L.f(.03)); cam.lookAt(look); return; }

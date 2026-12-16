@@ -8,13 +8,13 @@ export function addBackyard(K, h){
   const along = (f, u, e = 1e-3) => { const a = f(Math.max(0, u - e)), b = f(Math.min(1, u + e)), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1; return d.map(v => v/l); };
 
   /* ---------- go-kart track: a closed loop with a hairpin and an S, curbs, tyre walls and a start gantry ---------- */
-  const KP = [[46, -24], [60, -26], [64, -16], [58, -8], [50, -4], [50, 6], [62, 10], [64, 24], [58, 34], [46, 34], [42, 24], [47, 16], [42, 8], [42, -14]].map(([x, z]) => [x, GY + .04, z]), kf = crs(KP, true), KW = 3.4;
-  const side = (u, o) => { const p = kf(u), t = along(kf, u); return [p[0] - t[2]*o, p[1], p[2] + t[0]*o]; };
+  const KP = [[46, -24], [60, -26], [64, -16], [58, -8], [50, -4], [50, 6], [62, 10], [64, 24], [58, 34], [46, 34], [42, 24], [47, 16], [42, 8], [42, -14]].map(([x, z]) => [x, land(x, z) + .06, z]), kf = crs(KP, true), KW = 3.4;
+  const side = (u, o) => { const p = kf(u), t = along(kf, u), x = p[0] - t[2]*o, z = p[2] + t[0]*o; return [x, Math.max(land(x, z), p[1] - .08) + .06, z]; };
   zone("out", () => { sheet("asphalt", 260, 2, (s, q) => side(s, (q - .5)*KW*2), { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] });
     for (const sg of [-1, 1]) sheet("led", 260, 1, (s, q) => { const p = side(s, sg*(KW + q*.5)); p[1] += .03; return p; }, { both: true, uv: (s, q) => [s*120, q], t: [1, .15, .1] });
     for (let i = 0; i < 260; i += 2) for (const sg of [-1, 1]) sheet("white", 1, 1, (s, q) => { const p = side((i + s)/260, sg*(KW + q*.5)); p[1] += .045; return p; }, { both: true });
     // tyre stacks on the outside of the fast corners
-    for (const u of [.09, .14, .5, .57, .64, .76, .82]) for (let j = -3; j <= 3; j++){ const p = side(u + j*.004, (along(kf, u)[0] > 0 ? 1 : -1)*(KW + 1.4)); for (let k = 0; k < 3; k++) lathe("black", p[0], GY + k*.24, p[2], [[.3, 0], [.32, .12], [.3, .24], [.15, .24], [.15, 0]], 14); }
+    for (const u of [.09, .14, .5, .57, .64, .76, .82]) for (let j = -3; j <= 3; j++){ const p = side(u + j*.004, (along(kf, u)[0] > 0 ? 1 : -1)*(KW + 1.4)); for (let k = 0; k < 3; k++) lathe("black", p[0], p[1] - .06 + k*.24, p[2], [[.3, 0], [.32, .12], [.3, .24], [.15, .24], [.15, 0]], 14); }
     // start gantry with lights, and the start/finish checkers
     const s0 = side(0, 0), tn = along(kf, 0); for (const sg of [-1, 1]) cbox("metal", s0[0] - tn[2]*sg*(KW + .5), GY, s0[2] + tn[0]*sg*(KW + .5), .2, 3.6, .2);
     at(s0[0], GY + 3.5, s0[2], Math.atan2(-tn[2], tn[0]) , () => { box("metal", -.15, 0, -KW - .6, .15, .45, KW + .6); for (let i = 0; i < 5; i++) { cyl("black", .16, .22, -1.6 + i*.8, .16, .02, 14); } });

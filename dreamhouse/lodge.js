@@ -31,8 +31,8 @@ export function addLodge(K, h){
   function glazing(axis, c, a0, a1, y0, y1, { m = 1.8, mat = "timber", zi = "out", doors = [] } = {}){ const n = Math.max(1, Math.round((a1 - a0)/m)), w = (a1 - a0)/n;
     zone(zi, () => { for (let i = 0; i < n; i++){ const p = a0 + i*w, q = p + w; if (doors.some(([d0, d1]) => p >= d0 - .01 && q <= d1 + .01)) continue;
         if (axis === "x") quad("glass", [p, y0, c], [w, 0, 0], [0, y1 - y0, 0], { step: 9 }); else quad("glass", [c, y0, q], [0, 0, -w], [0, y1 - y0, 0], { step: 9 }); }
-      for (let i = 0; i <= n; i++){ const p = a0 + i*w; axis === "x" ? box(mat, p - .06, y0, c - .08, p + .06, y1, c + .08) : box(mat, c - .08, y0, p - .06, c + .08, y1, p + .06); }
-      for (const y of [y0, y1 - .1]) axis === "x" ? box(mat, a0, y, c - .09, a1, y + .1, c + .09) : box(mat, c - .09, y, a0, c + .09, y + .1, a1); });
+      const inDoor = p => doors.some(([d0, d1]) => p > d0 + .05 && p < d1 - .05); for (let i = 0; i <= n; i++){ const p = a0 + i*w; if (inDoor(p)) continue; axis === "x" ? box(mat, p - .06, y0, c - .08, p + .06, y1, c + .08) : box(mat, c - .08, y0, p - .06, c + .08, y1, p + .06); }
+      const runs = []; let r0 = a0; for (const [d0, d1] of doors){ runs.push([r0, d0]); r0 = d1; } runs.push([r0, a1]); for (const y of [y0, y1 - .1]) for (const [b0, b1] of (y === y0 ? runs : [[a0, a1]])) if (b1 > b0) axis === "x" ? box(mat, b0, y, c - .09, b1, y + .1, c + .09) : box(mat, c - .09, y, b0, c + .09, y + .1, b1); });
     let s = a0; for (const [d0, d1] of [...doors, [a1, a1]]){ if (d0 > s) axis === "x" ? block(s, c - .1, d0, c + .1, y0, y1) : block(c - .1, s, c + .1, d0, y0, y1); s = d1; } }
   // glass guard rail with a dark metal cap
   function rail(axis, c, a0, a1, y, zi = "out"){ zone(zi, () => { axis === "x" ? quad("glass", [a0, y, c], [a1 - a0, 0, 0], [0, 1.05, 0], { step: 9 }) : quad("glass", [c, y, a1], [0, 0, a0 - a1], [0, 1.05, 0], { step: 9 });
@@ -89,8 +89,8 @@ export function addLodge(K, h){
   // front: stone with the tall entry glass and the pivot door
   wall("x", 5, T, -22, -18, -.3, R2, [[-21, -19.3, .9, 2.4]], STONE, room("foyer", "wall"), { step: .6 }); wall("x", 5, T, -8, 12, -.3, R2, [[-6, -4, .9, 2.5], [-1, 1, .9, 2.5], [4, 6, .9, 2.5], [9, 11, .9, 2.5], [-6, -4, UP + .7, UP + 2.4], [-1, 1, UP + .7, UP + 2.4], [4, 6, UP + .7, UP + 2.4], [9, 11, UP + .7, UP + 2.4]], STONE, room("lib", "wall"), { step: .6 });
   wall("x", 5, T, -18, -8, -.3, R2, [[-16.6, -9.4, 0, R2 - .4]], STONE, room("foyer", "wall"), { step: .6 });
-  glazing("x", 5, -16.6, -9.4, 0, R2 - .4, { m: 1.4, doors: [[-14.2, -11.8]] });
-  zone("foyer", () => { box("timber", -16.45, 0, 5.18, -14.15, 3.3, 5.3); box("metal", -14.4, .9, 5.3, -14.34, 1.9, 5.36); box("timber", -14.25, 3.3, 4.85, -11.75, 3.42, 5.15); });
+  glazing("x", 5, -16.6, -9.4, 0, R2 - .4, { m: 1.44, doors: [[-15.2, -10.8]] });
+  zone("foyer", () => { box("timber", -15.25, 3.4, 4.85, -10.75, 3.55, 5.15); for (const x of [-15.25, -10.85]) box("timber", x, 0, 4.88, x + .1, 3.4, 5.12); });   // frame for the two big doors (they swing in sportsapp.js)
   // east wall with the door to the future walkway
   wall("z", 12, T, -20, 5, -.3, R2, [[-6.6, -5, 0, 2.6], [-17, -15, .9, 2.4], [-13, -11, .9, 2.4], [-1, 1, .9, 2.4], [2.5, 4.5, .9, 2.4], [-17, -15, UP + .7, UP + 2.4], [-13, -11, UP + .7, UP + 2.4], [-1, 1, UP + .7, UP + 2.4], [2.5, 4.5, UP + .7, UP + 2.4]], STONE, room("hall", "wall"), { step: .6 });
   // windows in those stone holes
@@ -111,6 +111,7 @@ export function addLodge(K, h){
     for (const [x, z] of [[-20.5, 3.5], [-6, 3.5], [-20.5, -18.5], [-6, -18.5]]) lantern(x, R2 + .5, z, 1, 5); });
   Z(-22.5, -20.5, -4.2, 5.2, R2 - .2, 40, "out");
 
+  const frontCol = K.colliders.length; block(-15.15, 4.95, -13, 5.05, 0, 3.4); block(-13, 4.95, -10.85, 5.05, 0, 3.4);   // the front doors while shut
   /* ---------- ground floor inside ---------- */
   // floors and ceilings
   slab("great", "wood", null, -22, -20, -3.9, -5, 0); fl("great", "wood", -8, -5, -3.9, -3.1, 0); slab("foyer", "lstone", null, -18, -5, -8, 5, 0); fl("foyer", "wood", -22, -5, -18, 5, 0);
@@ -263,7 +264,7 @@ export function addLodge(K, h){
     lib: { probe: [3, 1.6, 1], exp: 1.25 }, gal: { probe: [-13, UP + 1.6, -4.4], exp: 1.1 }, lounge: { probe: [4, UP + 1.6, -14], exp: 1.15 }, tw0: { probe: [-28, 1.6, -4], exp: 1.2 }, tw1: { probe: [-28, UP + 1.6, -4], exp: 1.2 }, tw2: { probe: [-28, R2 + 1.6, -4], exp: 1.2 } };
   for (const b of ["josh", "braeden", "ethan", "owen", "bridger", "jess"]){ const i = ["josh", "braeden", "ethan", "owen", "bridger", "jess"].indexOf(b), f = i >> 1, x = i % 2 ? -29 : -37; zinfo["br_" + b] = { probe: [x, UP*f + 1.6, -13], exp: 1.15 }; }
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1])); const roomAt = (x, y, z) => { for (const q of zones) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3] && y >= q[4] && y < q[5]) return q[6]; return "out"; };
-  return { lift: { x: SC[0], z: SC[1], r: SP.lift, top: 3 }, stairY, roomAt, zinfo, rooms, secrets, spawn: { x: -13, y: GY, z: 16, yaw: 0 }, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -37, z: -13.4, r: 1, y: TT + .48 },
+  return { doors: [{ hinge: [-15.15, 5], w: 2.15, h: 3.4, y: 0, open: 1, col: frontCol }, { hinge: [-10.85, 5], w: -2.15, h: 3.4, y: 0, open: -1, col: frontCol + 1 }], lift: { x: SC[0], z: SC[1], r: SP.lift, top: 3 }, stairY, roomAt, zinfo, rooms, secrets, spawn: { x: -13, y: GY, z: 16, yaw: 0 }, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -37, z: -13.4, r: 1, y: TT + .48 },
     fires: [{ p: [-20.75, .48, -12.5], w: 1.3, h: .6, zone: "great", id: "hearth", ry: PI/2 }, { p: [-20.3, R2 + .55, -12.5], w: 1.4, h: .55, zone: "out", id: "roof", ry: PI/2 }, { p: [10.2, .44, -29], w: 1.3, h: .32, zone: "out", id: "table" }],
     tv: { p: [-20.79, 3.15, -12.5], ry: PI/2, w: 2.16, h: 1.2, tilt: 0 },
     fly: { path: [[-70, 60, -190], [-58, 30, -95], [-56, 15, -30], [-40, 8, 20], [-20, 3.5, 25], [-13, 1.51, 16]], aim: [[-20, 10, -10], [-20, 7, -10], [-18, 5, -5], [-14, 3.5, 2], [-13, 2.6, 4], [-13, 2.46, 4]] },
