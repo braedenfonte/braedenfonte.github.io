@@ -1,26 +1,26 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217a";
-import { buildHouse, UP } from "./house.js?v=20261217a";
-import { PIC } from "./textures.js?v=20261217a";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217a";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217a";
-import { wingParts } from "./wingapp.js?v=20261217a";
-import { sportsParts } from "./sportsapp.js?v=20261217a";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217a";
-const V = "20261217a", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217c";
+import { buildHouse, UP } from "./house.js?v=20261217c";
+import { PIC } from "./textures.js?v=20261217c";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217c";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217c";
+import { wingParts } from "./wingapp.js?v=20261217c";
+import { sportsParts } from "./sportsapp.js?v=20261217c";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217c";
+const V = "20261217c", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   // kitchen: rough = has its own shininess picture
   kfloor: { t: "kfloor", m: 1.05, c: 0xe2f6ff, k: 1.2, r: .42, rm: true, b: .7 }, kmarble: { t: "kmarble", m: 1.7, r: .12, flat: true }, koak: { t: "koak", m: 1.1, r: .42, b: .35 }, kslate: { t: "kslate", m: 1.3, r: .42, rm: true, flat: true }, ktile: { t: "ksub", m: .6, r: 1, rm: true, b: .55 }, ksnake: { t: "ksnake", m: .3, r: .62, b: .7 }, kprops: { t: "kprops", m: 1, r: 1, rm: true, b: 1, uv1: true },
-  kpaint: { c: 0xf3f1ed, r: .3 }, kcream: { c: 0xded5c8, r: .85 }, kwall: { c: 0xd9cfc0, r: .85 }, kbead: { t: "bead", m: .8, r: .35, b: .7 }, kglaze: { c: 0xf6f5f2, r: .08 }, ksteel: { c: 0xc4c4c2, r: .26, M: 1 }, nickel: { c: 0xd2cec8, r: .16, M: 1 }, kdark: { c: 0x0c0c0d, r: .1 }, kglass: { c: 0x0b0a08, r: .05 }, kleaf: { c: 0x3f6a2a, r: .5, two: true },
-  brick: { t: "brick", m: 1.2, r: .9, b: 1.1 }, slate: { t: "slate", m: 1.3, r: .7, b: 1.2 }, trimw: { c: 0xf2efe8, r: .55 }, paint: { c: 0xf1eee8, r: .5 }, wall: { c: 0xd6cfc4, r: .88 }, ceil: { c: 0xf2efea, r: .9 }, bead: { t: "bead", m: .8, r: .5, b: .6 }, black: { c: 0x17181b, r: .38 },
-  wood: { t: "wood", m: 2, c: 0xdccfb8, r: .34, b: .35, k: 1.2 }, oak: { t: "grain", m: 1.6, c: 0xf0d2a8, r: .5, b: .2 }, teak: { t: "grain", m: 1, c: 0xa98a68, r: .7, b: .35 }, marble: { t: "marble", m: 1.9, r: .16 }, soap: { t: "soap", m: 1.8, r: .3 }, steel: { t: "steel", m: 1, c: 0xc9ccd0, r: .3, M: 1 }, brass: { c: 0xd8ab58, r: .28, M: 1 }, chrome: { c: 0xe6e8ea, r: .08, M: 1 },
+  kpaint: { c: 0xf3f1ed, r: .3 }, kcream: { c: 0xded5c8, r: .85 }, kwall: { t: "plast", m: 2, c: 0xfaf2e6, r: .85, b: .3 }, kbead: { t: "bead", m: .8, r: .35, b: .7 }, kglaze: { c: 0xf6f5f2, r: .08 }, ksteel: { c: 0xc4c4c2, r: .26, M: 1 }, nickel: { c: 0xd2cec8, r: .16, M: 1 }, kdark: { c: 0x0c0c0d, r: .1 }, kglass: { c: 0x0b0a08, r: .05 }, kleaf: { c: 0x3f6a2a, r: .5, two: true },
+  brick: { t: "brick", m: 1.2, r: .9, b: 1.1 }, slate: { t: "slate", m: 1.3, r: .7, b: 1.2 }, trimw: { c: 0xf2efe8, r: .55 }, paint: { c: 0xf1eee8, r: .5 }, wall: { t: "plast", m: 2, c: 0xf4eee6, r: .88, b: .3 }, ceil: { c: 0xf2efea, r: .9 }, bead: { t: "bead", m: .8, r: .5, b: .6 }, black: { c: 0x17181b, r: .38 },
+  wood: { t: "floor", m: 1.7, c: 0xd2a27c, r: .5, rm: true, b: .5 }, oak: { t: "oak", m: 1.8, r: .6, rm: true, b: .3 }, teak: { t: "oak", m: 1.2, c: 0xb08664, r: .65, rm: true, b: .35 }, marble: { t: "marble", m: 1.9, r: .16 }, soap: { t: "soap", m: 1.8, r: .3 }, steel: { t: "steel", m: 1, c: 0xc9ccd0, r: .3, M: 1 }, brass: { c: 0xd8ab58, r: .28, M: 1 }, chrome: { c: 0xe6e8ea, r: .08, M: 1 },
   linen: { t: "weave", m: .16, c: 0xc9bfb0, r: .95, b: .6 }, white: { t: "weave", m: .1, c: 0xf1efea, r: .9, b: .25 }, pattern: { t: "pattern", m: .5, r: .9, b: .5 }, blue: { t: "weave", m: .12, c: 0x31456f, r: .95, b: .6 }, stripe: { t: "stripe", m: .5, r: .95, b: .5 }, leather: { t: "leather", m: .5, c: 0xa06a40, r: .5, b: .4 }, croc: { t: "croc", m: .5, c: 0x5a4a40, r: .35, b: 1 }, rug: { t: "rug", m: 1.6, r: 1, b: .8 }, hide: { t: "hide", m: 2.4, r: .95, b: .7 }, curtain: { t: "weave", m: .12, c: 0xcdbfa9, r: .95, b: .4 }, plush: { t: "weave", m: .1, c: 0xb9ad99, r: 1, b: .9 }, carpet: { t: "carpet", m: 1, r: 1, b: .8, uv1: true },
-  court: { pic: "court", n: 2048, r: .22, uv1: true }, padblue: { t: "vinyl", m: .6, c: 0x1d5fb4, r: .45, b: .3 }, padorange: { t: "vinyl", m: .6, c: 0xe2561f, r: .45, b: .3 }, darkwood: { t: "grain", m: 1.2, c: 0x4a2c20, r: .5, b: .3 }, tile: { t: "tile", m: .8, r: .12, b: .7 }, pooltile: { t: "pooltile", m: 1.4, r: .5, b: .2 }, stone: { t: "stone", m: 1.4, c: 0xb6b4ac, r: .85, b: .6 }, blue2: { t: "pave", m: 3, r: .62, b: .8 }, cap: { t: "stone", m: 1.6, c: 0xc9c6bb, r: .7, b: .35 }, asphalt: { t: "asphalt", m: 2, r: .92, b: .7 }, grass: { t: "grass", m: 2.6, r: 1, b: 1 }, soil: { t: "soil", m: 1.2, r: 1, b: 1 }, bark: { t: "bark", m: .8, r: 1, b: 1 },
+  court: { pic: "court", n: 2048, r: .22, uv1: true }, padblue: { t: "vinyl", m: .6, c: 0x1d5fb4, r: .45, b: .3 }, padorange: { t: "vinyl", m: .6, c: 0xe2561f, r: .45, b: .3 }, darkwood: { t: "oak", m: 1.4, c: 0x5e3c2a, r: .55, rm: true, b: .3 }, tile: { t: "tile", m: .8, r: .12, b: .7 }, pooltile: { t: "pooltile", m: 1.4, r: .5, b: .2 }, stone: { t: "paving", m: 2.24, c: 0xf2efe8, r: .9, rm: true, b: .8 }, blue2: { t: "pave", m: 3, r: .62, b: .8 }, cap: { t: "paving", m: 2.24, c: 0xe8e4da, r: .8, rm: true, b: .4 }, asphalt: { t: "asph", m: 4, c: 0xd0d0d0, r: .95, rm: true, b: .6 }, grass: { t: "lawn", m: 3.2, c: 0xb4dc8c, r: 1, b: .7 }, soil: { t: "soilf", m: 2.4, r: 1, b: 1 }, bark: { t: "barkf", m: 1, r: 1, b: 1 },
   leaf: { pic: "leaf", n: 256, cut: true, r: .75, uv1: true, two: true }, flower: { c: 0xd9d0d6, r: .7 }, glow: { c: 0xffdca8, glow: 4.2 }, curtglow: { pic: "curtglow", n: 256, uv1: true, glow: 1.25 }, screen: { c: 0x07080a, r: .12 }, art: { pic: "art", n: 1024, uv1: true, r: .6 }, net: { pic: "net", n: 64, cut: true, uv1: true, two: true, r: .9 }, stain: { pic: "stain", n: 256, uv1: true, fade: true, r: .55 }, mirror: { c: 0xdfe4e6, r: .03, M: 1 }, led: { c: 0xffffff, glow: 2 },
-  lstone: { t: "stone", m: 2.3, c: 0xa8a092, r: .9, b: 1.1 }, timber: { t: "grain", m: 1.4, c: 0x8a5a36, r: .62, b: .4 }, metal: { c: 0x1c1d20, r: .42, M: 1 }, ceilwood: { t: "grain", m: 1.2, c: 0xd8b48a, r: .6, b: .3 }, rock: { t: "stone", m: 3, c: 0x6e6a62, r: .95, b: 1.4 }, slide: { t: "vinyl", m: 1, c: 0x1a7fe0, r: .12, b: .1 }, sand: { t: "stone", m: 3, c: 0xd8c69a, r: 1, b: .6 }, dirt: { t: "stone", m: 1.4, c: 0x5c4630, r: 1, b: 1.2 }
+  lstone: { t: "stonewall", m: 2.5, r: .9, rm: true, b: 1.1 }, timber: { t: "oak", m: 1.8, c: 0x9a6846, r: .6, rm: true, b: .45 }, metal: { c: 0x1c1d20, r: .42, M: 1 }, ceilwood: { t: "oak", m: 1.6, c: 0xe6c49c, r: .65, rm: true, b: .3 }, rock: { t: "rockf", m: 3.6, c: 0xb4aea4, r: .95, rm: true, b: 1.2 }, slide: { t: "vinyl", m: 1, c: 0x1a7fe0, r: .12, b: .1 }, sand: { t: "sandf", m: 4, r: 1, b: .6 }, dirt: { t: "dirtf", m: 2, c: 0xc8b8a4, r: 1, rm: true, b: 1 }
 };
 const PROBE = { bsm: [-24, -2, -3], bth: [-30, -2, -16], bar: [-18, -2, -16], out: [1.5, 1.8, 13], foyer: [-1, 1.8, 3], living: [-8.4, 1.5, -3], kitchen: [.8, 1.6, -4.6], hall: [10, 1.6, -4.1], bed: [-7.6, UP + 1.6, 1.6], court: [21, 2, -8], lib: [-7, 1.6, 3.2], din: [6, 1.6, 1.5], gym: [9, 1.5, -6.6], up: [2, UP + 1.6, -3.85], game: [6, UP + 1.6, 1.5], guest: [8.2, UP + 1.5, -6.8], bath: [-.8, UP + 1.5, -6.3] };
 
@@ -62,7 +62,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   // land far past the yard, hidden by haze, so the flight never sees an edge
   { const LD = H.land, g = keep(new THREE.RingGeometry(140, 2500, 96, 40)); g.rotateX(-PI/2); g.translate(-10, 0, -20); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, LD(p.getX(i), p.getZ(i)) - .25); g.computeVertexNormals(); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, p.getX(i)/55, p.getZ(i)/55);
     const cs = new Float32Array(p.count*3); for (let i = 0; i < p.count; i++){ const y = p.getY(i), n = g.attributes.normal.getY(i), rock = Math.min(1, Math.max(0, (.86 - n)*4 + (y - 120)/160)); cs.set([.55 + rock*.5, .62 + rock*.3, .6 + rock*.55], i*3); } g.setAttribute("color", new THREE.BufferAttribute(cs, 3));
-    const m = keep(new THREE.MeshLambertMaterial({ color: 0x6a7470, map: tex.grass.map, vertexColors: true })); scene.add(new THREE.Mesh(g, m));
+    const m = keep(new THREE.MeshLambertMaterial({ color: 0x5e7a52, map: tex.lawn.map, vertexColors: true })); scene.add(new THREE.Mesh(g, m));
     const lake = makeWater(3600, 1500, H.lake, { mirror: false, tint: [.07, .15, .19], alpha: .7, ripple: .35 }); lake.position.set(-14, H.lake, -830); lake.renderOrder = 1; scene.add(lake);
     // woods on the hills around the lake, and lights of cabins on the far shore
     let s = 77; const r = () => (s = (s*48271) % 2147483647)/2147483647, N = phone ? 2500 : 9000, tg = keep(new THREE.ConeGeometry(1, 2, 7, 3)), tint = new Float32Array(N*3), woods = new THREE.InstancedMesh(tg, keep(treetops()), N), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();

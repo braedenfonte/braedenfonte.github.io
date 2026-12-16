@@ -1,12 +1,12 @@
 /* The dream house: every wall, window and piece of furniture, in meters. x = right, y = up, z = toward the front yard.
    Modeled by eye from reference photos of a brick estate; the floor plan is our own. Runs in the browser and in node (see src/bake.mjs). */
-import { makeKit } from "./kit.js?v=20261217a";
-import { addKitchen } from "./kitchen.js?v=20261217a";
-import { addLodge } from "./lodge.js?v=20261217a";
-import { addWing } from "./wing.js?v=20261217a";
-import { addGrounds, HOLES } from "./grounds.js?v=20261217a";
-import { addBackyard } from "./backyard.js?v=20261217a";
-import { addLower } from "./lowerlevel.js?v=20261217a";
+import { makeKit } from "./kit.js?v=20261217c";
+import { addKitchen } from "./kitchen.js?v=20261217c";
+import { addLodge } from "./lodge.js?v=20261217c";
+import { addWing } from "./wing.js?v=20261217c";
+import { addGrounds, HOLES } from "./grounds.js?v=20261217c";
+import { addBackyard } from "./backyard.js?v=20261217c";
+import { addLower } from "./lowerlevel.js?v=20261217c";
 // material: a = average color for bounced light, occ 0 = casts no shadow (glass, leaves, glowing parts)
 export const MATS = { kfloor: { a: [.058,.031,.021] }, kmarble: { a: [.74,.73,.72] }, koak: { a: [.62,.42,.22] }, kslate: { a: [.06,.062,.068] }, ktile: { a: [.8,.79,.77] }, ksnake: { a: [.22,.19,.16] }, kpaint: { a: [.86,.85,.83] }, kcream: { a: [.72,.67,.6] }, kwall: { a: [.66,.61,.54] }, kbead: { a: [.84,.83,.81] }, kglaze: { a: [.88,.88,.87] }, ksteel: { a: [.42,.42,.42] }, nickel: { a: [.5,.49,.47] }, kdark: { a: [.02,.02,.022] }, kglass: { a: [.01,.01,.01] }, kprops: { a: [.35,.22,.08] }, kleaf: { a: [.06,.14,.03] },  brick: { a: [.36,.19,.14] }, slate: { a: [.12,.13,.15] }, trimw: { a: [.8,.79,.75] }, paint: { a: [.8,.79,.76] }, wall: { a: [.62,.58,.53] }, ceil: { a: [.82,.81,.79] }, bead: { a: [.8,.79,.77] }, black: { a: [.03,.03,.035] },
   wood: { a: [.13,.07,.045] }, oak: { a: [.5,.34,.2] }, teak: { a: [.36,.27,.19] }, marble: { a: [.78,.77,.75] }, soap: { a: [.09,.1,.11] }, steel: { a: [.5,.5,.5] }, brass: { a: [.6,.45,.22] }, chrome: { a: [.7,.7,.7] },
