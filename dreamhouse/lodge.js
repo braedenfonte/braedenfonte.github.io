@@ -56,10 +56,10 @@ export function addLodge(K, h){
     rail("x", -36.1, -44, 16, -.02); rail("z", -44.1, -36, 5, -.02); rail("z", 16.1, -36, -20, -.02);
     // forecourt under the entry canopy and the drive out to the road
     quad("asphalt", [-25, GY + .02, 24], [24, 0, 0], [0, 0, -19], { step: .9 }); floor(-25, 5, -1, 24, GY + .02);
-    sheet("asphalt", 2, 26, (s, q) => { const z = 24 + q*106, x = -13 + Math.sin(q*3.2)*9 + (s - .5)*6.4; return [x, land(x, z) + .04, z]; }, { uv: (s, q, p) => [p[0]*.5, -p[2]*.5] });
+   
     // pines on the slope and around the yard, boulders on the drop
     seed(311); for (let i = 0; i < 46; i++){ const x = -140 + rnd()*260, z = -40 - rnd()*70; if (land(x, z) < LAKE + 2) continue; pine(x, z, 9 + rnd()*9, land(x, z)); }
-    for (let i = 0; i < 30; i++){ const s = rnd() > .5 ? 1 : -1, x = -14 + s*(40 + rnd()*70), z = -30 + rnd()*120; if (x > -50 && x < 22 && z < 30) continue; pine(x, z, 10 + rnd()*10, land(x, z)); }
+    for (let i = 0; i < 30; i++){ const s = rnd() > .5 ? 1 : -1, x = -14 + s*(40 + rnd()*70), z = -30 + rnd()*120; if (x > -64 && x < 62 && z < 78) continue; pine(x, z, 10 + rnd()*10, land(x, z)); }
     for (let i = 0; i < 40; i++){ const x = -120 + rnd()*230, z = -42 - rnd()*60, y = land(x, z); if (y < LAKE) continue; soft("rock", x, y - .4, z, 1 + rnd()*2.6, .8 + rnd()*1.6, 1 + rnd()*2.4, .4, { seg: 5, puff: .1 }); }
     for (const [x, z] of [[-30, 10], [4, 9], [8, 14], [-34, 16]]) for (let k = 0; k < 3; k++) cards(x + k*.9, .25, z, .7, 40, .32, [.8, 1, .7]);
   });
