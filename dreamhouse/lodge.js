@@ -3,7 +3,7 @@
    x = east, y = up, z = toward the front drive. The lake and the sunset are to -z. Runs in the browser and in node (src/bake.mjs). */
 export const LAKE = -40;   // lake surface
 /* the slide's line across the ground (x, z), so no pine or boulder stands in its way */
-const SLIDE_XZ = [[-26.3, -15.8], [-25, -18.6], [-24, -23], [-23.2, -29], [-22.6, -35], [-22, -40], [-20, -48], [-18, -56], [-14, -64], [-8, -71], [-1, -73], [3, -67], [1, -59], [-2, -50], [-3.5, -42], [-3.5, -37], [-4.5, -34.4], [-5.5, -31.5]];
+const SLIDE_XZ = [[-26.3, -15.8], [-25.8, -16.6], [-25, -18.6], [-24.4, -22.6], [-23.2, -26.6], [-21.4, -30.6], [-18.6, -34], [-14.8, -35.6], [-11, -35.4], [-8, -34], [-5.5, -31.5]];
 export function nearSlide(x, z, d){ for (let i = 0; i < SLIDE_XZ.length - 1; i++){ const [ax, az] = SLIDE_XZ[i], [bx, bz] = SLIDE_XZ[i + 1], vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax)*vx + (z - az)*vz)/(vx*vx + vz*vz))); if (Math.hypot(x - ax - vx*t, z - az - vz*t) < d) return true; } return false; }
 // height of the land anywhere: flat hilltop around the house, a steep wooded drop to the lake, mountains across the water
 export function land(x, z){
