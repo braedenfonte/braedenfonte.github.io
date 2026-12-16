@@ -10,12 +10,12 @@ export function addLower(K, h){
   const S1 = { x0: 10.55, x1: 11.85, zt: 3.4, zb: -1.6 }, S2 = { x0: 35.4, x1: 37, zb: 4.4, zt: 14.4 };
 
   /* ---------- shell: outer walls, rooms, floors and ceilings ---------- */
-  wall("z", -22, T, -20, 5, BY, -.3, [], R("thr", "rug"), R("thr"));
+  wall("z", -22, T, -8, 5, BY, -.3, [], R("thr", "rug"), R("thr")); wall("z", -22, T, -20, -8, BY, -.3, [], R("bar", "timber"), R("bar"));
   wall("z", 12, T, -20, 5, BY, -.3, [[-6.6, -5, BY, BY + 2.3]], R("tun", "cap"), R("game"));
   wall("x", 5, T, -22, 12, BY, -.3, [], R("game"), R("game"));
-  wall("x", -20, T, -22, 12, BY, -.3, [], R("gsim"), R("gsim"));
+  wall("x", -20, T, -22, -4, BY, -.3, [], R("bar", "timber"), R("bar")); wall("x", -20, T, -4, 12, BY, -.3, [], R("gsim"), R("gsim"));
   wall("z", -9, T, -8, 5, BY, CH, [[-2.2, -.8, BY, BY + 2.3]], R("game"), R("thr", "rug"));
-  wall("x", -8, T, -22, 12, BY, CH, [[-7.2, -5.6, BY, BY + 2.3], [4, 5.6, BY, BY + 2.3]], R("game"), R("bar", "timber"));
+  wall("x", -8, T, -22, -4, BY, CH, [[-7.2, -5.6, BY, BY + 2.3]], R("game"), R("bar", "timber")); wall("x", -8, T, -4, 12, BY, CH, [[4, 5.6, BY, BY + 2.3]], R("game"), R("gsim"));
   wall("z", -4, T, -20, -8, BY, CH, [], R("gsim"), R("bar", "timber"));
   fl("game", "wood", -9, -8, 12, 5); fl("thr", "rug", -22, -8, -9, 5); fl("bar", "oak", -22, -20, -4, -8); fl("gsim", "court", -4, -20, 12, -8);
   cl("game", "ceil", -9, -8, S1.x0, 5); cl("game", "ceil", S1.x1, -8, 12, 5); cl("game", "ceil", S1.x0, -8, S1.x1, S1.zb - .05); cl("thr", "black", -22, -8, -9, 5); cl("bar", "ceilwood", -22, -20, -4, -8); cl("gsim", "ceil", -4, -20, 12, -8);
