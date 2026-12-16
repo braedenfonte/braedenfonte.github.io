@@ -40,6 +40,19 @@ export const PLACES = [
   { m: "ArmChair_01", p: [10.5, 3.3, -17.5], ry: -Math.PI*.4, z: "lounge" },
   { m: "side_table_01", p: [10.9, 3.3, -16], z: "lounge" },
   { m: "potted_plant_02", p: [11.4, 3.3, -19.3], z: "lounge" },
+  /* ---------- game room ---------- */
+  { m: "coffee_table_round_01", p: [9.3, -3.6, -3.2], z: "game" },
+  { m: "potted_plant_04", p: [-8.4, -3.6, -7.4], z: "game" },
+  /* ---------- the speakeasy: cafe tables, barrel tables, a lounge corner ---------- */
+  ...[[-16.2, -14.2], [-12.6, -14.2], [-16.2, -10.6], [-12.6, -10.6]].flatMap(([x, z]) => [
+    { m: "round_wooden_table_01", p: [x, -3.6, z], z: "bar" },
+    { m: "dining_chair_02", p: [x, -3.6, z + .85], ry: Math.PI, z: "bar" }, { m: "dining_chair_02", p: [x, -3.6, z - .85], z: "bar" },
+    { m: "dining_chair_02", p: [x + .85, -3.6, z], ry: -Math.PI/2, z: "bar" }, { m: "dining_chair_02", p: [x - .85, -3.6, z], ry: Math.PI/2, z: "bar" }]),
+  { m: "wine_barrel_01", p: [-4.75, -3.6, -11.2], z: "bar" }, { m: "wine_barrel_01", p: [-4.75, -3.6, -13.6], z: "bar" },
+  { m: "bar_chair_round_01", p: [-5.7, -3.6, -11.2], ry: Math.PI/2, z: "bar" }, { m: "bar_chair_round_01", p: [-5.7, -3.6, -13.6], ry: Math.PI/2, z: "bar" },
+  { m: "sofa_03", p: [-6.4, -3.6, -19.25], z: "bar" }, { m: "coffee_table_round_01", p: [-6.4, -3.6, -17.9], z: "bar" },
+  { m: "ArmChair_01", p: [-7.9, -3.6, -17.2], ry: Math.PI*.65, z: "bar" }, { m: "ArmChair_01", p: [-4.9, -3.6, -17.2], ry: -Math.PI*.65, z: "bar" },
+  { m: "potted_plant_02", p: [-21.3, -3.6, -8.7], z: "bar" }, { m: "Chandelier_03", p: [-14.4, -.6, -12.4], z: "bar", col: false, hang: true },
 ];
 
 export function placeModels({ THREE, scene, H, envFor, places = PLACES }) {
@@ -66,4 +79,40 @@ function blob(THREE) {
   const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 4, 32, 32, 32);
   gr.addColorStop(0, "rgba(0,0,0,.7)"); gr.addColorStop(.6, "rgba(0,0,0,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
   const t = new THREE.CanvasTexture(c); return t;
+}
+
+/* ---------- man-cave TVs: a black bezel and a screen that plays a little ballgame ---------- */
+const BY = -3.6;
+// [x, y, z, ry, width, height, channel]: ry turns the screen to face +x (PI/2), -x (-PI/2), +z (0) or -z (PI)
+export const TVS = [
+  [11.83, BY + 1.75, -3.2, -Math.PI/2, 2.9, 1.63, 0],                                   // the big one, in front of the couch
+  [11.83, BY + 2.45, -5.75, -Math.PI/2, 1.1, .62, 1], [11.83, BY + 2.45, -.65, -Math.PI/2, 1.1, .62, 2],
+  [-8.4, BY + 2.4, -7.4, Math.PI/4, 1.25, .7, 3], [11.4, BY + 2.4, -7.4, -Math.PI/4, 1.25, .7, 4], [-8.4, BY + 2.4, 4.4, Math.PI*.75, 1.25, .7, 2],   // up in the corners
+  [-8.83, BY + 2.05, 1.6, Math.PI/2, 1.6, .9, 1], [-8.83, BY + 2.05, 3.6, Math.PI/2, 1.1, .62, 4],                        // west wall
+  [-5.4, BY + 2.1, -7.83, 0, 1.5, .85, 3], [-1.6, BY + 2.1, -7.83, 0, 1.5, .85, 0], [1.9, BY + 2.1, -7.83, 0, 1.5, .85, 2], [8.6, BY + 2.1, -7.83, 0, 1.5, .85, 1],   // south wall
+  [5.5, BY + 2.35, 4.83, Math.PI, 1.3, .73, 4], [8.6, BY + 2.35, 4.83, Math.PI, 1.3, .73, 3],                             // north wall, past the neon
+];
+export function addTVs({ THREE, scene, list = TVS }) {
+  const W = 320, Hh = 180, chans = [], bezel = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: .35, metalness: .3 });
+  for (let k = 0; k < 5; k++){ const c = document.createElement("canvas"); c.width = W; c.height = Hh; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; chans.push({ c, x: c.getContext("2d"), t, mat: new THREE.MeshBasicMaterial({ map: t, toneMapped: false }) }); }
+  for (const [x, y, z, ry, w, h, ch] of list){ const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w + .06, h + .06, .05), bezel); b.position.z = .025; g.add(b);
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), chans[ch].mat); s.position.z = .052; g.add(s);
+    if (Math.abs(ry % (Math.PI/2)) > .1){ const arm = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, .5), bezel); arm.position.set(0, 0, -.22); g.add(arm); }
+    scene.add(g); }
+  let t = 0, acc = 0; const score = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]];
+  const draw = k => { const { x } = chans[k], s = score[k], P = (a, b) => [W*(.12 + .76*(.5 + .45*Math.sin(t*a + b))), Hh*(.2 + .6*(.5 + .45*Math.cos(t*a*1.3 + b*2)))];
+    const fields = ["#2f7d3a", "#c98a4b", "#dfe9ef", "#3b8a3f", "#4d9a45"], lines = ["#ffffff", "#ffffff", "#c0262d", "#e8d9b0", "#ffffff"];
+    x.fillStyle = fields[k]; x.fillRect(0, 0, W, Hh); x.strokeStyle = lines[k]; x.lineWidth = 2;
+    if (k === 0){ for (let i = 1; i < 10; i++){ x.beginPath(); x.moveTo(W*i/10, 0); x.lineTo(W*i/10, Hh); x.stroke(); } }
+    else if (k === 1){ x.strokeRect(6, 6, W - 12, Hh - 12); x.beginPath(); x.moveTo(W/2, 6); x.lineTo(W/2, Hh - 6); x.stroke(); x.beginPath(); x.arc(W/2, Hh/2, 24, 0, 7); x.stroke(); }
+    else if (k === 2){ x.beginPath(); x.moveTo(W/2, 0); x.lineTo(W/2, Hh); x.stroke(); x.strokeStyle = "#2652b5"; for (const f of [.33, .67]){ x.beginPath(); x.moveTo(W*f, 0); x.lineTo(W*f, Hh); x.stroke(); } }
+    else if (k === 3){ x.fillStyle = "#c98a4b"; x.beginPath(); x.moveTo(W/2, Hh - 10); x.lineTo(W/2 + 70, Hh/2); x.lineTo(W/2, 30); x.lineTo(W/2 - 70, Hh/2); x.fill(); }
+    else { x.fillStyle = "#79c26a"; x.beginPath(); x.ellipse(W*.7, Hh*.5, 70, 40, 0, 0, 7); x.fill(); x.fillStyle = "#fff"; x.fillRect(W*.7, Hh*.5 - 30, 2, 30); x.fillStyle = "#d22"; x.fillRect(W*.7 + 2, Hh*.5 - 30, 14, 9); }
+    const teams = [["#d33", 5], ["#36f", 5]]; for (const [col, n] of teams){ x.fillStyle = col; for (let i = 0; i < (k === 4 ? 1 : n); i++){ const [a, b] = P(.35 + i*.07, i*1.7 + (col === "#d33" ? 0 : 3)); x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill(); } }
+    if (k !== 4){ const [a, b] = P(.9, 1.1); x.fillStyle = k === 2 ? "#111" : "#fff"; x.beginPath(); x.arc(a, b, 3, 0, 7); x.fill(); }
+    x.fillStyle = "rgba(10,14,30,.85)"; x.fillRect(8, Hh - 30, 150, 22); x.fillStyle = "#fff"; x.font = "bold 15px Arial"; x.fillText(`HOME ${s[0]}   AWAY ${s[1]}`, 16, Hh - 13);
+    x.fillStyle = "#e33"; x.fillRect(W - 54, 8, 46, 18); x.fillStyle = "#fff"; x.font = "bold 12px Arial"; x.fillText("LIVE", W - 45, 21); chans[k].t.needsUpdate = true; };
+  for (let k = 0; k < 5; k++) draw(k);
+  return { step(dt){ t += dt; acc += dt; if (acc < .12) return; acc = 0; for (let k = 0; k < 5; k++){ if (Math.random() < .004) score[k][Math.random() < .5 ? 0 : 1] += k === 1 ? 2 : 1; draw(k); } } };
 }

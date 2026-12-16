@@ -17,17 +17,20 @@ export function addLower(K, h){
   wall("z", -9, T, -8, 5, BY, CH, [[-2.2, -.8, BY, BY + 2.3]], R("game"), R("thr", "rug"));
   wall("x", -8, T, -22, -4, BY, CH, [[-7.2, -5.6, BY, BY + 2.3]], R("game"), R("bar", "timber")); wall("x", -8, T, -4, 12, BY, CH, [[4, 5.6, BY, BY + 2.3]], R("game"), R("gsim"));
   wall("z", -4, T, -20, -8, BY, CH, [], R("gsim"), R("bar", "timber"));
-  fl("game", "wood", -9, -8, 12, 5); fl("thr", "rug", -22, -8, -9, 5); fl("bar", "oak", -22, -20, -4, -8); fl("gsim", "court", -4, -20, 12, -8);
+  fl("game", "wood", -9, -8, 12, 5); fl("thr", "rug", -22, -8, -9, 5); fl("bar", "wood", -22, -20, -4, -8); fl("gsim", "court", -4, -20, 12, -8);
   cl("game", "ceil", -9, -8, S1.x0, 5); cl("game", "ceil", S1.x1, -8, 12, 5); cl("game", "ceil", S1.x0, -8, S1.x1, S1.zb - .05); cl("thr", "black", -22, -8, -9, 5); cl("bar", "ceilwood", -22, -20, -4, -8); cl("gsim", "ceil", -4, -20, 12, -8);
   Z(-9, -8, 12, 5, "game"); Z(-22, -8, -9, 5, "thr"); Z(-22, -20, -4, -8, "bar"); Z(-4, -20, 12, -8, "gsim");
 
   /* ---------- the stair down from the library ---------- */
   zone("game", () => { const n = 18; for (let i = 0; i < n; i++){ const z1 = S1.zt - i*(S1.zt - S1.zb)/n, z0 = z1 - (S1.zt - S1.zb)/n, y = -(i + 1)*3.6/n; box("oak", S1.x0, y - .06, z0, S1.x1, y + .02, z1); }
-    box("metal", S1.x0 - .12, BY, S1.zb, S1.x0 - .02, 0, S1.zt);
+    { const ty = z => BY + (z - S1.zb)/(S1.zt - S1.zb)*3.6, X = S1.x0 - .06, Zb = S1.zb + .05;   // under the stair: a painted wall, an oak stringer and a glass rail that follows the steps down
+      sheet("wall", 12, 4, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X, BY + q*(ty(z) - .12 - BY), z]; }, { both: true });
+      sheet("oak", 12, 1, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X - .015, ty(z) - .12 + q*.26, z]; }, { both: true });
+      sheet("glass", 1, 1, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X, ty(z) + .14 + q*.86, z]; }, { both: true }); tube("chrome", [[X, BY + 1.02, Zb], [X, 1.02, S1.zt]], .025, 8); }
     quad("glass", [S1.x0 - .05, 0, S1.zb - .05], [0, 0, S1.zt - S1.zb + .05], [0, 1.05, 0], { step: 9 }); quad("glass", [S1.x0, 0, S1.zb - .05], [S1.x1 - S1.x0, 0, 0], [0, 1.05, 0], { step: 9 });
     box("chrome", S1.x0 - .07, 1.03, S1.zb - .08, S1.x0 - .02, 1.08, S1.zt); box("chrome", S1.x0, 1.03, S1.zb - .08, S1.x1, 1.08, S1.zb - .03);
     for (let i = 0; i < 6; i++){ const z = S1.zt - .5 - i*.85, y = -3.6*(S1.zt - z)/(S1.zt - S1.zb); quad("led", [S1.x1 - .01, y + .3, z - .2], [0, 0, .4], [0, .04, 0], { t: [1, .8, .55] }); } });
-  block(S1.x0 - .15, S1.zb - .1, S1.x0 - .02, S1.zt, -.2, 1.1); block(S1.x0, S1.zb - .1, S1.x1, S1.zb - .02, -.2, 1.1);
+  block(S1.x0 - .15, S1.zb - .1, S1.x0 - .02, S1.zt, -.2, 1.1); block(S1.x0 - .15, S1.zb + .3, S1.x0 - .02, S1.zt, BY, -.2); block(S1.x0, S1.zb - .1, S1.x1, S1.zb - .02, -.2, 1.1);
 
   /* ---------- game room: arcade row, poker table, darts, beer pong, a sectional and a neon sign ---------- */
   zone("game", () => { for (const [x, z] of [[-6, 2], [-1, 2], [4, 2], [-6, -4], [-1, -4], [4, -4], [8.5, -5]]) can(x, CH, z, 3);
@@ -41,9 +44,8 @@ export function addLower(K, h){
     quad("white", [-6.2, BY + .005, -6.5], [0, 0, 2], [.05, 0, 0]);
     at(1, BY, -6.4, 0, () => { box("white", -1.22, .72, -.3, 1.22, .76, .3); for (const x of [-1.1, 1.1]) for (const z of [-.25, .25]) box("black", x - .03, 0, z - .03, x + .03, .72, z + .03); for (let i = 0; i < 6; i++){ const tri = [[0, 0], [1, -.5], [1, .5], [2, -1], [2, 0], [2, 1]][i]; for (const s of [-1, 1]) lathe("padorange", s*(1.05 - tri[0]*.09), .76, tri[1]*.09, [[.035, 0], [.045, .12], [.001, .12]], 10, { t: s < 0 ? [1.4, .2, .1] : [.15, .3, 1.2] }); } blockAt(2.5, .7, .8); });
     // the sectional facing a big TV on the stair side
-    soft("leather", 7.8, BY + .1, 2.6, 2.8, .42, .95, .08, { seg: 6, t: [.6, .6, .65] }); soft("leather", 6.9, BY + .1, .9, .95, .42, 2.4, .08, { seg: 6, t: [.6, .6, .65] }); block(6.4, .4, 9.2, 3.1, BY, BY + .9);
-    box("black", 9.7, BY + .9, -2.6, 10.3, BY + 1.3, -.6); box("black", 10.3, BY + 1.1, -3, 10.38, BY + 2.4, -.2); quad("glow", [10.29, BY + 1.15, -2.95], [0, 0, 2.7], [0, 1.2, 0], { t: [.25, .3, .4] }); });
-  block(9.7, -2.6, 10.4, -.2, BY, BY + 1.3);
+    { const L = [.18, .17, .2]; soft("leather", 7.45, BY + .1, -3.2, 1, .42, 3.6, .08, { seg: 6, t: L }); soft("leather", 7.05, BY + .5, -3.2, .3, .55, 3.6, .08, { seg: 6, t: L }); for (const z of [-5.1, -1.3]) soft("leather", 7.45, BY + .1, z, 1, .66, .28, .08, { seg: 5, t: L }); block(6.85, -5.25, 7.95, -1.15, BY, BY + .9);   // a deep couch facing the big TV on the east wall
+      box("darkwood", 11.4, BY, -4.6, 11.85, BY + .55, -1.8, { step: .4 }); quad("led", [11.39, BY + .05, -4.55], [0, 0, 2.7], [0, .02, 0], { t: [.2, .5, 1] }); block(11.4, -4.6, 11.85, -1.8, BY, BY + .55); light(10.6, BY + 1.8, -3.2, 1.2, [.5, .6, 1], { r: .3 }); } });
 
   /* ---------- home theater: three tiers of recliners, a star ceiling and a big screen on the west wall ---------- */
   zone("thr", () => { quad("white", [-21.83, BY + .6, 3.6], [0, 0, -10.2], [0, 3.4*.62, 0], { t: [.9, .92, 1] }); light(-20, BY + 1.6, -1.5, 3, [.6, .65, .9], { r: .5 });
@@ -61,7 +63,7 @@ export function addLower(K, h){
     for (const x of [-2.6, 10.6]) quad("net", [x, BY, -19.8], [0, 0, 5], [0, 2.95, 0], { both: true, uv: [0, 0, 20, 12] });
     soft("court", 4, BY + .01, -13.5, 2, .04, 1.6, .01, { t: [.2, .55, .25] }); ball("white", 4, BY + .07, -13.7, .021, 10); box("black", 5.3, BY, -13.6, 5.6, BY + .25, -13.3);
     for (const [x, z] of [[0, -16], [4, -16], [8, -16], [0, -10], [8, -10]]) can(x, CH, z, 2.5); light(4, CH - .2, -13.5, 6, COOL, { down: true, r: .3 });
-    box("oak", -3.8, BY + .9, -9.6, 11.8, BY + 1, -9.2); for (let x = -3; x < 12; x += 3) box("black", x - .03, BY, -9.45, x + .03, BY + .9, -9.35); block(-3.8, -9.6, 3, -9.2, BY, BY + 1); block(5.4, -9.6, 11.8, -9.2, BY, BY + 1);
+    for (const [a, b] of [[-3.8, 3], [5.4, 11.8]]){ box("oak", a, BY + .9, -9.6, b, BY + 1, -9.2); box("darkwood", a + .05, BY, -9.5, b - .05, BY + .9, -9.3, { step: .5 }); quad("led", [a + .1, BY + .08, -9.29], [b - a - .2, 0, 0], [0, .02, 0], { t: [.3, .8, .5] }); }   // the drink rail stops at the doorway so you walk between its ends block(-3.8, -9.6, 3, -9.2, BY, BY + 1); block(5.4, -9.6, 11.8, -9.2, BY, BY + 1);
     for (const x of [-2.5, -1, 7, 8.5, 10]) at(x, BY, -8.7, 0, () => { cyl("black", 0, 0, 0, .2, .02, 12); cyl("chrome", 0, 0, 0, .03, .7, 6); soft("leather", 0, .7, 0, .38, .08, .38, .04); }); });
 
   /* ---------- the speakeasy: a long bar, a lit back bar of bottles, leather booths, low warm light ---------- */
