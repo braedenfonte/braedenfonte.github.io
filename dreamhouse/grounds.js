@@ -122,7 +122,7 @@ export function addGrounds(K, h){
   block(tc[0] - .05, tc[1] - 6.45, tc[0] + .05, tc[1] + 6.45, -1, 1);
   pave(10, 38, 14, 60, -.06); pave(38, 30, 42, 42, -.06);
   // a few pines and lanterns to settle it all into the land
-  zone("out", () => { seed(97); for (const [x, z] of [[54, 20], [55, 5], [54, -10], [52, -26], [44, 24], [8, 46], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
+  zone("out", () => { seed(97); for (const [x, z] of [[74, 20], [73, 5], [72, -10], [70, -30], [54, 40], [8, 46], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
     for (const [x, z] of [[2, 31], [2, 37], [39, 31], [39, 37], [16, -4], [16, -7.6]]) lantern(x, -.1, z, 1, 4); });
   function fl(z, m, x0, z0, x1, z1, y){ zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); }
   const rooms = [{ name: "Garage", at: [20, 0, 19.5], look: [8, 1, 25] }, { name: "Garage lounge", at: [37, 0, 16], look: [30, 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [12, -.06, 51], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
