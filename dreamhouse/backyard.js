@@ -52,7 +52,7 @@ export function addBackyard(K, h){
     for (const x of [RG.x0 - 1, RG.x1 + 1]) lantern(x, GY, RG.z - 1, 1, 4); });
 
   /* ---------- the slide: launch capsule on the tower top, a trap-door drop, a swoop over the cliff, a helix, a splash into the pool ---------- */
-  const SL = [[-26.3, TT + 1.2, -15.8], [-25.8, TT - 1.5, -16.6], [-25, 5.4, -18.6], [-23.6, 3.4, -22.5], [-22, 2.7, -28], [-21.5, 2.5, -34], [-19, 2.4, -41], [-12, 2.2, -45.5], [-4.5, 2, -43], [-2, 1.8, -37.5], [-6, 1.6, -33], [-12, 1.5, -36.5], [-12.5, 1.4, -42], [-6, 1.3, -46], [1, 1.2, -42], [2, 1.15, -37.5], [-1, .95, -33.2], [-3.5, .55, -30.5], [-5, .35, -29]];
+  const SL = [[-26.3, TT + 1.2, -15.8], [-25.8, TT - 1.5, -16.6], [-25, 5.6, -18.6], [-24, 3.6, -23], [-23.2, 2.8, -29], [-22.6, 2.4, -35], [-22, 1.4, -40], [-20, null, -48], [-16, null, -56], [-9, null, -63], [-1, null, -68], [-2, null, -77], [-9, null, -80], [-14, null, -73], [-10, null, -64], [-6, null, -56], [-4, null, -48], [-3.5, null, -42], [-3.5, 1.4, -37], [-4.5, .9, -34.4], [-5.5, .4, -31.5]].map(([x, y, z]) => [x, y === null ? land(x, z) + .85 : y, z]);
   const sf = crs(SL, false), N = 340, R = .62;
   zone("out", () => { const frame = u => { const t = along(sf, u), up = [0, 1, 0], sd = [t[2], 0, -t[0]], l = Math.hypot(sd[0], sd[2]) || 1; return [t, [sd[0]/l, 0, sd[2]/l]]; };
     const pt = (u, a, r) => { const p = sf(u), [, s] = frame(u); return [p[0] + s[0]*Math.cos(a)*r, p[1] - Math.sin(a)*r + .2, p[2] + s[2]*Math.cos(a)*r]; };
