@@ -7,7 +7,7 @@ export function addLower(K, h){
   const R = (z, m = "wall", t) => [z, m, t], COOL = [.8, .9, 1];
   const fl = (z, m, x0, z0, x1, z1, y = BY) => { zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); };
   const cl = (z, m, x0, z0, x1, z1, y = CH) => zone(z, () => quad(m, [x0, y, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0], { step: .6 }));
-  const S1 = { x0: 10.55, x1: 11.85, zt: 3.4, zb: -1.6 }, S2 = { x0: 35.4, x1: 37, zb: 4.4, zt: 14.4 };
+  const S1 = { x0: 10.55, x1: 11.85, zt: 3.4, zb: -1.6 };
 
   /* ---------- shell: outer walls, rooms, floors and ceilings ---------- */
   wall("z", -22, T, -8, 5, BY, -.3, [], R("thr", "rug"), R("thr")); wall("z", -22, T, -20, -8, BY, -.3, [], R("bar", "timber"), R("bar"));
@@ -74,28 +74,23 @@ export function addLower(K, h){
     for (let i = 0; i < 4; i++){ const x = -19 + i*3; tube("black", [[x, CH, -18.1], [x, CH - .7, -18.1]], .008, 4); lathe("glow", x, CH - .95, -18.1, [[.001, 0], [.08, .05], [.09, .25], [.001, .26]], 12, { t: [1, .55, .2] }); light(x, CH - 1, -18.1, 1.5, [1, .6, .3], { r: .1 }); }
     light(-15, CH - .3, -11, 2.5, [1, .55, .3], { r: .4 }); });
 
-  /* ---------- the secret tunnel to the garage lounge: concrete, LED floor strips, a long stair up ---------- */
-  wall("x", -6.8, T, 12, 37.2, BY, -.3, [], R("tun", "cap"), R("tun", "cap")); wall("x", -4.8, T, 12, 35.2, BY, -.3, [], R("tun", "cap"), R("tun", "cap"));
-  wall("z", 37.2, T, -6.8, S2.zt, BY, -.3, [], R("tun", "cap"), R("tun", "cap")); wall("z", 35.2, T, -4.8, S2.zt, BY, -.3, [], R("tun", "cap"), R("tun", "cap"));
-  fl("tun", "cap", 12, -6.8, 37.2, -4.8); fl("tun", "cap", 35.2, -4.8, 37.2, S2.zb); cl("tun", "cap", 12, -6.8, 37.2, -4.8, -.3); cl("tun", "cap", 35.2, -4.8, 37.2, 8, -.3);
-  zone("tun", () => { for (const z of [-6.62, -4.98]) quad("led", [12.2, BY + .02, z + .03], [24.8, 0, 0], [0, 0, -.03], { t: [.3, .7, 1] }); for (const x of [35.37, 37.03]) quad("led", [x, BY + .02, -4.8], [0, 0, 9.2], [.03, 0, 0], { t: [.3, .7, 1] });
-    for (let x = 14; x < 36; x += 4) { light(x, -.4, -5.8, 2, COOL, { down: true, r: .15 }); box("glow", x - .5, -.33, -5.9, x + .5, -.3, -5.7); }
-    for (let z = -3; z < 4; z += 4) { light(36.2, -.4, z, 2, COOL, { down: true, r: .15 }); box("glow", 36.1, -.33, z - .5, 36.3, -.3, z + .5); }
-    const n = 30; for (let i = 0; i < n; i++){ const z0 = S2.zb + i*(S2.zt - S2.zb)/n, y = BY + (i + 1)*3.6/n; box("cap", S2.x0, BY, z0, S2.x1, y, z0 + (S2.zt - S2.zb)/n); }
-    quad("white", [21, BY + 1.4, -6.64], [3, 0, 0], [0, .5, 0], { t: [.6, .6, .6] }); });
-  Z(12, -6.8, 37.2, -4.8, "tun"); zones.push([35.2, -4.8, 37.2, S2.zt, BY - .5, -.35, "tun"]);
-  // rail round the stairwell in the lounge
-  zone("glounge", () => { for (const x of [S2.x0 - .04, S2.x1 + .04]) { quad("glass", [x, .01, 8.15], [0, 0, S2.zt - 8.15], [0, 1, 0], { step: 9, both: true }); box("chrome", x - .03, .98, 8.15, x + .03, 1.03, S2.zt); } });
-  block(S2.x0 - .1, 8.1, S2.x0, S2.zt, -.3, 1.05); block(S2.x1, 8.1, S2.x1 + .1, S2.zt, -.3, 1.05);
+  /* ---------- the secret tunnel to the underground garage: concrete, LED floor strips, straight north beside the house ---------- */
+  const TX0 = 12.3, TX1 = 14.3, TZ1 = 8;
+  wall("x", -6.8, T, 12, TX1, BY, -.3, [], R("tun", "cap"), R("tun", "cap")); wall("x", -4.8, T, 12, TX0, BY, -.3, [], R("tun", "cap"), R("tun", "cap"));
+  wall("z", TX1, T, -6.8, TZ1 - .15, BY, -.3, [], R("tun", "cap"), R("tun", "cap")); wall("z", TX0, T, -4.8, TZ1 - .15, BY, -.3, [], R("tun", "cap"), R("tun", "cap"));
+  fl("tun", "cap", 12, -6.8, TX1, -4.8); fl("tun", "cap", TX0, -4.8, TX1, TZ1 + .2); cl("tun", "cap", 12, -6.8, TX1, -4.8, -.3); cl("tun", "cap", TX0, -4.8, TX1, TZ1, -.3);
+  zone("tun", () => { for (const x of [TX0 + .17, TX1 - .2]) quad("led", [x, BY + .02, -6.6], [.03, 0, 0], [0, 0, 14.4], { t: [.3, .7, 1] });
+    for (let z = -5.8; z < 8; z += 3.4) { light(13.3, -.4, z, 2, COOL, { down: true, r: .15 }); box("glow", 13.2, -.33, z - .5, 13.4, -.3, z + .5); }
+    quad("white", [TX1 - .16, BY + 1.4, 2.5], [0, 0, -3], [0, .5, 0], { t: [.6, .6, .6] }); });
+  Z(12, -6.8, TX1, -4.8, "tun"); zones.push([TX0, -4.8, TX1, TZ1, BY - .5, -.35, "tun"]);
 
   /* ---------- the two moving pieces: the bookshelf into the speakeasy and the hollow panel into the tunnel ---------- */
   const shelfCol = K.colliders.length; block(-7.2, -8.15, -5.6, -7.85, BY, BY + 2.3);
   const panelCol = K.colliders.length; block(11.85, -6.6, 12.15, -5, BY, BY + 2.3);
   const sliders = [{ id: "bookshelf", label: "Pull the red book", open: "Close the bookshelf", box: [-7.2, BY, -8.15, -5.6, BY + 2.3, -7.85], kind: "shelf", slide: [1.6, 0, 0], col: shelfCol, at: [-6.1, BY + 1.45, -7.75], say: "The whole shelf rolls aside. A speakeasy." },
-    { id: "panel", label: "Knock on this panel", open: "Close the panel", box: [11.85, BY, -6.6, 12.15, BY + 2.3, -5], kind: "panel", slide: [0, 0, 1.6], col: panelCol, at: [11.8, BY + 1.3, -5.8], say: "Hollow. It slides open onto a tunnel heading east." }];
+    { id: "panel", label: "Knock on this panel", open: "Close the panel", box: [11.85, BY, -6.6, 12.15, BY + 2.3, -5], kind: "panel", slide: [0, 0, 1.6], col: panelCol, at: [11.8, BY + 1.3, -5.8], say: "Hollow. It slides open onto a tunnel to the garage." }];
   const stairY = (x, z, y) => { let v = null;
     if (x >= S1.x0 - .02 && x <= S1.x1 + .02 && z >= S1.zb - .02 && z <= S1.zt + .02) v = Math.min(0, Math.max(BY, -3.6*(S1.zt - z)/(S1.zt - S1.zb)));
-    if (x >= S2.x0 - .02 && x <= S2.x1 + .02 && z >= S2.zb - .02 && z <= S2.zt + .02) v = Math.min(0, Math.max(BY, BY + 3.6*(z - S2.zb)/(S2.zt - S2.zb)));
     return v !== null && v <= y + .55 ? v : null; };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
   const rooms = [{ name: "Basement game room", at: [2, BY, 3.4], look: [3.5, BY + .9, -1.5] }, { name: "Home theater", at: [-12.5, BY + .8, -1.5], look: [-21.8, BY + 1.6, -1.5] }, { name: "Golf simulator", at: [4, BY, -11], look: [4, BY + 1.3, -19.8] }];

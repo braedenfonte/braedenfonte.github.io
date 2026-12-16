@@ -46,7 +46,8 @@ export function addLodge(K, h){
   /* ---------- land, lake edge, plantings ---------- */
   zone("out", () => {
     const grass = (x0, z0, x1, z1, st = 2.2, mat = "grass") => { const nu = Math.max(1, Math.round((x1 - x0)/st)), nv = Math.max(1, Math.round((z1 - z0)/st)); sheet(mat, nu, nv, (s, q) => { const x = x0 + (x1 - x0)*s, z = z1 - (z1 - z0)*q; return [x, land(x, z), z]; }, { uv: (s, q, p) => [p[0]*.4, -p[2]*.4] }); };
-    grass(-150, -170, 130, -96, 2.6); grass(-150, -96, 130, -36.3, 1.6, "rock"); grass(-150, 5, 35.4, 130); grass(37, 5, 130, 130); grass(35.4, 5, 37, 8); grass(35.4, 14.4, 37, 130); grass(-150, -36.3, -44, 5); grass(16, -36.3, 130, 5);
+    grass(-150, -170, 130, -96, 2.6); grass(-150, -96, 130, -36.3, 1.6, "rock"); { const H0 = h.HOLES || [], xs = [...new Set([-150, 130, ...H0.flatMap(q => [q[0], q[2]])])].sort((a, b) => a - b), zs = [...new Set([5, 130, ...H0.flatMap(q => [q[1], q[3]])])].sort((a, b) => a - b);
+      for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++){ const cx = (xs[i] + xs[i + 1])/2, cz = (zs[j] + zs[j + 1])/2; if (!H0.some(q => cx > q[0] && cx < q[2] && cz > q[1] && cz < q[3])) grass(xs[i], zs[j], xs[i + 1], zs[j + 1]); } } grass(-150, -36.3, -44, 5); grass(16, -36.3, 130, 5);
     // stone terrace and pool deck along the lake side, and around the tower
     const pave = (x0, z0, x1, z1, y = -.02) => { quad("stone", [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .9 }); floor(x0, z0, x1, z1, y); };
     pave(-44, -36, 16, -33.9); pave(-44, -25.6, 16, -20); pave(-44, -33.9, -19.4, -25.6); pave(5.4, -33.9, 16, -25.6); pave(-44, -20, -41, 5); pave(-41, -20, -22, -17); pave(-25, -17, -22, 5); pave(12, -20, 16, 5); pave(-44, 1, -25, 5);
