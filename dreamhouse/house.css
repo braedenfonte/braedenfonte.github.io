@@ -30,11 +30,12 @@ button.dh-b{cursor:pointer}button.dh-b:hover{background:rgba(30,33,42,.92)}
 .dh-aim{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 3px rgba(0,0,0,.6);pointer-events:none;z-index:1;transition:transform .15s,background .15s}
 .dh-aim[hidden]{display:none}.dh-aim.on{transform:scale(2.6);background:#e0243c}
 /* flying through clouds: only transform and opacity move, so it stays smooth while the house loads behind it */
-.dh-cloud{z-index:399;pointer-events:none;opacity:0;transition:opacity .75s ease-in;background:radial-gradient(70% 60% at 50% 52%,#f0c9bd 0,#b99bb4 34%,#6a6590 68%,#3c4068 100%);overflow:hidden;perspective:700px;perspective-origin:50% 50%;color:#fff}
+.dh-cloud{z-index:399;pointer-events:none;opacity:0;transition:opacity .45s ease-in;background:radial-gradient(75% 65% at 50% 50%,#ffffff 0,#fbf3f2 40%,#eadfe6 75%,#d8cedb 100%);color:#5a5266;overflow:hidden;perspective:700px;perspective-origin:50% 50%;color:#fff}
 .dh-cloud.in{opacity:1;pointer-events:auto}
+.dh-cloud.out{opacity:0;transition:opacity .7s ease-out}
 .dh-cloud i{position:absolute;left:50%;top:50%;width:1500px;height:1050px;margin:-525px 0 0 -750px;background-size:100% 100%;will-change:transform,opacity;animation:dhfly var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes dhfly{0%{transform:translate3d(var(--x),var(--y),-4200px) rotate(var(--r));opacity:0}22%{opacity:.95}82%{opacity:.95}100%{transform:translate3d(var(--x),var(--y),640px) rotate(var(--r));opacity:0}}
-.dh-cloud p{position:absolute;left:0;right:0;bottom:12vh;text-align:center;margin:0;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.dh-cloud p{position:absolute;left:0;right:0;bottom:12vh;text-align:center;margin:0;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:none}
 .dh-cloud.wait p{opacity:1}
 @media (prefers-reduced-motion:reduce){.dh,.dh-cloud{transition-duration:.2s}.dh-say.in,.dh-n.pop{animation:none}.dh-cloud i{display:none}}
 .dh-use{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(14,16,22,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px 6px 6px;z-index:2;cursor:pointer;backdrop-filter:blur(6px);animation:dhUse .18s ease-out}
