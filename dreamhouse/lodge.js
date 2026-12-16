@@ -15,7 +15,7 @@ export function land(x, z){
   return y;
 }
 export function addLodge(K, h){
-  const { at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, wall, block, post, floor, light, rnd, seed } = K, PI = Math.PI;
+  const { at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, wall, block, blockAt, post, floor, light, rnd, seed } = K, PI = Math.PI;
   const { UP, fl, cl, can, plant, pine, cards, lantern, sconce, tableLamp, pic, LAMP, WARM } = h;
   const R2 = UP*2, TT = UP*3, GY = -.15, T = .3, t2 = .2;
   const SX = [-41, -25], SZ = [-17, 1], SC = [-33, -4];   // tower box and the spiral's center
@@ -243,8 +243,13 @@ export function addLodge(K, h){
     const [cx, cz] = SC, R = 3.7; cyl("glass", cx, y, cz, R, 2.8, 48, { cap: 0, step: 9 }); lathe("metal", cx, y + 2.8, cz, [[R + .5, 0], [R + .5, .2], [.001, .5]], 48); for (let i = 0; i < 12; i++){ const a = i/12*2*PI; if (Math.min(a, 2*PI - a) < .4) continue; tube("metal", [[cx + Math.cos(a)*R, y, cz - Math.sin(a)*R], [cx + Math.cos(a)*R, y + 2.8, cz - Math.sin(a)*R]], .03, 5); post(cx + Math.cos(a)*R, cz - Math.sin(a)*R, .2, y - .2, y + 2.8); }
     for (let i = 0; i < 24; i++){ const a = (i + .5)/24*2*PI; if (Math.min(a, 2*PI - a) < .45) continue; post(cx + Math.cos(a)*(R - .05), cz - Math.sin(a)*(R - .05), .2, y - .2, y + 2.8); }
     // hot tub
-    const tx = -37, tz = -13.4, s = 1.35; box("lstone", tx - s, y, tz - s, tx + s, y + .55, tz + s, { no: "Yy", step: .3 }); box("cap", tx - s - .05, y + .55, tz - s - .05, tx + s + .05, y + .62, tz + s + .05, { no: "y" }); box("pooltile", tx - 1, y + .1, tz - 1, tx + 1, y + .12, tz + 1); block(tx - s, tz - s, tx + s, tz + s, y - .5, y + .5);
-    light(tx, y + .2, tz, 3, [.45, 1, .95], { r: .2 }); for (const x of [-30.5, -28]) at(x, y, -14.5, PI, () => { box("teak", -.36, .2, -.95, .36, .27, .95); soft("white", 0, .27, .28, .66, .1, 1.3, .04, { seg: 5 }); at(0, .3, -.55, 0, () => soft("white", 0, 0, 0, .66, .1, .8, .04, { seg: 5 }), -.9); block(-.4, -1, .4, 1, y, y + .6); });
+    const tx = -37, tz = -13.4, s = 1.35, iw = 1.05; box("lstone", tx - s, y, tz - s, tx + s, y + .55, tz + s, { no: "Yy", step: .3 });   // open hot tub: stone skirt, a coping rim, tiled inside, a bench round it
+    for (const [a, b, c, d] of [[-s - .05, -s - .05, s + .05, -iw], [-s - .05, iw, s + .05, s + .05], [-s - .05, -iw, -iw, iw], [iw, -iw, s + .05, iw]]) box("cap", tx + a, y + .55, tz + b, tx + c, y + .63, tz + d, { no: "y" });
+    { const y0 = y + .05, h = .58, w = 2*iw; quad("pooltile", [tx - iw, y0, tz + iw], [0, 0, -w], [0, h, 0], { step: .3 }); quad("pooltile", [tx + iw, y0, tz - iw], [0, 0, w], [0, h, 0], { step: .3 }); quad("pooltile", [tx - iw, y0, tz - iw], [w, 0, 0], [0, h, 0], { step: .3 }); quad("pooltile", [tx + iw, y0, tz + iw], [-w, 0, 0], [0, h, 0], { step: .3 }); quad("pooltile", [tx - iw, y0, tz + iw], [w, 0, 0], [0, 0, -w], { step: .3 });
+      box("pooltile", tx - iw, y0, tz - iw, tx + iw, y + .36, tz - iw + .42, { no: "y" }); box("pooltile", tx - iw, y0, tz - iw + .42, tx - iw + .42, y + .36, tz + iw, { no: "y" }); for (const [a, b] of [[-.5, .3], [.4, -.4], [.3, .5]]) light(tx + a, y + .15, tz + b, 1.2, [.45, 1, .95], { r: .05 }); }
+    box("cap", tx + s, y, tz - .5, tx + s + .4, y + .28, tz + .5);   // a step up to the rim
+    block(tx - s, tz - s, tx + s, tz + s, y - .5, y + .5);
+    light(tx, y + .2, tz, 3, [.45, 1, .95], { r: .2 }); for (const x of [-39.6, -38.4]) at(x, y, -10, PI, () => { box("teak", -.36, .2, -.95, .36, .27, .95); soft("white", 0, .27, .28, .66, .1, 1.3, .04, { seg: 5 }); at(0, .3, -.55, 0, () => soft("white", 0, 0, 0, .66, .1, .8, .04, { seg: 5 }), -.9); blockAt(.8, 2, .6); });
     for (const [x, z] of [[X0 + .4, Z0 + .4], [X1 - .4, Z0 + .4], [X0 + .4, Z1 - .4], [X1 - .4, Z1 - .4]]) lantern(x, y + .45, z, 1, 5);
     // tower walls above the top floor's ceiling, stone band and a little cornice of timber
     box("timber", X0 - .4, y - .35, Z0 - .4, X1 + .4, y - .3, Z1 + .4, { no: "Y" }); });
