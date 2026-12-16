@@ -1,15 +1,15 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217d";
-import { buildHouse, UP } from "./house.js?v=20261217d";
-import { PIC } from "./textures.js?v=20261217d";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217d";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217d";
-import { wingParts } from "./wingapp.js?v=20261217d";
-import { sportsParts } from "./sportsapp.js?v=20261217d";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217d";
-const V = "20261217d", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217e";
+import { buildHouse, UP } from "./house.js?v=20261217e";
+import { PIC } from "./textures.js?v=20261217e";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217e";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217e";
+import { wingParts } from "./wingapp.js?v=20261217e";
+import { sportsParts } from "./sportsapp.js?v=20261217e";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217e";
+const V = "20261217e", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   // kitchen: rough = has its own shininess picture
@@ -172,7 +172,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   wing = wingParts({ THREE, scene, H, tex, mats, keep, el, S, help, me, letGo, TINT, UP, say, envFor: z => env[z] || env.out }); sports = sportsParts({ THREE, scene, H, keep, S, me, cam, say, setMode: m => { mode = m; } }); startModels = () => { if (!window.__models && !dead) window.__models = placeModels({ THREE, scene, H, renderer, cam, envFor: z => env[z] || env.out }); }; window.__tvs = addTVs({ THREE, scene }); addPlates({ THREE, scene }); SECL = [...SECRETS, ...wing.secrets]; ALL = [...SECL, ...wing.tools, ...sports.tools]; count(); $(".dh-x").onclick = () => close();
 
   /* ---------- the flight in: above the clouds, down around the house, up the driveway ---------- */
-  const path = new THREE.CatmullRomCurve3(H.fly.path.map(p => new THREE.Vector3(...p)), false, "centripetal"), aim = new THREE.CatmullRomCurve3(H.fly.aim.map(p => new THREE.Vector3(...p)), false, "centripetal"); let flyT = 0; const FLY = 3.1;
+  const path = new THREE.CatmullRomCurve3(H.fly.path.map(p => new THREE.Vector3(...p)), false, "centripetal"), aim = new THREE.CatmullRomCurve3(H.fly.aim.map(p => new THREE.Vector3(...p)), false, "centripetal"); let flyT = 0; const FLY = 1.5;
   function land(){ setTimeout(() => startModels && startModels(), 400); mode = "walk"; clouds.visible = false; scene.fog.density = .00085; me.x = H.spawn.x; me.y = H.spawn.y; me.z = H.spawn.z; me.yaw = H.spawn.yaw; me.pitch = .064; me.vy = 0; me.air = false; $(".dh-skip").hidden = true; el.classList.add("live"); help(phone ? "Left thumb walks · right thumb looks · tap things" : "Mouse or two-finger swipe to look · WASD to walk · Space jumps · C or Ctrl crouches · walk up to things and press E · R for rooms · [ ] look speed"); setTimeout(() => { if (!dead) help(""); }, 9000); }
   const skip = () => { if (mode === "fly"){ flyT = FLY; } }; $(".dh-skip").onclick = skip;
 
