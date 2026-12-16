@@ -72,5 +72,7 @@ export function buildHouse(props){
   const secrets = [...L.secrets, { id: "stain", label: "Look at the stain", dot: true, at: ow, r: .28, from: [ow[0] + .9, ow[1] + .85, ow[2] + 1], say: "We don't talk about it." }, { id: "ball", label: "Shoot the ball", dot: true, at: GR.ball, r: .35, act: "shoot" }];
   const stairY = (x, z, y) => { const a = LL.stairY(x, z, y), b = L.stairY(x, z, y); return a === null ? b : b === null ? a : Math.max(a, b); };
   const roomAt = (x, y, z) => { for (const q of [...LL.zones, ...GR.zones]) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3] && y >= q[4] && y < q[5]) return q[6]; return L.roomAt(x, y, z); };
-  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, zinfo: { ...L.zinfo, ...GR.zinfo, ...LL.zinfo }, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
+  const zinfo = { ...L.zinfo, ...GR.zinfo, ...LL.zinfo }, EXPO = { great: 1.7, lib: 1.8, foyer: 1.05, court: .55, hall: 1.4, tw0: 1.9, tw1: 2.1, tw2: 2.6, br_bridger: 1.8, br_jess: 1.8, glounge: 2, game: 1.5, gsim: 1.4, gym: 1.4, tun: 1.8, thr: 1.5, bar: .9 };
+  for (const k in EXPO) if (zinfo[k]) zinfo[k] = { ...zinfo[k], exp: EXPO[k] };
+  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, zinfo, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
 }
