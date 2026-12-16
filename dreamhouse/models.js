@@ -86,7 +86,7 @@ const BY = -3.6;
 // [x, y, z, ry, width, height, channel]: ry turns the screen to face +x (PI/2), -x (-PI/2), +z (0) or -z (PI)
 export const TVS = [
   [11.83, BY + 1.75, -3.2, -Math.PI/2, 2.9, 1.63, 0],                                   // the big one, in front of the couch
-  [11.83, BY + 2.45, -5.75, -Math.PI/2, 1.1, .62, 1], [11.83, BY + 2.45, -.65, -Math.PI/2, 1.1, .62, 2],
+  [-8.83, BY + 2.05, -3.5, Math.PI/2, 1.1, .62, 2], [-5.8, BY + 2.4, 4.83, Math.PI, 1.6, .9, 1],   // beside the dartboard, and over the arcade row (clear of the tunnel panel and the stair)
   [-8.4, BY + 2.4, -7.4, Math.PI/4, 1.25, .7, 3], [11.4, BY + 2.4, -7.4, -Math.PI/4, 1.25, .7, 4], [-8.4, BY + 2.4, 4.4, Math.PI*.75, 1.25, .7, 2],   // up in the corners
   [-8.83, BY + 2.05, 1.6, Math.PI/2, 1.6, .9, 1], [-8.83, BY + 2.05, 3.6, Math.PI/2, 1.1, .62, 4],                        // west wall
   [-2.6, BY + 2.1, -7.83, 0, 1.5, .85, 3], [.2, BY + 2.1, -7.83, 0, 1.5, .85, 0], [2.9, BY + 2.1, -7.83, 0, 1.5, .85, 2], [8.6, BY + 2.1, -7.83, 0, 1.5, .85, 1],   // south wall
