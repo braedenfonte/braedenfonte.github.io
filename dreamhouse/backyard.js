@@ -52,7 +52,7 @@ export function addBackyard(K, h){
     for (const x of [RG.x0 - 1, RG.x1 + 1]) lantern(x, GY, RG.z - 1, 1, 4); });
 
   /* ---------- the slide: launch capsule on the tower top, a trap-door drop, a swoop over the cliff, a helix, a splash into the pool ---------- */
-  const SL = [[-26.3, TT + 1.2, -15.8], [-25.8, TT - 1.5, -16.6], [-25, 5.6, -18.6], [-24, 3.6, -23], [-23.2, 2.8, -29], [-22.6, 2.4, -35], [-22, 1.4, -40], [-20, null, -48], [-18, null, -56], [-14, null, -64], [-8, null, -71], [-1, null, -73], [3, null, -67], [1, null, -59], [-2, null, -50], [-3.5, null, -42], [-3.5, 1.9, -37], [-4.5, 1.2, -34.4], [-5.5, .4, -31.5]].map(([x, y, z]) => [x, y === null ? land(x, z) + .85 : y, z]);
+  const SL = [[-26.3, TT + 1.2, -15.8], [-25.8, TT - 1.5, -16.6], [-25, 5.6, -18.6], [-24.4, 3.9, -22.6], [-23.2, 2.9, -26.6], [-21.4, 2.2, -30.6], [-18.6, 1.75, -34], [-14.8, 1.4, -35.6], [-11, 1.05, -35.4], [-8, 0.75, -34], [-5.5, 0.4, -31.5]].map(([x, y, z]) => [x, y === null ? land(x, z) + .85 : y, z]);
   const sf = crs(SL, false), N = 340, R = .62;
   zone("out", () => { const frame = u => { const t = along(sf, u), up = [0, 1, 0], sd = [t[2], 0, -t[0]], l = Math.hypot(sd[0], sd[2]) || 1; return [t, [sd[0]/l, 0, sd[2]/l]]; };
     const pt = (u, a, r) => { const p = sf(u), [, s] = frame(u); return [p[0] + s[0]*Math.cos(a)*r, p[1] - Math.sin(a)*r + .2, p[2] + s[2]*Math.cos(a)*r]; };
@@ -62,9 +62,9 @@ export function addBackyard(K, h){
     sheet("slide", 40, 10, (s, q) => pt(s*cut, PI*.1 + q*PI*.8, R - .01), { both: true, uv: (s, q) => [s*6, q*2] });
     for (const sg of [0, 1]) tube("white", Array.from({ length: N + 1 }, (_, i) => pt(cut + i/N*(1 - cut), sg*PI, R + .03)), .045, 6);
     // steel columns from the trough down to the ground (the cliff ones are tall), and LED rings around the drop tube
-    for (let i = 10; i < 40; i++){ const u = cut + i/40*(1 - cut), p = sf(u); if (Math.hypot(p[0] + 33, p[2] + 8) < 9.5) continue; const g = land(p[0], p[2]), y0 = (p[2] > -36 && p[0] > -44 && p[0] < 16) ? -.02 : g; if (p[1] - .5 - y0 < .4) continue; cyl("metal", p[0], y0 - .3, p[2], .09, p[1] - .4 - y0 + .3, 10); }
+    for (let i = 10; i < 40; i++){ const u = cut + i/40*(1 - cut), p = sf(u); if (Math.hypot(p[0] + 33, p[2] + 8) < 9.5) continue; const g = land(p[0], p[2]), y0 = (p[2] > -36 && p[0] > -44 && p[0] < 16) ? -.02 : g; if (p[1] - .5 - y0 < .4) continue; cyl("metal", p[0], y0 - .3, p[2], .09, p[1] - .52 - y0 + .3, 10); }
     for (let i = 1; i < 8; i++) tube("led", Array.from({ length: 17 }, (_, k) => pt(i/8*cut, k/16*2*PI, R + .05)), .02, 5);
-    for (let i = 0; i < 18; i++){ const u = .62 + i*.019; tube("led", Array.from({ length: 9 }, (_, k) => pt(u, k/8*PI, R + .05)), .025, 5, { t: [.2, .7, 1] }); }   // water jets that push you back up the hill
+    for (let i = 0; i < 18; i++){ const u = .62 + i*.019; tube("led", Array.from({ length: 9 }, (_, k) => pt(u, k/8*PI, R + .05)), .025, 5, { t: [.2, .7, 1] }); }   // blue LED rings near the bottom
     // the launch pod on the tower top: a glass tube open toward the deck, a stone plinth with two steps, a lit ring that counts you down
     const s0 = SL[0], cx = s0[0], cz = s0[2], da = Math.atan2(3.8, -4.7), dw = .62, ring = (r, y0, y1, m, o) => sheet(m, 30, 1, (u, q) => { const a = da + dw + (2*PI - 2*dw)*u; return [cx + Math.cos(a)*r, y0 + (y1 - y0)*q, cz + Math.sin(a)*r]; }, o);
     lathe("lstone", cx, TT, cz, [[1.25, 0], [1.25, .2], [1.05, .2], [1.05, .4], [.001, .4]], 32); for (const k of [0, 1]) at(cx + Math.cos(da)*(1.25 + .3 + k*.3), TT, cz + Math.sin(da)*(1.25 + .3 + k*.3), -da, () => box("lstone", -.15, 0, -.9, .15, .2*(2 - k) - .001, .9));

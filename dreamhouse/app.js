@@ -1,15 +1,15 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217g";
-import { buildHouse, UP } from "./house.js?v=20261217g";
-import { PIC } from "./textures.js?v=20261217g";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217g";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217g";
-import { wingParts } from "./wingapp.js?v=20261217g";
-import { sportsParts } from "./sportsapp.js?v=20261217g";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217g";
-const V = "20261217g", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217i";
+import { buildHouse, UP } from "./house.js?v=20261217i";
+import { PIC } from "./textures.js?v=20261217i";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217i";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217i";
+import { wingParts } from "./wingapp.js?v=20261217i";
+import { sportsParts } from "./sportsapp.js?v=20261217i";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217i";
+const V = "20261217i", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   // kitchen: rough = has its own shininess picture
