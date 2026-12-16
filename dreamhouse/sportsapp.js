@@ -1,13 +1,13 @@
-/* The basketball court's moving parts: the two roof halves slide out over the lawn and the glass side walls sink into the floor,
+/* The basketball court's moving parts: the two roof halves fold up on hinges at the outer walls and the glass side walls sink into the floor,
    so the court becomes an outdoor court. One switch by the walkway door runs both. Called once from app.js with H.court. */
 export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
-  const doors = doorParts({ THREE, scene, H, keep, S, me }), lift = liftParts({ THREE, scene, H, keep, S, me, say }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { tools: [...rides0.tools, ...lift.tools], get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); lift.step(dt); } }, C = H.court; if (!C) return rides;
+  const doors = doorParts({ THREE, scene, H, keep, S, me }), lift = liftParts({ THREE, scene, H, keep, S, me, say }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { tools: [...rides0.tools, ...lift.tools, ...seatParts({ H, me })], get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); lift.step(dt); } }, C = H.court; if (!C) return rides;
   const cm = (C.x0 + C.x1)/2, g = new THREE.Group(); scene.add(g);
   const metal = keep(new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: .45, metalness: 1 })), wood = keep(new THREE.MeshStandardMaterial({ color: 0xb08a62, roughness: .7 }));
   const glass = keep(new THREE.MeshStandardMaterial({ color: 0x0a1012, roughness: .05, transparent: true, opacity: .18, depthWrite: false, side: THREE.DoubleSide }));
   const boxM = (w, h, d, m) => new THREE.Mesh(keep(new THREE.BoxGeometry(w, h, d)), m);
   // roof halves: dark metal on top, timber underneath
-  const roof = [-1, 1].map(s => { const o = new THREE.Group(), w = (C.x1 - C.x0)/2 + .3, d = C.z1 - C.z0 + .6; const top = boxM(w, .16, d, metal); top.position.y = .18; const und = boxM(w, .1, d, wood); o.add(top, und); o.userData.x = cm + s*w/2; o.position.set(o.userData.x, C.roof + .05, (C.z0 + C.z1)/2); g.add(o); return o; });
+  const roof = [-1, 1].map(s => { const o = new THREE.Group(), w = (C.x1 - C.x0)/2 + .3, d = C.z1 - C.z0 + .6; const top = boxM(w, .16, d, metal); top.position.set(-s*w/2, .18, 0); const und = boxM(w, .1, d, wood); und.position.x = -s*w/2; o.add(top, und); o.userData.s = s; o.position.set(cm + s*w, C.roof + .05, (C.z0 + C.z1)/2); g.add(o); return o; });   // each half hinges on its outer wall and folds up to stand on it
   // glass wall panels on both long sides (the west side leaves the walkway door)
   const spans = [[C.x0 - .2, [[C.z0, -6.9], [-4.7, C.z1]]], [C.x1 + .2, [[C.z0, C.z1]]]], panels = [];
   for (const [x, list] of spans) for (const [a, b] of list){ const n = Math.max(1, Math.round((b - a)/2.9)), w = (b - a)/n; for (let i = 0; i < n; i++){ const p = new THREE.Group(), z = a + w*(i + .5);
@@ -19,11 +19,14 @@ export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say })
   tools.push(...rides.tools);
   return { tools, get open(){ return k; }, get riding(){ return rides.riding; }, step(dt){ rides.step(dt); if (Math.abs(goal - k) < 1e-4) return; k += Math.sign(goal - k)*Math.min(Math.abs(goal - k), dt/6);
     const e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2)/2, r = Math.min(1, e*1.6), w = Math.max(0, e*1.6 - .6)/1;
-    roof.forEach((o, i) => { o.position.x = o.userData.x + (i ? 1 : -1)*8*r; }); panels.forEach(p => { p.position.y = -C.h*Math.min(1, w); p.visible = w < .999; });
+    roof.forEach(o => { o.rotation.z = -o.userData.s*r*Math.PI*.49; }); panels.forEach(p => { p.position.y = -C.h*Math.min(1, w); p.visible = w < .999; });
     col.forEach((c, i) => { c[5] = w > .7 ? -99 : top[i]; }); } };
 }
 
-/* Doors that swing open by themselves as you walk up to them (the big front doors), and swing shut behind you. */
+/* Seats you can sit in (loungers, the fire pit couch): E sits you down facing the view, you can turn your head but not all the way round; walking or E again stands you up (app.js holds you there while me.seat is set). */
+function seatParts({ H, me }){ return (H.seats || []).map((q, i) => ({ id: "seat" + i, tool: true, at: [q.x, q.y - .55, q.z], r: .55, reach: 2.6, get label(){ return me.seat === q ? "Stand up" : "Sit down"; }, fn(){ if (me.seat === q){ me.seat = null; return; } me.seat = q; me.yaw = q.yaw; me.pitch = q.pitch || 0; me.vx = me.vz = 0; } })); }
+/* Doors that swing open by themselves as you walk up to them (the big front doors), and swing shut behind you.
+   The lake-side glass walls are sliding panels: the one you walk up to slides aside over its neighbor. */
 function doorParts({ THREE, scene, H, keep, S, me }){
   const list = (H.doors || []).map(d => { const g = new THREE.Group(), W = Math.abs(d.w), s = Math.sign(d.w), wood = keep(new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: .55 })), metal = keep(new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: .35, metalness: .9 })), glass = keep(new THREE.MeshStandardMaterial({ color: 0x0c1214, roughness: .05, transparent: true, opacity: .35 }));
       const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(keep(geo), m); o.position.set(x, y, z); g.add(o); return o; };
@@ -32,7 +35,17 @@ function doorParts({ THREE, scene, H, keep, S, me }){
       add(new THREE.BoxGeometry(.22, d.h - .9, .1), glass, s*(W - .5), d.h/2, 0);   // a tall glass slot by the free edge
       for (const z of [-.12, .12]) { add(new THREE.BoxGeometry(.04, 1.8, .04), metal, s*(W - .95), 1.15, z); for (const y of [.35, 1.95]) add(new THREE.BoxGeometry(.04, .04, .12), metal, s*(W - .95), y, z*.6); }   // long pull bars both sides
       g.position.set(d.hinge[0], d.y, d.hinge[1]); scene.add(g); const c = H.colliders[d.col], top = c ? c[5] : 0; return { d, g, c, top, k: 0 }; });
-  return dt => { for (const o of list){ const d = o.d, mx = d.hinge[0] + d.w/2, near = Math.hypot(me.x - mx, me.z - d.hinge[1]) < 3.4 && Math.abs(me.y - d.y) < 1.6, goal = near ? 1 : 0;
+  const gM = keep(new THREE.MeshStandardMaterial({ color: 0x0d1416, roughness: .04, metalness: .2, transparent: true, opacity: .2, depthWrite: false })), fM = keep(new THREE.MeshStandardMaterial({ color: 0x2a1d14, roughness: .5 })), hM = keep(new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: .3, metalness: .9 }));
+  const runs = {}; (H.glassdoors || []).forEach((d, i) => { const g = new THREE.Group(), w = d.x1 - d.x0, m = (geo, mat, x, y) => { const o = new THREE.Mesh(keep(geo), mat); o.position.set(x, y, 0); g.add(o); return o; };
+    m(new THREE.BoxGeometry(w - .1, d.h - .1, .02), gM, 0, d.h/2).renderOrder = 3; for (const [x, y, sx, sy] of [[0, .035, w, .07], [0, d.h - .035, w, .07], [-w/2 + .035, d.h/2, .07, d.h], [w/2 - .035, d.h/2, .07, d.h]]) m(new THREE.BoxGeometry(sx, sy, .05), fM, x, y);
+    for (const s of [-1, 1]) m(new THREE.BoxGeometry(.03, .9, .04), hM, s*(w/2 - .15), 1.05);
+    g.position.set((d.x0 + d.x1)/2, 0, d.z); scene.add(g); const c = H.colliders[d.col], key = d.x0 < -4.19 ? "a" : "b"; (runs[key] = runs[key] || []).push({ d, g, c, top: c ? c[5] : 0, k: 0, w, s: 1 }); });
+  let pick = {};
+  const slide = dt => { for (const key in runs){ const L = runs[key], near = Math.abs(me.z + 20) < 2.4 && me.y < 1.6; let t = -1;
+      if (near){ t = L.findIndex(o => me.x >= o.d.x0 && me.x < o.d.x1); if (Math.abs(me.z + 20) < .6 && pick[key] >= 0 && L[pick[key]].k > .3) t = pick[key]; } pick[key] = t;
+      L.forEach((o, i) => { const goal = i === t ? 1 : 0; if (Math.abs(goal - o.k) < 1e-4) return; if (goal && o.k < .02){ const mid = (o.d.x0 + o.d.x1)/2; o.s = i === 0 ? 1 : i === L.length - 1 ? -1 : me.x < mid ? 1 : -1; S.tone(300, 220, .25, .015, "sine"); }
+        o.k += Math.sign(goal - o.k)*Math.min(Math.abs(goal - o.k), dt/.6); const e = o.k*o.k*(3 - 2*o.k); o.g.position.x = (o.d.x0 + o.d.x1)/2 + o.s*e*o.w*.93; o.g.position.z = o.d.z + (i % 2 ? .05 : -.05)*(e > 0 ? 1 : 0); if (o.c) o.c[5] = e > .55 ? -99 : o.top; }); } };
+  return dt => { slide(dt); for (const o of list){ const d = o.d, mx = d.hinge[0] + d.w/2, near = Math.hypot(me.x - mx, me.z - d.hinge[1]) < 3.4 && Math.abs(me.y - d.y) < 1.6, goal = near ? 1 : 0;
       if (Math.abs(goal - o.k) < 1e-4) continue; if (goal && !o.k) S.tone(160, 120, .5, .03, "triangle"); o.k += Math.sign(goal - o.k)*Math.min(Math.abs(goal - o.k), dt/.7); const e = o.k*o.k*(3 - 2*o.k);
       o.g.rotation.y = d.open*e*Math.PI*.48; if (o.c) o.c[5] = e > .25 ? -99 : o.top; } };
 }
