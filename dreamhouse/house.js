@@ -1,12 +1,12 @@
 /* The dream house: every wall, window and piece of furniture, in meters. x = right, y = up, z = toward the front yard.
    Modeled by eye from reference photos of a brick estate; the floor plan is our own. Runs in the browser and in node (see src/bake.mjs). */
-import { makeKit } from "./kit.js?v=20261216a";
-import { addKitchen } from "./kitchen.js?v=20261216a";
-import { addLodge } from "./lodge.js?v=20261216a";
-import { addWing } from "./wing.js?v=20261216a";
-import { addGrounds } from "./grounds.js?v=20261216a";
-import { addBackyard } from "./backyard.js?v=20261216a";
-import { addLower } from "./lowerlevel.js?v=20261216a";
+import { makeKit } from "./kit.js?v=20261216b";
+import { addKitchen } from "./kitchen.js?v=20261216b";
+import { addLodge } from "./lodge.js?v=20261216b";
+import { addWing } from "./wing.js?v=20261216b";
+import { addGrounds, HOLES } from "./grounds.js?v=20261216b";
+import { addBackyard } from "./backyard.js?v=20261216b";
+import { addLower } from "./lowerlevel.js?v=20261216b";
 // material: a = average color for bounced light, occ 0 = casts no shadow (glass, leaves, glowing parts)
 export const MATS = { kfloor: { a: [.058,.031,.021] }, kmarble: { a: [.74,.73,.72] }, koak: { a: [.62,.42,.22] }, kslate: { a: [.06,.062,.068] }, ktile: { a: [.8,.79,.77] }, ksnake: { a: [.22,.19,.16] }, kpaint: { a: [.86,.85,.83] }, kcream: { a: [.72,.67,.6] }, kwall: { a: [.66,.61,.54] }, kbead: { a: [.84,.83,.81] }, kglaze: { a: [.88,.88,.87] }, ksteel: { a: [.42,.42,.42] }, nickel: { a: [.5,.49,.47] }, kdark: { a: [.02,.02,.022] }, kglass: { a: [.01,.01,.01] }, kprops: { a: [.35,.22,.08] }, kleaf: { a: [.06,.14,.03] },  brick: { a: [.36,.19,.14] }, slate: { a: [.12,.13,.15] }, trimw: { a: [.8,.79,.75] }, paint: { a: [.8,.79,.76] }, wall: { a: [.62,.58,.53] }, ceil: { a: [.82,.81,.79] }, bead: { a: [.8,.79,.77] }, black: { a: [.03,.03,.035] },
   wood: { a: [.13,.07,.045] }, oak: { a: [.5,.34,.2] }, teak: { a: [.36,.27,.19] }, marble: { a: [.78,.77,.75] }, soap: { a: [.09,.1,.11] }, steel: { a: [.5,.5,.5] }, brass: { a: [.6,.45,.22] }, chrome: { a: [.7,.7,.7] },
@@ -63,16 +63,16 @@ export function buildHouse(props){
   const room = (z, m = "wall", t) => [z, m, t];
   fl("kitchen", "kfloor", -3.9, -8.85, 5.9, -3.1, 0, { swap: true }); cl("kitchen", "kbead", -3.9, -8.85, 5.9, -3.1, 3);
   addKitchen(K);
-  const L = addLodge(K, { UP, fl, cl, can, plant, pine, cards, lantern, sconce, tableLamp, pic, LAMP, WARM });
+  const L = addLodge(K, { HOLES, UP, fl, cl, can, plant, pine, cards, lantern, sconce, tableLamp, pic, LAMP, WARM });
   const W = addWing(K, { UP, can, trimLine, plant, LAMP }, { xs: [-41, -33, -25], z0: -16.85, zd: -9, zh: -8.8 }), ow = W.find(r => r.id === "owen").stain;
   const GR = addGrounds(K, { can, plant, cards, lantern, pine, land: L.land, WARM });
   const BY = addBackyard(K, { lantern, pine, land: L.land, TT: 9.9 });
   const LL = addLower(K, { can, WARM });
   const rooms = [...L.rooms.slice(0, 9), ...W.map(r => ({ name: r.name + "'s room", at: r.stand, look: r.look })), ...L.rooms.slice(9), ...GR.rooms, ...BY.rooms, ...LL.rooms];
   const secrets = [...L.secrets, { id: "stain", label: "Look at the stain", dot: true, at: ow, r: .28, from: [ow[0] + .9, ow[1] + .85, ow[2] + 1], say: "We don't talk about it." }, { id: "ball", label: "Shoot the ball", dot: true, at: GR.ball, r: .35, act: "shoot" }];
-  const stairY = (x, z, y) => { const a = LL.stairY(x, z, y), b = L.stairY(x, z, y); return a === null ? b : b === null ? a : Math.max(a, b); };
+  const stairY = (x, z, y) => { let v = null; for (const f of [LL.stairY, L.stairY, GR.stairY]){ const a = f(x, z, y); if (a !== null && a !== undefined && (v === null || a > v)) v = a; } return v; };
   const roomAt = (x, y, z) => { for (const q of [...LL.zones, ...GR.zones]) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3] && y >= q[4] && y < q[5]) return q[6]; return L.roomAt(x, y, z); };
   const zinfo = { ...L.zinfo, ...GR.zinfo, ...LL.zinfo }, EXPO = { great: 1.7, lib: 1.8, foyer: 1.05, court: .55, hall: 1.4, tw0: 1.9, tw1: 2.1, tw2: 2.6, br_bridger: 1.8, br_jess: 1.8, glounge: 2, game: 1.5, gsim: 1.4, gym: 1.4, tun: 1.8, thr: 1.5, bar: .9 };
   for (const k in EXPO) if (zinfo[k]) zinfo[k] = { ...zinfo[k], exp: EXPO[k] };
-  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, golfsim: LL.golfsim, zinfo, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
+  return { ...L, rooms, secrets, roomAt, stairY, sliders: LL.sliders, golfsim: LL.golfsim, zinfo, hoop: GR.hoop, ball: GR.ball, court: GR.court, garage: GR.garage, kart: BY.kart, golf: BY.golf, range: BY.range, slide: BY.slide, holes: HOLES, wing: W, levels: null, groups: [...K.groups.values()], charts: K.charts, lights: K.lights, colliders: K.colliders, floors: K.floors };
 }

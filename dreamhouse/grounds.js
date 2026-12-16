@@ -1,6 +1,8 @@
 /* The Compound's grounds east and north of the lodge: the loop driveway, the 12-car garage, the sports pavilion
    (basketball court with a roof and side walls that open, the gym beside it), the tennis court and the covered walkways.
    The moving roof and walls are made in sportsapp.js from H.court. Runs in the browser and in node (src/bake.mjs). */
+// openings in the lawn (the garage ramp, the stairwell down from the gym walkway): no grass there and the land is not ground
+export const HOLES = [[3.9, 30, 8.6, 46], [33, 8.3, 35, 14.3]];
 export function addGrounds(K, h){
   const { at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, wall, block, blockAt, post, floor, light, rnd, seed } = K, PI = Math.PI;
   const { can, plant, cards, lantern, pine, land, WARM } = h, COOL = [.85, .93, 1], T = .3, GY = -.15, zones = [], Z = (x0, z0, x1, z1, y0, y1, n) => zones.push([x0, z0, x1, z1, y0, y1, n]);
@@ -24,45 +26,63 @@ export function addGrounds(K, h){
   // the road out: from the far side of the ring, downhill and away
   zone("out", () => sheet("asphalt", 2, 30, (s, q) => { const z = 53 + q*80, x = -13 + Math.sin(q*2.6)*12 + (s - .5)*6.6; return [x, land(x, z) + .05, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] }));
 
-  /* ---------- the garage: 12 cars in two rows, a lift in the detailing bay, a glass lounge at the end ---------- */
-  const G = { x0: 4, x1: 38, z0: 8, z1: 30, h: 4.6, bays: 6, bw: 4.5 }, LX = G.x0 + G.bays*G.bw;   // lounge from LX to x1
-  asph(1, 30, 38, 38);
-  { const doors = []; for (let i = 0; i < G.bays; i++){ const c = G.x0 + G.bw*(i + .5); doors.push([c - 1.95, c + 1.95, 0, 3]); }
-    wall("x", G.z1, T, G.x0, G.x1, -.3, G.h, [...doors, [LX + 1, LX + 2.3, 0, 2.5], [LX + 2.8, G.x1 - 1, .9, 3.4]], STONE, room("garage", "wall"), { step: .6 });
-    wall("x", G.z0, T, G.x0, G.x1, -.3, G.h, [[33, 35, 0, 2.5], [8, 24, 2.2, 3.8]], room("garage", "wall"), STONE, { step: .6 });
-    wall("z", G.x0, T, G.z0, G.z1, -.3, G.h, [[14, 24, 2.2, 3.8]], room("garage", "wall"), STONE, { step: .6 });
-    wall("z", G.x1, T, G.z0, G.z1, -.3, G.h, [[12, 26, .9, 3.6]], STONE, room("garage", "wall"), { step: .6 });
-    zone("out", () => { for (const [a, b] of [[8, 24]]) quad("glass", [a, 2.2, G.z0], [b - a, 0, 0], [0, 1.6, 0], { step: 9 }); quad("glass", [G.x0, 2.2, 24], [0, 0, -10], [0, 1.6, 0], { step: 9 }); quad("glass", [G.x1, .9, 12], [0, 0, 14], [0, 2.7, 0], { step: 9 }); quad("glass", [LX + 2.8, .9, G.z1], [G.x1 - LX - 3.8, 0, 0], [0, 2.5, 0], { step: 9 }); box("metal", LX + .95, 0, G.z1 - .16, LX + 1.05, 2.55, G.z1 + .16); box("metal", LX + 2.25, 0, G.z1 - .16, LX + 2.35, 2.55, G.z1 + .16); box("metal", LX + .95, 2.5, G.z1 - .16, LX + 2.35, 2.6, G.z1 + .16);
-      // roll-up doors standing open (the slats sit up in the ceiling), a timber fascia over them, a metal roof
-      for (const [a, b] of doors) { box("metal", a, 3, G.z1 - .5, b, 3.35, G.z1 - .15); for (const x of [a, b]) box("metal", x - .06, 0, G.z1 - .2, x + .06, 3, G.z1 + .05); }
-      box("timber", G.x0 - .4, G.h - .2, G.z1 + .15, G.x1 + .4, G.h + .2, G.z1 + 1.4); box("metal", G.x0 - .5, G.h, G.z0 - .5, G.x1 + .5, G.h + .25, G.z1 + 1.5, { step: 1.4 }); for (const d of doors) can((d[0] + d[1])/2, G.h - .2, G.z1 + .8, 3); });
-    fl("garage", "stone", G.x0, G.z0, LX, G.z1, 0); zone("garage", () => quad("ceil", [G.x0, G.h - .3, G.z0], [G.x1 - G.x0, 0, 0], [0, 0, G.z1 - G.z0], { step: .8 }));
-    asph(G.x0, G.z1, G.x1, G.z1 + .2); Z(G.x0, G.z0, G.x1, G.z1, -1, G.h, "garage"); }
+  /* ---------- the garage, all underground at the basement's level: 12 cars, a lift in the detailing bay, a lounge at the end.
+     Cars come down a ramp from the end of the loop drive (bay 2 is the lane), people come in by the tunnel or the stair by the gym ---------- */
+  const GB = -3.6, G = { x0: -5, x1: 38, z0: 8, z1: 30, h: 3.3, bays: 8, bw: 4.5, y: GB }, LX = G.x0 + G.bays*G.bw, GT = GB + G.h, RP = { x0: 3.9, x1: 8.6, z0: G.z1, z1: 46 }, S2 = { x0: 33, x1: 35, zt: 8.3, zb: 14.3 };
+  const lane = 2, bayX = i => G.x0 + G.bw*(i + .5), front = [0, 1, 3, 4, 5, 6], back = [0, 1, 2, 4, 5], liftBay = 6;
+  // the ramp: concrete with grooves, stone retaining walls that rise a little above the lawn, a roll-up door at the bottom
+  zone("out", () => { sheet("cap", 2, 16, (s, q) => { const z = RP.z0 + (RP.z1 - RP.z0)*q, x = RP.x0 + (RP.x1 - RP.x0)*s; return [x, GB + (GY - GB)*q, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, p[2]*.5] });
+    for (let i = 1; i < 32; i++){ const q = i/32, z = RP.z0 + (RP.z1 - RP.z0)*q; quad("black", [RP.x0 + .2, GB + (GY - GB)*q + .006, z], [RP.x1 - RP.x0 - .4, 0, 0], [0, .004, -.04], { step: 9 }); }
+    for (const [x, s] of [[RP.x0, 1], [RP.x1, -1]]){ sheet("lstone", 16, 1, (u, q) => { const z = RP.z0 + (RP.z1 - RP.z0)*u, yb = GB + (GY - GB)*u; return [x, yb + (GY + .6 - yb)*q, z]; }, { flip: s < 0, uv: (u, q, p) => [p[2]*.6, p[1]*.6] }); box("cap", x - (s > 0 ? .3 : 0), GY + .6, RP.z0, x + (s > 0 ? 0 : .3), GY + .68, RP.z1); }
+    for (let i = 0; i < 4; i++){ const z = RP.z0 + 2 + i*4, y = GB + (GY - GB)*(z - RP.z0)/(RP.z1 - RP.z0); for (const x of [RP.x0 + .06, RP.x1 - .06]) light(x, y + 1, z, 2, WARM, { r: .1 }); }
+    box("metal", RP.x0, GT - .45, G.z1 - .2, RP.x1, GT - .1, G.z1 + .3); for (const x of [RP.x0, RP.x1]) box("metal", x - .08, GB, G.z1 - .1, x + .08, GT - .45, G.z1 + .3); });
+  block(RP.x0 - .3, RP.z0, RP.x0, RP.z1, GB, GY + .7); block(RP.x1, RP.z0, RP.x1 + .3, RP.z1, GB, GY + .7);
+  asph(-1, 46, RP.x1 + 1.5, 51); asph(RP.x1, 44, RP.x1 + 1.5, 46);
+  // the shell: concrete walls, the ramp door in front, the tunnel door at the back, a door into the lounge
+  { wall("x", G.z1, T, G.x0, G.x1, GB, GT, [[RP.x0, RP.x1, GB, GB + 2.8]], ["out", "lstone"], room("garage", "wall"), { step: .6 });
+    wall("x", G.z0, T, G.x0, LX, GB, GT, [[12.45, 14.15, GB, GB + 2.4]], room("garage", "wall"), null, { step: .6 }); wall("x", G.z0, T, LX, G.x1, GB, GT, [], room("glounge", "wall"), null, { step: .6 });
+    wall("z", G.x0, T, G.z0, G.z1, GB, GT, [], room("garage", "wall"), null, { step: .6 }); wall("z", G.x1, T, G.z0, G.z1, GB, GT, [], null, room("glounge", "wall"), { step: .6 });
+    fl("garage", "stone", G.x0, G.z0, LX, G.z1, GB); zone("garage", () => quad("ceil", [G.x0, GT - .3, G.z0], [LX - G.x0, 0, 0], [0, 0, G.z1 - G.z0], { step: .8 }));
+    Z(G.x0, G.z0, LX, G.z1, GB - .5, GT, "garage"); }
   const CARS = [[1.2, .1, .08], [.04, .05, .06], [.9, .9, .92], [.1, .2, .55], [.95, .62, .05], [.12, .3, .16], [.55, .05, .06], [.3, .3, .32], [.9, .4, .06], [.05, .4, .6], [.75, .75, .7], [.2, .12, .4]];
-  const car = (x, z, ry, c, truck, y = 0) => at(x, y, z, ry, () => { const L = truck ? 2.5 : 2.3, Hb = truck ? .75 : .52, Wd = 1.0;
+  const car = (x, z, ry, c, truck, y = GB) => at(x, y, z, ry, () => { const L = truck ? 2.5 : 2.3, Hb = truck ? .75 : .52, Wd = 1.0;
     soft("white", 0, (truck ? .55 : .32), 0, L*2, Hb, Wd*2, .14, { t: c, seg: 7 }); soft("kglass", truck ? .3 : -.15, (truck ? .55 : .32) + Hb - .05, 0, truck ? 1.8 : 2.0, truck ? .55 : .42, Wd*1.75, .18, { seg: 7 });
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) at(sx*L*.66, truck ? .42 : .34, sz*(Wd - .02), 0, () => { cyl("black", 0, -.13, 0, truck ? .42 : .34, .26, 18); cyl("chrome", 0, .13, 0, truck ? .25 : .22, .005, 14); }, PI/2);
     for (const sz of [-1, 1]){ quad("glow", [L + .001, (truck ? .85 : .55), sz*.7 - .15*sz], [0, 0, sz*.3], [0, .07, 0]); quad("led", [-L - .001, (truck ? .85 : .6), sz*.7], [0, 0, -sz*.3], [0, .05, 0], { t: [1, .05, .05] }); }
-    if (!y) blockAt(L*2 + .3, Wd*2 + .3, 1.6); });
-  zone("garage", () => { for (let i = 0; i < G.bays; i++){ const x = G.x0 + G.bw*(i + .5);
-      car(x, 25.6, -PI/2, CARS[i], i === 5); if (i !== 4) car(x, 12.6, PI/2, CARS[6 + i], false);
-      for (const z of [12.6, 25.6]){ quad("led", [x - 1.3, .005, z - 2.7], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); quad("led", [x - 1.3, .005, z + 2.65], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); }
-      for (const z of [12.6, 19, 25.6]) can(x, G.h - .3, z, 5); if (i) box("cap", G.x0 + G.bw*i - .06, 0, 9.4, G.x0 + G.bw*i + .06, .12, 16); }
+    if (y === GB) blockAt(L*2 + .3, Wd*2 + .3, 1.6); });
+  zone("garage", () => { let n = 0; front.forEach(i => car(bayX(i), 25.6, -PI/2, CARS[n++], i === 6)); back.forEach(i => car(bayX(i), 12.6, PI/2, CARS[n++], false));
+    for (let i = 0; i < G.bays; i++){ const x = bayX(i); if (i !== lane) for (const z of [12.6, 25.6]){ quad("led", [x - 1.3, GB + .005, z - 2.7], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); quad("led", [x - 1.3, GB + .005, z + 2.65], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); }
+      for (const z of [12.6, 19, 25.6]) can(x, GT - .3, z, 4); if (i && i !== lane && i !== lane + 1) box("cap", G.x0 + G.bw*i - .06, GB, 9.4, G.x0 + G.bw*i + .06, GB + .12, 16); }
     // the detailing bay: a two-post lift holding the 12th car up, tool chests and a hose reel
-    const bx = G.x0 + G.bw*4.5; for (const s of [-1, 1]){ box("padorange", bx + s*1.55 - .14, 0, 12.6 - .2, bx + s*1.55 + .14, 3.6, 12.6 + .2); post(bx + s*1.55, 12.6, .25, 0, 3.6); for (const d of [-1.1, 1.1]) box("steel", bx + s*1.55 - .05, 1.62, 12.6 + d*.0, bx + s*.3, 1.68, 12.6 + d); }
-    car(bx, 12.6, PI/2, CARS[10], false, 1.7); block(bx - 1.2, 10.2, bx + 1.2, 15, 1.4, 3.4);
-    for (const x of [bx - 1.6, bx + .6]) { box("padblue", x, 0, 8.35, x + 1, 1.1, 8.95); for (let k = 0; k < 6; k++) box("steel", x + .05, .15 + k*.16, 8.96, x + .95, .2 + k*.16, 8.97); box("black", x, 1.1, 8.35, x + 1, 1.14, 8.95); } block(bx - 1.6, 8.3, bx + 1.6, 9, 0, 1.2);
-    cyl("padorange", G.x0 + G.bw*3.5, 1.6, 8.45, .35, .25, 20); // hose reel on the back wall
-    // checkered floor stripe down the aisle and a big neon name over the lounge glass
-    for (let i = 0; i < 34; i++) quad(i % 2 ? "black" : "white", [G.x0 + i, .004, 18.6], [1, 0, 0], [0, 0, -.6], { step: 9 });
-    quad("led", [LX - .2, 3.3, 14], [0, 0, 10], [0, .12, 0], { t: [1, .25, .15] }); light(LX - 1, 3.2, 19, 2, [1, .3, .2], { r: .3 }); });
-  // the glass lounge: sofa facing the cars, a bar fridge, a TV, steps down for the tunnel later
-  wall("z", LX, .12, G.z0, G.z1, 0, G.h - .3, [[15, 17, 0, 2.5]], room("glounge", "wall"), room("garage", "wall"), { solid: true });
-  zone("glounge", () => { quad("glass", [LX + .07, .1, 9], [0, 0, 5.5], [0, 3.2, 0], { step: 9 }); fl("glounge", "wood", LX, G.z0, 35.4, G.z1, .01); fl("glounge", "wood", 37, G.z0, G.x1, G.z1, .01); fl("glounge", "wood", 35.4, 14.4, 37, G.z1, .01);
-    soft("leather", LX + 2.4, .08, 21, 1, .42, 4.2, .08, { seg: 6 }); soft("leather", LX + 2.75, .5, 21, .3, .5, 4.2, .07, { seg: 6 }); block(LX + 1.8, 18.8, LX + 3, 23.2, 0, .9);
-    box("black", G.x1 - .25, 1.2, 18.6, G.x1 - .2, 2.4, 22.8); box("steel", G.x1 - .9, 0, 26.5, G.x1 - .2, 1.6, 27.4); block(G.x1 - .95, 26.4, G.x1, 27.5, 0, 1.7);
-    soft("rug", LX + 3.5, .01, 21, 4, .02, 5, .01, { seg: 8, t: [.6, .5, .45] }); for (const z of [12, 20, 27]) can(LX + 3.5, G.h - .3, z, 2.5); });
-  Z(LX, G.z0, G.x1, G.z1, -1, G.h, "glounge");
+    const bx = bayX(liftBay); for (const s of [-1, 1]){ box("padorange", bx + s*1.55 - .14, GB, 12.6 - .2, bx + s*1.55 + .14, GT - .35, 12.6 + .2); post(bx + s*1.55, 12.6, .25, GB, GT); for (const d of [-1.1, 1.1]) box("steel", bx + s*1.55 - .05, GB + 1.42, 12.6 + d*.0, bx + s*.3, GB + 1.48, 12.6 + d); }
+    car(bx, 12.6, PI/2, CARS[n++], false, GB + 1.5); block(bx - 1.2, 10.2, bx + 1.2, 15, GB + 1.2, GT);
+    for (const x of [bx - 1.6, bx + .6]) { box("padblue", x, GB, 8.35, x + 1, GB + 1.1, 8.95); for (let k = 0; k < 6; k++) box("steel", x + .05, GB + .15 + k*.16, 8.96, x + .95, GB + .2 + k*.16, 8.97); box("black", x, GB + 1.1, 8.35, x + 1, GB + 1.14, 8.95); } block(bx - 1.6, 8.3, bx + 1.6, 9, GB, GB + 1.2);
+    cyl("padorange", bayX(7), GB + 1.6, 8.45, .35, .25, 20);
+    // checkered floor stripe down the aisle, a painted lane from the ramp door, a neon name over the lounge glass
+    for (let i = 0; i < LX - G.x0; i++) quad(i % 2 ? "black" : "white", [G.x0 + i, GB + .004, 18.6], [1, 0, 0], [0, 0, -.6], { step: 9 });
+    for (const x of [RP.x0 + .1, RP.x1 - .2]) quad("led", [x, GB + .005, G.z1 - .2], [.1, 0, 0], [0, 0, -8], { t: [1, .8, .3] });
+    quad("led", [LX - .2, GB + 2.5, 14], [0, 0, 10], [0, .12, 0], { t: [1, .25, .15] }); light(LX - 1, GB + 2.4, 19, 2, [1, .3, .2], { r: .3 }); });
+  // the lounge: sofa facing the cars through glass, a bar fridge, a TV, the stair up to the gym walkway
+  wall("z", LX, .12, G.z0, G.z1, GB, GT - .3, [[15, 17, GB, GB + 2.5]], room("glounge", "wall"), room("garage", "wall"), { solid: true });
+  zone("glounge", () => { quad("glass", [LX + .07, GB + .1, 9], [0, 0, 5.5], [0, 2.6, 0], { step: 9 }); fl("glounge", "wood", LX, G.z0, G.x1, G.z1, GB + .01); for (const [a, b, c, d] of [[LX, G.z0, S2.x0, G.z1], [S2.x1, G.z0, G.x1, G.z1], [S2.x0, S2.zb, S2.x1, G.z1]]) quad("ceil", [a, GT - .3, b], [c - a, 0, 0], [0, 0, d - b], { step: .8 });
+    soft("leather", LX + 2.4, GB + .08, 21, 1, .42, 4.2, .08, { seg: 6 }); soft("leather", LX + 2.75, GB + .5, 21, .3, .5, 4.2, .07, { seg: 6 }); block(LX + 1.8, 18.8, LX + 3, 23.2, GB, GB + .9);
+    box("black", G.x1 - .25, GB + 1.1, 18.6, G.x1 - .2, GB + 2.3, 22.8); box("steel", G.x1 - .9, GB, 26.5, G.x1 - .2, GB + 1.6, 27.4); block(G.x1 - .95, 26.4, G.x1, 27.5, GB, GB + 1.7);
+    soft("rug", LX + 3.5, GB + .01, 21, 4, .02, 5, .01, { seg: 8, t: [.6, .5, .45] }); for (const z of [12, 20, 27]) can(LX + 3.5, GT - .3, z, 2.5);
+    // stair: solid steps up to the walkway, glass rails, a slot of daylight overhead
+    const n = 20; for (let i = 0; i < n; i++){ const z1 = S2.zb - i*(S2.zb - S2.zt)/n, z0 = z1 - (S2.zb - S2.zt)/n, y = GB + (i + 1)*(GY - GB)/n; box("oak", S2.x0, y - .05, z0, S2.x1, y, z1); box("cap", S2.x0, GB, z0, S2.x1, y - .05, z1, { no: "Y" }); }
+    for (const x of [S2.x0 - .05, S2.x1 + .05]) { sheet("glass", 1, 1, (s, q) => { const z = S2.zb - (S2.zb - S2.zt)*s, y = GB + (GY - GB)*s; return [x, y + .05 + q*.95, z]; }, { both: true }); tube("chrome", [[x, GB + 1.02, S2.zb + .3], [x, GB + 1.02, S2.zb], [x, GY + 1.02, S2.zt]], .025, 6); } });
+  Z(LX, G.z0, G.x1, G.z1, GB - .5, GT, "glounge");
+  // at the top: the stairwell is open to the sky under a glass canopy, with rails round it, off the gym's back walkway
+  zone("out", () => { for (const x of [S2.x0 - .05, S2.x1 + .05]) { quad("glass", [x, GY, S2.zb], [0, 0, S2.zt - S2.zb], [0, 1.05, 0], { step: 9 }); box("chrome", x - .03, GY + 1.02, S2.zt, x + .03, GY + 1.07, S2.zb); }
+    quad("glass", [S2.x0, GY, S2.zb + .05], [S2.x1 - S2.x0, 0, 0], [0, 1.05, 0], { step: 9 }); box("chrome", S2.x0, GY + 1.02, S2.zb + .02, S2.x1, GY + 1.07, S2.zb + .08);
+    for (const s of [-1, 1]) sheet("lstone", 20, 1, (u, q) => { const x = s < 0 ? S2.x0 : S2.x1, z = S2.zt + (S2.zb - S2.zt)*u, yb = GB + (GY - GB)*(1 - u); return [x, yb + (GY - yb)*q, z]; }, { flip: s > 0 });
+    box("metal", S2.x0 - .4, 2.9, S2.zt - .2, S2.x1 + .4, 3.05, S2.zb + .2); for (const [x, z] of [[S2.x0 - .3, S2.zb], [S2.x1 + .3, S2.zb]]) cbox("metal", x, GY, z, .1, 3.05 - GY, .1); can((S2.x0 + S2.x1)/2, 2.9, 11, 2); });
+  block(S2.x0 - .12, S2.zt, S2.x0, S2.zb + .1, GB, GY + 1.1); block(S2.x1, S2.zt, S2.x1 + .12, S2.zb + .1, GB, GY + 1.1); block(S2.x0, S2.zb, S2.x1, S2.zb + .12, GY - .5, GY + 1.1);
+  const holes = HOLES;
+  const gStair = (x, z, y) => { let v = null;
+    if (x >= RP.x0 && x <= RP.x1 && z >= RP.z0 && z <= RP.z1) v = GB + (GY - GB)*(z - RP.z0)/(RP.z1 - RP.z0);
+    if (x >= S2.x0 - .02 && x <= S2.x1 + .02 && z >= S2.zt - .02 && z <= S2.zb + .02) v = Math.min(GY, Math.max(GB, GB + (GY - GB)*(S2.zb - z)/(S2.zb - S2.zt)));
+    return v !== null && v <= y + .55 ? v : null; };
 
   /* ---------- the sports pavilion: basketball court under a roof that slides open, glass walls that lift, the gym beside it ---------- */
   const C = { x0: 22, x1: 36, z0: -17, z1: -2.5, h: 5.6, roof: 7.2 }, cm = (C.x0 + C.x1)/2;
@@ -97,7 +117,7 @@ export function addGrounds(K, h){
       soft("rug", 28, .01, 2, 3, .015, 2, .01, { seg: 6, t: [.15, .15, .17] }); });
     Z(C.x0, g0, C.x1, g1, -1, 3.6, "gym");
     // walkway from the gym's back door to the garage's lounge
-    pave(32, 6, 36, 8); zone("out", () => { box("timber", 31.8, 2.9, 5.9, 36.2, 3.1, 8.2); can(34, 2.9, 7, 2); }); }
+    pave(32, 6, 36, S2.zt); zone("out", () => { box("timber", 31.8, 2.9, 5.9, 36.2, 3.1, 8.2); can(34, 2.9, 7, 2); }); }
   // the court's moving walls need colliders that sportsapp.js can switch off: one per long side, the west one split around the walkway door
   const courtCol = K.colliders.length; block(C.x0 - .35, C.z0, C.x0 - .05, -6.8, 0, C.h); block(C.x0 - .35, -4.8, C.x0 - .05, C.z1, 0, C.h); block(C.x1 + .05, C.z0, C.x1 + .35, C.z1, 0, C.h);
   // the walkway door frame on the west side stays put
@@ -120,13 +140,13 @@ export function addGrounds(K, h){
     for (const x of [TN.x0 + 7, TN.x1 - 7]) at(x, -.1, TN.z1 - .8, PI, () => { box("teak", -1.2, .42, -.2, 1.2, .47, .2); for (const xx of [-1, 1]) box("metal", xx - .03, 0, -.18, xx + .03, .42, .18); blockAt(2.4, .45, .5); }); });
   for (const [a, b, c, d] of [[TN.x0, TN.z0 - .1, TN.x1, TN.z0 + .1], [TN.x0, TN.z1 - .1, TN.x1, TN.z1 + .1], [TN.x1 - .1, TN.z0, TN.x1 + .1, TN.z1], [TN.x0 - .1, TN.z0, TN.x0 + .1, TN.z1 - 3]]) block(a, b, c, d, -1, 3.2);
   block(tc[0] - .05, tc[1] - 6.45, tc[0] + .05, tc[1] + 6.45, -1, 1);
-  pave(10, 38, 14, 60, -.06); pave(38, 30, 42, 42, -.06);
+  pave(11.4, 46, 14, 60, -.06);
   // a few pines and lanterns to settle it all into the land
-  zone("out", () => { seed(97); for (const [x, z] of [[74, 20], [73, 5], [72, -10], [70, -30], [54, 40], [8, 46], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
+  zone("out", () => { seed(97); for (const [x, z] of [[74, 20], [73, 5], [72, -10], [70, -30], [54, 40], [6, 56], [44, -28], [-34, 30], [-38, 44], [-30, 56], [10, 66], [30, 68]]) pine(x + rnd()*2, z + rnd()*2, 11 + rnd()*7, land(x, z));
     for (const [x, z] of [[2, 31], [2, 37], [39, 31], [39, 37], [16, -4], [16, -7.6]]) lantern(x, -.1, z, 1, 4); });
   function fl(z, m, x0, z0, x1, z1, y){ zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); }
-  const rooms = [{ name: "Garage", at: [20, 0, 19.5], look: [8, 1, 25] }, { name: "Garage lounge", at: [37, 0, 16], look: [30, 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [17, -.1, 58.6], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
-  const zinfo = { garage: { probe: [20, 2, 19], exp: 1.2 }, glounge: { probe: [36, 1.6, 20], exp: 1.2 }, court: { probe: [cm, 2, -9.75], exp: 1.1 }, gym: { probe: [29, 1.6, 2], exp: 1.2 } };
+  const rooms = [{ name: "Garage", at: [20, GB, 19.5], look: [8, GB + 1, 25] }, { name: "Garage lounge", at: [36.5, GB, 17], look: [30, GB + 1.2, 20] }, { name: "Basketball court", at: [cm, 0, -5], look: [cm, 2.4, -15] }, { name: "Gym", at: [24, 0, 4.5], look: [33, 1.2, 0] }, { name: "Tennis court", at: [17, -.1, 58.6], look: [32, 1, 51] }, { name: "Driveway", at: [-13, GY, 30], look: [-13, 2, 40] }];
+  const zinfo = { garage: { probe: [14, GB + 1.8, 19], exp: 1.2 }, glounge: { probe: [36, GB + 1.6, 20], exp: 1.2 }, court: { probe: [cm, 2, -9.75], exp: 1.1 }, gym: { probe: [29, 1.6, 2], exp: 1.2 } };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
-  return { zones, rooms, zinfo, hoop: [cm, 3.05, C.z0 + .15 + 1.5], ball: [cm + 2, .12, -8], court: { ...C, col: courtCol }, garage: G };
+  return { zones, rooms, zinfo, holes, stairY: gStair, hoop: [cm, 3.05, C.z0 + .15 + 1.5], ball: [cm + 2, .12, -8], court: { ...C, col: courtCol }, garage: G };
 }
