@@ -4,15 +4,16 @@
    dot   = true shows a small glowing dot; leave it out to keep it secret
    from  = where the camera goes for a closer look (leave out for no zoom)
    say   = caption
+   label = what the "E" prompt says when you walk up to it
    act   = something that happens (built in app.js): drink, shoot, hearth, tv, bubbles
    Everything here counts toward "Found x of y". */
 export const SECRETS = [
-  { id: "stain",  dot: true, at: [-7.49, 3.95, -2.66], r: .28, from: [-7.15, 4.75, -1.75], say: "We don't talk about it." },
-  { id: "milk",   dot: true, at: [.15, .98, -6.0], r: .14, act: "drink" },
-  { id: "ball",   dot: true, at: [21, .12, -10.8], r: .35, act: "shoot" },
-  { id: "hearth", at: [-11.3, .4, -4.75], r: .5, act: "hearth" },
-  { id: "tv",     at: [-11.25, 1.95, -4.75], r: .6, act: "tv" },
-  { id: "tub",    at: [-1, .4, -17.2], r: .9, act: "bubbles" }
+  { id: "stain", label: "Look at the stain",  dot: true, at: [-7.49, 3.95, -2.66], r: .28, from: [-7.15, 4.75, -1.75], say: "We don't talk about it." },
+  { id: "milk", label: "Take the shot of milk",   dot: true, at: [.15, .98, -6.0], r: .14, act: "drink" },
+  { id: "ball", label: "Shoot the ball",   dot: true, at: [21, .12, -10.8], r: .35, act: "shoot" },
+  { id: "hearth", label: "Fire on / off", at: [-11.3, .4, -4.75], r: .5, act: "hearth" },
+  { id: "tv", label: "TV on / off",     at: [-11.25, 1.95, -4.75], r: .6, act: "tv" },
+  { id: "tub", label: "Bubbles on / off",    at: [-1, .4, -17.2], r: .9, act: "bubbles" }
 ];
 // places in the Rooms menu: where you stand and what you face
 export const ROOMS = [

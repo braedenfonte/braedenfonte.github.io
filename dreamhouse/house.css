@@ -37,3 +37,7 @@ button.dh-b{cursor:pointer}button.dh-b:hover{background:rgba(30,33,42,.92)}
 .dh-cloud p{position:absolute;left:0;right:0;bottom:12vh;text-align:center;margin:0;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .dh-cloud.wait p{opacity:1}
 @media (prefers-reduced-motion:reduce){.dh,.dh-cloud{transition-duration:.2s}.dh-say.in,.dh-n.pop{animation:none}.dh-cloud i{display:none}}
+.dh-use{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(14,16,22,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px 6px 6px;z-index:2;cursor:pointer;backdrop-filter:blur(6px);animation:dhUse .18s ease-out}
+.dh-use[hidden]{display:none}.dh-use kbd{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font:700 12px/1 system-ui,sans-serif}
+@keyframes dhUse{from{opacity:0;transform:translate(-50%,6px)}}
+@media (pointer:coarse){.dh-use kbd{display:none}.dh-use{padding:10px 16px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}}
