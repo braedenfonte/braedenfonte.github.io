@@ -1,9 +1,9 @@
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217a";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217d";
 
-const V = "?v=20261217a";
+const V = "?v=20261217d";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -55,22 +55,25 @@ export const PLACES = [
   { m: "potted_plant_02", p: [-21.3, -3.6, -8.7], z: "bar" }, { m: "Chandelier_03", p: [-14.4, -.6, -12.4], z: "bar", col: false, hang: true },
 ];
 
-export function placeModels({ THREE, scene, H, envFor, places = PLACES }) {
-  const loader = new GLTFLoader(), cache = new Map(), shadowTex = blob(THREE), out = { loaded: 0, total: places.length, items: [] };
+export function placeModels({ THREE, scene, H, envFor, renderer, cam, places = PLACES }) {
+  const loader = new GLTFLoader(), cache = new Map(), shadowTex = blob(THREE), out = { loaded: 0, total: places.length, items: [], groups: [] }, stage = new THREE.Scene(); let left = places.length;
+  /* every model waits off stage until all have loaded, then their shaders are compiled and their pictures sent to the graphics card a few per frame, and only then do they appear: no hitches while walking */
+  const finish = async () => { if (renderer && cam){ try { await renderer.compileAsync(stage, cam, scene); } catch (e) {} const ts = new Set(); stage.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"]) if (m[k]) ts.add(m[k]); }); }); const list = [...ts]; while (list.length){ for (const t of list.splice(0, 3)) renderer.initTexture(t); await new Promise(r => requestAnimationFrame(r)); } } for (const g of out.groups) scene.add(g); out.ready = true; };
+  const done = () => { if (--left === 0) finish(); };
   const load = m => { if (!cache.has(m)) cache.set(m, new Promise((ok, no) => loader.load(`/dreamhouse/models/${m}/${m}.gltf${V}`, g => ok(g.scene), undefined, no))); return cache.get(m); };
   for (const P of places) load(P.m).then(src => {
     const g = src.clone(true); g.rotation.y = P.ry || 0; if (P.s) g.scale.setScalar(P.s); g.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(g), cx = (b.min.x + b.max.x)/2, cz = (b.min.z + b.max.z)/2;
     g.position.set(P.p[0] - cx, P.p[1] - (P.hang ? b.max.y - b.min.y : 0) - b.min.y, P.p[2] - cz);
     const env = envFor && envFor(P.z);
-    g.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const mt of ms){ if (env && !mt.envMap){ mt.envMap = env; mt.envMapIntensity = .35; } mt.needsUpdate = true; } });
-    scene.add(g); g.updateMatrixWorld(true); const w = new THREE.Box3().setFromObject(g); out.items.push({ m: P.m, box: [w.min.x, w.min.y, w.min.z, w.max.x, w.max.y, w.max.z].map(v => +v.toFixed(2)) });
+    g.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = false; const ms = Array.isArray(o.material) ? o.material : [o.material]; for (const mt of ms){ if (mt.transmission > 0){ mt.transmission = 0; mt.transparent = true; mt.opacity = .3; mt.depthWrite = false; mt.needsUpdate = true; } if (env && !mt.envMap){ mt.envMap = env; mt.envMapIntensity = .35; mt.needsUpdate = true; } } });
+    stage.add(g); g.updateMatrixWorld(true); const w = new THREE.Box3().setFromObject(g); g.userData.box = w; out.groups.push(g); out.items.push({ m: P.m, box: [w.min.x, w.min.y, w.min.z, w.max.x, w.max.y, w.max.z].map(v => +v.toFixed(2)) });
     if (!P.hang && P.col !== false){ const sx = (w.max.x - w.min.x)/2, sz = (w.max.z - w.min.z)/2;
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(sx*2 + .5, sz*2 + .5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: .55 }));
       sh.rotation.x = -Math.PI/2; sh.position.set((w.min.x + w.max.x)/2, w.min.y + .012, (w.min.z + w.max.z)/2); sh.renderOrder = 1; scene.add(sh); }
     if (P.col !== false && !P.hang) H.colliders.push([w.min.x + .05, w.min.z + .05, w.max.x - .05, w.max.z - .05, w.min.y, w.max.y]);
-    out.loaded++;
-  }).catch(e => { out.err = String(e); });
+    out.loaded++; done();
+  }).catch(e => { out.err = String(e); done(); });
   return out;
 }
 

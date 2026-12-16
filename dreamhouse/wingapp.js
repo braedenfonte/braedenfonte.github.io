@@ -1,7 +1,7 @@
 /* The bedroom wing's moving parts and buttons (geometry is in wing.js): TV pictures, roller blinds, closet walls that rise into the
    ceiling, door name plates, light scenes, each room's master remote, and the elevator. Called once from app.js:
    const wp = wingParts({...}); then wp.tools go into the "E" list, wp.step(dt, T) runs every frame. */
-import { decorate } from "./decor.js?v=20261217a";
+import { decorate } from "./decor.js?v=20261217d";
 const SCENES = {
   bright: { name: "Bright", tint: [1, 1, 1], led: [.9, .93, 1] },
   team:   { name: "Team colors" },
