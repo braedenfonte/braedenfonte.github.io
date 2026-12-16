@@ -1,15 +1,15 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217f";
-import { buildHouse, UP } from "./house.js?v=20261217f";
-import { PIC } from "./textures.js?v=20261217f";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217f";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217f";
-import { wingParts } from "./wingapp.js?v=20261217f";
-import { sportsParts } from "./sportsapp.js?v=20261217f";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217f";
-const V = "20261217f", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217g";
+import { buildHouse, UP } from "./house.js?v=20261217g";
+import { PIC } from "./textures.js?v=20261217g";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217g";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217g";
+import { wingParts } from "./wingapp.js?v=20261217g";
+import { sportsParts } from "./sportsapp.js?v=20261217g";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217g";
+const V = "20261217g", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   // kitchen: rough = has its own shininess picture
@@ -70,7 +70,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
     const lake = makeWater(3600, 1500, H.lake, { mirror: false, tint: [.07, .15, .19], alpha: .7, ripple: .35 }); lake.position.set(-14, H.lake, -830); lake.renderOrder = 1; scene.add(lake);
     // woods on the hills around the lake, and lights of cabins on the far shore
     let s = 77; const r = () => (s = (s*48271) % 2147483647)/2147483647, N = phone ? 2500 : 9000, tg = keep(new THREE.ConeGeometry(1, 2, 7, 3)), tint = new Float32Array(N*3), woods = new THREE.InstancedMesh(tg, keep(treetops()), N), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(); forest = woods;
-    for (let i = 0; i < N; i++){ let x, z, y, k = 0; do { x = -14 + (r()*2 - 1)*(400 + Math.pow(r(), 1.5)*900); z = -20 + (r()*2 - 1)*1300; y = LD(x, z); k++; } while (k < 40 && (y < H.lake + 1.5 || y > 110 || (x > -160 && x < 140 && z > -180 && z < 140) || (Math.abs(x + 14) < 12 && z > 0))); const h = 4 + r()*5; E.set(r()*.06, r()*6, r()*.06); M.compose(new THREE.Vector3(x, y + h*1.05, z), Q.setFromEuler(E), new THREE.Vector3(h*.36, h*1.1, h*.36)); woods.setMatrixAt(i, M); const v = .6 + r()*.6; tint.set([.022*v, .034*v, .02*v], i*3); } tg.setAttribute("tint", new THREE.InstancedBufferAttribute(tint, 3)); scene.add(woods); bag.push(woods);
+    for (let i = 0; i < N; i++){ let x, z, y, k = 0; do { x = -14 + (r()*2 - 1)*(400 + Math.pow(r(), 1.5)*900); z = -20 + (r()*2 - 1)*1300; y = LD(x, z); k++; } while (k < 40 && (y < H.lake + 1.5 || y > 110 || (x > -160 && x < 140 && z > -180 && z < 140) || (Math.abs(x + 14) < 12 && z > 0))); const h = 4 + r()*5; E.set(r()*.06, r()*6, r()*.06); M.compose(new THREE.Vector3(x, y + h*1.05, z), Q.setFromEuler(E), new THREE.Vector3(h*.36, h*1.1, h*.36)); woods.setMatrixAt(i, M); const v = .6 + r()*.6; tint.set([.022*v, .034*v, .02*v], i*3); } tg.setAttribute("tint", new THREE.InstancedBufferAttribute(tint, 3)); scene.add(woods); bag.push(woods); { const bm = new THREE.Mesh(keep(new THREE.BoxGeometry(.34, .22, 5.9)), keep(new THREE.MeshBasicMaterial({ color: 0x3b2a1f }))); bm.position.set(-4.1, 2.9, -6); scene.add(bm); bag.push(bm); }   /* timber beam closing the slot in the ceiling between the great room and the kitchen */
     const lp = new Float32Array(90*3); for (let i = 0; i < 90; i++){ const x = -14 + (r()*2 - 1)*1200, z = -930 - r()*80; lp.set([x, Math.max(H.lake, LD(x, z)) + 3 + r()*6, z], i*3); } const lg = keep(new THREE.BufferGeometry()); lg.setAttribute("position", new THREE.BufferAttribute(lp, 3)); scene.add(new THREE.Points(lg, keep(new THREE.PointsMaterial({ color: new THREE.Color(3.2, 2, .9), size: 2.4, map: pics.puff, transparent: true, depthWrite: false })))); }
   mark("meshes"); scene.fog = new THREE.FogExp2(0x4a4256, .00085); const sky = makeSky(); keep(sky.geometry); keep(sky.material); scene.add(sky);
   const P = H.pool, water = makeWater(P.x1 - P.x0, P.z1 - P.z0, P.y, { mirror: !phone, tint: [.05, .34, .36], alpha: .3 }); water.position.x = (P.x0 + P.x1)/2; water.position.z = (P.z0 + P.z1)/2; water.renderOrder = 2; scene.add(water);
