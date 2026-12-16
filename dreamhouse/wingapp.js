@@ -45,8 +45,7 @@ export function wingParts(X){
     T("closet", [c.x, c.y + 1.4, c.z], .7, () => st.closetT ? "Close the closet" : "Open the closet", () => setCloset(st, !st.closetT), 2.2);
   }
   // elevator buttons, one on each floor
-  const L = H.lift; if (L) for (let f = 0; f <= L.top; f++){ if (f < L.top) tools.push({ id: "liftup" + f, tool: true, at: [L.x + L.r + .02, f*UP + 1.25, L.z - .22], r: .2, reach: 2.6, label: "Glass lift · go up", fn: () => ride(UP) });
-    if (f > 0) tools.push({ id: "liftdn" + f, tool: true, at: [L.x + L.r + .02, f*UP + 1.25, L.z + .22], r: .2, reach: 2.6, label: "Glass lift · go down", fn: () => ride(-UP) }); }
+  // the glass lift lives in sportsapp.js now (a real car with floor buttons)
 
   function setTV(st, on){ st.tv = on; st.tvM.visible = true; S.tone(on ? 500 : 900, on ? 900 : 260, .07, .05, "square"); }
   function setCloset(st, open){ st.closetT = open ? 1 : 0; S.tone(open ? 90 : 120, open ? 140 : 70, 1.2, .06, "sawtooth"); }

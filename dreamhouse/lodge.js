@@ -21,6 +21,7 @@ export function addLodge(K, h){
   const SX = [-41, -25], SZ = [-17, 1], SC = [-33, -4];   // tower box and the spiral's center
   const ST = { c: [-13, 0], r0: 3.6, r1: 5, a0: .35, a1: PI - .35 };   // twin entry stairs
   const SP = { r0: 1.35, r1: 3.2, lift: 1.22, gap: .62 };   // spiral: tread radii, glass lift radius, landing half-angle
+  const LIFT = { x: SC[0], z: SC[1], r: SP.lift, top: 3, stops: [0, UP, UP*2, UP*3], y: 0, doorCol: 0 }, colliders0 = () => K.colliders.length;   // the lift car: sportsapp.js moves LIFT.y
   const STONE = ["out", "lstone"], room = (z, m = "wall", t) => [z, m, t];
   const extra = [];   // custom ground for the tower floors (round stair holes)
   const zones = [];   // [x0, z0, x1, z1, y0, y1, zone]: first match wins
@@ -153,16 +154,19 @@ export function addLodge(K, h){
   /* ---------- entry: twin curved stairs up to the gallery ---------- */
   zone("foyer", () => { const [cx, cz] = ST.c, { r0, r1, a0, a1 } = ST, NS = 22, pt = (s, r, a) => [cx + s*Math.sin(a)*r, cz + Math.cos(a)*r];
     for (const s of [-1, 1]){
+      const RS = UP/NS, top = u => UP*u + RS + .06;   // the stringers run a hand's width above every tread, so the steps sit inside them
       for (let k = 0; k < NS; k++){ const b0 = a0 + (a1 - a0)*k/NS, b1 = a0 + (a1 - a0)*(k + 1)/NS, y1 = UP*(k + 1)/NS, y0 = UP*k/NS;
         sheet("wood", 4, 2, (u, q) => { const a = b0 + (b1 - b0)*u, p = pt(s, r0 + (r1 - r0)*q, a); return [p[0], y1, p[1]]; }, { flip: s < 0, uv: (u, q) => [q*1.4, u*.4] });
-        const A = pt(s, r0, b0), B = pt(s, r1, b0); quad("wall", [A[0], y0, A[1]], [B[0] - A[0], 0, B[1] - A[1]], [0, y1 - y0, 0], { step: 9 }); }
-      // stringers: a curved timber band under each edge, closed underside
-      for (const [r, out] of [[r0, true], [r1, false]]) sheet("timber", 40, 2, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r, a), y = UP*u; return [p[0], Math.max(0, y - .45) + (y - Math.max(0, y - .45))*q, p[1]]; }, { both: true });
-      sheet("wall", 40, 2, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r0 + (r1 - r0)*q, a), y = UP*u; return [p[0], Math.max(0, y - .45), p[1]]; }, { both: true });
-      // glass balustrade with a dark rail on the inner edge
-      const rl = []; for (let i = 0; i <= 40; i++){ const a = a0 + (a1 - a0)*i/40, p = pt(s, r0 + .05, a); rl.push([p[0], UP*i/40 + 1.0, p[1]]); } tube("metal", rl, .028, 6);
-      sheet("glass", 40, 1, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r0 + .05, a); return [p[0], UP*u + .08 + q*.9, p[1]]; }, { both: true });
-      for (let i = 0; i <= 22; i++){ const u = i/22, a = a0 + (a1 - a0)*u, p = pt(s, r0 + .05, a); post(p[0], p[1], .12, UP*u - .5, UP*u + 1.05); }
+        sheet("wood", 1, 1, (u, q) => { const p = pt(s, r0 + (r1 - r0)*u, b0); return [p[0], y1 - .05 + q*.05, p[1]]; }, { both: true });   // the tread's nosing
+        sheet("wall", 1, 1, (u, q) => { const p = pt(s, r0 + (r1 - r0)*u, b0); return [p[0], y0 + (y1 - .05 - y0)*q, p[1]]; }, { both: true }); }   // white riser
+      // stringers: curved timber bands on both edges from under the stair to above the treads, a smooth plaster underside
+      for (const r of [r0, r1]) sheet("timber", 44, 2, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r, a), lo = Math.max(0, UP*u - .45); return [p[0], lo + (top(u) - lo)*q, p[1]]; }, { both: true });
+      for (const r of [r0, r1]) sheet("timber", 44, 1, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r + (q - .5)*.1, a); return [p[0], top(u), p[1]]; }, { both: true });
+      sheet("wall", 44, 2, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r0 + (r1 - r0)*q, a), y = UP*u; return [p[0], Math.max(0, y - .45), p[1]]; }, { both: true });
+      // glass balustrade standing on the inner stringer, with a dark rail along its top
+      const rl = []; for (let i = 0; i <= 44; i++){ const a = a0 + (a1 - a0)*i/44, p = pt(s, r0, a); rl.push([p[0], top(i/44) + .98, p[1]]); } tube("metal", rl, .028, 6);
+      sheet("glass", 44, 1, (u, q) => { const a = a0 + (a1 - a0)*u, p = pt(s, r0, a); return [p[0], top(u) + q*.96, p[1]]; }, { both: true });
+      for (let i = 0; i <= 22; i++){ const u = i/22, a = a0 + (a1 - a0)*u, p = pt(s, r0 + .05, a); post(p[0], p[1], .12, UP*u - .5, UP*u + 1.1); }
       // under the stair: blocked where it is low; walk under the high end
       for (let i = 0; i <= 26; i++){ const u = i/26, a = a0 + (a1 - a0)*u, y = UP*u; if (y < 2.1) for (const r of [r0 + .45, r1 - .45]){ const p = pt(s, r, a); post(p[0], p[1], .45, -1, y - .2); } } }
     // gallery bridge at the top, chandelier in the middle of the double height
@@ -213,18 +217,24 @@ export function addLodge(K, h){
   }
   // the spiral: treads wrapped around the lift, a timber stringer, a glass rail, one full turn per floor
   zone("tw0", () => { const { r0, r1, lift, gap } = SP, N = 30, [cx, cz] = SC;
-    for (let f = 0; f < 3; f++) for (let k = 0; k < N; k++){ const a0 = 2*PI*k/N, a1 = 2*PI*(k + 1)/N, y1 = UP*f + UP*(k + 1)/N; const zn = "tw" + f;
-      zone(zn, () => { sheet("wood", 3, 2, (u, q) => { const a = a0 + (a1 - a0)*u, r = r0 + (r1 - r0)*q; return [cx + Math.cos(a)*r, y1, cz - Math.sin(a)*r]; }, { uv: (u, q) => [q*1.6, u*.6] });
-        quad("timber", [cx + Math.cos(a0)*r0, y1 - UP/N, cz - Math.sin(a0)*r0], [Math.cos(a0)*(r1 - r0), 0, -Math.sin(a0)*(r1 - r0)], [0, UP/N, 0], { step: 9 }); }); }
-    for (let f = 0; f < 3; f++) zone("tw" + f, () => { const pts = [], pi = []; sheet("timber", 60, 1, (u, q) => { const a = 2*PI*u, y = UP*f + UP*u; return [cx + Math.cos(a)*(r1 + .02), y - .4 + q*.4, cz - Math.sin(a)*(r1 + .02)]; }, { both: true });
-      sheet("timber", 60, 1, (u, q) => { const a = 2*PI*u, y = UP*f + UP*u - .4, r = r0 + (r1 - r0)*q; return [cx + Math.cos(a)*r, y, cz - Math.sin(a)*r]; }, { flip: true });
-      sheet("glass", 60, 1, (u, q) => { const a = 2*PI*u, y = UP*f + UP*u; return [cx + Math.cos(a)*(r1 + .06), y + .05 + q*.95, cz - Math.sin(a)*(r1 + .06)]; }, { both: true });
-      for (let i = 0; i <= 60; i++){ const a = 2*PI*i/60; pts.push([cx + Math.cos(a)*(r1 + .06), UP*f + UP*i/60 + 1.02, cz - Math.sin(a)*(r1 + .06)]); } tube("metal", pts, .026, 6); });
+    const RS = UP/N, top = (f, u) => UP*f + UP*u + RS + .06;
+    for (let f = 0; f < 3; f++) for (let k = 0; k < N; k++){ const a0 = 2*PI*k/N, a1 = 2*PI*(k + 1)/N, y1 = UP*f + UP*(k + 1)/N, y0 = y1 - RS; const zn = "tw" + f, P = (a, r, y) => [cx + Math.cos(a)*r, y, cz - Math.sin(a)*r];
+      zone(zn, () => { sheet("wood", 3, 2, (u, q) => { const a = a0 + (a1 - a0)*u, r = r0 + (r1 - r0)*q; return P(a, r, y1); }, { uv: (u, q) => [q*1.6, u*.6] });
+        sheet("wood", 1, 1, (u, q) => P(a0, r0 + (r1 - r0)*u, y1 - .05 + q*.05), { both: true }); sheet("wall", 1, 1, (u, q) => P(a0, r0 + (r1 - r0)*u, y0 + (y1 - .05 - y0)*q), { both: true }); }); }
+    for (let f = 0; f < 3; f++) zone("tw" + f, () => { const pts = [], P = (a, r, y) => [cx + Math.cos(a)*r, y, cz - Math.sin(a)*r];
+      // stringers on both edges rise above the treads; plaster underneath; glass on the outer stringer with a dark rail
+      for (const r of [r0 - .02, r1 + .02]) sheet("timber", 60, 1, (u, q) => { const a = 2*PI*u, lo = UP*f + UP*u - .4; return P(a, r, lo + (top(f, u) - lo)*q); }, { both: true });
+      for (const r of [r0 - .02, r1 + .02]) sheet("timber", 60, 1, (u, q) => P(2*PI*u, r + (q - .5)*.08, top(f, u)), { both: true });
+      sheet("wall", 60, 1, (u, q) => P(2*PI*u, r0 + (r1 - r0)*q, UP*f + UP*u - .4), { flip: true });
+      const g = gap/(2*PI), U = u => g + (1 - 2*g)*u;   // the rail stops at each landing (east), where you step off onto the floor
+      sheet("glass", 52, 1, (u, q) => P(2*PI*U(u), r1 + .02, top(f, U(u)) + q*.95), { both: true });
+      for (let i = 0; i <= 52; i++) pts.push(P(2*PI*U(i/52), r1 + .02, top(f, U(i/52)) + .97)); tube("metal", pts, .026, 6); for (const u of [0, 1]) tube("metal", [P(2*PI*U(u), r1 + .02, top(f, U(u)) - .1), P(2*PI*U(u), r1 + .02, top(f, U(u)) + .97)], .03, 6); });
     // glass lift shaft, ground to the top deck, with a car standing at the ground floor
-    cyl("glass", cx, 0, cz, lift, TT + 2.9, 40, { cap: 0, step: 9 }); for (let f = 0; f <= 3; f++) lathe("metal", cx, UP*f - .05, cz, [[lift + .06, 0], [lift + .06, .12]], 40); tube("metal", [[cx + lift, 0, cz], [cx + lift, TT + 2.9, cz]], .03, 6); tube("metal", [[cx - lift, 0, cz], [cx - lift, TT + 2.9, cz]], .03, 6);
-    lathe("lstone", cx, 0, cz, [[3.36, .001], [.001, .001]], 48); lathe("metal", cx, 0, cz, [[.001, 0], [lift - .05, 0]], 32); lathe("glow", cx, 2.6, cz, [[lift - .1, 0], [.001, 0]], 32); light(cx, 2.5, cz, 3, [1, .9, .8], { down: true }); });
+    const ga = .42; sheet("glass", 40, 1, (u, q) => { const a = ga + (2*PI - 2*ga)*u; return [cx + Math.cos(a)*lift, q*(TT + 2.9), cz - Math.sin(a)*lift]; }, { both: true }); for (let f = 0; f <= 3; f++) lathe("metal", cx, UP*f - .05, cz, [[lift + .06, 0], [lift + .06, .12]], 40); for (const a of [ga, -ga, PI]) tube("metal", [[cx + Math.cos(a)*lift, 0, cz - Math.sin(a)*lift], [cx + Math.cos(a)*lift, TT + 2.9, cz - Math.sin(a)*lift]], .035, 6); lathe("metal", cx, TT + 2.9, cz, [[lift + .1, 0], [lift + .1, .2], [.001, .25]], 40);
+    lathe("lstone", cx, 0, cz, [[3.36, .001], [lift + .02, .001]], 48); light(cx, 2.5, cz, 3, [1, .9, .8], { down: true }); });
   // walking the spiral: posts make the outer rail (open only at the landing to the east) and the lift shaft
-  { const { r1, lift, gap } = SP, [cx, cz] = SC; post(cx, cz, lift + .08, -1, TT + 3); for (let f = 0; f < 4; f++) for (let i = 0; i < 40; i++){ const a = 2*PI*(i + .5)/40, aa = Math.min(a, 2*PI - a); if (aa < gap) continue; const x = cx + Math.cos(a)*(r1 + .2), z = cz - Math.sin(a)*(r1 + .2);
+  { const { r1, lift, gap } = SP, [cx, cz] = SC; for (let i = 0; i < 28; i++){ const a = 2*PI*(i + .5)/28; if (Math.min(a, 2*PI - a) < .42) continue; post(cx + Math.cos(a)*lift, cz - Math.sin(a)*lift, .14, -1, TT + 3); }   // the glass shaft, open to the east at each stop
+    LIFT.doorCol = colliders0(); for (const y of LIFT.stops) block(cx + lift - .08, cz - .55, cx + lift + .08, cz + .55, y, y + 2.4); for (let f = 0; f < 4; f++) for (let i = 0; i < 40; i++){ const a = 2*PI*(i + .5)/40, aa = Math.min(a, 2*PI - a); if (aa < gap) continue; const x = cx + Math.cos(a)*(r1 + .2), z = cz - Math.sin(a)*(r1 + .2);
       post(x, z, .17, UP*f - .3, UP*f + 1.1); if (f < 3) post(x, z, .17, UP*f + UP*a/(2*PI) - .3, UP*f + UP*a/(2*PI) + 1.1); } }
   // tower top: deck, glass rail, a glass kiosk over the stair, the hot tub with the sunset view
   zone("out", () => { const y = TT; ring("stone", y, Z0, false);
@@ -243,7 +253,7 @@ export function addLodge(K, h){
   // walking: the twin stairs, the spiral and the tower floors around the stair hole
   function stairY(x, z, y){ let best = null; const take = v => { if (v <= y + .55 && (best === null || v > best)) best = v; };
     { const dx = x - ST.c[0], dz = z - ST.c[1], r = Math.hypot(dx, dz), a = Math.atan2(Math.abs(dx), dz); if (r >= ST.r0 - .05 && r <= ST.r1 + .05 && a >= ST.a0 - .02 && a <= ST.a1 + .05) take(Math.min(UP, Math.max(0, UP*(a - ST.a0)/(ST.a1 - ST.a0))) + .04); }
-    { const dx = x - SC[0], dz = z - SC[1], r = Math.hypot(dx, dz); if (r >= SP.lift && r <= SP.r1 + .12){ let a = Math.atan2(-dz, dx); if (a < 0) a += 2*PI; const u = a/(2*PI); for (let f = 0; f < 3; f++) take(UP*f + UP*u + .04); for (let f = 1; f <= 3; f++) if (u > .9) take(UP*f); } }
+    { const dx = x - SC[0], dz = z - SC[1], r = Math.hypot(dx, dz); if (r < SP.lift) take(LIFT.y + .02); if (r >= SP.lift && r <= SP.r1 + .12){ let a = Math.atan2(-dz, dx); if (a < 0) a += 2*PI; const u = a/(2*PI); for (let f = 0; f < 3; f++) take(UP*f + UP*u + .04); for (let f = 1; f <= 3; f++) if (u > .9 || u < .1) take(UP*f); } }
     if (x > SX[0] && x < SX[1] && z > SZ[0] && z < SZ[1]){ const r = Math.hypot(x - SC[0], z - SC[1]); if (r > SP.r1 + .1){ if (z > -8.9) for (let f = 0; f < 3; f++) take(UP*f); take(TT); } }
     return best; }
 
@@ -264,7 +274,7 @@ export function addLodge(K, h){
     lib: { probe: [3, 1.6, 1], exp: 1.25 }, gal: { probe: [-13, UP + 1.6, -4.4], exp: 1.1 }, lounge: { probe: [4, UP + 1.6, -14], exp: 1.15 }, tw0: { probe: [-28, 1.6, -4], exp: 1.2 }, tw1: { probe: [-28, UP + 1.6, -4], exp: 1.2 }, tw2: { probe: [-28, R2 + 1.6, -4], exp: 1.2 } };
   for (const b of ["josh", "braeden", "ethan", "owen", "bridger", "jess"]){ const i = ["josh", "braeden", "ethan", "owen", "bridger", "jess"].indexOf(b), f = i >> 1, x = i % 2 ? -29 : -37; zinfo["br_" + b] = { probe: [x, UP*f + 1.6, -13], exp: 1.15 }; }
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1])); const roomAt = (x, y, z) => { for (const q of zones) if (x >= q[0] && x <= q[2] && z >= q[1] && z <= q[3] && y >= q[4] && y < q[5]) return q[6]; return "out"; };
-  return { doors: [{ hinge: [-15.15, 5], w: 2.15, h: 3.4, y: 0, open: 1, col: frontCol }, { hinge: [-10.85, 5], w: -2.15, h: 3.4, y: 0, open: -1, col: frontCol + 1 }], lift: { x: SC[0], z: SC[1], r: SP.lift, top: 3 }, stairY, roomAt, zinfo, rooms, secrets, spawn: { x: -13, y: GY, z: 16, yaw: 0 }, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -37, z: -13.4, r: 1, y: TT + .48 },
+  return { lift: LIFT, doors: [{ hinge: [-15.15, 5], w: 2.15, h: 3.4, y: 0, open: 1, col: frontCol }, { hinge: [-10.85, 5], w: -2.15, h: 3.4, y: 0, open: -1, col: frontCol + 1 }], stairY, roomAt, zinfo, rooms, secrets, spawn: { x: -13, y: GY, z: 16, yaw: 0 }, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -37, z: -13.4, r: 1, y: TT + .48 },
     fires: [{ p: [-20.75, .48, -12.5], w: 1.3, h: .6, zone: "great", id: "hearth", ry: PI/2 }, { p: [-20.3, R2 + .55, -12.5], w: 1.4, h: .55, zone: "out", id: "roof", ry: PI/2 }, { p: [10.2, .44, -29], w: 1.3, h: .32, zone: "out", id: "table" }],
     tv: { p: [-20.79, 3.15, -12.5], ry: PI/2, w: 2.16, h: 1.2, tilt: 0 },
     fly: { path: [[-70, 60, -190], [-58, 30, -95], [-56, 15, -30], [-40, 8, 20], [-20, 3.5, 25], [-13, 1.51, 16]], aim: [[-20, 10, -10], [-20, 7, -10], [-18, 5, -5], [-14, 3.5, 2], [-13, 2.6, 4], [-13, 2.46, 4]] },

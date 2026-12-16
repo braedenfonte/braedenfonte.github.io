@@ -1,7 +1,7 @@
 /* The basketball court's moving parts: the two roof halves slide out over the lawn and the glass side walls sink into the floor,
    so the court becomes an outdoor court. One switch by the walkway door runs both. Called once from app.js with H.court. */
 export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
-  const doors = doorParts({ THREE, scene, H, keep, S, me }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { ...rides0, get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); } }, C = H.court; if (!C) return rides;
+  const doors = doorParts({ THREE, scene, H, keep, S, me }), lift = liftParts({ THREE, scene, H, keep, S, me, say }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { tools: [...rides0.tools, ...lift.tools], get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); lift.step(dt); } }, C = H.court; if (!C) return rides;
   const cm = (C.x0 + C.x1)/2, g = new THREE.Group(); scene.add(g);
   const metal = keep(new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: .45, metalness: 1 })), wood = keep(new THREE.MeshStandardMaterial({ color: 0xb08a62, roughness: .7 }));
   const glass = keep(new THREE.MeshStandardMaterial({ color: 0x0a1012, roughness: .05, transparent: true, opacity: .18, depthWrite: false, side: THREE.DoubleSide }));
@@ -35,6 +35,37 @@ function doorParts({ THREE, scene, H, keep, S, me }){
   return dt => { for (const o of list){ const d = o.d, mx = d.hinge[0] + d.w/2, near = Math.hypot(me.x - mx, me.z - d.hinge[1]) < 3.4 && Math.abs(me.y - d.y) < 1.6, goal = near ? 1 : 0;
       if (Math.abs(goal - o.k) < 1e-4) continue; if (goal && !o.k) S.tone(160, 120, .5, .03, "triangle"); o.k += Math.sign(goal - o.k)*Math.min(Math.abs(goal - o.k), dt/.7); const e = o.k*o.k*(3 - 2*o.k);
       o.g.rotation.y = d.open*e*Math.PI*.48; if (o.c) o.c[5] = e > .25 ? -99 : o.top; } };
+}
+
+/* The glass lift in the tower's spiral: a real car that rides between the four stops. Buttons inside pick a floor, a button on each
+   landing calls it; the shaft's glass doors slide open at the floor where the car stands. H.lift.y is the car floor (lodge.js walks on it). */
+function liftParts({ THREE, scene, H, keep, S, me, say }){
+  const L = H.lift; if (!L || !L.stops) return { tools: [], step(){} }; const tools = [], names = ["Ground floor", "Second floor", "Third floor", "Top deck"];
+  const M = (c, o = {}) => keep(new THREE.MeshStandardMaterial({ color: c, roughness: .35, ...o })), metal = M(0x202124, { metalness: .9 }), steel = M(0xb8bcc0, { metalness: 1, roughness: .25 }), glass = M(0x0c1214, { roughness: .05, transparent: true, opacity: .22, depthWrite: false, side: THREE.DoubleSide }), glow = new THREE.MeshBasicMaterial({ color: 0xfff2dc }), btnOff = () => M(0x2a2c30, { metalness: .5, emissive: 0x000000 });
+  const R = L.r - .03, car = new THREE.Group(), ang = .42; scene.add(car);
+  const ring = (r0, r1, y, m) => { const o = new THREE.Mesh(keep(new THREE.RingGeometry(r0, r1, 48)), m); o.rotation.x = -Math.PI/2; o.position.y = y; car.add(o); return o; };
+  ring(0, R, .02, steel); const cl = ring(0, R, 2.55, glow); cl.rotation.x = Math.PI/2; ring(R - .06, R, 2.56, metal).rotation.x = Math.PI/2;
+  const wall = new THREE.Mesh(keep(new THREE.CylinderGeometry(R, R, 2.5, 48, 1, true, Math.PI/2 + ang, 2*Math.PI - 2*ang)), glass); wall.position.y = 1.29; car.add(wall);   // open toward +x (the door)
+  for (const a of [ang, -ang]) { const p = new THREE.Mesh(keep(new THREE.BoxGeometry(.06, 2.55, .06)), metal); p.position.set(Math.cos(a)*R, 1.28, -Math.sin(a)*R); car.add(p); }
+  const rail = new THREE.Mesh(keep(new THREE.TorusGeometry(R - .1, .018, 6, 40, 2*Math.PI - 2*ang - .3)), steel), rg = new THREE.Group(); rail.rotation.x = Math.PI/2; rg.add(rail); rg.rotation.y = -(ang + .15); rg.position.y = 1; car.add(rg);
+  // the button panel on the back wall (west), facing the door
+  const panel = new THREE.Mesh(keep(new THREE.BoxGeometry(.04, .95, .28)), metal); panel.position.set(-R + .06, 1.25, 0); car.add(panel); const bl = new THREE.PointLight(0xfff0dd, 1.2, 3.5, 2); bl.position.set(0, 2.3, 0); car.add(bl);
+  let goal = 0, moving = false, wait = 0; const at = i => L.stops[i];
+  const go = i => { if (Math.abs(L.y - at(i)) < .01 && !moving){ say("You're already on the " + names[i].toLowerCase(), 1600); return; } goal = i; moving = true; wait = .6; S.tone(660, 660, .2, .05); say("Going to the " + names[i].toLowerCase(), 1800); };
+  names.forEach((n, i) => { const b = new THREE.Mesh(keep(new THREE.CylinderGeometry(.035, .035, .02, 16)), btnOff()); b.rotation.z = Math.PI/2; b.position.set(-R + .085, .95 + i*.2, 0); car.add(b);
+    const t = { id: "lift" + i, tool: true, quiet: true, hl: b, at: [0, 0, 0], r: .09, reach: 1.8, label: n, fn: () => go(i), car: b }; tools.push(t); });
+  // on every landing: glass doors in the shaft that slide aside, and a call button on the frame
+  const land = L.stops.map((y, i) => { const g = new THREE.Group(); g.position.set(L.x + L.r, y, L.z); scene.add(g); const leaves = [-1, 1].map(s => { const o = new THREE.Group(), gl = new THREE.Mesh(keep(new THREE.BoxGeometry(.03, 2.35, .52)), glass), f = new THREE.Mesh(keep(new THREE.BoxGeometry(.05, 2.4, .04)), metal); f.position.z = s*.25; o.add(gl, f); o.position.set(.02, 1.18, s*.27); g.add(o); return o; });
+      const hdr = new THREE.Mesh(keep(new THREE.BoxGeometry(.08, .12, 1.3)), metal); hdr.position.set(.02, 2.42, 0); g.add(hdr);
+      const cb = new THREE.Mesh(keep(new THREE.BoxGeometry(.05, .16, .1)), btnOff()); cb.position.set(.08, 1.2, -.78); g.add(cb); const sp = new THREE.Mesh(keep(new THREE.BoxGeometry(.04, .3, .14)), metal); sp.position.set(.06, 1.2, -.78); g.add(sp);
+      tools.push({ id: "call" + i, tool: true, quiet: true, hl: cb, at: [L.x + L.r + .1, y + 1.2, L.z - .78], r: .12, reach: 2.2, label: "Call the lift", fn: () => { if (Math.abs(L.y - y) < .01 && !moving) return; goal = i; moving = true; wait = .3; S.tone(880, 880, .15, .05); say("The lift is on its way", 1500); } });
+      return { leaves, k: 0, c: H.colliders[L.doorCol + i], top: y + 2.4 }; });
+  const wp = new THREE.Vector3();
+  return { tools, step(dt){ const inside = Math.hypot(me.x - L.x, me.z - L.z) < L.r - .05 && Math.abs(me.y - L.y) < .9;
+      if (moving){ if (wait > 0) wait -= dt; else { const d = at(goal) - L.y, v = Math.sign(d)*Math.min(Math.abs(d), dt*1.4); L.y += v; if (inside){ me.y = L.y; me.vy = 0; me.air = false; } if (Math.abs(d) < 1e-3){ L.y = at(goal); moving = false; S.tone(1320, 1320, .3, .05); } } }
+      car.position.set(L.x, L.y, L.z);
+      tools.forEach(t => { if (t.car){ t.car.getWorldPosition(wp); t.at[0] = wp.x + .03; t.at[1] = wp.y; t.at[2] = wp.z; } });
+      land.forEach((l, i) => { const open = !moving && Math.abs(L.y - at(i)) < .01 ? 1 : 0; l.k += Math.sign(open - l.k)*Math.min(Math.abs(open - l.k), dt/.8); l.leaves.forEach((o, j) => { o.position.z = (j ? 1 : -1)*(.27 + l.k*.5); }); if (l.c) l.c[5] = l.k > .8 ? -99 : l.top; }); } };
 }
 
 /* Rides that take over the camera for a while (the slide, a go-kart lap) and two quick toys (a tee shot, the steel plates). */
