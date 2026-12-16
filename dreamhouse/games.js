@@ -1,7 +1,7 @@
 /* Things you do on the extra levels (levels.js has the geometry): the elevator's floor buttons, the bookshelf door to the speakeasy,
    the theater, the lounge TV, the arcade (two cabinets open the site's own games), the hot tub, the diving board and slide, and three
    mini-games with scores: beer pong, darts, golf simulator. Called once from app.js: const gp = gameParts({...}). */
-import { BASE } from "./levels.js?v=20261217e";
+import { BASE } from "./levels.js?v=20261217f";
 const cabs0 = [], PI = Math.PI, SECT = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 export function gameParts(X){
   const { THREE, scene, H, keep, el, S, say, help, me, cam, letGo, mode, makeWater, TINT, UP } = X, L = H.levels, Y = BASE.y, tools = [], secrets = []; let open = null;
@@ -21,7 +21,7 @@ export function gameParts(X){
   /* ---------- speakeasy: pull the red book ---------- */
   const sh = L.shelf, door = new THREE.Group(), books = canvasTex(256, 480, (x, w, h) => { x.fillStyle = "#2a1a10"; x.fillRect(0, 0, w, h); for (let r = 0; r < 5; r++){ let px = 8; while (px < w - 10){ const bw = 10 + Math.random()*14, bh = 60 + Math.random()*26; x.fillStyle = r === 2 && px > 120 && px < 150 ? "#d11" : `hsl(${Math.random()*360},35%,${25 + Math.random()*25}%)`; x.fillRect(px, (r + 1)*96 - 6 - bh, bw, bh); px += bw + 2; } x.fillStyle = "#1a0f08"; x.fillRect(0, (r + 1)*96 - 6, w, 8); } });
   const dp = new THREE.Mesh(keep(new THREE.BoxGeometry(sh.w, sh.h, .3)), [0, 1, 2, 3, 4, 5].map(i => keep(new THREE.MeshBasicMaterial(i === 4 ? { map: books, color: 0x9a9a9a } : { color: 0x2a1a10 })))); dp.position.set(sh.w/2, sh.h/2, 0); door.add(dp); door.position.set(sh.x, sh.y, sh.z); scene.add(door);
-  let doorT = 0, doorK = 0; secrets.push({ id: "speakeasy", get label(){ return doorT ? "Close the bookshelf" : "Pull the red book"; }, at: [sh.x + .55, sh.y + 1.15, sh.z + .2], r: .3, reach: 2.4, fn: () => { doorT = doorT ? 0 : 1; S.tone(80, 60, 1, .2, "sawtooth"); if (doorT) say("A hidden door. Welcome to the speakeasy."); } });
+  let doorT = 0, doorK = 0; secrets.push({ id: "speakeasy", get label(){ return doorT ? "Close the bookshelf" : "Pull the red book"; }, at: [sh.x + .55, sh.y + 1.15, sh.z + .2], r: .3, reach: 2.4, fn: () => { doorT = doorT ? 0 : 1; S.tone(80, 60, 1, .2, "sawtooth"); } });
   T("pint", [-18, Y + 1.2, -18.95], .35, "Pour a Guinness", () => { say("Two-part pour, 119.5 seconds. Worth it."); S.hit(700, 1.6, .05, .8, "bandpass"); });
 
   /* ---------- theater, lounge TV, arcade ---------- */

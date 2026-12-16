@@ -1,7 +1,7 @@
 /* The bedroom wing's moving parts and buttons (geometry is in wing.js): TV pictures, roller blinds, closet walls that rise into the
    ceiling, door name plates, light scenes, each room's master remote, and the elevator. Called once from app.js:
    const wp = wingParts({...}); then wp.tools go into the "E" list, wp.step(dt, T) runs every frame. */
-import { decorate } from "./decor.js?v=20261217e";
+import { decorate } from "./decor.js?v=20261217f";
 const SCENES = {
   bright: { name: "Bright", tint: [1, 1, 1], led: [.9, .93, 1] },
   team:   { name: "Team colors" },
@@ -33,7 +33,7 @@ export function wingParts(X){
     blind.position.set(b.x, b.y + b.h + .02, b.z); blind.scale.y = .02; scene.add(blind); st.blindM = blind; st.blindC = new THREE.Color(0x3a3c40);
     // closet wall: fluted wood, rises into the ceiling
     const c = r.closet, cm = keep(new THREE.MeshBasicMaterial({ color: 0xb9a48e, map: flute })), cw = new THREE.Mesh(keep(new THREE.BoxGeometry(.1, c.h, c.len)), cm); cm.map = flute.clone(); cm.map.repeat.set(c.len/1.2, 1); cm.map.needsUpdate = true; keep(cm.map);
-    cw.position.set(c.x, c.y + c.h/2, c.z); scene.add(cw); st.closetM = cw; st.closetC = new THREE.Color(0xb9a48e);
+    cw.position.set(c.x, c.y + c.h/2, c.z); cm.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), c.y + c.h + .01)]; scene.add(cw);   /* cut off at the ceiling, so it disappears into it instead of poking out of the floor above */ st.closetM = cw; st.closetC = new THREE.Color(0xb9a48e);
     // name plate by the door
     const np = canvasTex(512, 160, (x, w, h) => { x.fillStyle = "#0d0f14"; x.fillRect(0, 0, w, h); x.fillStyle = hex(r.c); x.fillRect(0, 0, 10, h); x.fillStyle = "#fff"; x.font = "800 74px system-ui, sans-serif"; x.fillText(r.name.toUpperCase(), 44, 104); x.fillStyle = "rgba(255,255,255,.45)"; x.font = "600 22px system-ui, sans-serif"; x.fillText(r.floor ? "2ND FLOOR" : "1ST FLOOR", 46, 140); });
     const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(.48, .15)), keep(new THREE.MeshBasicMaterial({ map: np }))); plate.position.set(r.door[0] + .95, r.y + 1.55, r.door[2] - .012); scene.add(plate);

@@ -88,7 +88,7 @@ function rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
     b(.95, .12, 1.5, 0xe23a12, 0, .14, -.2); b(.5, .06, .3, 0x111111, 0, .45, -.75); b(.9, .1, .25, 0x111111, 0, .2, -1.05); kartM.visible = false; scene.add(kartM); }
   const begin = r => { ride = { t: 0, u: 0, v: 0, ...r }; setMode("game"); };
   const finish = (x, y, z, yaw) => { ride = null; kartM.visible = false; me.x = x; me.y = y; me.z = z; me.vx = me.vz = 0; me.vy = 0; me.yaw = yaw; me.pitch = 0; me.air = true; setMode("walk"); };
-  if (H.slide){ const L = H.slide; tools.push({ id: "slide", tool: true, at: [L.top[0], L.top[1] - .2, L.top[2]], r: .5, reach: 2.8, label: "Ride the slide", fn(){ S.tone(300, 120, .4, .05, "square"); say("3... 2... 1... the floor drops out", 2200); begin({ k: "slide", wait: 1.6 }); } }); }
+  if (H.slide){ const L = H.slide; tools.push({ id: "slide", tool: true, at: [L.top[0], L.top[1] - .2, L.top[2]], r: .5, reach: 2.8, label: "Ride the slide", fn(){ S.tone(300, 120, .4, .05, "square"); begin({ k: "slide", wait: 1.6 }); } }); }
   if (H.kart){ const K = H.kart; tools.push({ id: "kart", tool: true, at: [K.start[0], K.start[1] + .5, K.start[2] - 2], r: .5, reach: 2.6, label: "Drive a lap in the go-kart", fn(){ say("Lights out and away you go", 2000); kartM.visible = true; begin({ k: "kart", wait: 1 }); } }); }
   let golf = null; if (H.golf){ const G = H.golf, bm = new THREE.Mesh(keep(new THREE.SphereGeometry(.03, 12, 8)), keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .3 }))); bm.position.set(...G.tee); scene.add(bm);
     tools.push({ id: "golf", tool: true, at: [G.tee[0] - 2.6, G.tee[1] + .85, G.tee[2] + 1], r: .35, reach: 2.6, label: "Grab the driver and tee off", fn(){ if (golf) return; S.hit(); const ace = Math.random() < .15, a = Math.random()*2*Math.PI, d = ace ? 0 : 1.2 + Math.random()*7, end = [G.pin[0] + Math.cos(a)*d, G.pin[1] + .02, G.pin[2] + Math.sin(a)*d]; golf = { t: 0, from: G.tee, end, ace }; } });
@@ -105,7 +105,7 @@ function rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
   return { tools, get riding(){ return !!ride; }, step(dt){ moving.forEach(f => f(dt)); if (typeof gstep === "function") gstep(dt); if (!ride) return; const r = ride; r.t += dt;
     if (r.k === "slide"){ const L = H.slide; if (r.t < r.wait){ const p = L.f(0); cam.position.set(p[0], p[1] + .9, p[2]); look.set(...L.f(.03)); cam.lookAt(look); return; }
       const p0 = L.f(r.u), p1 = L.f(Math.min(1, r.u + .002)), ds = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) || 1e-3, slope = (p0[1] - p1[1])/ds; r.v = Math.max(r.u > .2 ? (slope < 0 ? 11 : 9) : 2, Math.min(19, r.v + (9.8*slope - .03*r.v)*dt)); r.u += r.v*dt/L.len;
-      if (r.u >= 1){ S.swish(); say("SPLASH", 1500); const e = L.f(1); return finish(e[0], -.02, -25.2, 0); }
+      if (r.u >= 1){ S.swish(); const e = L.f(1); return finish(e[0], -.02, -25.2, 0); }
       const p = L.f(r.u), a = L.f(Math.min(1, r.u + 6/L.len)); cam.position.set(p[0], p[1] + .75, p[2]); look.set(a[0], a[1] + .55, a[2]); cam.lookAt(look); return; }
     if (r.k === "kart"){ const K = H.kart; if (r.t < r.wait){ const p = K.f(0); cam.position.set(p[0], p[1] + .95, p[2]); look.set(...K.f(.01)); look.y += .8; cam.lookAt(look); return; }
       const ahead = K.f((r.u + 12/K.len) % 1), p = K.f(r.u % 1), turn = Math.abs(Math.atan2(ahead[2] - p[2], ahead[0] - p[0]) - Math.atan2(K.f((r.u + 1/K.len) % 1)[2] - p[2], K.f((r.u + 1/K.len) % 1)[0] - p[0])) % Math.PI, vmax = 15 - Math.min(9, turn*14);

@@ -2,6 +2,9 @@
    with a spiral stair around a glass lift, twin curved stairs in the entry, an infinity pool on the cliff edge. Plan: src/LODGE-PLAN.md.
    x = east, y = up, z = toward the front drive. The lake and the sunset are to -z. Runs in the browser and in node (src/bake.mjs). */
 export const LAKE = -40;   // lake surface
+/* the slide's line across the ground (x, z), so no pine or boulder stands in its way */
+const SLIDE_XZ = [[-26.3, -15.8], [-25, -18.6], [-24, -23], [-23.2, -29], [-22.6, -35], [-22, -40], [-20, -48], [-18, -56], [-14, -64], [-8, -71], [-1, -73], [3, -67], [1, -59], [-2, -50], [-3.5, -42], [-3.5, -37], [-4.5, -34.4], [-5.5, -31.5]];
+export function nearSlide(x, z, d){ for (let i = 0; i < SLIDE_XZ.length - 1; i++){ const [ax, az] = SLIDE_XZ[i], [bx, bz] = SLIDE_XZ[i + 1], vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax)*vx + (z - az)*vz)/(vx*vx + vz*vz))); if (Math.hypot(x - ax - vx*t, z - az - vz*t) < d) return true; } return false; }
 // height of the land anywhere: flat hilltop around the house, a steep wooded drop to the lake, mountains across the water
 export function land(x, z){
   const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a)/(b - a))); return t*t*(3 - 2*t); };
@@ -66,7 +69,7 @@ export function addLodge(K, h){
     // pines on the slope and around the yard, boulders on the drop
     seed(311); for (let i = 0; i < 46; i++){ const x = -140 + rnd()*260, z = -40 - rnd()*70; if (land(x, z) < LAKE + 2) continue; pine(x, z, 9 + rnd()*9, land(x, z)); }
     for (let i = 0; i < 30; i++){ const s = rnd() > .5 ? 1 : -1, x = -14 + s*(40 + rnd()*70), z = -30 + rnd()*120; if (x > -64 && x < 62 && z < 78) continue; pine(x, z, 10 + rnd()*10, land(x, z)); }
-    for (let i = 0; i < 40; i++){ const x = -120 + rnd()*230, z = -42 - rnd()*60, y = land(x, z); if (y < LAKE) continue; soft("rock", x, y - .4, z, 1 + rnd()*2.6, .8 + rnd()*1.6, 1 + rnd()*2.4, .4, { seg: 5, puff: .1 }); }
+    for (let i = 0; i < 40; i++){ const x = -120 + rnd()*230, z = -42 - rnd()*60, y = land(x, z); if (y < LAKE || nearSlide(x, z, 6)) continue; soft("rock", x, y - .4, z, 1 + rnd()*2.6, .8 + rnd()*1.6, 1 + rnd()*2.4, .4, { seg: 5, puff: .1 }); }
     for (const [x, z] of [[-30, 10], [4, 9], [8, 14], [-34, 16]]) for (let k = 0; k < 3; k++) cards(x + k*.9, .25, z, .7, 40, .32, [.8, 1, .7]);
   });
 
