@@ -1,6 +1,7 @@
+import { interiors } from "./interiors.js?v=20261217v3";
 /* Downloaded CC0 models. Dimensions are width, height and depth in metres before rotation.
    All copies use the same mesh and textures. The garage loads only below ground. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217u2";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217v3";
 const half = Math.PI/2, GB = -3.6;
 const furniture = [
   ["metal_tool_chest","garage",[28.5,GB,10.2],[1.3,1.17,.65],-half],
@@ -35,7 +36,7 @@ const fleet = [
   furniture.push([name,"garage",[-5+4.5*(bay+.5),GB+(lift?1.5:0),i<6?25.6:12.6],[i===5?2.25:2.02,height,length],i<6?Math.PI:0,false,!lift]);
 });
 
-export function furnish({THREE,scene,cam,H,envFor,shadowTex,out,televisions}){
+export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,televisions}){
   const loader=new GLTFLoader(), cache=new Map(), queue=[], groups=[], resources=new Set();
   /* Broad contact shadows for the cars and sofas. A round shadow leaves the wheels and legs looking suspended. */
   const alpha=new Uint8Array(64*64*4);
@@ -47,18 +48,62 @@ export function furnish({THREE,scene,cam,H,envFor,shadowTex,out,televisions}){
   footprint.magFilter=footprint.minFilter=THREE.LinearFilter; footprint.needsUpdate=true; resources.add(footprint);
   let stopped=false, active=0, last=-1;
   const load=name=>{
-    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261217u2" : "/dreamhouse/models/collection/"+name+".glb?v=20261217u2").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
+    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261217v3" : "/dreamhouse/models/collection/"+name+".glb?v=20261217v3").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
     return cache.get(name);
   };
-  const add=([name,zone,p,size,angle,solid=true,shadow=true])=>{
+  const add=([name,zone,p,size,angle,solid=true,shadow=true],interior=false)=>{
     const [w,h,d]=size, side=Math.abs(Math.sin(angle))>.9, sx=(side?d:w)/2, sz=(side?w:d)/2;
     if(solid) H.colliders.push([p[0]-sx+.04,p[2]-sz+.04,p[0]+sx-.04,p[2]+sz-.04,p[1],p[1]+h]);
-    queue.push({name,zone,p,size,angle,shadow,at:new THREE.Vector3(...p),attempts:0});
+    queue.push({name,zone,p,size,angle,shadow,interior,at:new THREE.Vector3(...p),attempts:0});
   };
-  furniture.forEach(add);
+  furniture.forEach(entry=>add(entry));
+  interiors(H,entry=>add(entry,true));
+  const owen=H.wing.find(r=>r.id==="owen");
+  const basement = new Set(["game","garage","glounge","bar","thr","gsim"]);
+  const photo=new THREE.TextureLoader().load("/dreamhouse/media/Golf2.jpg?v=20261217v3");
+  photo.colorSpace=THREE.SRGBColorSpace;
+  photo.repeat.set(1,.3); photo.offset.set(0,.422);
+  const projection=new THREE.Mesh(new THREE.PlaneGeometry(12.01,2.71),new THREE.MeshBasicMaterial({map:photo,toneMapped:false}));
+  projection.position.set(4,-2.15,-19.797); scene.add(projection);
+  resources.add(photo); resources.add(projection.geometry); resources.add(projection.material);
+  const bedroomMaterials=[];
+  function lightBedroom(m,job){
+    const {zone,name}=job, lamp=name==="bedside-table-lamp", mark=zone==="br_owen"&&name.endsWith("-bed");
+    const base=m.color.clone();
+    bedroomMaterials.push({m,base,light:tint[zone]});
+    if(!lamp&&!mark)return;
+    /* Follow the imported duvet surface with the existing hidden mark. */
+    m.customProgramCacheKey=()=>lamp?"dhLamp":"dhDuvet";
+    m.onBeforeCompile=s=>{
+      s.vertexShader="varying vec3 roomPoint;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nroomPoint=(modelMatrix*vec4(position,1.)).xyz;");
+      s.fragmentShader="varying vec3 roomPoint;\n"+s.fragmentShader;
+      if(lamp){
+        s.uniforms.lampY={value:job.p[1]}; s.uniforms.lightScene=tint[zone];
+        s.fragmentShader="uniform float lampY; uniform vec3 lightScene;\n"+s.fragmentShader.replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.2,.76,.39)*lightScene*smoothstep(.204,.228,roomPoint.y-lampY);");
+      } else {
+        s.uniforms.markCenter={value:new THREE.Vector3(...owen.stain)};s.uniforms.bedMark={value:stain};
+        s.fragmentShader="uniform vec3 markCenter; uniform sampler2D bedMark;\n"+s.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\nvec2 stainUV=(roomPoint.xz-markCenter.xz)/vec2(.46,.34)+.5; vec4 decal=texture2D(bedMark,clamp(stainUV,0.,1.)); if(abs(roomPoint.y-markCenter.y)<.32 && all(lessThan(abs(stainUV-.5),vec2(.5)))) diffuseColor.rgb=mix(diffuseColor.rgb,decal.rgb,decal.a);");
+      }
+    };
+  }
   for(const [x,y,z,ry,w,h] of televisions){
     const offset=.12*w;
     add(["flat-screen-tv","game",[x+Math.sin(ry)*offset,y-h*.72,z+Math.cos(ry)*offset],[w*1.06,h*1.27,w*.21],ry+Math.PI,false,false]);
+  }
+  /* One draw per shared mesh for repeated seats and shelf bottles, including their contact shadows. */
+  function batch(group,job){
+    const jobs=[job,...job.copies], parent=new THREE.Group();
+    const inv=group.matrixWorld.clone().invert();
+    const transforms=jobs.map(({p,angle})=>new THREE.Matrix4().makeRotationY(angle).setPosition(...p));
+    group.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      const relative=inv.clone().multiply(mesh.matrixWorld);
+      const row=new THREE.InstancedMesh(mesh.geometry,mesh.material,jobs.length);
+      transforms.forEach((t,i)=>row.setMatrixAt(i,t.clone().multiply(relative)));
+      row.renderOrder=mesh.renderOrder; resources.add(row); parent.add(row);
+    });
+    parent.name=group.name;
+    return parent;
   }
   const place=async job=>{
     const {name,zone,p,size,angle,shadow}=job, src=await load(name);
@@ -71,7 +116,10 @@ export function furnish({THREE,scene,cam,H,envFor,shadowTex,out,televisions}){
       const m=o.material=o.material.clone(); resources.add(m); resources.add(o.geometry);
       for(const t of Object.values(m))if(t?.isTexture)resources.add(t);
       m.envMap=envFor(zone); m.envMapIntensity=zone==="garage"?1.45:.62;
-      m.color.multiplyScalar(zone==="out"?.53:zone==="garage"?.87:.81);
+      m.color.multiplyScalar(zone==="out"?.53:zone==="garage"?.87:zone==="thr"?.46:zone==="bar"?.58:.81);
+      if(zone.startsWith("br_"))lightBedroom(m,job);
+      if(name==="stemmed-wine-glass"){ m.transparent=true; m.opacity=.43; m.depthWrite=false; }
+      if(name==="pinball-machine"||name==="retro-jukebox"||name==="arcade-claw-machine"){ m.emissiveMap=m.map; m.emissive.setScalar(.28); }
     });
     g.add(model); g.position.set(...p); g.rotation.y=angle; g.name=name;
     if(shadow){
@@ -79,20 +127,44 @@ export function furnish({THREE,scene,cam,H,envFor,shadowTex,out,televisions}){
       const shade=new THREE.Mesh(geo,mat); shade.rotation.x=-half; shade.position.y=.009; shade.renderOrder=1; g.add(shade); resources.add(geo); resources.add(mat);
     }
     g.updateMatrixWorld(true); const b=new THREE.Box3().setFromObject(model);
-    g.userData.box=b; groups.push(g); out.groups.push(g); out.loaded++; out.items.push({m:name,box:[...b.min.toArray(),...b.max.toArray()]}); scene.add(g);
+    const placed=job.copies?batch(g,job):g;
+    const box=job.copies?new THREE.Box3().setFromObject(placed):b;
+    placed.userData.box=box;
+    if(job.interior)placed.userData.interior=zone;
+    groups.push(placed); out.groups.push(placed); out.loaded+=1+(job.copies?.length||0);
+    out.items.push({m:name,box:[...box.min.toArray(),...box.max.toArray()]}); scene.add(placed);
   };
   out.total+=queue.length;
+  const batches=new Map();
+  for(let i=queue.length-1;i>=0;i--){
+    const j=queue[i];
+    if(!j.interior||!basement.has(j.zone)||!["glass-whiskey-bottle","green-wine-bottle","wooden-bar-stool","fabric-recliner-chair","upholstered-dining-chair"].includes(j.name))continue;
+    const key=[j.zone,j.name,j.shadow,...j.size].join("/");
+    const first=batches.get(key);
+    if(first){ (first.copies ||= []).push(j); queue.splice(i,1); }
+    else batches.set(key,j);
+  }
   out.update=now=>{
-    if(stopped||now-last<.12)return; last=now;
+    if(stopped)return;
+    for(const {m,base,light} of bedroomMaterials){
+      const t=light.value; m.color.setRGB(base.r*t.x,base.g*t.y,base.b*t.z); m.envMapIntensity=.62*Math.max(t.x,t.y,t.z);
+    }
+    if(!queue.length||now-last<.065)return; last=now;
     const c=cam.position;
     const distance=j=>j.at.distanceToSquared(c);
-    queue.sort((a,b)=>distance(a)-distance(b));
+    /* Prefer the current room and the furniture that fills the view. */
+    for (const j of queue){
+      const dy=Math.abs(c.y-j.at.y);
+      j.priority=distance(j)+(dy>2.8?160:0)-Math.min(4,j.size[0]*j.size[2])*12;
+    }
+    queue.sort((a,b)=>a.priority-b.priority);
     for(let i=0;i<queue.length&&active<3;){
-      const j=queue[i], below=j.zone==="game"||j.zone==="garage"||j.zone==="glounge";
-      if((c.y<-.5)!==below||distance(j)>(below?24:32)**2){i++;continue}
+      const j=queue[i], below=basement.has(j.zone);
+      const radius=j.interior?(below?(j.copies?20:15):j.zone==="kitchen"?16:12):(below?24:32);
+      if((c.y<-.5)!==below||distance(j)>radius**2||(j.zone.startsWith("br_")&&Math.abs(c.y-j.at.y)>3.1)){i++;continue}
       queue.splice(i,1); active++;
       place(j).catch(e=>{if(++j.attempts<3)queue.push(j);else {out.err=String(e);console.warn(j.name,e);}}).finally(()=>active--);
     }
   };
-  out.dispose=()=>{stopped=true; for(const g of groups)scene.remove(g); for(const r of resources)r.dispose(); cache.clear();};
+  out.dispose=()=>{stopped=true; scene.remove(projection); for(const g of groups)scene.remove(g); for(const r of resources)r.dispose(); cache.clear();};
 }

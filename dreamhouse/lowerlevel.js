@@ -36,11 +36,9 @@ export function addLower(K, h){
   zone("game", () => { for (const [x, z] of [[-6, 2], [-1, 2], [4, 2], [-6, -4], [-1, -4], [4, -4], [8.5, -5]]) can(x, CH, z, 3);
     const neon = [1, .2, .55]; quad("led", [3, BY + 2.1, 4.84], [-5, 0, 0], [0, .12, 0], { t: neon }); quad("led", [2.5, BY + 1.8, 4.84], [-4, 0, 0], [0, .08, 0], { t: [.2, .7, 1] }); light(.5, BY + 2, 4.3, 2.5, neon, { r: .3 });
     // arcade cabinets along the north wall
-    for (let i = 0; i < 4; i++) at(-7.6 + i*1.2, BY, 4.35, 0, () => { box("black", -.45, 0, -.35, .45, 1.85, .35); quad("glow", [.33, 1.05, -.36], [-.66, 0, 0], [0, .5, .12], { t: [[.3, .6, 1], [1, .3, .2], [.3, 1, .4], [1, .8, .2]][i] }); box("padorange", -.45, .9, -.5, .45, .98, -.2); for (const x of [-.2, .15]) ball("padblue", x, 1, -.38, .03, 8); quad("led", [.4, 1.7, -.36], [-.8, 0, 0], [0, .12, 0], { t: [[.3, .6, 1], [1, .3, .2], [.3, 1, .4], [1, .8, .2]][i] }); blockAt(.95, .8, 1.9); });
     // poker table with six chairs
-    at(3.5, BY, -1.5, 0, () => { lathe("oak", 0, 0, 0, [[.3, 0], [.15, .1], [.12, .72], [1.25, .74], [1.25, .8], [.001, .8]], 32); lathe("court", 0, .801, 0, [[1.08, 0], [.001, 0]], 32, { t: [.15, .5, .2] }); for (let i = 0; i < 6; i++){ const a = i/6*2*PI; at(Math.cos(a)*1.65, 0, Math.sin(a)*1.65, -a + PI/2, () => { soft("leather", 0, .45, 0, .48, .1, .48, .04, { seg: 4 }); soft("leather", 0, .55, .22, .48, .5, .08, .03, { seg: 4 }); box("metal", -.03, 0, -.03, .03, .45, .03); }); } for (let k = 0; k < 5; k++) cyl(["white", "padorange", "padblue", "black", "white"][k], -.4 + k*.18, .8, .3, .025, .02*(k + 2), 12); blockAt(2.6, 2.6, .9); });
+    at(3.5, BY, -1.5, 0, () => { lathe("oak", 0, 0, 0, [[.3, 0], [.15, .1], [.12, .72], [1.25, .74], [1.25, .8], [.001, .8]], 32); lathe("court", 0, .801, 0, [[1.08, 0], [.001, 0]], 32, { t: [.15, .5, .2] }); for (let k = 0; k < 5; k++) cyl(["white", "padorange", "padblue", "black", "white"][k], -.4 + k*.18, .8, .3, .025, .02*(k + 2), 12); blockAt(2.6, 2.6, .9); });
     // dartboard on the theater wall with an oche line, and a beer-pong table
-    at(-8.84, BY + 1.73, -5.5, PI/2, () => { lathe("black", 0, 0, 0, [[.25, 0], [.25, .04], [.001, .04]], 24); for (let r = 0; r < 4; r++) lathe(r % 2 ? "white" : "padorange", 0, .041 + r*.001, 0, [[.22 - r*.05, 0], [.001, 0]], 20); }, PI/2);
     quad("white", [-6.2, BY + .005, -6.5], [0, 0, 2], [.05, 0, 0]);
     at(1, BY, -6.4, 0, () => { box("white", -1.22, .72, -.3, 1.22, .76, .3); for (const x of [-1.1, 1.1]) for (const z of [-.25, .25]) box("black", x - .03, 0, z - .03, x + .03, .72, z + .03); for (let i = 0; i < 6; i++){ const tri = [[0, 0], [1, -.5], [1, .5], [2, -1], [2, 0], [2, 1]][i]; for (const s of [-1, 1]) lathe("padorange", s*(1.05 - tri[0]*.09), .76, tri[1]*.09, [[.035, 0], [.045, .12], [.001, .12]], 10, { t: s < 0 ? [1.4, .2, .1] : [.15, .3, 1.2] }); } blockAt(2.5, .7, .8); });
     // the sectional facing a big TV on the stair side
@@ -52,7 +50,7 @@ export function addLower(K, h){
     for (const z of [4.2, -7.2]) for (let i = 0; i < 4; i++) { light(-19 + i*3, BY + 2.2, z > 0 ? z - .2 : z + .2, .6, WARM, { r: .1 }); box("timber", -19.1 + i*3, BY + 2, z - .1, -18.9 + i*3, BY + 2.4, z + .1); }
     seed(7); for (let i = 0; i < 140; i++) { const x = -21.8 + rnd()*12.6, z = -7.8 + rnd()*12.6; quad("led", [x, CH - .005, z], [.03, 0, 0], [0, 0, .03], { t: [1, .95, .85] }); }
     for (let r = 0; r < 3; r++){ const x = -17 + r*2.3, y = BY + r*.4; if (r) box("rug", x - 1.1, BY, -7, x + 1.2, y, 4); if (r) floor(x - 1.1, -7, x + 1.2, 4, y);
-      for (let i = 0; i < 5; i++) at(x, y, -4.4 + i*1.6, 0, () => { soft("leather", 0, .12, 0, .85, .35, .75, .08, { seg: 5, t: [.25, .07, .06] }); soft("leather", .42, .45, 0, .18, .65, .75, .06, { seg: 5, t: [.25, .07, .06] }); for (const s of [-1, 1]) soft("leather", 0, .45, s*.42, .85, .2, .12, .04, { seg: 4, t: [.25, .07, .06] }); }); }
+    }
     for (let r = 1; r < 3; r++) for (const z of [-6.6, 3.7]) box("led", -17 + r*2.3 - 1.1, BY + r*.4 + .001, z, -17 + r*2.3 - 1.08, BY + r*.4 + .01, z + .3);
     // the popcorn machine and a sign
     at(-10, BY, 4.3, 0, () => { box("padorange", -.35, 0, -.3, .35, .8, .3); box("clear", -.33, .8, -.28, .33, 1.4, .28); box("padorange", -.35, 1.4, -.3, .35, 1.6, .3); for (let i = 0; i < 40; i++) ball("white", -.25 + rnd()*.5, .85 + rnd()*.25, -.2 + rnd()*.4, .02, 4, { t: [1.2, 1.1, .7] }); blockAt(.8, .7, 1.6); }); });
@@ -64,14 +62,12 @@ export function addLower(K, h){
     soft("court", 4, BY + .01, -13.5, 2, .04, 1.6, .01, { t: [.2, .55, .25] }); ball("white", 4, BY + .07, -13.7, .021, 10); box("black", 5.3, BY, -13.6, 5.6, BY + .25, -13.3);
     for (const [x, z] of [[0, -16], [4, -16], [8, -16], [0, -10], [8, -10]]) can(x, CH, z, 2.5); light(4, CH - .2, -13.5, 6, COOL, { down: true, r: .3 });
     for (const [a, b] of [[-3.8, 3], [5.4, 11.8]]){ box("oak", a, BY + .9, -9.6, b, BY + 1, -9.2); box("darkwood", a + .05, BY, -9.5, b - .05, BY + .9, -9.3, { step: .5 }); quad("led", [a + .1, BY + .08, -9.29], [b - a - .2, 0, 0], [0, .02, 0], { t: [.3, .8, .5] }); }   // the drink rail stops at the doorway so you walk between its ends block(-3.8, -9.6, 3, -9.2, BY, BY + 1); block(5.4, -9.6, 11.8, -9.2, BY, BY + 1);
-    for (const x of [-2.5, -1, 7, 8.5, 10]) at(x, BY, -8.7, 0, () => { cyl("black", 0, 0, 0, .2, .02, 12); cyl("chrome", 0, 0, 0, .03, .7, 6); soft("leather", 0, .7, 0, .38, .08, .38, .04); }); });
+  });
 
   /* ---------- the speakeasy: a long bar, a lit back bar of bottles, leather booths, low warm light ---------- */
   zone("bar", () => { box("darkwood", -20, BY, -18.4, -9, BY + 1.05, -17.7); box("oak", -20.1, BY + 1.05, -18.5, -8.9, BY + 1.12, -17.55); quad("led", [-20, BY + .15, -17.69], [11, 0, 0], [0, .03, 0], { t: [1, .6, .25] });
     box("darkwood", -20.8, BY, -19.97, -8.2, BY + 2.8, -19.65); for (const y of [1.2, 1.7, 2.2]){ box("glass", -20.6, BY + y, -19.65, -8.4, BY + y + .03, -19.3); quad("led", [-20.6, BY + y + .035, -19.64], [12.2, 0, 0], [0, .02, 0], { t: [1, .7, .35] }); }
-    seed(41); for (let i = 0; i < 70; i++){ const x = -20.4 + rnd()*11.8, y = BY + [1.233, 1.733, 2.233][i % 3], hgt = .22 + rnd()*.14, c = [[.4, .2, .05], [.12, .3, .12], [.6, .5, .4], [.35, .08, .06]][i % 4]; lathe("kglass", x, y, -19.48, [[.04, 0], [.04, hgt*.65], [.014, hgt*.85], [.013, hgt], [.001, hgt]], 8, { t: c }); }
-    block(-20.1, -18.5, -8.9, -17.55, BY, BY + 1.1); for (let i = 0; i < 7; i++) at(-19.2 + i*1.6, BY, -16.9, 0, () => { cyl("black", 0, 0, 0, .22, .02, 12); cyl("chrome", 0, 0, 0, .03, .78, 6); soft("leather", 0, .78, 0, .4, .09, .4, .04, { t: [.35, .12, .05] }); });
-    for (const z of [-12.5, -9.8]) at(-20.9, BY, z, 0, () => { soft("leather", 0, .1, 0, .7, .4, 1.9, .08, { seg: 5, t: [.35, .12, .05] }); soft("leather", -.3, .5, 0, .14, .7, 1.9, .05, { seg: 5, t: [.35, .12, .05] }); blockAt(.8, 2, .9); });
+    block(-20.1, -18.5, -8.9, -17.55, BY, BY + 1.1);
     for (const z of [-12.5, -9.8]) at(-19.6, BY, z, 0, () => { lathe("darkwood", 0, 0, 0, [[.25, 0], [.06, .05], [.05, .7], [.45, .72], [.45, .76], [.001, .76]], 20); lathe("glow", 0, .77, 0, [[.04, 0], [.04, .08], [.001, .08]], 10, { t: [1, .6, .2] }); blockAt(.9, .9, .8); });
     for (let i = 0; i < 4; i++){ const x = -19 + i*3; tube("black", [[x, CH, -18.1], [x, CH - .7, -18.1]], .008, 4); lathe("glow", x, CH - .95, -18.1, [[.001, 0], [.08, .05], [.09, .25], [.001, .26]], 12, { t: [1, .55, .2] }); light(x, CH - 1, -18.1, 1.5, [1, .6, .3], { r: .1 }); }
     light(-15, CH - .3, -11, 2.5, [1, .55, .3], { r: .4 }); });

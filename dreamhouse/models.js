@@ -1,10 +1,10 @@
-import { furnish } from "./collection.js?v=20261217u2";
+import { furnish } from "./collection.js?v=20261217v3";
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217u2";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217v3";
 
-const V = "?v=20261217u2";
+const V = "?v=20261217v3";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -63,7 +63,7 @@ export const PLACES = [
   { m: "potted_plant_02", p: [-32.45, 6.6, -16.3], z: "br_jess" },
 ];
 
-export function placeModels({ THREE, scene, H, envFor, renderer, cam, places = PLACES }) {
+export function placeModels({ THREE, scene, H, envFor, renderer, cam, tint, stain, places = PLACES }) {
   const loader = new GLTFLoader(), cache = new Map(), shadowTex = blob(THREE), out = { loaded: 0, total: places.length, items: [], groups: [] }, stage = new THREE.Scene(); let left = places.length;
   /* every model waits off stage until all have loaded, then their shaders are compiled and their pictures sent to the graphics card a few per frame, and only then do they appear: no hitches while walking */
   const finish = async () => { if (renderer && cam){ try { await renderer.compileAsync(stage, cam, scene); } catch (e) {} const ts = new Set(); stage.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"]) if (m[k]) ts.add(m[k]); }); }); const list = [...ts]; while (list.length){ for (const t of list.splice(0, 3)) renderer.initTexture(t); await new Promise(r => requestAnimationFrame(r)); } } for (const g of [...stage.children]) scene.add(g); out.ready = true; };
@@ -82,7 +82,7 @@ export function placeModels({ THREE, scene, H, envFor, renderer, cam, places = P
     if (P.col !== false && !P.hang) H.colliders.push([w.min.x + .05, w.min.z + .05, w.max.x - .05, w.max.z - .05, w.min.y, w.max.y]);
     out.loaded++; done();
   }).catch(e => { out.err = String(e); done(); });
-  furnish({THREE,scene,cam,H,envFor,shadowTex,out,televisions:TVS});
+  furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,televisions:TVS});
   return out;
 }
 
