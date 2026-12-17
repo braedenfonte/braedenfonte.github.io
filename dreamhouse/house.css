@@ -30,9 +30,9 @@ button.dh-b{cursor:pointer}button.dh-b:hover{background:rgba(30,33,42,.92)}
 .dh-aim{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 3px rgba(0,0,0,.6);pointer-events:none;z-index:1;transition:transform .15s,background .15s}
 .dh-aim[hidden]{display:none}.dh-aim.on{transform:scale(2.6);background:#e0243c}
 /* flying through clouds: only transform and opacity move, so it stays smooth while the house loads behind it */
-.dh-cloud{z-index:399;pointer-events:none;opacity:0;transition:opacity .45s ease-in;background:radial-gradient(80% 70% at 50% 50%,#ffffff 0,#fbf8f6 45%,#efe9ec 80%,#e4dde4 100%);color:#5a5266;overflow:hidden;perspective:700px;perspective-origin:50% 50%;color:#fff}
+.dh-cloud{z-index:401;pointer-events:none;opacity:0;transition:opacity .45s ease-in;background:radial-gradient(80% 70% at 50% 50%,#ffffff 0,#fbf8f6 45%,#efe9ec 80%,#e4dde4 100%);color:#5a5266;overflow:hidden;perspective:700px;perspective-origin:50% 50%;color:#493b4f}
 .dh-cloud.in{opacity:1;pointer-events:auto}
-.dh-cloud.out{opacity:0;transition:opacity 1s cubic-bezier(.3,0,.4,1)}
+.dh-cloud.out{opacity:0;pointer-events:none;transition:opacity 1s cubic-bezier(.3,0,.4,1)}
 .dh-cloud i{position:absolute;left:50%;top:50%;width:1500px;height:1050px;margin:-525px 0 0 -750px;background-size:100% 100%;will-change:transform,opacity;animation:dhfly var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes dhfly{0%{transform:translate3d(var(--x),var(--y),-4200px) rotate(var(--r));opacity:0}22%{opacity:.95}82%{opacity:.95}100%{transform:translate3d(var(--x),var(--y),640px) rotate(var(--r));opacity:0}}
 .dh-cloud p{position:absolute;left:0;right:0;bottom:12vh;text-align:center;margin:0;font-size:15px;font-weight:600;opacity:0;transition:opacity .4s;text-shadow:none}

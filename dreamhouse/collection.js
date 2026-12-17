@@ -1,7 +1,8 @@
-import { interiors } from "./interiors.js?v=20261217v3";
+import { landscape } from "./landscape.js?v=20261217w4";
+import { interiors } from "./interiors.js?v=20261217w4";
 /* Downloaded CC0 models. Dimensions are width, height and depth in metres before rotation.
    All copies use the same mesh and textures. The garage loads only below ground. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217v3";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217w4";
 const half = Math.PI/2, GB = -3.6;
 const furniture = [
   ["metal_tool_chest","garage",[28.5,GB,10.2],[1.3,1.17,.65],-half],
@@ -48,7 +49,7 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
   footprint.magFilter=footprint.minFilter=THREE.LinearFilter; footprint.needsUpdate=true; resources.add(footprint);
   let stopped=false, active=0, last=-1;
   const load=name=>{
-    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261217v3" : "/dreamhouse/models/collection/"+name+".glb?v=20261217v3").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
+    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261217w4" : "/dreamhouse/models/collection/"+name+".glb?v=20261217w4").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
     return cache.get(name);
   };
   const add=([name,zone,p,size,angle,solid=true,shadow=true],interior=false)=>{
@@ -57,10 +58,11 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
     queue.push({name,zone,p,size,angle,shadow,interior,at:new THREE.Vector3(...p),attempts:0});
   };
   furniture.forEach(entry=>add(entry));
+  landscape(H,add);
   interiors(H,entry=>add(entry,true));
   const owen=H.wing.find(r=>r.id==="owen");
   const basement = new Set(["game","garage","glounge","bar","thr","gsim"]);
-  const photo=new THREE.TextureLoader().load("/dreamhouse/media/Golf2.jpg?v=20261217v3");
+  const photo=new THREE.TextureLoader().load("/dreamhouse/media/Golf2.jpg?v=20261217w4");
   photo.colorSpace=THREE.SRGBColorSpace;
   photo.repeat.set(1,.3); photo.offset.set(0,.422);
   const projection=new THREE.Mesh(new THREE.PlaneGeometry(12.01,2.71),new THREE.MeshBasicMaterial({map:photo,toneMapped:false}));
@@ -94,7 +96,7 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
   function batch(group,job){
     const jobs=[job,...job.copies], parent=new THREE.Group();
     const inv=group.matrixWorld.clone().invert();
-    const transforms=jobs.map(({p,angle})=>new THREE.Matrix4().makeRotationY(angle).setPosition(...p));
+    const transforms=jobs.map(({p,angle,size})=>new THREE.Matrix4().makeRotationY(angle).scale(new THREE.Vector3(...size.map((v,i)=>v/job.size[i]))).setPosition(...p));
     group.traverse(mesh=>{
       if(!mesh.isMesh)return;
       const relative=inv.clone().multiply(mesh.matrixWorld);
@@ -117,19 +119,22 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
       for(const t of Object.values(m))if(t?.isTexture)resources.add(t);
       m.envMap=envFor(zone); m.envMapIntensity=zone==="garage"?1.45:.62;
       m.color.multiplyScalar(zone==="out"?.53:zone==="garage"?.87:zone==="thr"?.46:zone==="bar"?.58:.81);
+      if(name==="japanese-maple-tree")m.color.multiply(new THREE.Color(.54,.9,.66));
+      if(name==="blue-spruce-tree")m.color.multiply(new THREE.Color(.47,.68,.5));
+      if(name==="sugar-maple-tree")m.color.multiply(new THREE.Color(.42,.54,.52));
       if(zone.startsWith("br_"))lightBedroom(m,job);
       if(name==="stemmed-wine-glass"){ m.transparent=true; m.opacity=.43; m.depthWrite=false; }
       if(name==="pinball-machine"||name==="retro-jukebox"||name==="arcade-claw-machine"){ m.emissiveMap=m.map; m.emissive.setScalar(.28); }
     });
     g.add(model); g.position.set(...p); g.rotation.y=angle; g.name=name;
     if(shadow){
-      const [w,,d]=size, broad=zone==="garage"||name.includes("sofa")||name.includes("armchair"), geo=new THREE.PlaneGeometry(w*1.45,d*1.4), mat=new THREE.MeshBasicMaterial({map:broad?footprint:shadowTex,transparent:true,depthWrite:false,opacity:zone==="garage"?1:.92});
+      const [w,,d]=size, broad=zone==="garage"||name.includes("sofa")||name.includes("armchair"), geo=new THREE.PlaneGeometry(w*1.45,d*1.4), mat=new THREE.MeshBasicMaterial({map:broad?footprint:shadowTex,transparent:true,depthWrite:false,opacity:zone==="garage"?1:name.endsWith("-tree")?.54:.92});
       const shade=new THREE.Mesh(geo,mat); shade.rotation.x=-half; shade.position.y=.009; shade.renderOrder=1; g.add(shade); resources.add(geo); resources.add(mat);
     }
     g.updateMatrixWorld(true); const b=new THREE.Box3().setFromObject(model);
     const placed=job.copies?batch(g,job):g;
     const box=job.copies?new THREE.Box3().setFromObject(placed):b;
-    placed.userData.box=box;
+    placed.userData.box=box; placed.userData.garden=zone==="out";
     if(job.interior)placed.userData.interior=zone;
     groups.push(placed); out.groups.push(placed); out.loaded+=1+(job.copies?.length||0);
     out.items.push({m:name,box:[...box.min.toArray(),...box.max.toArray()]}); scene.add(placed);
@@ -138,12 +143,15 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
   const batches=new Map();
   for(let i=queue.length-1;i>=0;i--){
     const j=queue[i];
-    if(!j.interior||!basement.has(j.zone)||!["glass-whiskey-bottle","green-wine-bottle","wooden-bar-stool","fabric-recliner-chair","upholstered-dining-chair"].includes(j.name))continue;
-    const key=[j.zone,j.name,j.shadow,...j.size].join("/");
+    if(j.zone!=="out" && (!j.interior||!basement.has(j.zone)||!["glass-whiskey-bottle","green-wine-bottle","wooden-bar-stool","fabric-recliner-chair","upholstered-dining-chair"].includes(j.name)))continue;
+    const key=[j.zone,j.name,j.shadow,...(j.zone==="out"?[]:j.size)].join("/");
     const first=batches.get(key);
     if(first){ (first.copies ||= []).push(j); queue.splice(i,1); }
     else batches.set(key,j);
   }
+  const garden=queue.filter(j=>j.zone==="out");
+  for(const job of garden)queue.splice(queue.indexOf(job),1);
+  out.garden=Promise.all(garden.map(job=>place(job).catch(e=>{console.warn("Garden load failed",job.name,e);if(!stopped)queue.push(job);})));
   out.update=now=>{
     if(stopped)return;
     for(const {m,base,light} of bedroomMaterials){

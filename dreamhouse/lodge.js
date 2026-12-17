@@ -70,7 +70,7 @@ export function addLodge(K, h){
     seed(311); for (let i = 0; i < 46; i++){ const x = -140 + rnd()*260, z = -40 - rnd()*70; if (land(x, z) < LAKE + 2) continue; pine(x, z, 9 + rnd()*9, land(x, z)); }
     for (let i = 0; i < 30; i++){ const s = rnd() > .5 ? 1 : -1, x = -14 + s*(40 + rnd()*70), z = -30 + rnd()*120; if (x > -64 && x < 62 && z < 78) continue; pine(x, z, 10 + rnd()*10, land(x, z)); }
     for (let i = 0; i < 40; i++){ const x = -120 + rnd()*230, z = -42 - rnd()*60, y = land(x, z); if (y < LAKE || nearSlide(x, z, 6)) continue; soft("rock", x, y - .4, z, 1 + rnd()*2.6, .8 + rnd()*1.6, 1 + rnd()*2.4, .4, { seg: 5, puff: .1 }); }
-    for (const [x, z] of [[-30, 10], [4, 9], [8, 14], [-34, 16]]) for (let k = 0; k < 3; k++) cards(x + k*.9, .25, z, .7, 40, .32, [.8, 1, .7]);
+
   });
 
   /* ---------- pool on the cliff edge ---------- */
@@ -368,6 +368,10 @@ export function addLodge(K, h){
   return { lift: LIFT, doors: [{ hinge: [-15.15, VZ], w: 2.15, h: 3.4, y: 0, open: 1, col: frontCol }, { hinge: [-10.85, VZ], w: -2.15, h: 3.4, y: 0, open: -1, col: frontCol + 1 }], glassdoors: SLIDERS, seats: SEATS, stairY, roomAt, zinfo, rooms, secrets, spawn: { x: -13, y: GY, z: 15, yaw: 0 }, pool: { x0: PX0, x1: PX1, z0: PZ0, z1: PZ1, y: -.2 }, tub: { x: -37, z: -13.4, r: 1, y: TT + .48 },
     fires: [{ p: [-20.75, .48, -12.5], w: 1.3, h: .6, zone: "great", id: "hearth", ry: PI/2 }, { p: [PIT[0], R2 + .3, PIT[1]], w: 1.2, h: .55, zone: "out", id: "pit" }, { p: [10.2, .44, -29], w: 1.3, h: .32, zone: "out", id: "table" }],
     tv: { p: [-20.79, 3.15, -12.5], ry: PI/2, w: 2.16, h: 1.2, tilt: 0 },
-    fly: { path: [[-13, 30, 62], [-13, 13, 42], [-13, 3.2, 28], [-13, 1.51, 15]], aim: [[-13, 4, 8], [-13, 3, 8], [-13, 2.3, 8], [-13, 1.96, 8]] },
+    /* Paired camera and target knots, lake to forecourt. Slow down on the last approach. */
+    fly: {
+      path: [[-54,86,-145],[-38,56,-101],[-19,33,-73],[8,22,-59],[29,20,-40],[39,20,-13],[34,19,14],[18,14,34],[-2,9,40],[-12,5,33],[-13,2.5,23],[-13,1.65,17],[-13,1.53,15]],
+      aim: [[-14,4,-24],[-14,3,-21],[-14,3,-16],[-12,3,-14],[-12,3,-12],[-12,4,-8],[-12,4,-4],[-13,4,1],[-13,4,5],[-13,3.6,7],[-13,2.85,8],[-13,2.15,8],[-13,1.98,8]]
+    },
     land, lake: LAKE, near: [-150, -170, 130, 130] };
 }

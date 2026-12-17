@@ -84,3 +84,25 @@ The source organizations do not endorse this project.
 ## Simulator projection
 
 [Golf2.jpg](https://commons.wikimedia.org/wiki/File:Golf2.jpg) by Ulrich Mayring shows the ninth fairway at Pollença, Mallorca. The original file is included under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The simulator displays a wide crop under the same license.
+
+## Grounds and terrace
+
+[Rectangular paving](https://polyhaven.com/a/rectangular_paving) from Poly Haven, CC0. Color, normal and roughness maps converted to WebP.
+
+Mint CC0 models, optimized for the browser
+
+- [Patio Umbrella](https://mint.gg/free-3d-models/patio-umbrella)
+- [Round Metal Patio Table](https://mint.gg/free-3d-models/round-metal-patio-table)
+- [Flowering Hydrangea Shrub](https://mint.gg/free-3d-models/flowering-hydrangea-shrub)
+- [Japanese Maple Tree](https://mint.gg/free-3d-models/japanese-maple-tree)
+- [Pink Azalea Bush](https://mint.gg/free-3d-models/pink-azalea-bush)
+- [Round Green Bush](https://mint.gg/free-3d-models/round-green-bush)
+- [Sword Fern Plant](https://mint.gg/free-3d-models/sword-fern-plant)
+- [Mossy Boulder](https://mint.gg/free-3d-models/mossy-boulder)
+- [Blue Spruce Tree](https://mint.gg/free-3d-models/blue-spruce-tree)
+- [Norway Spruce Tree](https://mint.gg/free-3d-models/norway-spruce-tree)
+- [Ponderosa Pine Tree](https://mint.gg/free-3d-models/ponderosa-pine-tree)
+- [Sugar Maple Tree](https://mint.gg/free-3d-models/sugar-maple-tree)
+- [Fir Tree](https://mint.gg/free-3d-models/fir-tree)
+
+[Poly Haven Shrub 02](https://polyhaven.com/a/shrub_02), CC0. One variant converted to GLB with WebP textures.

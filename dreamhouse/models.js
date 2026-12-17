@@ -1,10 +1,10 @@
-import { furnish } from "./collection.js?v=20261217v3";
+import { furnish } from "./collection.js?v=20261217w4";
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217v3";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217w4";
 
-const V = "?v=20261217v3";
+const V = "?v=20261217w4";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
@@ -69,7 +69,7 @@ export function placeModels({ THREE, scene, H, envFor, renderer, cam, tint, stai
   const finish = async () => { if (renderer && cam){ try { await renderer.compileAsync(stage, cam, scene); } catch (e) {} const ts = new Set(); stage.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap"]) if (m[k]) ts.add(m[k]); }); }); const list = [...ts]; while (list.length){ for (const t of list.splice(0, 3)) renderer.initTexture(t); await new Promise(r => requestAnimationFrame(r)); } } for (const g of [...stage.children]) scene.add(g); out.ready = true; };
   const done = () => { if (--left === 0) finish(); };
   const load = m => { if (!cache.has(m)) cache.set(m, new Promise((ok, no) => loader.load(`/dreamhouse/models/${m}/${m}.gltf${V}`, g => ok(g.scene), undefined, no))); return cache.get(m); };
-  for (const P of places) load(P.m).then(src => {
+  out.inside=()=>{ out.inside=null; for (const P of places) load(P.m).then(src => {
     const g = src.clone(true); g.rotation.y = P.ry || 0; if (P.s) g.scale.setScalar(P.s); g.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(g), cx = (b.min.x + b.max.x)/2, cz = (b.min.z + b.max.z)/2;
     g.position.set(P.p[0] - cx, P.p[1] - (P.hang ? b.max.y - b.min.y : 0) - b.min.y, P.p[2] - cz);
@@ -82,6 +82,7 @@ export function placeModels({ THREE, scene, H, envFor, renderer, cam, tint, stai
     if (P.col !== false && !P.hang) H.colliders.push([w.min.x + .05, w.min.z + .05, w.max.x - .05, w.max.z - .05, w.min.y, w.max.y]);
     out.loaded++; done();
   }).catch(e => { out.err = String(e); done(); });
+  };
   furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,televisions:TVS});
   return out;
 }
