@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-17",
+  "title": "Give up your seat",
+  "topic": "Oversold flights: why airlines sell seats that don't exist, and when to take the gate agent's money",
+  "blurb": "Ask if everyone gets the final price. If not, hold for a few hundred more: waiting for $1,000 worked 3 times in 100.",
+  "tool": "Hold or Take",
+  "toolBlurb": "Enter the offer, seats needed and what your time is worth: hold or take it, with your odds at every price. Then try the practice gate.",
+  "toolUrl": "/present/tools/hold-or-take/",
+  "minutes": 5,
+  "url": "/present/2026-12-17/"
+ },
+ {
   "date": "2026-12-16",
   "title": "Pull the goalie",
   "topic": "When a losing hockey team should swap its goalie for a sixth attacker",

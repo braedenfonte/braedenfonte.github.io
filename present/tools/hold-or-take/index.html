@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffcc00">
+<title>Hold or Take · a coach for oversold flights</title>
+<meta name="description" content="The gate agent wants your seat. Enter the offer, the seats they need and what your time is worth: it says hold or take it, with your odds at every price. Then try the practice gate.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:light;--y:#ffcc00;--k:#141414;--bg:#f3f2ee;--ink:#141414;--soft:#3a3935;--mute:#65635b;--line:#cbc8bd;--go:#0b6b3a;--no:#b3261e}
+html{scroll-snap-type:none;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);padding:0 0 60px}
+.in{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+/* the sign */
+.sign{background:var(--y);padding:18px 0 26px}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:26px}
+.top a{color:var(--k);text-decoration:none;font-weight:650;font-size:14px;min-height:32px;display:flex;align-items:center}
+.ttl{display:flex;align-items:center;gap:clamp(12px,2.5vw,24px)}
+.gate{flex:none;background:var(--k);color:var(--y);font-weight:800;font-size:clamp(34px,8vw,74px);line-height:1;padding:.18em .26em .2em;border-radius:6px;letter-spacing:-.03em}
+h1{font-size:clamp(36px,8.4vw,82px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.sign .lead{color:#2e2700;margin-top:16px;font-size:clamp(16px,2.2vw,20px)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border-radius:4px;border:2px solid var(--k);background:none;min-height:44px;padding:8px 14px;font-size:14.5px;font-weight:700}
+.chip.on{background:var(--k);color:var(--y);border-color:var(--k)}
+/* the offer on the board */
+.board{background:var(--k);color:#fff}
+.board .in{display:grid;gap:18px 40px;padding-top:20px;padding-bottom:22px}
+@media (min-width:820px){.board .in{grid-template-columns:1.1fr 1fr;align-items:center}}
+.off{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.off button,.stp button{width:52px;height:52px;flex:none;border:2px solid #55534c;border-radius:4px;font:600 24px/1 var(--mono);color:#fff}
+.off div{text-align:center}
+.off small,.need span{display:block;color:#b9b6aa;font-size:14px;font-weight:600}
+.off b{display:block;font:700 clamp(46px,13vw,88px)/1 var(--mono);letter-spacing:-.06em;color:var(--y);font-variant-numeric:tabular-nums}
+.need{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stp{display:flex;align-items:center;gap:6px}.stp button{width:46px;height:46px}.stp output{min-width:44px;text-align:center;font:700 26px/1 var(--mono)}
+.q{margin-top:14px}.q p{font-size:14px;font-weight:600;color:#b9b6aa;margin-bottom:8px}
+.seg{display:flex;border:2px solid #55534c;border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-height:48px;padding:4px 8px;font-weight:700;font-size:14.5px;line-height:1.2;color:#dad7cc}
+.seg button+button{border-left:2px solid #55534c}.seg button.on{background:#fff;color:var(--k)}
+/* call */
+.main{display:grid;gap:34px;padding-top:28px!important}
+@media (min-width:900px){.main{grid-template-columns:1.1fr .9fr;gap:60px}}
+.say{font-size:clamp(50px,13vw,100px);font-weight:800;line-height:.95;letter-spacing:-.055em}
+.say.t{color:var(--go)}
+.why{font-size:17.5px;line-height:1.5;color:var(--soft);margin-top:14px;max-width:46ch;min-height:6em}
+#lad{display:block;width:100%;height:230px;margin-top:10px;cursor:pointer;touch-action:manipulation}
+.rd{font-size:15px;color:var(--soft);min-height:3.1em}
+.sl{padding:13px 0;border-bottom:1.5px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:16px}.sl output{font:700 16px/1.5 var(--mono)}
+.sl small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.main input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--k) var(--p,50%),var(--line) var(--p,50%))}
+.main input[type=range]::-webkit-slider-thumb{background:var(--y);border:3px solid var(--k);box-shadow:none}
+input[type=range]::-moz-range-thumb{background:var(--y);border:3px solid var(--k)}
+.law{background:#fff;border:2px solid var(--k);border-radius:6px;padding:14px 16px;margin-top:18px;font-size:15px;line-height:1.45}
+.law b{font-size:17px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:50px;padding:0 22px;border-radius:4px;background:var(--k);color:#fff;font-weight:750}
+.btn:disabled{opacity:.35}
+.toast{font:600 12.5px/1.4 var(--mono);color:var(--go);overflow-wrap:anywhere}
+h2{font-size:clamp(28px,5.4vw,46px);font-weight:800}
+/* practice gate */
+.prac{background:var(--y);margin-top:44px;padding:30px 0 32px}
+.prac p.i{max-width:54ch;margin-top:8px;color:#2e2700}
+.pg{background:var(--k);border-radius:8px;margin-top:16px;overflow:hidden}
+#pc{display:block;width:100%;height:250px}
+.take{width:100%;min-height:64px;margin-top:12px;border-radius:4px;background:var(--k);color:var(--y);font-weight:800;font-size:20px}
+.res{font-size:18px;font-weight:650;line-height:1.4;margin-top:14px}.res:empty{display:none}
+.tal{font:600 14px/1.5 var(--mono);color:#4d3d00}
+.how{padding-top:30px!important;color:var(--mute);font-size:14.5px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="sign"><div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-17/">Watch the brief</a></div>
+ <div class="ttl"><span class="gate" id="gt">B7</span><h1>Hold or Take</h1></div>
+ <p class="lead">They've oversold your flight and they want your seat. Set the board to match what the agent just said.</p>
+ <div class="pre" id="pre"><button type="button" class="chip" data-p="home">Flying home</button><button type="button" class="chip" data-p="work">Work trip</button><button type="button" class="chip" data-p="free">No plans tomorrow</button></div>
+</div></div>
+
+<div class="board"><div class="in">
+ <div class="off"><button type="button" id="oM" aria-label="Lower offer">−</button><div><small>The offer right now</small><b id="oO">$300</b></div><button type="button" id="oP" aria-label="Raise offer">+</button></div>
+ <div>
+  <div class="need"><span>Seats they still need</span><div class="stp"><button type="button" id="kM" aria-label="Fewer seats">−</button><output id="kO">3</output><button type="button" id="kP" aria-label="More seats">+</button></div></div>
+  <div class="q"><p>Ask: does everyone get the final price?</p><div class="seg" id="rule"><button type="button" data-v="same">Yes, everyone</button><button type="button" data-v="own">No, or not sure</button></div></div>
+ </div>
+</div></div>
+
+<div class="in main">
+ <div aria-live="polite"><p class="say" id="say">…</p><p class="why" id="why"></p>
+  <canvas id="lad" role="img" aria-label="Chance the seat is still there, by the offer you wait for"></canvas><p class="rd" id="rd"></p>
+  <div class="acts"><button type="button" class="btn" id="share">Share this</button><span class="toast" id="toast"></span></div>
+ </div>
+ <div>
+  <div class="sl"><label>You'd arrive this much later<output id="hO"></output></label><input type="range" id="h" min="1" max="30" step="1" aria-label="Hours later"></div>
+  <div class="sl"><label>An hour of your time is worth<output id="wO"></output></label><input type="range" id="w" min="5" max="150" step="5" aria-label="Dollars per hour"><small id="cS"></small></div>
+  <div class="sl"><label>Others who might still say yes<output id="mO"></output></label><input type="range" id="m" min="0" max="30" step="1" aria-label="Rivals"><small>A guess is fine. Solo flyers with no bags and no rush, not families. Try 8 if you can't tell.</small></div>
+  <div class="sl"><label>Your one-way fare<output id="fO"></output></label><input type="range" id="f" min="50" max="800" step="10" aria-label="One way fare"></div>
+  <div class="law" id="law"></div>
+ </div>
+</div>
+
+<div class="prac"><div class="in"><h2>Practice gate</h2><p class="i">Same seats, rule, rivals and price on your time as above. The rivals' prices are hidden. The offer climbs until the seats are gone.</p>
+ <div class="pg"><canvas id="pc" role="img" aria-label="Practice gate"></canvas></div>
+ <button type="button" class="take" id="go">Open the gate</button>
+ <p class="res" id="res" aria-live="polite"></p><p class="tal" id="tal"></p></div></div>
+
+<p class="in how"><b>How it works.</b> Each rival has a private price, drawn from a curve fitted to a 2018 Go Group survey of about 350 travelers (leisure flyers: 42% would take $750 or less, 6.8% want $2,000 or more; people who never say yes aren't counted as rivals). Offers climb $100 at a time, and anyone still holding is assumed to want more than the last offer. For every price you could wait for, it works out the chance a seat is left when you get there, ties split evenly, then picks the price with the highest average gain over your time. It can't hear the agent, see connections, or know how far this airline will go, so treat it as a steady second opinion. Forced-bump amounts are the U.S. domestic limits in 14 CFR 250.5. Your settings stay on this device.</p>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---- model (same as the brief) ---- */
+const MED=750,SIG=.69965,STEP=100,START=200;
+const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.39894228*Math.exp(-x*x/2),p=d*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x>0?1-p:p};
+const G=x=>x<=0?0:Phi(Math.log(x/MED)/SIG);
+const CH=[[1]];for(let i=1;i<=30;i++){CH[i]=[1];for(let j=1;j<=i;j++)CH[i][j]=CH[i-1][j-1]+(CH[i-1][j]||0)}
+const bin=(n,k,p)=>CH[n][k]*Math.pow(p,k)*Math.pow(1-p,n-k);
+/* wait for offer h, with o on the table now, k seats left, m rivals still thinking */
+function plan(h,o,k,m,c,rule,top){
+ const lo=o>START?G(o-STEP):0,cond=(a,b)=>(G(b)-a)/(1-a),a=h>o?cond(lo,h-STEP):0,base=h>o?G(h-STEP):lo,q=cond(base,h),memo={};
+ const fin=(x,r,n)=>{if(r<=0)return x;if(x>=top||!n)return rule==="same"&&!n?Math.max(x,top):x;const key=x+"|"+r+"|"+n;if(memo[key]!==undefined)return memo[key];const p=cond(G(x),x+STEP);let s=0;for(let t=0;t<=n;t++)s+=bin(n,t,p)*(t>=r?x+STEP:fin(x+STEP,r-t,n-t));return memo[key]=s};
+ let win=0,gain=0;for(let n=0;n<=m&&n<k;n++){const p1=bin(m,n,a);for(let t=0;t<=m-n;t++){const p=p1*bin(m-n,t,q),w=Math.min(1,(k-n)/(t+1)),pay=rule==="own"?h:fin(h,k-n-1-t,m-n-t);win+=p*w;gain+=p*w*(pay-c)}}
+ return{h,win,gain,pay:win>1e-9?gain/win+c:h}}
+const TOP=2200;
+/* ---- state ---- */
+const PRE={home:{o:300,k:3,rule:"own",h:10,w:30,m:8,f:220},work:{o:400,k:2,rule:"own",h:5,w:100,m:5,f:340},free:{o:200,k:4,rule:"same",h:14,w:10,m:12,f:150}};
+let S={...PRE.home},sel=null,L=[];
+const clean=v=>{if(!v||typeof v!=="object")return null;const n=(x,a,b,s)=>{x=+x;return isFinite(x)?Math.max(a,Math.min(b,Math.round(x/s)*s)):NaN};const r={o:n(v.o,100,5000,100),k:n(v.k,1,12,1),rule:v.rule==="same"?"same":"own",h:n(v.h,1,30,1),w:n(v.w,5,150,5),m:n(v.m,0,30,1),f:n(v.f,50,800,10)};return Object.values(r).some(x=>x!==x)?null:r};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+S=clean(get("hold-or-take"))||S;
+try{const q=new URLSearchParams(location.search);if(q.has("o")){const v=clean(Object.fromEntries(q));if(v)S=v}}catch(e){}
+const usd=v=>(v<0?"−":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US"),cost=()=>S.h*S.w;
+const ladder=(o,k,m)=>{const top=Math.max(TOP,o+600),A=[];for(let h=o;h<=top;h+=STEP)A.push(plan(h,o,k,m,cost(),S.rule,top));return A};
+const bestOf=A=>A.reduce((b,x)=>x.gain>b.gain+.5?x:b,A[0]);
+const pct=x=>{const p=Math.round(x*100);return p<1?"under 1%":p>99&&x<.9999?"over 99%":p+"%"};
+/* ---- the call ---- */
+function render(){const c=cost();$("#oO").textContent=usd(S.o);$("#kO").textContent=S.k;
+ $$("#rule button").forEach(b=>{const on=b.dataset.v===S.rule;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ [["h",S.h+(S.h===1?" hour":" hours")],["w",usd(S.w)],["m",String(S.m)],["f",usd(S.f)]].forEach(([id,t])=>{const e=$("#"+id);e.value=S[id];e.style.setProperty("--p",(S[id]-e.min)/(e.max-e.min)*100+"%");$("#"+id+"O").textContent=t});
+ $("#cS").textContent="So this delay costs you "+usd(c)+". Below that, keep your seat.";
+ $$("#pre .chip").forEach(x=>x.classList.toggle("on",JSON.stringify(PRE[x.dataset.p])===JSON.stringify(S)));
+ L=ladder(S.o,S.k,S.m);const B=bestOf(L),now=L[0],say=$("#say"),why=$("#why");let t="",y="",tk=false;
+ if(S.m<S.k){if(S.o<=c){t="Hold.";y="The offer doesn't cover your "+usd(c)+" yet."}else{t="Hold.";y="They need "+S.k+" seats and you only count "+S.m+" other taker"+(S.m===1?"":"s")+", so they need you. Name your price."}y+=" The catch: if the airline gives up on volunteers, it can force someone off."}
+ else if(B.gain<=0){t="Keep your seat.";y="Nothing they're likely to offer beats the "+usd(c)+" this delay costs you."}
+ else if(B.h===S.o){tk=true;t="Take it.";const n=L[1];y=S.rule==="same"?"It beats the "+usd(c)+" this costs you, and you'll get the final price anyway: about "+usd(now.pay)+" on average. Waiting only risks the seat.":"You come out "+usd(S.o-c)+" ahead. Wait for "+usd(n.h)+" and your odds of a seat drop to "+pct(n.win)+". That's not worth the extra $100."}
+ else{t="Hold for "+usd(B.h)+".";y=(S.o<=c?"This offer doesn't cover your "+usd(c)+" yet. ":"You could take "+usd(S.o)+" now, but holding is worth more on average. ")+"Your odds of a seat at "+usd(B.h)+": "+pct(B.win)+"."+(S.rule==="own"?" When someone takes a seat, update the board.":" Then you'd get the final price, about "+usd(B.pay)+" on average.")}
+ say.textContent=t;say.classList.toggle("t",tk);why.textContent=y;sel=B.h;
+ const r=S.h>=2?[4,2150]:S.h>1?[2,1075]:null,amt=r?Math.min(r[0]*S.f,r[1]):0;
+ $("#law").innerHTML=r?"<b></b><br>U.S. domestic rule: "+(r[0]*100)+"% of your one-way fare, up to $"+r[1].toLocaleString("en-US")+", in cash or check. Only if you did <i>not</i> volunteer.":"<b></b><br>U.S. domestic rule: nothing is owed if you arrive within an hour of the original time.";
+ $("#law b").textContent=r?"If they force you off: "+usd(amt):"If they force you off: $0";
+ draw();read();put("hold-or-take",S);if(!P.run)drawGate()}
+/* ---- ladder chart ---- */
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}};
+const view=()=>L.slice(0,Math.max(9,Math.min(L.length,L.findIndex(x=>x.h===bestOf(L).h)+4)));
+let cur=[],af=0;
+function draw(){const V=view(),from=cur.length===V.length?cur:V.map(()=>0),t0=performance.now();cancelAnimationFrame(af);const f=()=>{const k=Math.min(1,(performance.now()-t0)/350),e=1-Math.pow(1-k,3);cur=V.map((x,i)=>from[i]+(x.win-from[i])*e);paint(V);if(k<1)af=requestAnimationFrame(f)};f()}
+function paint(V){const{g,w,h}=fit($("#lad")),n=V.length,bw=w/n,yb=h-26,top=40,B=bestOf(L).h;g.clearRect(0,0,w,h);g.textAlign="left";g.font="700 14px Inter";g.fillStyle="#3a3935";g.fillText("Chance a seat is left, by offer",0,14);
+ V.forEach((x,i)=>{const X=i*bw,H=(yb-top)*cur[i],best=x.h===B,on=x.h===sel;g.fillStyle=best?"#ffcc00":"#d8d5ca";g.fillRect(X+2,yb-H,bw-4,H);if(best||on){g.strokeStyle="#141414";g.lineWidth=2;g.strokeRect(X+3,yb-Math.max(2,H),bw-6,Math.max(2,H))}
+  g.textAlign="center";g.fillStyle="#141414";const fs=Math.max(9,Math.min(13,bw*.3));g.font="700 "+fs+"px JetBrains Mono";const p=Math.round(cur[i]*100);g.fillText((p||"<1")+(bw>34?"%":""),X+bw/2,yb-H-6);if(bw>30||i%2===0)g.fillText(x.h>=1000?"$"+(x.h/1000).toFixed(1)+"k":"$"+x.h,X+bw/2,h-8)});g.lineWidth=1;
+ g.fillStyle="#141414";g.fillRect(0,yb,w,2)}
+function read(){const x=L.find(y=>y.h===sel)||L[0];$("#rd").textContent="Wait for "+usd(x.h)+": "+pct(x.win)+" chance of a seat, worth "+usd(x.gain)+" on average after your time. Tap a bar to compare. Yellow is the best plan."}
+$("#lad").onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),V=view(),i=Math.max(0,Math.min(V.length-1,Math.floor((e.clientX-r.left)/r.width*V.length)));sel=V[i].h;paint(V);read()};
+/* ---- controls ---- */
+const ch=()=>{if(P.run)endGate();render()};
+$("#oM").onclick=()=>{S.o=Math.max(100,S.o-100);ch()};$("#oP").onclick=()=>{S.o=Math.min(5000,S.o+100);ch()};
+$("#kM").onclick=()=>{S.k=Math.max(1,S.k-1);ch()};$("#kP").onclick=()=>{S.k=Math.min(12,S.k+1);ch()};
+$$("#rule button").forEach(b=>b.onclick=()=>{S.rule=b.dataset.v;ch()});
+["h","w","m","f"].forEach(id=>$("#"+id).oninput=e=>{S[id]=+e.target.value;ch()});
+$$("#pre .chip").forEach(c=>c.onclick=()=>{S={...PRE[c.dataset.p]};ch()});
+$("#share").onclick=async()=>{const u=location.origin+location.pathname+"?"+new URLSearchParams(S),txt="They're offering "+usd(S.o)+" for my seat. The coach says: "+$("#say").textContent;try{if(navigator.share){await navigator.share({title:"Hold or Take",text:txt,url:u});return}await navigator.clipboard.writeText(txt+" "+u);$("#toast").textContent="Link copied"}catch(e){if(e&&e.name==="AbortError")return;$("#toast").textContent="Copy this: "+u}setTimeout(()=>$("#toast").textContent="",4000)};
+/* ---- practice gate ---- */
+const P={run:false,timer:0,offer:START,left:3,people:[],you:null,raf:0,hist:[]};let T=(t=>t&&[t.n,t.you,t.coach].every(Number.isFinite)?t:{n:0,you:0,coach:0})(get("hold-or-take-tally"));
+const nrm=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307*Math.random())};
+function tally(){$("#tal").textContent=T.n?T.n+" gate"+(T.n===1?"":"s")+" played. You: "+usd(T.you)+". Coach's plan: "+usd(T.coach)+".":""}
+/* play one set of hidden prices with you (or the coach) waiting for offer h */
+function outcome(prices,k,h,top,tieWin){const at=prices.map(p=>Math.max(START,Math.ceil(p/STEP)*STEP)),before=at.filter(x=>x<h).length,same=at.filter(x=>x===h).length;if(before>=k)return null;if(same>=k-before&&!tieWin(k-before,same))return null;
+ if(S.rule==="own")return h;const all=at.concat(h).sort((a,b)=>a-b);return Math.min(top,Math.max(h,all.length>=k?all[k-1]:top))}
+function startGate(){const m=S.m;P.people=Array.from({length:m},()=>({p:Math.exp(Math.log(MED)+SIG*nrm()),up:false,w:0}));P.offer=START;P.left=S.k;P.you=null;P.run=true;P.top=TOP;P.hist=[];P.tie=Math.random();P.cost=cost();$("#res").textContent="";$("#go").textContent="I'll take "+usd(START);step();loopGate()}
+function finish(msg,pay){P.run=false;clearTimeout(P.timer);$("#go").disabled=false;$("#go").textContent="Open another gate";
+ /* what the coach's opening plan would have earned at this same gate */
+ const A=(()=>{const A=[];for(let h=START;h<=TOP;h+=STEP)A.push(plan(h,START,S.k,S.m,P.cost,S.rule,TOP));return A})(),b=bestOf(A),cp=b.gain>0?outcome(P.people.map(x=>x.p),S.k,b.h,TOP,(l,s)=>P.tie<l/(s+1)):null;
+ const yg=pay==null?0:pay-P.cost,cg=cp==null?0:cp-P.cost;T={n:T.n+1,you:T.you+yg,coach:T.coach+cg};put("hold-or-take-tally",T);
+ $("#res").textContent=msg+(pay==null?"":" That's "+usd(yg)+(yg<0?", a loss":"")+" after your time.")+" The coach's plan was to "+(b.gain>0?"wait for "+usd(b.h)+(cp==null?", and it would have missed this one too.":", which earned "+usd(cg)+" here.").replace(" too",pay==null?" too":""):"stay on the plane.");tally();setTimeout(drawGate,60)}
+function respond(){/* rivals whose price is met raise a hand; if too many, seats go at random */
+ const want=P.people.filter(x=>!x.up&&!x.out&&x.p<=P.offer);for(let i=want.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[want[i],want[j]]=[want[j],want[i]]}want.forEach(x=>{if(P.left>0){x.up=true;x.at=performance.now();P.left--}else x.out=true})}
+function over(){if(P.you!=null){finish(S.rule==="same"?"You're in. The price ended at "+usd(P.offer)+", and everyone gets it.":"You took "+usd(P.you)+". The last seat went at "+usd(P.offer)+".",S.rule==="same"?P.offer:P.you)}else finish("Too late. The last seat went at "+usd(P.offer)+", so you fly as planned.",null)}
+function step(){clearTimeout(P.timer);if(P.you==null){$("#go").textContent="I'll take "+usd(P.offer);$("#go").disabled=false}
+ /* rivals answer a beat after the announcement, so a quick hand wins a tie */
+ P.timer=setTimeout(()=>{respond();if(P.left<=0){over();return}P.timer=setTimeout(()=>{if(P.offer>=P.top){if(P.you!=null)over();else finish("Nobody else moved, and the airline stopped at "+usd(P.top)+".",null);return}P.offer+=STEP;step()},P.you!=null?450:700)},P.you!=null?350:1100)}
+function endGate(){P.run=false;clearTimeout(P.timer);$("#go").textContent="Open the gate";$("#go").disabled=false;P.people=[];P.you=null;P.offer=START;P.left=S.k;$("#res").textContent=""}
+$("#go").onclick=()=>{if(!P.run){startGate();return}if(P.you!=null)return;P.you=P.offer;P.left--;$("#go").textContent="You said yes at "+usd(P.offer);$("#go").disabled=true;if(P.left<=0){clearTimeout(P.timer);$("#go").disabled=false;over()}else if(S.rule==="own"){clearTimeout(P.timer);step()}else step()};
+function loopGate(){cancelAnimationFrame(P.raf);const f=()=>{drawGate();if(P.run)P.raf=requestAnimationFrame(f)};f()}
+function drawGate(){const{g,w,h}=fit($("#pc")),t=performance.now()/1000;g.clearRect(0,0,w,h);const n=S.m+1,offer=P.run||P.people.length?P.offer:START,left=P.run||P.people.length?P.left:S.k;
+ g.fillStyle="#b9b6aa";g.font="600 13px Inter";g.textAlign="left";g.fillText("The offer",18,28);g.textAlign="right";g.fillText("Seats still needed",w-18,28);g.fillStyle="#ffcc00";g.font="700 40px JetBrains Mono";g.textAlign="left";g.fillText(usd(offer),16,70);g.textAlign="right";g.fillStyle="#fff";g.fillText(left,w-18,70);
+ const rows=n>(w<520?24:40)?3:n>(w<520?6:16)?2:1,per=Math.ceil(n/rows),cw=(w-24)/per,ar=(h-98)/rows,z=Math.min(cw*.8,ar*.62,46);
+ for(let i=0;i<n;i++){const you=i===Math.floor(per/2),pi=i>Math.floor(per/2)?i-1:i,x0=P.people[pi],r=Math.floor(i/per),x=12+(i%per+.5)*cw,y=96+r*ar+ar*.5,up=you?P.you!=null:x0&&x0.up,col=you?"#ffcc00":up?"#4cc38a":"#5d5b54",b=P.run?Math.sin(t*2+i*1.7)*1.4:0;
+  g.fillStyle=col;g.beginPath();g.arc(x,y-z*.28+b,z*.2,0,7);g.fill();g.beginPath();g.roundRect(x-z*.27,y-z*.03+b,z*.54,z*.46,z*.16);g.fill();if(up){g.strokeStyle=col;g.lineWidth=Math.max(2.5,z*.11);g.lineCap="round";g.beginPath();g.moveTo(x+z*.24,y+z*.07+b);g.lineTo(x+z*.38,y-z*.56+b);g.stroke();g.lineCap="butt";g.lineWidth=1}
+  g.textAlign="center";g.font="700 12px JetBrains Mono";if(you){g.fillStyle="#ffcc00";g.fillText("you",x,y+z*.75+4)}else if(x0&&!P.run&&cw>33){g.fillStyle=up?"#4cc38a":"#8d8a80";const v=Math.max(START,Math.ceil(x0.p/100)*100);g.font="600 "+Math.min(12,cw*.29)+"px JetBrains Mono";g.fillText(v>=1000?"$"+(v/1000).toFixed(1)+"k":"$"+v,x,y+z*.75+4)}}}
+addEventListener("resize",()=>{paint(view());if(!P.run)drawGate()});
+window.__hot={plan,bestOf};
+render();tally();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{paint(view());drawGate()});
+})();
+</script>
+</body>
+</html>

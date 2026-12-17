@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Give Up Your Seat · Daily Brief</title>
+<meta name="description" content="The flight is oversold and the offer is climbing. When should you raise your hand? Airline overbooking simulated, the gate auction solved, plus a coach for your next flight.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: gold = the offer (money you keep only if you named it), green = volunteers / everyone gets the final price, red = over capacity or forced off, blue = you and filled seats, grey = empty seats */
+:root{--pay:#fbbf24;--vol:#34d399;--bad:#f87171;--you:#7dd3fc}
+.pay{color:var(--pay)} .vol{color:var(--vol)} .bad{color:var(--bad)} .you{color:var(--you)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.f1{height:min(32svh,290px);min-height:150px}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--pay);color:#201600;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#201600;color:var(--pay);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.f1{height:25svh;min-height:120px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s10 .card p{font-size:13px;line-height:1.35} #s10 .mini{height:24px} #s10 .card{padding:9px 13px;gap:5px} #s10 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.f1{height:21svh;min-height:100px} .fig.cv{height:31svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Give up your seat",sub:"The flight is oversold and the offer is climbing. When do you raise your hand? The airline's bet simulated, the gate auction solved, and a coach for your next flight.",date:"Thu 17 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. The gate agent picks up the microphone. The flight is oversold, and she's offering money for your seat. Say yes too soon, and you may leave money behind. Wait too long, and someone else takes the deal. I worked out when to raise your hand, and it comes down to one simple question.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Flying</p>
+ <h1 class="rv" style="--d:1">Give up <span class="pay glow">your seat.</span></h1>
+ <p class="lead rv" style="--d:2">The flight is oversold and the offer is climbing. When do you raise your hand?</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="How often"
+ data-say="This happens more than you'd think. [[n]] In the first nine months of this year, United States airlines bumped about two hundred and fifty-seven thousand people. [[odds]] That's roughly one passenger in every two thousand six hundred. [[vol]] But look at how. Ninety-five percent of them volunteered. They took a deal. So this is really a market, and you can play it well or badly.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · Jan–Sep 2026</p>
+ <h2 class="rv" style="--d:1">Most bumped people <span class="vol">said yes.</span></h2>
+ <div class="fig f1 rv" style="--d:2"><canvas id="cvVol"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="n"><p class="num" id="n2a">0</p><p class="small">people<br>bumped</p></div>
+  <div class="rv" data-cue="odds"><p class="num" id="n2b">1 in 0</p><p class="small">of all<br>passengers</p></div>
+  <div class="rv" data-cue="vol"><p class="num vol" id="n2c">0%</p><p class="small">volunteered<br>for a deal</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The airline's bet"
+ data-say="Why sell seats that don't exist? Because people don't show up. [[empty]] Take a plane with a hundred and eighty seats, and say one ticket holder in ten misses the flight. Sell exactly a hundred and eighty tickets, and eighteen seats fly empty. [[sell]] An empty seat earns nothing once the door closes. So the airline sells a few extra, and bets on the no-shows. [[oops]] Sometimes it loses that bet, and you hear the microphone.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a bet on no-shows</p>
+ <h2 class="rv" style="--d:1">An empty seat earns <span class="bad">nothing.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCabin"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Pretend flights"
+ data-say="So how many extra? I flew two hundred thousand pretend flights. [[fly]] Each time, every booking flips a weighted coin: show up, or don't. Families flip one coin together. [[pile]] Every flight lands on this chart by how many people turned up. [[over]] The red flights are over a hundred and eighty, so somebody has to be talked off. With a hundred and ninety-four tickets sold, that's seventeen flights in a hundred.">
+<div class="wrap">
+ <p class="kick rv">Methodology · part one</p>
+ <h2 class="rv" style="--d:1">Fly it <span class="you">200,000 times.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvHist"></canvas></div>
+ <p class="small rv note" style="--d:3">A live rerun, 194 tickets sold for 180 seats. Each dot is one flight.</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Tickets to sell"
+ data-say="Bottom line for the airline: sell fourteen extra. [[curve]] This curve is the extra money per flight, as more tickets go on sale. It counts two hundred dollars for each ticket, and a thousand lost for each person bumped. [[peak]] The best number is a hundred and ninety-four, worth about twenty-two hundred dollars a flight. [[drop]] Push on to two hundred and four, and the whole gain is gone.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the airline's side</p>
+ <h2 class="rv" style="--d:1">180 seats. Sell <span class="pay">194.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCurve"></canvas></div>
+ <p class="small rv note" style="--d:3">Assumes 1 in 10 don't show, $200 a ticket, $1,000 lost per person bumped.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="The gate auction"
+ data-say="Now your side of the counter. [[crowd]] Everyone at the gate has a private price. In one survey, forty-two percent of leisure travelers would take seven hundred and fifty dollars or less. [[never]] About one in six won't move for any amount. [[climb]] The agent needs three seats, so the offer climbs until three hands go up. I assumed eight other people are flexible enough to say yes, then worked out every possible ending.">
+<div class="wrap">
+ <p class="kick rv">Methodology · part two</p>
+ <h2 class="rv" style="--d:1">Everyone has <span class="pay">a price.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGate"></canvas></div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="The question"
+ data-say="Here's the question to ask the agent. Does everyone get the final price? [[same]] If yes, relax. Say your evening is worth three hundred dollars. Raise your hand as soon as the offer beats that, and you'll be lifted to the final price anyway. [[own]] If you only get the number you said yes to, hold out, to about five or six hundred. [[greedy]] But don't get greedy. Wait for a thousand, and the seat is still there three times in a hundred.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · the one question</p>
+ <h2 class="rv" style="--d:1">&ldquo;Does everyone get the <span class="vol">final price?&rdquo;</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTwo"></canvas></div>
+ <p class="small rv note" style="--d:3">Average gain over your $300 evening, by the offer you wait for. Three seats needed, eight rivals.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Read the crowd"
+ data-say="How long to hold depends on the crowd. Down the side is how many seats they need. Across the top is how many other people might say yes. [[base]] Three seats and eight rivals: hold to six hundred. [[few]] Only four rivals, and you can hold to nine hundred. [[many]] Twenty rivals, and four hundred is your moment. So look around, sir. In that survey, business travelers held out for more than vacationers did.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · you get what you take</p>
+ <h2 class="rv" style="--d:1">Few rivals? <span class="pay">Hold longer.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMap"></canvas></div>
+ <p class="small rv note" style="--d:3">The offer to wait for, if your evening is worth $300.</p>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Forced off"
+ data-say="It also matters who you're flying. This is the share of bumped passengers who were forced off, instead of paid to volunteer. [[delta]] At Delta it's zero, in a hundred and fifty million passengers. [[mid]] At American it's about eight percent. [[front]] At Frontier it's seventy. [[law]] If you're ever forced off a domestic flight, the law steps in. Arrive two or more hours late, and you're owed four times your one way fare, up to twenty-one hundred and fifty dollars.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · forced off, 2026 so far</p>
+ <h2 class="rv" style="--d:1">Some ask. <span class="bad">Some don't.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvAir"></canvas></div>
+ <p class="lead rv" data-cue="law">Forced off, 2+ hours late: <b class="pay">4× your one-way fare,</b> up to $2,150.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Caveats"
+ data-say="Three caveats. [[crowd]] The softest number is the crowd. The survey is from twenty eighteen, with about three hundred and fifty people, and the eight flexible rivals are my assumption. [[air]] My airline is simplified too. Real bump rates suggest airlines oversell less than my model would. [[paper]] And a voucher isn't cash. Before you say yes, ask about expiry dates, your new seat, and a hotel.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="crowd"><h3>The crowd is a guess</h3><canvas class="mini" id="mn1"></canvas><p class="mute">With 4 rivals instead of 8, the best hold goes from $600 to $900. With 20, it's $400.</p></div>
+  <div class="card rv" data-cue="air"><h3>My airline is simple</h3><canvas class="mini" id="mn2"></canvas><p class="mute">8% no-shows: sell 191. 12%: sell 198. Real airlines look more careful.</p></div>
+  <div class="card rv" data-cue="paper"><h3>A voucher isn't cash</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Ask three things first: when it expires, your new seat, and a hotel.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s11" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Ask if everyone gets the final price. [[b2]] If they do, say yes as soon as the offer beats your time. [[b3]] If they don't, hold for a few hundred more, and then take it. A thousand dollars sounds better, sir. But by then, the seat has almost always gone to someone else.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Ask first. <span class="pay glow">Then hold.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span>&ldquo;Does everyone get the final price?&rdquo;</p>
+  <p class="rv" data-cue="b2"><span>02</span>Yes: raise your hand once it beats your time.</p>
+  <p class="rv" data-cue="b3"><span>03</span>No: hold for a few hundred more, then take it.</p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="One more thing, with holiday flights ahead. [[board]] I built you a tool called Hold or Take. Tell it the offer, the seats they need, and what your time is worth. [[call]] It makes the call, and shows your odds at every price. [[play]] There's also a practice gate, where the offer climbs and you pick your moment. [[btn]] Try it before your next flight. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Hold <span class="pay">or Take.</span></h2>
+ <p class="lead rv" style="--d:2">For the next time the gate agent picks up the microphone.</p>
+ <canvas id="cvTool" class="rv" data-cue="board"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/hold-or-take/"><span>Open the Hold or Take coach</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: bump counts, Jan to Sep 2026: DOT Air Travel Consumer Report, Nov 2026. No-show rate (about 10%): GAO-20-191. What travelers would accept: Go Group survey, 2018. Forced-bump pay: 14 CFR 250.5. Who gets which price varies by airline and gate: The Points Guy, View from the Wing. All simulations and odds: my own model.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={pay:"#fbbf24",vol:"#34d399",bad:"#f87171",you:"#7dd3fc",empty:"#26282e",lab:"#8d919b",soft:"#c8cbd2",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),r)};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const usd=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* cues can be skipped ahead: cueing i makes everything before it already done */
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+/* a seat seen from above */
+const seat=(g,x,y,s,c,a=1)=>{g.globalAlpha*=a;g.fillStyle=c;rr(g,x-s*.42,y-s*.4,s*.7,s*.8,s*.2);g.fill();g.globalAlpha*=.55;rr(g,x+s*.2,y-s*.46,s*.22,s*.92,s*.1);g.fill();g.globalAlpha=1};
+
+/* title: rows of seats drifting past; now and then one turns gold */
+const cabinBg=(id,seed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),ph=Array.from({length:400},()=>R()*9);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const z=Math.max(30,Math.min(46,w/13)),off=reduce?0:(t*9)%z,cols=Math.ceil(w/z)+2,rows=Math.ceil(h/z)+1;
+  for(let j=0;j<rows;j++){if(j%7===3)continue;for(let i=0;i<cols;i++){const id=(j*37+(i-Math.floor(reduce?0:t*9/z))*11%400+4000)%400,p=(t*.22+ph[id])%9,lit=p<1?Math.sin(p*Math.PI):0,x=i*z+off-z*.5,y=j*z+z*.5,f=Math.abs(y/h-.5)*1.3+.12;
+   g.globalAlpha=Math.min(.75,f*.7);seat(g,x,y,z*.8,"#1d2027");if(lit>.02&&id%3===0){g.globalAlpha=lit*cl((Math.abs(y/h-.5)-.24)*5)*.85;seat(g,x,y,z*.8,COL.pay)}g.globalAlpha=1}}})};
+cabinBg("#cvTitle",7);cabinBg("#cvEnd",21);
+
+/* s02: one hundred bumped people; 95 raise a hand, 5 are forced */
+(function(){const c=$("#cvVol"),s=c.closest(".slide");const st=steps("s02",["n","odds","vol"],{enter(){$("#n2a").textContent="0";$("#n2b").textContent="1 in 0";$("#n2c").textContent="0%"},n(){count($("#n2a"),256689)},odds(){count($("#n2b"),2590,{pre:"1 in "})},vol(){count($("#n2c"),95,{suf:"%"})}});
+ const bad=new Set([23,41,58,77,94]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=w>700?25:20,rows=100/cols,cw=w/cols,ch=(h-4)/rows,z=Math.min(cw*.8,ch*.62);
+  for(let i=0;i<100;i++){const x=(i%cols+.5)*cw,y=(Math.floor(i/cols)+.62)*ch,b=bad.has(i),k=st.vol<0?0:cl((now()-st.vol-i*14)/500),kk=reduce&&st.vol>=0?1:ease.out(k),in_=st.n<0?.35:1,bob=reduce?0:Math.sin(t*2+i*1.7)*z*.03;
+   g.globalAlpha=in_;const col=kk>0?(b?COL.bad:COL.vol):"#4a4d57";g.fillStyle=col;dot(g,x,y-z*.28+bob,z*.2,col);rr(g,x-z*.26,y-z*.04+bob,z*.52,z*.42,z*.16);g.fill();
+   if(kk>0&&!b){g.strokeStyle=col;g.lineWidth=Math.max(2,z*.12);g.lineCap="round";g.beginPath();g.moveTo(x+z*.22,y+z*.06+bob);g.lineTo(x+z*.36,y+z*.06-z*.62*kk+bob);g.stroke();g.lineCap="butt";g.lineWidth=1}g.globalAlpha=1}})})();
+
+/* s03: one cabin, 30 rows of 6 */
+(function(){const c=$("#cvCabin"),s=c.closest(".slide");const st=steps("s03",["empty","sell","oops"]);const R=rng(5),ord=Array.from({length:180},(_,i)=>i);for(let i=179;i>0;i--){const j=Math.floor(R()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}const rank=[];ord.forEach((q,i)=>rank[q]=i);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const bodyH=Math.min(h-62,w*.34),cy=30+(h-62)/2,x0=w*.075,x1=w*.965,cw=(x1-x0)/30,rh=bodyH*.86/6.8,z=Math.min(cw*.95,rh*.95);
+  g.strokeStyle="#34363e";g.fillStyle="#0d0e11";g.lineWidth=1.5;g.beginPath();g.moveTo(x0,cy-bodyH/2);g.lineTo(x1+4,cy-bodyH/2);g.quadraticCurveTo(x1+12,cy,x1+4,cy+bodyH/2);g.lineTo(x0,cy+bodyH/2);g.quadraticCurveTo(-w*.045,cy,x0,cy-bodyH/2);g.fill();g.stroke();g.lineWidth=1;
+  const e=prog(st.empty,1800,ease.inOut),k=prog(st.sell,1800,ease.inOut),o=prog(st.oops,1200,ease.inOut),miss=st.empty<0?0:mix(mix(0,18,e),6,k)*(1-o);
+  for(let i=0;i<180;i++){const col=Math.floor(i/6),r=i%6,x=x0+(col+.5)*cw,y=cy+(r<3?r-3.4+.5:r-3+.9)*rh,em=rank[i]<Math.round(miss);const tw=reduce?0:Math.sin(t*2+i)*.06;g.globalAlpha=em?1:.82+tw;seat(g,x,y,z,em?COL.empty:COL.you);g.globalAlpha=1;if(em){g.strokeStyle="#565963";rr(g,x-z*.42,y-z*.4,z*.7,z*.8,z*.2);g.stroke()}}
+  const sold=st.sell>=0?Math.round(mix(180,194,k)):180;F(g,Math.min(16,12+w/300),700);T(g,sold+" tickets sold",0,14,"#fff");
+  if(st.empty>=0&&st.oops<0)T(g,Math.round(miss)+" seats empty",w,14,COL.lab,"right");
+  if(st.oops>=0){T(g,"3 too many",w,14,COL.bad,"right");const y=h-13;for(let i=0;i<3;i++){const a=cl((now()-st.oops-600-i*260)/500);if(a>0||reduce){g.globalAlpha=reduce?1:a;const x=10+i*26+(1-ease.out(reduce?1:a))*40;dot(g,x,y-5,4.5,COL.bad);g.fillStyle=COL.bad;rr(g,x-6,y+1,12,9,4);g.fill();g.globalAlpha=1}}F(g,12.5,600);T(g,"no seat left for them",92,h-8,COL.bad)}
+  else{F(g,12.5,600);T(g,st.empty<0?"180 seats":st.sell<0?"1 in 10 didn't show":"14 extra sold, most seats filled",0,h-8,COL.lab)}})})();
+
+/* s04: live flights pile up */
+(function(){const c=$("#cvHist"),s=c.closest(".slide");let H,n,over,R,fall;const reset=()=>{H=new Uint32Array(195);n=0;over=0;R=rng(17);fall=[]};reset();const st=steps("s04",["fly","pile","over"],{enter:reset});
+ const one=()=>{let left=194,sh=0;while(left>0){const u=R(),z=Math.min(left,u<.6?1:u<.85?2:u<.9?3:4);left-=z;if(R()>.1)sh+=z}return sh};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const lo=154,hi=194,m={t:44,b:34},bw=w/(hi-lo+1),X=v=>(v-lo+.5)*bw,yb=h-m.b;
+  if(st.fly>=0&&n<20000){const per=reduce?20000:st.pile<0?2:130;for(let i=0;i<per&&n<20000;i++){const v=one();n++;H[v]++;if(v>180)over++;if(i<3&&!reduce&&fall.length<26)fall.push({v,t:now()+i*60})}}
+  const mx=Math.max(8,...H),sc=(yb-m.t-18)/mx;
+  for(let v=lo;v<=hi;v++){const red=v>180&&st.over>=0;g.fillStyle=red?COL.bad:COL.you;g.globalAlpha=st.over>=0&&!red?.5:.9;rr(g,X(v)-bw*.42,yb-H[v]*sc,bw*.84,H[v]*sc,2);g.fill();g.globalAlpha=1}
+  fall=fall.filter(f=>now()-f.t<700);fall.forEach(f=>{const k=cl((now()-f.t)/700),y=mix(m.t-8,yb-H[f.v]*sc,k*k);dot(g,X(f.v),y,Math.max(2.4,bw*.28),f.v>180?COL.bad:"#fff")});
+  g.strokeStyle="#fff";g.setLineDash([4,4]);g.globalAlpha=.7;g.beginPath();g.moveTo(X(180.5),m.t-14);g.lineTo(X(180.5),yb);g.stroke();g.setLineDash([]);g.globalAlpha=1;g.strokeStyle="#34363e";g.beginPath();g.moveTo(0,yb+.5);g.lineTo(w,yb+.5);g.stroke();
+  F(g,11.5);[160,170,180,190].forEach(v=>T(g,v,X(v),yb+15,COL.lab,"center"));T(g,"people who showed up",0,h-3,COL.lab);
+  F(g,13,700);T(g,n.toLocaleString("en-US")+" flights",0,13,"#fff");T(g,"180 seats",X(180)-2,m.t-16,COL.soft,"right");
+  if(st.over>=0&&n>200){T(g,"too full: "+Math.round(over/n*100)+"%",w,13,COL.bad,"right")}})})();
+
+/* s05: extra money by tickets sold */
+const GAIN=[0,200,400,600,799,996,1190,1380,1562,1733,1888,2021,2128,2204,2242,2239,2189,2091,1943,1743,1491,1187,835,437,-3,-482,-997];
+(function(){const c=$("#cvCurve"),s=c.closest(".slide");const st=steps("s05",["curve","peak","drop"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:46,r:14,t:34,b:36},X=v=>m.l+(v-180)/26*(w-m.l-m.r),Y=v=>h-m.b-(v+1000)/3400*(h-m.t-m.b);
+  F(g,11);[-1000,0,1000,2000].forEach(v=>{g.strokeStyle=v?COL.grid:"#4b4e57";g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();T(g,v===0?"$0":(v<0?"-":"+")+"$"+Math.abs(v)/1000+"k",m.l-7,Y(v)+4,COL.lab,"right")});
+  [180,185,190,195,200,205].forEach(v=>T(g,v,X(v),h-20,COL.lab,"center"));T(g,"tickets sold for 180 seats",(m.l+w)/2,h-4,COL.lab,"center");
+  const k=prog(st.curve,2600,ease.inOut)*26;if(k<=0)return;const at=x=>{const a=Math.floor(x),b=Math.min(26,a+1);return mix(GAIN[a],GAIN[b],x-a)};
+  g.lineWidth=3.5;g.lineJoin="round";[[0,COL.you],[1,COL.bad]].forEach(([neg,col])=>{g.save();g.beginPath();g.rect(0,neg?Y(0):0,w,neg?h-Y(0):Y(0));g.clip();g.strokeStyle=col;g.beginPath();for(let x=0;x<=k;x+=.25){x?g.lineTo(X(180+x),Y(at(x))):g.moveTo(X(180),Y(0))}g.stroke();g.restore()});g.lineWidth=1;
+  if(k<26)dot(g,X(180+k),Y(at(k)),5,"#fff");
+  const a=prog(st.peak,600,ease.back);if(a>0){const x=X(194),y=Y(2242);g.strokeStyle=COL.pay;g.globalAlpha=.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(x,y);g.lineTo(x,h-m.b);g.stroke();g.setLineDash([]);g.globalAlpha=1;dot(g,x,y,7*a,COL.pay);g.strokeStyle=COL.pay;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,Math.max(0,13*a),0,7);g.stroke();g.globalAlpha=1;F(g,13,700);T(g,"194: +$2,240 a flight",x,y-19,COL.pay,"center")}
+  const d=prog(st.drop,600,ease.back);if(d>0){const x=X(204),y=Y(0);dot(g,x,y,6*d,COL.bad);F(g,12.5,700);T(g,"all gone",x-12,y+19,COL.bad,"right")}})})();
+
+/* s06: eight people with private prices; the offer climbs */
+(function(){const c=$("#cvGate"),s=c.closest(".slide");const st=steps("s06",["crowd","never","climb"]);const P=[820,410,1500,640,null,980,560,1150,740];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);let offer=0,hands=0;if(st.climb>=0){const j=reduce?5:Math.min(5,Math.floor((now()-st.climb)/1150));offer=200+j*100;hands=P.filter(p=>p&&p<=offer).length}
+  const sh=Math.min(58,h*.3),sw=Math.min(w,420),sx=(w-sw)/2;g.fillStyle="#15161a";g.strokeStyle="#34363e";rr(g,sx,1,sw,sh,8);g.fill();g.stroke();F(g,11.5,600);T(g,"offer",sx+16,18,COL.lab);T(g,"seats found",sx+sw-16,18,COL.lab,"right");
+  const big=Math.min(27,sh*.5);F(g,big,700);T(g,offer?usd(offer):"$ · · ·",sx+16,sh-9,COL.pay);for(let i=0;i<3;i++){const x=sx+sw-26-(2-i)*big*1.05,y=sh-9-big*.36;if(i<hands)seat(g,x,y,big*.85,COL.vol);else{g.strokeStyle="#4b4e57";rr(g,x-big*.36,y-big*.36,big*.72,big*.72,4);g.stroke()}}
+  const two=w<520&&h>240,n=P.length,cw=w/(two?5:n),rh=(h-sh-8)/(two?2:1),z=Math.min(cw*.8,(rh-28)*.72,58);
+  P.forEach((p,i)=>{const r2=two&&i>4?1:0,x=r2?(i-5+1)*cw:(i+.5)*cw,yb=h-8-(two&&!r2?rh:0),y0=yb-22-z*.36,up=p&&offer>=p,nev=p===null,bob=reduce?0:Math.sin(t*1.8+i*2)*1.5,ap=st.crowd<0?.4:1,col=up?COL.vol:nev&&st.never>=0?COL.bad:"#5b5f6b";g.globalAlpha=ap;dot(g,x,y0-z*.3+bob,z*.2,col);g.fillStyle=col;rr(g,x-z*.27,y0-z*.05+bob,z*.54,z*.44,z*.16);g.fill();
+   if(up){g.strokeStyle=col;g.lineWidth=Math.max(3,z*.11);g.lineCap="round";g.beginPath();g.moveTo(x+z*.24,y0+z*.05+bob);g.lineTo(x+z*.38,y0-z*.6+bob);g.stroke();g.lineCap="butt";g.lineWidth=1}
+   const k=prog(st.crowd<0?-1:st.crowd+(reduce?0:i*130),500);if(k>0&&(st.crowd>=0)){g.globalAlpha=cl(reduce?1:(now()-st.crowd-i*130)/400);F(g,Math.min(13,cw*.31),700);T(g,nev?(st.never>=0?"never":"?"):p>=1000?"$"+(p/1000).toFixed(1)+"k":"$"+p,x,yb,up?COL.vol:nev&&st.never>=0?COL.bad:COL.soft,"center")}g.globalAlpha=1})})})();
+
+/* s07: average gain by the offer you wait for */
+(function(){const c=$("#cvTwo"),s=c.closest(".slide");const st=steps("s07",["same","own","greedy"]);
+ const SAME=[187,190,198,196,167,122,78,45,24,13,6],OWN=[-100,0,91,144,145,113,74,44,24,12,6];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:42,r:12,t:20,b:36},X=v=>m.l+(v-200)/1000*(w-m.l-m.r),Y=v=>h-m.b-(v+110)/350*(h-m.t-m.b);
+  F(g,11);[-100,0,100,200].forEach(v=>{g.strokeStyle=v?COL.grid:"#4b4e57";g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();T(g,usd(v),m.l-6,Y(v)+4,COL.lab,"right")});[200,400,600,800,1000].forEach(v=>T(g,usd(v),X(v),h-20,COL.lab,"center"));T(g,"the offer you wait for",(m.l+w)/2,h-4,COL.lab,"center");
+  const line=(A,t0,col,bi,lab,dy,lx)=>{const k=prog(t0,2000,ease.inOut)*10;if(k<=0)return;g.strokeStyle=col;g.lineWidth=3.5;g.lineJoin="round";g.beginPath();for(let x=0;x<=k+.001;x+=.1){const a=Math.min(9,Math.floor(x)),v=mix(A[a],A[a+1],x-a);x?g.lineTo(X(200+x*100),Y(v)):g.moveTo(X(200),Y(A[0]))}g.stroke();g.lineWidth=1;if(k>bi){const x=X(200+bi*100),y=Y(A[bi]);dot(g,x,y,6.5,col);if(!reduce){g.strokeStyle=col;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,12,0,7);g.stroke();g.globalAlpha=1}F(g,12.5,700);dy?T(g,lab,x+lx,y+dy,col):T(g,lab,X(700),Y(-30),col,"center")}};
+  line(SAME,st.same,COL.vol,2,"everyone gets the final price",-17,-24);line(OWN,st.own,COL.pay,4,"you get what you took",0,0);
+  const q=prog(st.greedy,600,ease.back);if(q>0){const x=X(1000);g.strokeStyle=COL.bad;g.setLineDash([4,4]);g.beginPath();g.moveTo(x,Y(24)-8);g.lineTo(x,Y(95));g.stroke();g.setLineDash([]);dot(g,x,Y(24),6*q,COL.bad);F(g,12.5,700);T(g,"seat left:",x,Y(95)-20,COL.bad,"center");T(g,"3 in 100",x,Y(95)-5,COL.bad,"center")}})})();
+
+/* s08: the hold-out map */
+(function(){const c=$("#cvMap"),s=c.closest(".slide");const CO=[4,6,8,12,20],M=[[500,500,400,400,400],[600,500,500,400,400],[900,600,600,500,400],[1300,800,600,500,400]];let t0=-1;const en=()=>{t0=now()};
+ const h0=steps("s08",["base","few","many"],{enter:en});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);if(t0<0)t0=now();const l=w>600?150:64,top=38,cw=(w-l)/5,ch=(h-top)/4;F(g,w>600?12.5:11.5);T(g,"other people who might say yes",l+(w-l)/2,12,COL.lab,"center");CO.forEach((v,i)=>{F(g,13,700);T(g,v,l+(i+.5)*cw,31,COL.soft,"center")});
+  const mark=(r,cc,t1)=>t1>=0?[r,cc,t1]:null,cur=h0.many>=0?mark(2,4,h0.many):h0.few>=0?mark(2,0,h0.few):h0.base>=0?mark(2,2,h0.base):null;
+  M.forEach((row,r)=>{F(g,13,700);T(g,(r+1)+(r?" seats":" seat"),0,top+(r+.5)*ch+5,COL.soft);row.forEach((v,i)=>{const k=reduce?1:ease.out(cl((now()-t0-300-(r+i)*130)/600)),q=cl(Math.log(v/380)/Math.log(1300/380)),x=l+i*cw+2,y=top+r*ch+2,on=cur&&cur[0]===r&&cur[1]===i;g.globalAlpha=k;g.fillStyle=`rgb(${Math.round(mix(38,251,q))},${Math.round(mix(36,191,q))},${Math.round(mix(30,36,q))})`;rr(g,x,y+(1-k)*8,cw-4,ch-4,6);g.fill();F(g,Math.min(17,cw*.24),700);T(g,usd(v),x+cw/2-2,y+ch/2+4,q>.65?"#201600":"#fff","center");g.globalAlpha=1;
+   if(on){const a=prog(cur[2],500,ease.back),p=reduce?0:Math.sin(t*5)*1.2;g.strokeStyle="#fff";g.lineWidth=3;g.globalAlpha=cl(a);rr(g,x-1-p,y-1-p,cw-2+2*p,ch-2+2*p,7);g.stroke();g.globalAlpha=1;g.lineWidth=1}})})})})();
+
+/* s09: forced share by airline */
+(function(){const c=$("#cvAir"),s=c.closest(".slide");const A=[["Delta",0,"delta"],["United",.6,"mid"],["Southwest",2.2,"mid"],["Alaska",2.46,"mid"],["JetBlue",7.4,"mid"],["American",7.8,"mid"],["Frontier",69.7,"front"]];const st=steps("s09",["delta","mid","front","law"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const rh=h/7,l=w>600?120:84,mw=w-l-52;A.forEach(([n,v,cu],i)=>{const on=st[cu]>=0,k=prog(st[cu]<0?-1:st[cu],cu==="front"?1800:900,ease.inOut),y=i*rh,bh=Math.min(24,rh*.6),by=y+(rh-bh)/2;F(g,13,600);T(g,n,0,by+bh*.5+5,on?"#fff":"#5b5f6b");g.fillStyle="#17181c";rr(g,l,by,mw,bh,4);g.fill();if(!on)return;const L=mw*v/75*k;g.fillStyle=v?COL.bad:COL.vol;rr(g,l,by,Math.max(v?3:0,L),bh,4);g.fill();if(v>20&&!reduce)for(let j=0;j<9;j++){const ph=(t*.3+j/9)%1;g.globalAlpha=.5*Math.sin(ph*Math.PI);dot(g,l+L*ph,by+bh*(.3+.4*((j*.37)%1)),2.4,"#2a0a0a")}g.globalAlpha=1;F(g,13,700);T(g,v?(v<1?"0.6%":Math.round(v*k)+"%"):"0%",l+L+8,by+bh*.5+5,v?"#fff":COL.vol)})})})();
+
+/* s10: small pictures */
+(function(){const s=$("#s10"),st=steps("s10",["crowd","air","paper"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k=prog(st.crowd,900),n=reduce?8:Math.round(12-8*Math.cos(t*.8)),z=w/22;for(let i=0;i<20;i++)dot(g,(i+1.2)*z,h/2,Math.min(h*.2,z*.36)*(.4+.6*k),i<n?COL.vol:"#2c2e35");
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const a=prog(st.air,900),X=v=>14+(v-186)/16*(w-28);g.strokeStyle="#3a3d46";g.lineWidth=2;g.beginPath();g.moveTo(8,h*.75);g.lineTo(w-8,h*.75);g.stroke();g.lineWidth=1;F(g,Math.min(12,h*.5),700);[[191,COL.lab],[194,COL.pay],[198,COL.lab]].forEach(([v,col])=>{const x=mix(X(194),X(v),a);dot(g,x,h*.75,v===194?5:4,col);g.globalAlpha=a*.9+.1;T(g,v,x,h*.75-8,col,"center");g.globalAlpha=1});
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const u=reduce?.4:(t*.16)%1,vw=Math.min(w*.5,130),vh=h*.8;g.save();rr(g,2,h*.1,vw,vh,4);g.clip();g.fillStyle=COL.pay;g.fillRect(2,0,vw,h);g.fillStyle="#2c2e35";g.fillRect(2+vw*(1-u),0,vw,h);g.restore();g.globalAlpha=1;F(g,Math.min(12.5,h*.5),700);T(g,"expires",vw+14,h*.5+4,COL.lab)})})();
+
+/* tool preview: a gate sign with the offer climbing, then the call */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["board","call","play","btn"]);const O=[300,400,500,600],P=[99,91,72,48];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const u=reduce?3.5:(t*.75)%6,j=Math.min(3,Math.floor(u)),take=j===3;g.fillStyle="#ffcc00";rr(g,0,0,w,h,10);g.fill();const pad=16;g.fillStyle="#111";rr(g,pad,pad,h*.3,h*.3,5);g.fill();F(g,h*.17,700);T(g,"B7",pad+h*.15,pad+h*.21,"#ffcc00","center");
+  F(g,12,700);T(g,"the offer",pad+h*.3+14,pad+11,"#4d3d00");g.font="800 "+Math.min(h*.2,w*.1)+"px Inter";T(g,usd(O[j]),pad+h*.3+13,pad+h*.28,"#111");
+  const k=reduce?1:cl((u-j)*5);g.globalAlpha=st.call>=0||reduce?1:.35;g.font="800 "+Math.min(h*.19,w*.1)+"px Inter";T(g,take?"Take it.":"Hold.",w-pad,pad+h*.28,take?"#0b6b3a":"#111","right");g.globalAlpha=1;
+  const y0=h-pad-16,bh=Math.min(h*.34,y0-pad-h*.3-24),bw=(w-2*pad)/4;P.forEach((p,i)=>{const x=pad+i*bw,hh=bh*p/100;g.fillStyle=i===j?"#111":"rgba(17,17,17,.28)";g.fillRect(x+3,y0-hh*(i===j?k*.15+.85:1),bw-6,hh*(i===j?k*.15+.85:1));F(g,11.5,700);T(g,usd(O[i]),x+bw/2,h-pad+1,"#111","center");T(g,p+"%",x+bw/2,y0-hh-5,"#111","center")})})})();
+})();
+
+</script>
+</body>
+</html>
