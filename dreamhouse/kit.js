@@ -2,7 +2,7 @@
    and in node (src/bake.mjs, which works out the light). Order and counts must be identical in both, so: only seeded randomness here. */
 // props = small scanned models (props.bin); LMZ = the zone that also gets a light picture, so its flat pieces are listed as charts
 export function makeKit(MATS, props, LMZ){
-  const groups = new Map(), colliders = [], lights = [], floors = []; let Z = "out", sd = 7;
+  const groups = new Map(), colliders = [], capsTodo = [], lights = [], floors = []; let Z = "out", sd = 7;
   const rnd = () => (sd = (sd*16807) % 2147483647)/2147483647, seed = n => { sd = n; };
   let M = [1,0,0, 0,1,0, 0,0,1, 0,0,0];   // current frame: 3x3 (rows) + offset
   const G = mat => { const k = Z + "|" + mat; let g = groups.get(k); if (!g){ if (!MATS[mat]) throw new Error("no material " + mat); groups.set(k, g = { zone: Z, mat, p: [], n: [], u: [], c: [], i: [] }); } return g; };
@@ -72,9 +72,17 @@ export function makeKit(MATS, props, LMZ){
     for (let i = 0; i < as.length - 1; i++){ const p = as[i], q = as[i + 1]; for (let j = 0; j < ys.length - 1; j++){ const r = ys[j], s = ys[j + 1]; if (hole((p + q)/2, (r + s)/2)) continue; const w = q - p, h = s - r;
         if (axis === "x"){ if (pos) zone(pos[0], () => quad(pos[1], [p, r, c + t/2], [w, 0, 0], [0, h, 0], { step, t: pos[2] || W })); if (neg) zone(neg[0], () => quad(neg[1], [q, r, c - t/2], [-w, 0, 0], [0, h, 0], { step, t: neg[2] || W })); if (solid) block(p, c - t/2, q, c + t/2, r, s); }
         else { if (pos) zone(pos[0], () => quad(pos[1], [c + t/2, r, q], [0, 0, -w], [0, h, 0], { step, t: pos[2] || W })); if (neg) zone(neg[0], () => quad(neg[1], [c - t/2, r, p], [0, 0, w], [0, h, 0], { step, t: neg[2] || W })); if (solid) block(c - t/2, p, c + t/2, q, r, s); } } }
+    /* remember both ends; finishCaps closes the ones that stand free in a room so a wall never shows a hollow gap */
+    if ((pos || neg) && t > .02) capsTodo.push([axis, c, t, a0, a1, y0, y1, (pos || neg)[0], rev]);
     holes.forEach(([h0, h1, b, e]) => { const z = (neg || pos || ["hall"])[0], w = h1 - h0, h = e - b, f = c - t/2, k = c + t/2, sb = Math.abs(b) < 0.01 ? b + 0.008 : b; zone(z, () => { if (axis === "x"){ quad(rev, [h0, b, k], [0, 0, -t], [0, h, 0]); quad(rev, [h1, b, f], [0, 0, t], [0, h, 0]); quad(rev, [h0, e, f], [w, 0, 0], [0, 0, t]); if (b > y0 + 0.01) quad(rev, [h0, sb, k], [w, 0, 0], [0, 0, -t]); }
         else { quad(rev, [f, b, h0], [t, 0, 0], [0, h, 0]); quad(rev, [k, b, h1], [-t, 0, 0], [0, h, 0]); quad(rev, [f, e, h0], [t, 0, 0], [0, 0, w]); if (b > y0 + 0.01) quad(rev, [f, sb, h1], [t, 0, 0], [0, 0, -w]); } }); }); }
-  return { groups, charts, model, colliders, lights, floors, rnd, seed, at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, tri, wall, block, blockAt, post, floor, light, P };
+  function finishCaps(){ const inside = (x, z, y) => colliders.some(q => q.length === 6 && x > q[0] && x < q[2] && z > q[1] && z < q[3] && y > q[4] && y < q[5]);
+    for (const [axis, c, t, a0, a1, y0, y1, zc, rev] of capsTodo){ const f = c - t/2, k = c + t/2, h = y1 - y0, ym = (y0 + y1)/2;
+      for (const [e, d] of [[a0, -1], [a1, 1]]){ const o = e + d*.04; if (axis === "x" ? inside(o, c, ym) : inside(c, o, ym)) continue;
+        zone(zc, () => { if (axis === "x"){ if (d < 0) quad(rev, [e, y0, f], [0, 0, t], [0, h, 0]); else quad(rev, [e, y0, k], [0, 0, -t], [0, h, 0]); }
+          else { if (d < 0) quad(rev, [k, y0, e], [-t, 0, 0], [0, h, 0]); else quad(rev, [f, y0, e], [t, 0, 0], [0, h, 0]); } }); } }
+    capsTodo.length = 0; }
+  return { finishCaps, groups, charts, model, colliders, lights, floors, rnd, seed, at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, tri, wall, block, blockAt, post, floor, light, P };
 }
 // unpack props.bin
 export function readProps(buf){ const v = new DataView(buf), l = v.getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, l))), o = {}; for (const h of H){ const s = 4 + l + h.off, n = h.n, p = [], N = [], u = [], i = []; for (let a = 0; a < n; a++){ for (let k = 0; k < 3; k++){ p.push(h.lo[k] + v.getUint16(s + a*6 + k*2, true)/65535*(h.hi[k] - h.lo[k])); N.push(v.getInt8(s + n*10 + a*3 + k)/127); } u.push(v.getUint16(s + n*6 + a*4, true)/65535, v.getUint16(s + n*6 + a*4 + 2, true)/65535); } const e = s + n*13 + (n*13)%2; for (let a = 0; a < h.t; a++) i.push(v.getUint16(e + a*2, true)); o[h.name] = { p, n: N, u, i }; } return o; }

@@ -104,9 +104,13 @@ function rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
       return dt => { if (Math.abs(goal - k) < 1e-4) return; k += Math.sign(goal - k)*Math.min(Math.abs(goal - k), dt/1.6); const e = k*k*(3 - 2*k); g.position.set(g.userData.home.x + d.slide[0]*e, g.userData.home.y, g.userData.home.z + d.slide[2]*e); c[5] = e > .8 ? -99 : top; }; });
   return { tools, get riding(){ return !!ride; }, step(dt){ moving.forEach(f => f(dt)); if (typeof gstep === "function") gstep(dt); if (!ride) return; const r = ride; r.t += dt;
     if (r.k === "slide"){ const L = H.slide; if (r.t < r.wait){ const p = L.f(0); cam.position.set(p[0], p[1] + .9, p[2]); look.set(...L.f(.03)); cam.lookAt(look); return; }
-      const p0 = L.f(r.u), p1 = L.f(Math.min(1, r.u + .002)), ds = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) || 1e-3, slope = (p0[1] - p1[1])/ds; r.v = Math.max(r.u > .12 ? 14 : 5, Math.min(24, r.v + (12*slope - .02*r.v)*dt)); r.u += r.v*dt/L.len;
+      const p0 = L.f(r.u), p1 = L.f(Math.min(1, r.u + .002)), ds = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]) || 1e-3, slope = (p0[1] - p1[1])/ds; r.v = Math.max(r.u > (L.cut || .12) ? 14 : 5, Math.min(24, r.v + (12*slope - .02*r.v)*dt)); r.u += r.v*dt/L.len;
       if (r.u >= 1){ S.swish(); const e = L.f(1); return finish(e[0], -.02, -25.2, 0); }
-      const p = L.f(r.u), a = L.f(Math.min(1, r.u + 6/L.len)); cam.position.set(p[0], p[1] + .75, p[2]); look.set(a[0], a[1] + .55, a[2]); cam.lookAt(look); return; }
+      const p = L.f(r.u), a = L.f(Math.min(1, r.u + 6/L.len)); cam.position.set(p[0], p[1] + .75, p[2]); look.set(a[0], a[1] + .55, a[2]); cam.lookAt(look);
+        /* lean into the turns: roll toward the inside of the curve, like riding up the banked wall */
+        { const d = 1.2/L.len, q0 = L.f(Math.min(1, r.u + d)), q1 = L.f(Math.min(1, r.u + 2*d)), n = v => { const l = Math.hypot(v[0], v[2]) || 1; return [v[0]/l, v[2]/l]; }, tA = n([q0[0] - p[0], 0, q0[2] - p[2]]), tB = n([q1[0] - q0[0], 0, q1[2] - q0[2]]), k = [(tB[0] - tA[0])/1.2, (tB[1] - tA[1])/1.2], fw = n([a[0] - p[0], 0, a[2] - p[2]]), rt = [-fw[1], fw[0]], goal = r.u < (L.cut || 0) ? 0 : -Math.max(-.5, Math.min(.5, (k[0]*rt[0] + k[1]*rt[1])*2.6));
+          r.roll = (r.roll || 0) + (goal - (r.roll || 0))*Math.min(1, dt*5); cam.rotateZ(r.roll); }
+        return; }
     if (r.k === "kart"){ const K = H.kart; if (r.t < r.wait){ const p = K.f(0); cam.position.set(p[0], p[1] + .95, p[2]); look.set(...K.f(.01)); look.y += .8; cam.lookAt(look); return; }
       const ahead = K.f((r.u + 12/K.len) % 1), p = K.f(r.u % 1), turn = Math.abs(Math.atan2(ahead[2] - p[2], ahead[0] - p[0]) - Math.atan2(K.f((r.u + 1/K.len) % 1)[2] - p[2], K.f((r.u + 1/K.len) % 1)[0] - p[0])) % Math.PI, vmax = 15 - Math.min(9, turn*14);
       r.v += Math.sign(vmax - r.v)*Math.min(Math.abs(vmax - r.v), dt*(vmax > r.v ? 5 : 12)); r.u += r.v*dt/K.len; S.tone(70 + r.v*9, 70 + r.v*9, .05, .012, "sawtooth");

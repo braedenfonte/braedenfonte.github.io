@@ -3,7 +3,7 @@
    x = east, y = up, z = toward the front drive. The lake and the sunset are to -z. Runs in the browser and in node (src/bake.mjs). */
 export const LAKE = -40;   // lake surface
 /* the slide's line across the ground (x, z), so no pine or boulder stands in its way */
-const SLIDE_XZ = [[-26.3, -15.8], [-25.8, -16.6], [-25, -18.6], [-24.4, -22.6], [-23.2, -26.6], [-21.4, -30.6], [-18.6, -34], [-14.8, -35.6], [-11, -35.4], [-8, -34], [-5.5, -31.5]];
+const SLIDE_XZ = [[-26.3, -15.8], [-25.8, -16.6], [-26.6, -19.0], [-29.6, -21.5], [-33.0, -22.0], [-35.5, -22.67], [-37.33, -24.5], [-38.0, -27.0], [-37.33, -29.5], [-35.5, -31.33], [-33.0, -32.0], [-30.5, -31.33], [-28.67, -29.5], [-28.0, -27.0], [-28.67, -24.5], [-30.5, -22.67], [-33.0, -22.0], [-35.5, -22.67], [-37.33, -24.5], [-38.0, -27.0], [-37.33, -29.5], [-35.5, -31.33], [-33.0, -32.0], [-29, -32.1], [-24.5, -31.7], [-20, -31], [-16.5, -30.2]];
 export function nearSlide(x, z, d){ for (let i = 0; i < SLIDE_XZ.length - 1; i++){ const [ax, az] = SLIDE_XZ[i], [bx, bz] = SLIDE_XZ[i + 1], vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax)*vx + (z - az)*vz)/(vx*vx + vz*vz))); if (Math.hypot(x - ax - vx*t, z - az - vz*t) < d) return true; } return false; }
 // height of the land anywhere: flat hilltop around the house, a steep wooded drop to the lake, mountains across the water
 export function land(x, z){
@@ -47,7 +47,7 @@ export function addLodge(K, h){
     axis === "x" ? box("metal", a0, y + 1.02, c - .03, a1, y + 1.08, c + .03) : box("metal", c - .03, y + 1.02, a0, c + .03, y + 1.08, a1); });
     axis === "x" ? block(a0, c - .06, a1, c + .06, y - .2, y + 1.1) : block(c - .06, a0, c + .06, a1, y - .2, y + 1.1); }
   // slab: walkable top at y, ceiling underneath
-  function slab(z, top, bot, x0, z0, x1, z1, y, { th = .3, cz = z } = {}){ fl(z, top, x0, z0, x1, z1, y); if (bot) cl(cz, bot, x0, z0, x1, z1, y - th); }
+  function slab(z, top, bot, x0, z0, x1, z1, y, { th = .3, cz = z } = {}){ fl(z, top, x0, z0, x1, z1, y); if (bot){ cl(cz, bot, x0, z0, x1, z1, y - th); zone(cz, () => box(bot, x0, y - th, z0, x1, y - .002, z1, { no: "Yy", step: .5 })); } }   /* the slab's four edges are closed too, so where a floor ends at an open space you never look into it */
   const pendant = (x, y, z, drop, I = 4) => { tube("metal", [[x, y, z], [x, y - drop, z]], .008, 5); lathe("metal", x, y - drop - .28, z, [[.001, 0], [.2, 0], [.14, .26], [.03, .3]], 16); lathe("glow", x, y - drop - .28, z, [[1e-4, .01], [.17, .01]], 14); light(x, y - drop - .33, z, I, WARM, { down: true, r: .15 }); };
   const beam = (x0, z0, x1, z1, y, d = .35, w = .3) => Math.abs(x1 - x0) > Math.abs(z1 - z0) ? box("timber", x0, y - d, (z0 + z1)/2 - w/2, x1, y, (z0 + z1)/2 + w/2) : box("timber", (x0 + x1)/2 - w/2, y - d, z0, (x0 + x1)/2 + w/2, y, z1);
 
@@ -113,7 +113,7 @@ export function addLodge(K, h){
   const VZ = 8.4;
   wall("z", -16.45, T, 5.15, VZ + .15, 0, 4.3, [], room("foyer", "wall"), STONE, { step: .6 }); wall("z", -9.55, T, 5.15, VZ + .15, 0, 4.3, [], STONE, room("foyer", "wall"), { step: .6 });
   wall("x", VZ, T, -16.6, -9.4, 0, 4.3, [[-15.15, -10.85, 0, 3.4]], STONE, room("foyer", "wall"), { step: .6 });
-  fl("foyer", "lstone", -16.3, 4.9, -9.7, VZ + .15, 0); cl("foyer", "ceilwood", -16.3, 5.15, -9.7, VZ - .15, 3.95); Z(-16.3, 5.05, -9.7, VZ, -1, 4, "foyer");
+  fl("foyer", "sfloor", -16.3, 4.9, -9.7, VZ + .15, 0); cl("foyer", "ceilwood", -16.3, 5.15, -9.7, VZ - .15, 3.95); Z(-16.3, 5.05, -9.7, VZ, -1, 4, "foyer");
   zone("foyer", () => { box("timber", -15.25, 3.4, VZ - .15, -10.75, 3.55, VZ + .15); for (const x of [-15.25, -10.85]) box("timber", x, 0, VZ - .12, x + .1, 3.4, VZ + .12); for (const z of [6.1, 7.5]) can(-13, 3.95, z, 3); soft("rug", -13, 0, 6.75, 2.4, .02, 1.8, .01, { seg: 6, t: [.5, .45, .4] }); });
   // porte-cochere: a deep timber roof over the loop drive on four big stone piers, you can drive right under it to the door
   zone("out", () => { const PC = [[-21.6, 11.2], [-4.4, 11.2], [-19.2, 22.2], [-6.8, 22.2]];
@@ -124,7 +124,7 @@ export function addLodge(K, h){
     box("stone", -23, -.25, 5.15, -3, -.03, 10.6, { no: "y", step: .9 }); floor(-23, 5.15, -3, 10.6, -.03);   // the drop-off walk, a curb above the drive
     for (const x of [-21.2, -4.8]) { cyl("lstone", x, -.03, 9.6, .45, .5, 16); plant(x, .47, 9.6, 1.1, 1.2); } });
   // roof: a walkable deck over the great room and entry, a sloped metal roof over the east wing, deep eaves on the lake side
-  zone("out", () => { quad("stone", [-22, R2, 5], [17.8, 0, 0], [0, 0, -25], { step: 1.2 }); floor(-22, -20, -4.2, 5, R2); box("lstone", -22.15, R2, -20.15, -21.85, R2 + .5, -5.6); box("lstone", -22.15, R2, -3.5, -21.85, R2 + .5, 5.15); box("lstone", -22.15, R2, 4.85, -4.2, R2 + .5, 5.15); box("lstone", -22.15, R2, -20.15, -4.2, R2 + .5, -19.85);
+  zone("out", () => { quad("stone", [-22, R2 + .004, 5], [17.8, 0, 0], [0, 0, -25], { step: 1.2 }); floor(-22, -20, -4.2, 5, R2); box("lstone", -22.15, R2, -20.15, -21.85, R2 + .5, -5.6); box("lstone", -22.15, R2, -3.5, -21.85, R2 + .5, 5.15); box("lstone", -22.15, R2, 4.85, -4.2, R2 + .5, 5.15); box("lstone", -22.15, R2, -20.15, -4.2, R2 + .5, -19.85);
     for (const [ax, c, a0, a1] of [["z", -22.2, -20, -5.6], ["z", -22.2, -3.5, 5], ["x", 5.2, -22, -4.2], ["x", -20.2, -22, -4.2]]) rail(ax, c, a0, a1, R2 + .5); block(-22.3, -20.3, -21.7, -5.6, R2, R2 + 1.6); block(-22.3, -3.5, -21.7, 5.3, R2, R2 + 1.6);
     box("metal", -22.4, R2 - .35, -22.4, 12.6, R2, -20.15, { step: 1.2 }); for (const x of [-20, -16, -12, -8, -4, 0, 4, 8, 12]) beam(x, -22.3, x, -20.15, R2 - .35, .35, .2);
     const ry = 2.1; quad("metal", [-4.2, R2 + .3, 5.6], [17.1, 0, 0], [0, ry, -26.2], { step: 1.4 }); quad("timber", [12.9, R2 + .3, 5.6], [-17.1, 0, 0], [0, ry, -26.2], { step: 1.4 }); box("timber", -4.2, R2, -20.6, 12.9, R2 + .3 + ry, -20.4);
@@ -156,7 +156,7 @@ export function addLodge(K, h){
   const frontCol = K.colliders.length; block(-15.15, VZ - .05, -13, VZ + .05, 0, 3.4); block(-13, VZ - .05, -10.85, VZ + .05, 0, 3.4);   // the front doors while shut
   /* ---------- ground floor inside ---------- */
   // floors and ceilings
-  slab("great", "wood", null, -22, -20, -3.9, -5, 0); fl("great", "wood", -8, -5, -3.9, -3.1, 0); slab("foyer", "lstone", null, -18, -5, -8, 5, 0); fl("foyer", "wood", -22, -5, -18, 5, 0);
+  slab("great", "wood", null, -22, -20, -3.9, -5, 0); fl("great", "wood", -8, -5, -3.9, -3.1, 0); slab("foyer", "sfloor", null, -18, -5, -8, 5, 0); fl("foyer", "wood", -22, -5, -18, 5, 0);
   fl("din", "wood", -3.9, -20, 12, -9.15, 0); fl("hall", "wood", 5.9, -9.15, 12, -3.1, 0); fl("lib", "wood", -8, -3.1, 10.55, 5, 0); fl("lib", "wood", 11.85, -3.1, 12, 5, 0); fl("lib", "wood", 10.55, 3.4, 11.85, 5, 0); fl("lib", "wood", 10.55, -3.1, 11.85, -1.6, 0);
   cl("great", "ceilwood", -22, -20, -4.2, -5.5, R2 - .3); cl("foyer", "ceilwood", -18, -3.4, -8, 5, R2 - .3); cl("foyer", "ceil", -22, -5, -18, 5, UP - .3); 
   cl("din", "ceil", -4.2, -20, 12, -8.85, UP - .3); cl("kitchen", "ceil", -3.9, -8.85, 5.9, -3.1, UP - .27); cl("hall", "ceil", 5.9, -8.85, 12, -3.1, UP - .3); cl("lib", "ceil", -8, -3.1, 12, 5, UP - .3);
@@ -267,22 +267,22 @@ export function addLodge(K, h){
     wall("x", Z1, T, X0, X1, y - .3, y + UP, [[-38, -35, y + .8, y + 2.6], [-31, -28, y + .8, y + 2.6]], STONE, room(core, "wall"), { step: .6 });
     zone("out", () => { quad("glass", [X0, y + .8, -2], [0, 0, -4], [0, 1.8, 0], { step: 9 }); for (const x of [-38, -31]) quad("glass", [x, y + .8, Z1], [3, 0, 0], [0, 1.8, 0], { step: 9 });  });
     // bedrooms: the party wall and the doors to the core
-    wall("z", -33, t2, Z0, BZ, y, yt, [], room(bz2[1], "wall"), room(bz2[0], "wall")); wall("x", BZ, t2, X0, X1, y, yt, [[-36.25, -35.2, y, y + 2.3], [-28.3, -27.25, y, y + 2.3]], room(core, "wall"), null);
+    wall("z", -33, t2, Z0, BZ, y, yt, [], room(bz2[1], "wall"), room(bz2[0], "wall")); wall("x", BZ, t2, X0, -33, y, yt, [[-36.25, -35.2, y, y + 2.3]], room(core, "wall"), room(bz2[0], "wall")); wall("x", BZ, t2, -33, X1, y, yt, [[-28.3, -27.25, y, y + 2.3]], room(core, "wall"), room(bz2[1], "wall"));   /* both faces: the bedroom side was missing, so you could see through it */
     for (const [zn, a, b] of [[bz2[0], X0, -33], [bz2[1], -33, X1]]){ slab(zn, "wood", null, a, Z0, b, BZ, y); cl(zn, "ceil", a, Z0, b, BZ, yt); Z(a, Z0, b, BZ, y - .1, y + UP - .1, zn); }
     // core floor: everything but the round stair hole
-    zone(core, () => { ring(f ? "wood" : "lstone", y, BZ, false); if (f) ring("ceil", y - .3, BZ, true); if (f === 2) ring("ceil", TT - .3, Z0, true);
+    zone(core, () => { ring(f ? "wood" : "sfloor", y, BZ, false); if (f){ ring("ceil", y - .3, BZ, true); sheet("timber", 64, 1, (u, q) => [SC[0] + Math.cos(u*2*PI)*3.3, y - .3 + q*.3, SC[1] + Math.sin(u*2*PI)*3.3], { both: true }); }   /* the floor edge round the stair hole is closed */ if (f === 2) ring("ceil", TT - .3, Z0, true);
       for (const [x, z] of [[-38.5, -1], [-27.5, -1], [-38.5, -7.5], [-27.5, -7.5]]) can(x, yt, z, 2.6); });
     Z(X0, BZ, X1, Z1, y - .1, y + UP - .1, core); Z(X1, -7.6, -22, -3.5, y - .1, y + UP - .1, f === 2 ? "out" : core);
     // glass links to the main house (floor 3 opens onto the roof deck)
     { const [a, b] = f === 0 ? [-7.5, -5.5] : [-5.5, -3.6];
       if (f === 1){ fl(core, "wood", X1, a, -22, b, y); cl(core, "ceil", X1 + .15, a, -22.15, b, y + 2.9);
         wall("x", a - .07, .14, X1 + .15, -22.15, y - .3, R2 - .3, [], room(core, "wall"), null); wall("x", b + .07, .14, X1 + .15, -22.15, y - .3, R2 - .3, [], null, room(core, "wall")); zone(core, () => can(-23.5, y + 2.9, (a + b)/2, 2.2)); }
-      if (f === 2){ fl(core, "wood", X1, a, -22, b, y); rail("x", a - .05, X1, -22, y); rail("x", b + .05, X1, -22, y); } }
+      if (f === 2){ /* stone like the deck it opens onto, a hair above it so the two never flicker */ fl(core, "lstone", X1, a, -22, b, y + .006); rail("x", a - .05, X1, -22, y); rail("x", b + .05, X1, -22, y); } }
   }
   /* ---------- mudroom between the house and the tower: washer and dryer, a folding counter, a shoe wall for each of the boys ---------- */
   { const x0 = X1 + .15, x1 = -22.15, z0 = -16.85, z1 = .85, yt = UP - .3, MR = room("mud", "wall");
     wall("x", 1, T, X1 - .15, -21.85, -.3, R2, [], STONE, MR, { step: .6 }); wall("x", -17, T, X1 - .15, -21.85, -.3, R2, [], MR, STONE, { step: .6 });
-    fl("mud", "lstone", x0, z0, x1, z1, 0); cl("mud", "ceil", x0, z0, x1, z1, yt); Z(x0, z0, x1, z1, -1, UP - .1, "mud");
+    fl("mud", "sfloor", x0, z0, x1, z1, 0); cl("mud", "ceil", x0, z0, x1, z1, yt); Z(x0, z0, x1, z1, -1, UP - .1, "mud");
     zone("out", () => box("lstone", X1 - .15, R2 - .3, -17.15, -21.85, R2, 1.15, { no: "y", step: .6 }));
     zone("mud", () => {
       for (const [za, zb] of [[z0, -7.5], [-5.5, z1]]){ box("wall", x0, 0, za, x0 + .008, yt, zb, { no: "y" }); box("wall", x1 - .008, 0, za, x1, yt, zb, { no: "y" }); } for (const x of [x0, x1 - .008]) box("wall", x, 2.8, -7.5, x + .008, yt, -5.5, { no: "y" });   // painted plaster over the stone inside
@@ -313,7 +313,7 @@ export function addLodge(K, h){
       // stringers on both edges rise above the treads; plaster underneath; glass on the outer stringer with a dark rail
       for (const r of [r0 - .02, r1 + .02]) sheet("timber", 60, 1, (u, q) => { const a = 2*PI*u, lo = UP*f + UP*u - .4; return P(a, r, lo + (top(f, u) - lo)*q); }, { both: true });
       for (const r of [r0 - .02, r1 + .02]) sheet("timber", 60, 1, (u, q) => P(2*PI*u, r + (q - .5)*.08, top(f, u)), { both: true });
-      sheet("wall", 60, 1, (u, q) => P(2*PI*u, r0 + (r1 - r0)*q, UP*f + UP*u - .4), { flip: true });
+      sheet("wall", 60, 1, (u, q) => P(2*PI*u, r0 + (r1 - r0)*q, UP*f + UP*u - .4), { both: true });
       const g = gap/(2*PI), U = u => g + (1 - 2*g)*u;   // the rail stops at each landing (east), where you step off onto the floor
       sheet("glass", 52, 1, (u, q) => P(2*PI*U(u), r1 + .02, top(f, U(u)) + q*.95), { both: true });
       for (let i = 0; i <= 52; i++) pts.push(P(2*PI*U(i/52), r1 + .02, top(f, U(i/52)) + .97)); tube("metal", pts, .026, 6); for (const u of [0, 1]) tube("metal", [P(2*PI*U(u), r1 + .02, top(f, U(u)) - .1), P(2*PI*U(u), r1 + .02, top(f, U(u)) + .97)], .03, 6); });
@@ -325,7 +325,7 @@ export function addLodge(K, h){
     LIFT.doorCol = colliders0(); for (const y of LIFT.stops) block(cx + lift - .08, cz - .55, cx + lift + .08, cz + .55, y, y + 2.4); for (let f = 0; f < 4; f++) for (let i = 0; i < 40; i++){ const a = 2*PI*(i + .5)/40, aa = Math.min(a, 2*PI - a); if (aa < gap) continue; const x = cx + Math.cos(a)*(r1 + .2), z = cz - Math.sin(a)*(r1 + .2);
       post(x, z, .17, UP*f - .3, UP*f + 1.1); if (f < 3) post(x, z, .17, UP*f + UP*a/(2*PI) - .3, UP*f + UP*a/(2*PI) + 1.1); } }
   // tower top: deck, glass rail, a glass kiosk over the stair, the hot tub with the sunset view
-  zone("out", () => { const y = TT; ring("stone", y, Z0, false);
+  zone("out", () => { const y = TT; ring("stone", y, Z0, false); sheet("timber", 64, 1, (u, q) => [SC[0] + Math.cos(u*2*PI)*3.3, y - .3 + q*.3, SC[1] + Math.sin(u*2*PI)*3.3], { both: true });
     box("lstone", X0 - .3, y - .3, Z0 - .3, X1 + .3, y + .45, Z0); box("lstone", X0 - .3, y - .3, Z1, X1 + .3, y + .45, Z1 + .3); box("lstone", X0 - .3, y - .3, Z0, X0, y + .45, Z1); box("lstone", X1, y - .3, Z0, X1 + .3, y + .45, Z1);
     rail("x", Z0 - .15, X0, X1, y + .45); rail("x", Z1 + .15, X0, X1, y + .45); rail("z", X0 - .15, Z0, Z1, y + .45); rail("z", X1 + .15, Z0, Z1, y + .45);
     const [cx, cz] = SC, R = 3.7; cyl("glass", cx, y, cz, R, 2.8, 48, { cap: 0, step: 9 }); lathe("metal", cx, y + 2.8, cz, [[R + .5, 0], [R + .5, .2], [.001, .5]], 48); for (let i = 0; i < 12; i++){ const a = i/12*2*PI; if (Math.min(a, 2*PI - a) < .4) continue; tube("metal", [[cx + Math.cos(a)*R, y, cz - Math.sin(a)*R], [cx + Math.cos(a)*R, y + 2.8, cz - Math.sin(a)*R]], .03, 5); post(cx + Math.cos(a)*R, cz - Math.sin(a)*R, .2, y - .2, y + 2.8); }
@@ -342,7 +342,7 @@ export function addLodge(K, h){
     light(tx, y + .2, tz, 3, [.45, 1, .95], { r: .2 }); for (const x of [-39.6, -38.4]) at(x, y, -10, PI, () => { box("teak", -.36, .2, -.95, .36, .27, .95); soft("white", 0, .27, .28, .66, .1, 1.3, .04, { seg: 5 }); at(0, .3, -.55, 0, () => soft("white", 0, 0, 0, .66, .1, .8, .04, { seg: 5 }), -.9); blockAt(.8, 2, .6); });
     for (const [x, z] of [[X0 + .4, Z0 + .4], [X1 - .4, Z0 + .4], [X0 + .4, Z1 - .4], [X1 - .4, Z1 - .4]]) lantern(x, y + .45, z, 1, 5);
     // tower walls above the top floor's ceiling, stone band and a little cornice of timber
-    box("timber", X0 - .4, y - .35, Z0 - .4, X1 + .4, y - .3, Z1 + .4, { no: "Y" }); });
+    /* a ring of trim round the edge only, never a sheet over the stair hole */ for (const [a0, b0, a1, b1] of [[X0 - .4, Z0 - .4, X1 + .4, Z0 + .3], [X0 - .4, Z1 - .3, X1 + .4, Z1 + .4], [X0 - .4, Z0 + .3, X0 + .3, Z1 - .3], [X1 - .3, Z0 + .3, X1 + .4, Z1 - .3]]) box("timber", a0, y - .35, b0, a1, y - .3, b1, { no: "Y" }); });
   Z(X0 - .5, Z0 - .5, X1 + .5, Z1 + .5, TT - .2, 40, "out");
 
   // walking: the twin stairs, the spiral and the tower floors around the stair hole
