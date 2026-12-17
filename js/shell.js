@@ -281,7 +281,7 @@ async function start3D(){
   loading = true;
   try{
     await MAP.load(); resolveLandmarks();
-    const mod = await import("/js/westpoint3d.js?v=20261217v3");
+    const mod = await import("/js/westpoint3d.js?v=20261217w4");
     if (!want3D) { loading = false; return; }
     const made = await mod.create({
       stage, canvas: $("#campus3d"),
@@ -325,32 +325,39 @@ function playIntro(){
 let house = null;
 function cloudPuff(){ const n = 320, c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"); let s = 9; const r = () => (s = (s*16807) % 2147483647)/2147483647; for (let i = 0; i < 60; i++){ const a = r()*6.28, q = Math.sqrt(r())*.28, R = (.07 + r()*.13)*n, X = n*(.5 + Math.cos(a)*q), Y = n*(.5 + Math.sin(a)*q*.62), g = x.createRadialGradient(X, Y, 0, X, Y, R), w = Y/n; g.addColorStop(0, `rgba(${Math.round(255 - w*40)},${Math.round(238 - w*62)},${Math.round(240 - w*36)},.34)`); g.addColorStop(1, "rgba(220,190,210,0)"); x.fillStyle = g; x.fillRect(0, 0, n, n); } return c.toDataURL(); }
 // start downloading as soon as someone reaches for the sign
-let warmed = false; function warmHouse(){ if (warmed) return; warmed = true; import("/dreamhouse/app.js?v=20261217v3").catch(() => {}); fetch("/dreamhouse/light.bin?v=20261217v3").catch(() => {}); }
+let warmed = false; function warmHouse(){ if (warmed) return; warmed = true; import("/dreamhouse/app.js?v=20261217w4").catch(() => {}); fetch("/dreamhouse/light.bin?v=20261217w4").catch(() => {}); }
 async function openHouse(){
   if (house || stage.classList.contains("playing")) return;
   if (!webglOK()){ toast("The Compound needs 3D, and this browser can't show it."); return; }   // low-power mode still opens it (they asked), just without the map flight
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(r => setTimeout(r, ms)), me = house = { gone: false };
-  if (!document.querySelector("link[data-dh]")){ const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/dreamhouse/house.css?v=20261217v3"; c.dataset.dh = ""; document.head.appendChild(c); await Promise.race([new Promise(r => { c.onload = r; }), wait(1500)]); }
+  if (!document.querySelector("link[data-dh]")){ const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/dreamhouse/house.css?v=20261217w4"; c.dataset.dh = ""; document.head.appendChild(c); await Promise.race([new Promise(r => { c.onload = r; }), wait(1500)]); }
   const cloud = document.createElement("div"); cloud.className = "dh-cloud"; cloud.innerHTML = "<p>Almost there…</p>"; document.body.appendChild(cloud);
-  /* one plain white cloud, nothing animating inside it, so the heavy loading behind it can never make it stutter */
+  if(!calm){
+    const puff=cloudPuff();
+    for(let i=0;i<8;i++){
+      const p=document.createElement("i"), a=i*2.4;
+      p.style.cssText="background-image:url("+puff+");--d:4.8s;--w:"+(-i*.6)+"s;--x:"+Math.round(Math.cos(a)*34)+"vw;--y:"+Math.round(Math.sin(a)*27)+"vh;--r:"+i*43+"deg";
+      cloud.prepend(p);
+    }
+  }
   const back = focusEl => { if (me.gone) return; me.gone = true; house = null; removeEventListener("popstate", onPop); cloud.remove(); stage.classList.remove("flying"); document.documentElement.style.overflow = ""; if (me.undo) me.undo(); if (campus){ campus.setActive(BF.view === "map"); campus.flyHome(); } const b = focusEl && LANDMARKS.find(l => l.go === "house").el.querySelector(".lm-b"); if (b) b.focus({ preventScroll: true }); };
   const onPop = () => { const a = me.api; if (a) a.close(); else back(true); };
   history.pushState({ house: 1 }, ""); addEventListener("popstate", onPop);
   document.documentElement.style.overflow = "hidden"; stage.classList.add("flying"); Sound.whoosh();
   let openGate; const gate = new Promise(r => { openGate = r; });   // the heavy part of loading waits until the clouds cover the screen, so the map flight stays smooth
-  const opened = import("/dreamhouse/app.js?v=20261217v3").then(m => me.gone ? null : m.open({ gate, soundOn: () => Sound.on(), onClose: () => { if (history.state && history.state.house) history.back(); back(true); } }));
+  const opened = import("/dreamhouse/app.js?v=20261217w4").then(m => me.gone ? null : m.open({ gate, soundOn: () => Sound.on(), onClose: () => { if (history.state && history.state.house) history.back(); back(true); } }));
   // 3D map: the camera lifts off and crosses the river. Flat map: push in toward the sign right away instead of waiting for 3D to start.
   const l = LANDMARKS.find(q => q.go === "house"), zoom2D = !campus && !calm;
   const flat = zoom2D && [...stage.querySelectorAll("canvas")].find(c => c.offsetWidth > 100 && c.width > 100);
   if (flat){ const r = stage.getBoundingClientRect(), f = flat.getBoundingClientRect(), b = l.el.querySelector(".lm-b").getBoundingClientRect(), box = document.createElement("div"), c = document.createElement("canvas"); c.width = flat.width; c.height = flat.height; c.getContext("2d").drawImage(flat, 0, 0); box.style.cssText = `position:fixed;z-index:398;overflow:hidden;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; c.style.cssText = `position:absolute;left:${f.left - r.left}px;top:${f.top - r.top}px;width:${f.width}px;height:${f.height}px;transform-origin:${b.left + b.width/2 - f.left}px ${b.top + b.height/2 - f.top}px;will-change:transform`; box.appendChild(c); document.body.appendChild(box);
     c.animate([{ transform: "scale(1)" }, { transform: "scale(6)" }], { duration: 1000, easing: "cubic-bezier(.5,0,.9,.5)", fill: "forwards" }); me.undo = () => box.remove(); }
-  const flown = campus && !calm ? new Promise(r => { campus.flyAway(1300, r); setTimeout(r, 1700); }) : wait(0);
+  const flown = campus && !calm ? new Promise(r => { campus.flyAway(1100, r); setTimeout(r, 1250); }) : wait(0);
   opened.catch(() => {});
   if (!calm) await wait(campus ? 650 : 450);
-  cloud.classList.add("in"); setTimeout(openGate, calm ? 0 : 450);
+  cloud.classList.add("in"); await wait(calm ? 0 : 510); if(campus&&!me.gone)campus.setActive(false); openGate();
   const slow = setTimeout(() => cloud.classList.add("wait"), 4000);
   try{
-    await Promise.all([flown, wait(calm ? 200 : 900)]); const api = await opened; clearTimeout(slow);
+    await flown; const api = await opened; clearTimeout(slow);
     if (!api || me.gone){ if (api) api.close(); return; }
     me.api = api; if (campus) campus.setActive(false); api.arrive(); if (me.undo) me.undo(); Sound.whoosh(); await Promise.race([new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))), wait(900)]); await wait(150); clearTimeout(slow); cloud.classList.remove("in", "wait"); cloud.classList.add("out"); setTimeout(() => cloud.remove(), 1100);   /* the first frames of the house (the slow ones) are drawn behind the white, then it fades */
   }catch(e){ clearTimeout(slow); console.warn("Dream house couldn't load.", e); if (history.state && history.state.house) history.back(); back(); toast("The dream house couldn't load. Try again in a minute."); }

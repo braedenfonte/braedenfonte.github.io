@@ -1,7 +1,7 @@
 /* The basketball court's moving parts: the two roof halves fold up on hinges at the outer walls and the glass side walls sink into the floor,
    so the court becomes an outdoor court. One switch by the walkway door runs both. Called once from app.js with H.court. */
-export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say }){
-  const doors = doorParts({ THREE, scene, H, keep, S, me }), lift = liftParts({ THREE, scene, H, keep, S, me, say }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { tools: [...rides0.tools, ...lift.tools, ...seatParts({ H, me })], get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); lift.step(dt); } }, C = H.court; if (!C) return rides;
+export function sportsParts({ oak, exterior, THREE, scene, H, keep, S, me, cam, setMode, say }){
+  const doors = doorParts({ oak, exterior, THREE, scene, H, keep, S, me }), lift = liftParts({ THREE, scene, H, keep, S, me, say }), rides0 = rideParts({ THREE, scene, H, keep, S, me, cam, setMode, say }), rides = { tools: [...rides0.tools, ...lift.tools, ...seatParts({ H, me })], get riding(){ return rides0.riding; }, step(dt){ rides0.step(dt); doors(dt); lift.step(dt); } }, C = H.court; if (!C) return rides;
   const cm = (C.x0 + C.x1)/2, g = new THREE.Group(); scene.add(g);
   const metal = keep(new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: .45, metalness: 1 })), wood = keep(new THREE.MeshStandardMaterial({ color: 0xb08a62, roughness: .7 }));
   const glass = keep(new THREE.MeshStandardMaterial({ color: 0x0a1012, roughness: .05, transparent: true, opacity: .18, depthWrite: false, side: THREE.DoubleSide }));
@@ -27,11 +27,11 @@ export function sportsParts({ THREE, scene, H, keep, S, me, cam, setMode, say })
 function seatParts({ H, me }){ return (H.seats || []).map((q, i) => ({ id: "seat" + i, tool: true, at: [q.x, q.y - .55, q.z], r: .55, reach: 2.6, get label(){ return me.seat === q ? "Stand up" : "Sit down"; }, fn(){ if (me.seat === q){ me.seat = null; return; } me.seat = q; me.yaw = q.yaw; me.pitch = q.pitch || 0; me.vx = me.vz = 0; } })); }
 /* Doors that swing open by themselves as you walk up to them (the big front doors), and swing shut behind you.
    The lake-side glass walls are sliding panels: the one you walk up to slides aside over its neighbor. */
-function doorParts({ THREE, scene, H, keep, S, me }){
-  const list = (H.doors || []).map(d => { const g = new THREE.Group(), W = Math.abs(d.w), s = Math.sign(d.w), wood = keep(new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: .55 })), metal = keep(new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: .35, metalness: .9 })), glass = keep(new THREE.MeshStandardMaterial({ color: 0x0c1214, roughness: .05, transparent: true, opacity: .35 }));
+function doorParts({ oak, exterior, THREE, scene, H, keep, S, me }){
+  const list = (H.doors || []).map(d => { const g = new THREE.Group(), W = Math.abs(d.w), s = Math.sign(d.w), wood = keep(new THREE.MeshStandardMaterial({ map: oak.map, normalMap: oak.normal, normalScale: new THREE.Vector2(.32,.32), roughnessMap: oak.rough, color: 0xc59471, roughness: .71, envMap: exterior, envMapIntensity: .24 })), metal = keep(new THREE.MeshStandardMaterial({ color: 0x473b31, roughness: .31, metalness: .84, envMap: exterior })), glass = keep(new THREE.MeshStandardMaterial({ color: 0x101820, roughness: .08, envMap: exterior, envMapIntensity: 1.25, transparent: true, opacity: .82 }));
       const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(keep(geo), m); o.position.set(x, y, z); g.add(o); return o; };
       add(new THREE.BoxGeometry(W, d.h, .09), wood, s*W/2, d.h/2, 0);
-      for (let i = 0; i < 6; i++) add(new THREE.BoxGeometry(W - .3, .02, .1), wood, s*W/2, .5 + i*.5, 0);   // grooves across the slab
+      for (let i = 0; i < 6; i++) add(new THREE.BoxGeometry(W - .3, .009, .1), metal, s*W/2, .5 + i*.5, 0);   // grooves across the slab
       add(new THREE.BoxGeometry(.22, d.h - .9, .1), glass, s*(W - .5), d.h/2, 0);   // a tall glass slot by the free edge
       for (const z of [-.12, .12]) { add(new THREE.BoxGeometry(.04, 1.8, .04), metal, s*(W - .95), 1.15, z); for (const y of [.35, 1.95]) add(new THREE.BoxGeometry(.04, .04, .12), metal, s*(W - .95), y, z*.6); }   // long pull bars both sides
       g.position.set(d.hinge[0], d.y, d.hinge[1]); scene.add(g); const c = H.colliders[d.col], top = c ? c[5] : 0; return { d, g, c, top, k: 0 }; });
