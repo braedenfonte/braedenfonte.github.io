@@ -5,11 +5,16 @@ export function landscape(H,add){
   H.trees.forEach(([x,y,z,h],i)=>{
     const kind=i%4, width=h*[.47,.46,.44,.71][kind];
     const flat=Math.abs(y+.15)<.01;
-    plant(species[kind],x,flat?y:y-.45,z,[width,h,width],i*2.4,false,flat);
+    /* Leave the lake horizon open from seated eye height on the terrace. */
+    const shore=z< -36 && Math.abs(x+12)<76;
+    const height=shore?Math.min(h*.76,Math.max(4.2,-y+.6+1.4*Math.sin(i))):h;
+    const evergreen=shore || (kind===0 && Math.abs(x+12)<95);
+    const spread=evergreen?height*(.4+.05*Math.sin(i)):width;
+    plant(evergreen?"fir-tree":species[kind],x,flat?y:y-.45,z,[spread,height,spread],i*2.4,false,flat);
     /* Small stands on the hillsides break up the bare edge of the plateau. */
     if(z < -53 || Math.abs(x+14)>92 || z>92){
       const a=i*2.4, px=x+5*Math.cos(a), pz=z+5*Math.sin(a);
-      plant("fir-tree",px,H.land(px,pz)-.45,pz,[h*.32,h*.78,h*.32],a,false,false);
+      plant("fir-tree",px,H.land(px,pz)-.45,pz,[height*.32,height*.78,height*.32],a,false,false);
     }
   });
   /* Foundation plantings and natural boulders, clear of the forecourt. */
