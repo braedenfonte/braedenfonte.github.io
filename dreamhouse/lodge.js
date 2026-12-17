@@ -82,9 +82,7 @@ export function addLodge(K, h){
     for (let k = 0; k < 4; k++) box("cap", PX1 - 3.2, -1.6 + k*.32, PZ1 - .4 - k*.4, PX1 - .2, -1.28 + k*.32, PZ1 - k*.4);
     for (const x of [-15, -7, 1]) light(x, -.9, PZ1 + .1, 7, [.45, 1, .95], { r: .2 }); block(PX0, PZ0, PX1, PZ1, -1, 1);
     // loungers along the pool, a fire table with a sofa facing the sunset
-    const lounger = (x, z, ry) => at(x, 0, z, ry, () => { box("teak", -.36, .2, -.95, .36, .27, .95); for (const a of [-.3, .3]) for (const c of [-.85, .85]) cbox("teak", a, 0, c, .07, .2, .07); soft("white", 0, .27, .28, .66, .1, 1.3, .04, { seg: 5 }); at(0, .3, -.55, 0, () => soft("white", 0, 0, 0, .66, .1, .8, .04, { seg: 5 }), -.9); block(-.4, -1, .4, 1, 0, .6); });
-    for (let i = 0; i < 6; i++) lounger(-17 + i*3.6, -24.3, PI);
-    at(10.2, 0, -29, 0, () => { soft("lstone", 0, 0, 0, 2.2, .42, 1, .03); box("black", -.8, .42, -.14, .8, .44, .14); soft("linen", 0, 0, 1.7, 3.2, .42, .9, .1, { seg: 6 }); soft("linen", 0, .42, 2.05, 3.2, .45, .22, .08, { seg: 6 }); block(-1.6, -.5, 1.6, 2.2, 0, .8); });
+    at(10.2, 0, -29, 0, () => { soft("lstone", 0, 0, 0, 2.2, .42, 1, .03); box("black", -.8, .42, -.14, .8, .44, .14); block(-1.6, -.5, 1.6, .5, 0, .8); });
     for (const x of [-44, 16]) for (const z of [-36, -20]) lantern(x, 1.1, z, 1.2, 6);
   });
 
@@ -179,10 +177,7 @@ export function addLodge(K, h){
     for (const z of [-18, -14, -10, -7]) beam(-22, z, -4.2, z, R2 - .3, .25, .2);
     for (const [x, z] of [[-17, -15.5], [-17, -9.5], [-10, -15.5], [-10, -9.5]]) pendant(x, R2 - .3, z, 2.2, 5);
     // a big sectional facing the fire, a rug, a coffee table, armchairs toward the view
-    soft("rug", -16.2, 0, -12.5, 6.2, .025, 6.4, .012, { seg: 12, t: [.85, .78, .7] }); const sx = -13.6; soft("linen", sx, .08, -12.5, 1, .42, 5.2, .06, { seg: 6 }); soft("linen", sx + .36, .48, -12.5, .3, .5, 5.2, .07, { seg: 6 });
-    for (const s of [-1, 1]){ soft("linen", -15.6, .08, -12.5 + s*2.75, 4, .42, 1, .06, { seg: 6 }); soft("linen", -15.6, .48, -12.5 + s*3.1, 4, .5, .3, .07, { seg: 6 }); } block(sx - .5, -15.4, sx + .55, -9.6, 0, .9); block(-17.6, -15.6, -13.6, -14.2, 0, .9); block(-17.6, -10.8, -13.6, -9.4, 0, .9);
-    soft("timber", -16.6, 0, -12.5, 1.6, .42, 2.6, .04); block(-17.4, -13.8, -15.8, -11.2, 0, .5);
-    for (const x of [-18.5, -15.5]) at(x, 0, -18.2, PI, () => { soft("leather", 0, .1, 0, .95, .42, .9, .1, { seg: 6 }); soft("leather", 0, .5, -.35, .95, .55, .22, .08, { seg: 6 }); block(-.5, -.5, .5, .5, 0, .8); });
+    soft("rug", -16.2, 0, -12.5, 6.2, .025, 6.4, .012, { seg: 12, t: [.85, .78, .7] });
     plant(-21, 0, -19, 2.2, 1.3); post(-21, -19, .35, 0, 2); plant(-5, 0, -19, 2, 1.2); post(-5, -19, .35, 0, 2); });
   // real bookcases: dark wood boxes, shelves every 42 cm, rows of books of mixed size and colour
   const bookRow = (a, b, y, h, put) => { let x = a; while (x < b - .03){ if (rnd() < .07){ x += .08 + rnd()*.12; continue; } const w = .022 + rnd()*.035, q = h*(.62 + rnd()*.32), c = [[.62, .2, .16], [.2, .3, .6], [.25, .45, .3], [1.2, 1.05, .85], [.8, .6, .3], [.25, .22, .22], [.55, .18, .25], [.95, .9, .8]][Math.floor(rnd()*8)], v = .7 + rnd()*.5; put(x, Math.min(b, x + w), y, y + q, .15 + rnd()*.06, c.map(e => e*v)); x += w + .002; } };
@@ -194,7 +189,6 @@ export function addLodge(K, h){
   const shelvesW = (x, z0, z1, y, H) => { at(x, y, z0, -PI/2, () => caseAt(z1 - z0, H)); block(x, z0, x + .42, z1, y, y + H); };
   // dining: a long table for the whole crew under a row of lights, facing the lake
   zone("din", () => { const tz = -14.6; box("timber", -1, .72, tz - .7, 9, .8, tz + .7); for (const x of [-.6, 8.6]) box("metal", x - .05, 0, tz - .55, x + .05, .72, tz + .55); block(-1, tz - .7, 9, tz + .7, 0, .9);
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]){ const x = -.1 + i*1.65; at(x, 0, tz + s*1.05, s > 0 ? 0 : PI, () => { soft("leather", 0, .42, 0, .5, .08, .5, .03, { seg: 4 }); box("leather", -.25, .5, .2, .25, 1, .26); for (const a of [-.2, .2]) for (const c of [-.2, .2]) cbox("metal", a, 0, c, .03, .42, .03); }); }
     for (let i = 0; i < 4; i++) pendant(.4 + i*2.6, UP - .3, tz, 1.1, 3); for (const x of [8, 11]) can(x, UP - .3, -11, 2); });
   zone("hall", () => { for (const z of [-7.5, -4.5]) can(9, UP - .3, z, 2.5); });
   zone("lib", () => { for (const x of [-6, -1, 4, 9]) can(x, UP - .3, 1, 2.5); for (const [a, b] of [[-7.7, -6.25], [-3.75, -1.25], [1.25, 3.75], [6.25, 8.75], [11.25, 11.8]]) shelves(a, b, 0, 2.75); for (const [a, b] of [[-6, -4], [-1, 1], [4, 6], [9, 11]]) shelves(a, b, 0, .85); shelvesW(-7.85, -2.2, 4.4, 0, 2.75); soft("rug", -4.6, 0, 1.2, 4.6, .025, 4.4, .012, { seg: 10, t: [.7, .62, .55] }); soft("leather", 3, .1, .2, 3, .42, .95, .08, { seg: 6 }); block(1.5, -.3, 4.5, .7, 0, .8); });

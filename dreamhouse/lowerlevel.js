@@ -44,7 +44,7 @@ export function addLower(K, h){
     quad("white", [-6.2, BY + .005, -6.5], [0, 0, 2], [.05, 0, 0]);
     at(1, BY, -6.4, 0, () => { box("white", -1.22, .72, -.3, 1.22, .76, .3); for (const x of [-1.1, 1.1]) for (const z of [-.25, .25]) box("black", x - .03, 0, z - .03, x + .03, .72, z + .03); for (let i = 0; i < 6; i++){ const tri = [[0, 0], [1, -.5], [1, .5], [2, -1], [2, 0], [2, 1]][i]; for (const s of [-1, 1]) lathe("padorange", s*(1.05 - tri[0]*.09), .76, tri[1]*.09, [[.035, 0], [.045, .12], [.001, .12]], 10, { t: s < 0 ? [1.4, .2, .1] : [.15, .3, 1.2] }); } blockAt(2.5, .7, .8); });
     // the sectional facing a big TV on the stair side
-    { const L = [.18, .17, .2]; soft("leather", 7.45, BY + .1, -3.2, 1, .42, 3.6, .08, { seg: 6, t: L }); soft("leather", 7.05, BY + .5, -3.2, .3, .55, 3.6, .08, { seg: 6, t: L }); for (const z of [-5.1, -1.3]) soft("leather", 7.45, BY + .1, z, 1, .66, .28, .08, { seg: 5, t: L }); block(6.85, -5.25, 7.95, -1.15, BY, BY + .9);   // a deep couch facing the big TV on the east wall
+    { block(6.85, -5.25, 7.95, -1.15, BY, BY + .9);
       box("darkwood", 11.4, BY, -4.6, 11.85, BY + .55, -1.8, { step: .4 }); quad("led", [11.39, BY + .05, -4.55], [0, 0, 2.7], [0, .02, 0], { t: [.2, .5, 1] }); block(11.4, -4.6, 11.85, -1.8, BY, BY + .55); light(10.6, BY + 1.8, -3.2, 1.2, [.5, .6, 1], { r: .3 }); } });
 
   /* ---------- home theater: three tiers of recliners, a star ceiling and a big screen on the west wall ---------- */
