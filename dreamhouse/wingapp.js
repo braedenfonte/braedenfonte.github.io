@@ -1,7 +1,7 @@
 /* The bedroom wing's moving parts and buttons (geometry is in wing.js): TV pictures, roller blinds, closet walls that rise into the
    ceiling, door name plates, light scenes, each room's master remote, and the elevator. Called once from app.js:
    const wp = wingParts({...}); then wp.tools go into the "E" list, wp.step(dt, T) runs every frame. */
-import { decorate } from "./decor.js?v=20261217t1";
+import { decorate } from "./decor.js?v=20261217u2";
 const SCENES = {
   bright: { name: "Bright", tint: [1, 1, 1], led: [.9, .93, 1] },
   team:   { name: "Team colors" },
@@ -10,8 +10,6 @@ const SCENES = {
   movie:  { name: "Movie", tint: [.2, .19, .24], led: [.12, .14, .42], tv: true },
   sleep:  { name: "Sleep", tint: [.06, .07, .14], led: [.04, .05, .22], blinds: true }
 };
-// what each TV shows until the rooms get their own stuff
-const TV = { josh: ["WHO DEY", "Bengals · Sunday 1:00"], braeden: ["GO BILLS", "Bills Mafia · Sunday 1:00"], ethan: ["GAME DAY", "Army Men's Volleyball"], owen: ["SURF REPORT", "La Jolla Shores · 3-4 ft"], bridger: ["BRONCOS COUNTRY", "Kenai, Alaska · 12°F"], jess: ["STEEPLECHASE", "2x NY State Champion"] };
 
 export function wingParts(X){
   const { THREE, scene, H, tex, mats, keep, el, S, help, me, letGo, TINT, UP, say, envFor } = X, rooms = H.wing, PI = Math.PI;
@@ -25,10 +23,7 @@ export function wingParts(X){
   const tools = [], R = {};
   for (const r of rooms){ const st = R[r.id] = { r, scene: "team", tv: false, blind: 0, blindT: 0, closet: 0, closetT: 0, U: TINT[r.zone] || { value: new THREE.Vector3(1, 1, 1) }, led: mats.get(r.zone + "|led"), ledC: new THREE.Vector3(...r.c) };
     // TV picture
-    const [big, small] = TV[r.id] || [r.name.toUpperCase(), ""];
-    const tvT = canvasTex(1024, 576, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#05060a"); g.addColorStop(1, hex(r.c.map(v => v*.55))); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.08)"; for (let i = 0; i < 9; i++){ x.beginPath(); x.arc(w*.82, h*.3, 60 + i*55, 0, 2*PI); x.lineWidth = 2; x.strokeStyle = "rgba(255,255,255,.06)"; x.stroke(); }
-      x.fillStyle = "rgba(255,255,255,.55)"; x.font = "600 26px system-ui, sans-serif"; x.fillText("THE COMPOUND  ·  " + r.name.toUpperCase() + "'S ROOM", 56, 72); x.fillStyle = "#fff"; x.font = "900 112px system-ui, sans-serif"; x.fillText(big, 52, h*.6); x.font = "500 38px system-ui, sans-serif"; x.fillStyle = hex(r.c.map(v => Math.min(1, v*1.3 + .2))); x.fillText(small, 56, h*.6 + 64); x.fillStyle = "rgba(255,255,255,.4)"; x.fillRect(56, h - 70, w - 112, 4); x.fillStyle = hex(r.c); x.fillRect(56, h - 70, (w - 112)*.38, 4); });
-    const tv = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.5, .84)), keep(new THREE.MeshBasicMaterial({ map: tvT, color: 0xdedede, transparent: true, opacity: 0 }))); tv.position.set(...r.tv); tv.rotation.y = PI; tv.visible = false; scene.add(tv); st.tvM = tv;
+    const tv = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.5, .84)), keep(new THREE.MeshBasicMaterial({ toneMapped: false, color: 0xdedede, transparent: true, opacity: 0 }))); tv.position.set(...r.tv); tv.rotation.y = PI; tv.visible = false; scene.add(tv); st.tvM = tv; X.tvs.connect(tv, r.id === "owen" || r.id === "jess" ? 3 : 0);
     // roller blind: hangs from the top of the window, scaled down as it unrolls
     const b = r.blind, bg = keep(new THREE.PlaneGeometry(b.w, b.h)); bg.translate(0, -b.h/2, 0); const blind = new THREE.Mesh(bg, keep(new THREE.MeshBasicMaterial({ color: 0x3a3c40, map: weave })));
     blind.position.set(b.x, b.y + b.h + .02, b.z); blind.scale.y = .02; scene.add(blind); st.blindM = blind; st.blindC = new THREE.Color(0x3a3c40);

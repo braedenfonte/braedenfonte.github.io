@@ -45,18 +45,14 @@ export function addGrounds(K, h){
     wall("z", G.x0, T, G.z0, G.z1, GB, GT, [], room("garage", "wall"), null, { step: .6 }); wall("z", G.x1, T, G.z0, G.z1, GB, GT, [], null, room("glounge", "wall"), { step: .6 });
     fl("garage", "stone", G.x0, G.z0, LX, G.z1, GB); zone("garage", () => quad("ceil", [G.x0, GT - .3, G.z0], [LX - G.x0, 0, 0], [0, 0, G.z1 - G.z0], { step: .8 }));
     Z(G.x0, G.z0, LX, G.z1, GB - .5, GT, "garage"); }
-  const CARS = [[1.2, .1, .08], [.04, .05, .06], [.9, .9, .92], [.1, .2, .55], [.95, .62, .05], [.12, .3, .16], [.55, .05, .06], [.3, .3, .32], [.9, .4, .06], [.05, .4, .6], [.75, .75, .7], [.2, .12, .4]];
-  const car = (x, z, ry, c, truck, y = GB) => at(x, y, z, ry, () => { const L = truck ? 2.5 : 2.3, Hb = truck ? .75 : .52, Wd = 1.0;
-    soft("white", 0, (truck ? .55 : .32), 0, L*2, Hb, Wd*2, .14, { t: c, seg: 7 }); soft("kglass", truck ? .3 : -.15, (truck ? .55 : .32) + Hb - .05, 0, truck ? 1.8 : 2.0, truck ? .55 : .42, Wd*1.75, .18, { seg: 7 });
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) at(sx*L*.66, truck ? .42 : .34, sz*(Wd - .02), 0, () => { cyl("black", 0, -.13, 0, truck ? .42 : .34, .26, 18); cyl("chrome", 0, .13, 0, truck ? .25 : .22, .005, 14); }, PI/2);
-    for (const sz of [-1, 1]){ quad("glow", [L + .001, (truck ? .85 : .55), sz*.7 - .15*sz], [0, 0, sz*.3], [0, .07, 0]); quad("led", [-L - .001, (truck ? .85 : .6), sz*.7], [0, 0, -sz*.3], [0, .05, 0], { t: [1, .05, .05] }); }
-    if (y === GB) blockAt(L*2 + .3, Wd*2 + .3, 1.6); });
-  zone("garage", () => { let n = 0; front.forEach(i => car(bayX(i), 25.6, -PI/2, CARS[n++], i === 6)); back.forEach(i => car(bayX(i), 12.6, PI/2, CARS[n++], false));
+  /* The garage fleet loads bay by bay from models.js. Keep the spaces blocked while the files arrive. */
+  const bay = (i, z) => { const x = bayX(i); block(x - 1.1, z - 2.4, x + 1.1, z + 2.4, GB, GB + 1.7); };
+  zone("garage", () => { front.forEach(i => bay(i, 25.6)); back.forEach(i => bay(i, 12.6));
     for (let i = 0; i < G.bays; i++){ const x = bayX(i); if (i !== lane) for (const z of [12.6, 25.6]){ quad("led", [x - 1.3, GB + .005, z - 2.7], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); quad("led", [x - 1.3, GB + .005, z + 2.65], [2.6, 0, 0], [0, 0, .05], { t: [.6, .7, 1] }); }
       for (const z of [12.6, 19, 25.6]) can(x, GT - .3, z, 4); if (i && i !== lane && i !== lane + 1) box("cap", G.x0 + G.bw*i - .06, GB, 9.4, G.x0 + G.bw*i + .06, GB + .12, 16); }
     // the detailing bay: a two-post lift holding the 12th car up, tool chests and a hose reel
     const bx = bayX(liftBay); for (const s of [-1, 1]){ box("padorange", bx + s*1.55 - .14, GB, 12.6 - .2, bx + s*1.55 + .14, GT - .35, 12.6 + .2); post(bx + s*1.55, 12.6, .25, GB, GT); for (const d of [-1.1, 1.1]) box("steel", bx + s*1.55 - .05, GB + 1.42, 12.6 + d*.0, bx + s*.3, GB + 1.48, 12.6 + d); }
-    car(bx, 12.6, PI/2, CARS[n++], false, GB + 1.5); block(bx - 1.2, 10.2, bx + 1.2, 15, GB + 1.2, GT);
+    block(bx - 1.2, 10.2, bx + 1.2, 15, GB + 1.2, GT);
     for (const x of [bx - 1.6, bx + .6]) { box("padblue", x, GB, 8.35, x + 1, GB + 1.1, 8.95); for (let k = 0; k < 6; k++) box("steel", x + .05, GB + .15 + k*.16, 8.96, x + .95, GB + .2 + k*.16, 8.97); box("black", x, GB + 1.1, 8.35, x + 1, GB + 1.14, 8.95); } block(bx - 1.6, 8.3, bx + 1.6, 9, GB, GB + 1.2);
     cyl("padorange", bayX(7), GB + 1.6, 8.45, .35, .25, 20);
     // checkered floor stripe down the aisle, a painted lane from the ramp door, a neon name over the lounge glass
@@ -66,7 +62,7 @@ export function addGrounds(K, h){
   // the lounge: sofa facing the cars through glass, a bar fridge, a TV, the stair up to the gym walkway
   wall("z", LX, .12, G.z0, G.z1, GB, GT - .3, [[15, 17, GB, GB + 2.5]], room("glounge", "wall"), room("garage", "wall"), { solid: true });
   zone("glounge", () => { quad("glass", [LX + .07, GB + .1, 9], [0, 0, 5.5], [0, 2.6, 0], { step: 9 }); fl("glounge", "wood", LX, G.z0, G.x1, G.z1, GB + .01); for (const [a, b, c, d] of [[LX, G.z0, S2.x0, G.z1], [S2.x1, G.z0, G.x1, G.z1], [S2.x0, S2.zb, S2.x1, G.z1]]) quad("ceil", [a, GT - .3, b], [c - a, 0, 0], [0, 0, d - b], { step: .8 });
-    soft("leather", LX + 2.4, GB + .08, 21, 1, .42, 4.2, .08, { seg: 6 }); soft("leather", LX + 2.75, GB + .5, 21, .3, .5, 4.2, .07, { seg: 6 }); block(LX + 1.8, 18.8, LX + 3, 23.2, GB, GB + .9);
+    block(LX + 1.8, 18.8, LX + 3, 23.2, GB, GB + .9);
     box("black", G.x1 - .25, GB + 1.1, 18.6, G.x1 - .2, GB + 2.3, 22.8); box("steel", G.x1 - .9, GB, 26.5, G.x1 - .2, GB + 1.6, 27.4); block(G.x1 - .95, 26.4, G.x1, 27.5, GB, GB + 1.7);
     soft("rug", LX + 3.5, GB + .01, 21, 4, .02, 5, .01, { seg: 8, t: [.6, .5, .45] }); for (const z of [12, 20, 27]) can(LX + 3.5, GT - .3, z, 2.5);
     // stair: solid steps up to the walkway, glass rails, a slot of daylight overhead
@@ -109,12 +105,7 @@ export function addGrounds(K, h){
     zone("out", () => { quad("glass", [C.x0, .9, 4], [0, 0, -5], [0, 1.9, 0], { step: 9 }); box("metal", C.x0 - .5, 3.6, g0, C.x1 + .5, 3.85, g1 + .5); });
     fl("gym", "black", C.x0, g0, C.x1, g1, 0); zone("gym", () => { quad("ceil", [C.x0, 3.3, g0], [C.x1 - C.x0, 0, 0], [0, 0, g1 - g0], { step: .8 }); quad("mirror", [C.x1 - .16, .3, g0 + .4], [0, 0, 5.2], [0, 2.4, 0], { step: 2 });
       for (const [x, z] of [[25, 0], [29, 0], [33, 0], [25, 4], [29, 4]]) can(x, 3.3, z, 3);
-      // squat rack with a loaded bar, dumbbell rack, bench, two treadmills, a rowing machine
-      at(33.6, 0, 1, 0, () => { for (const x of [-.6, .6]) for (const z of [-.6, .6]) box("black", x - .04, 0, z - .04, x + .04, 2.3, z + .04); box("chrome", -1.1, 1.4, -.02, 1.1, 1.43, .02); for (const s of [-1, 1]) for (let k = 0; k < 3; k++) cyl("black", s*(.8 + k*.06), 1.415, 0, .22 - k*.03, .04, 18); blockAt(1.4, 1.4, 2.3); });
-      at(C.x1 - .6, 0, 4.4, PI/2, () => { box("black", -1.2, .3, -.25, 1.2, .35, .25); box("black", -1.2, .75, -.25, 1.2, .8, .25); for (let k = 0; k < 8; k++) for (const y of [.42, .87]) cyl("chrome", -1.05 + k*.3, y, 0, .06, .16, 10); blockAt(2.4, .6, 1); });
-      at(29.5, 0, 1.5, PI/2, () => { box("padblue", -.6, .42, -.15, .6, .5, .15); box("black", -.05, 0, -.1, .05, .42, .1); blockAt(1.3, .4, .6); });
-      for (const z of [-1, 1.3]) at(23.4, 0, z, PI/2, () => { box("black", -.9, 0, -.4, .9, .2, .4); quad("black", [-.85, .2, .35], [1.7, 0, 0], [0, 0, -.7]); box("black", .8, 0, -.38, .9, 1.3, -.32); box("black", .8, 0, .32, .9, 1.3, .38); box("black", .75, 1.2, -.38, .95, 1.5, .38); quad("glow", [.751, 1.25, .3], [0, 0, -.6], [0, .2, 0], { t: [.2, .4, .9] }); blockAt(1.9, .9, 1.5); });
-      at(26.5, 0, 4.5, 0, () => { box("black", -1.2, .1, -.1, 1.2, .22, .1); box("black", -1.1, .22, -.18, -.7, .62, .18); soft("black", .2, .3, 0, .4, .08, .4, .03); blockAt(2.5, .5, .7); });
+      /* The equipment and its bounds are placed together in models.js. */
       soft("rug", 28, .01, 2, 3, .015, 2, .01, { seg: 6, t: [.15, .15, .17] }); });
     Z(C.x0, g0, C.x1, g1, -1, 3.6, "gym");
     // walkway from the gym's back door to the garage's lounge
