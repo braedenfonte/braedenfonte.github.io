@@ -1,3 +1,4 @@
+import { monitorMount } from "./interiors.js?v=20261217v3";
 /* Each boy's posters, pennants, monitor screens, board shorts, and the things in his room you can walk up to and use.
    Everything here is drawn on canvases at load (no image files). Places are in the room's frame (see boys.js):
    W1 = big spot on the west wall, W2 = west wall over the desk, N/N2 = back wall left/right of the window, C = hallway wall by the desk.
@@ -66,7 +67,12 @@ export function decorate(X){
       plane(a, p, ry); }
     // monitors: three screens on the desk
     const desk = new THREE.Group(); desk.position.set(-F.hw + .4, 0, -1.7); desk.rotation.y = -PI/2; g.add(desk);
-    [[-.62, -.45, SIDE[r.id] || ((x, w, h) => claude(x, w, h, r.name))], [0, 0, SCREENS[r.id]], [.62, .45, (x, w, h) => { x.fillStyle = "#0b0d12"; x.fillRect(0, 0, w, h); center(x, "THE COMPOUND", w/2, h*.45, w*.8, 64, "#fff", 900); center(x, r.name.toUpperCase() + "'S SETUP", w/2, h*.6, w*.7, 32, `rgb(${r.c.map(v => Math.round(v*255))})`, 700); }]].forEach(([x, ry, draw]) => { const mo = new THREE.Group(); mo.position.set(x, .76, .15); mo.rotation.y = ry; desk.add(mo); const p = new THREE.Mesh(keep(new THREE.PlaneGeometry(.56, .32)), keep(new THREE.MeshBasicMaterial({ map: tex(896, 512, draw), color: 0xcccccc }))); p.position.set(0, .4, -.0035); p.rotation.y = PI; mo.add(p); if (x === 0 && D.note){ const n = new THREE.Mesh(keep(new THREE.PlaneGeometry(.07, .07)), keep(new THREE.MeshBasicMaterial({ map: tex(160, 160, ART.note(D.note).draw) }))); n.position.set(-.24, .53, -.006); n.rotation.set(0, PI, .08); mo.add(n); lit.push({ m: n.material, r }); } });
+    [[-1, SIDE[r.id] || ((x, w, h) => claude(x, w, h, r.name))], [0, SCREENS[r.id]], [1, (x, w, h) => { x.fillStyle = "#0b0d12"; x.fillRect(0, 0, w, h); center(x, "THE COMPOUND", w/2, h*.45, w*.8, 64, "#fff", 900); center(x, r.name.toUpperCase() + "'S SETUP", w/2, h*.6, w*.7, 32, `rgb(${r.c.map(v => Math.round(v*255))})`, 700); }]].forEach(([slot, draw]) => {
+      const {x,z,yaw}=monitorMount(slot), mo = new THREE.Group();
+      mo.position.set(x, .761, z); mo.rotation.y = yaw; desk.add(mo);
+      const display=keep(new THREE.PlaneGeometry(.571,.239,24,1)), pos=display.attributes.position;
+      for(let i=0;i<pos.count;i++)pos.setZ(i,.039*(pos.getX(i)/.3)**2);
+      const p = new THREE.Mesh(display, keep(new THREE.MeshBasicMaterial({ map: tex(896, 512, draw), color: 0xcccccc }))); p.position.set(0, .284, -.005); p.rotation.y = PI; mo.add(p); if (x === 0 && D.note){ const n = new THREE.Mesh(keep(new THREE.PlaneGeometry(.07, .07)), keep(new THREE.MeshBasicMaterial({ map: tex(160, 160, ART.note(D.note).draw) }))); n.position.set(-.24, .368, -.041); n.rotation.set(0, PI, .08); mo.add(n); lit.push({ m: n.material, r }); } });
     // board shorts on a hook at the end of the closet, next to the mirror (only the guys going to Puerto Rico)
     if (D.shorts){ const a = ART.shorts(...D.shorts); plane(a, [F.hw - .34, 1.35, -F.D + .03], 0); const tag = ART.sign(["PUERTO RICO", "PACKED ✓"], "#0e7490"); tag.w = .28; tag.h = .16; plane(tag, [F.hw - .34, 1.72, -F.D + .031], 0); }
     // framed photo on the left nightstand

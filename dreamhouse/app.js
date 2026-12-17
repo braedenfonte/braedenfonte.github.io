@@ -1,17 +1,20 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217u2";
-import { buildHouse, UP } from "./house.js?v=20261217u2";
-import { PIC } from "./textures.js?v=20261217u2";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217u2";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217u2";
-import { wingParts } from "./wingapp.js?v=20261217u2";
-import { sportsParts } from "./sportsapp.js?v=20261217u2";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217u2";
-const V = "20261217u2", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217v3";
+import { buildHouse, UP } from "./house.js?v=20261217v3";
+import { PIC } from "./textures.js?v=20261217v3";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217v3";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217v3";
+import { wingParts } from "./wingapp.js?v=20261217v3";
+import { sportsParts } from "./sportsapp.js?v=20261217v3";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217v3";
+const V = "20261217v3", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
+  turf: { t: "lawn", m: 2.4, c: 0x7ac77b, r: 1, b: .34 },
+  felt: { t: "weave", m: .13, c: 0x5ea976, r: 1, b: .18 },
+  cinema: { t: "weave", m: .18, c: 0x57434a, r: 1, b: .37 },
   concrete: { t: "concrete", m: 4.5, r: .65, rm: true, b: .27 },
   // kitchen: rough = has its own shininess picture
   kfloor: { t: "kfloor", m: 1.05, c: 0xe2f6ff, k: 1.2, r: .77, rm: true, b: .48 }, kmarble: { t: "kmarble", m: 1.7, r: .12, flat: true }, koak: { t: "koak", m: 1.1, r: .42, b: .35 }, kslate: { t: "kslate", m: 1.3, r: .9, rm: true, flat: true }, ktile: { t: "ksub", m: .6, r: 1, rm: true, b: .55 }, ksnake: { t: "ksnake", m: .3, r: .62, b: .7 }, kprops: { t: "kprops", m: 1, r: 1, rm: true, b: 1, uv1: true },
@@ -48,10 +51,22 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   /* ---------- rooms out of sight are skipped: underground rooms when you're above ground and the other way round, and anything far away; the outdoors always draws ---------- */
   let ZB = null, forest = null; function cull(){ if (!ZB){ ZB = {}; for (const m of meshes){ const z = m.userData.zone; if (!z || z === "out") continue; m.geometry.computeBoundingBox(); (ZB[z] = ZB[z] || new THREE.Box3().makeEmpty()).union(m.geometry.boundingBox); } } const c = cam.position, under = c.y < -1 && room !== "out", far = mode === "fly" || room === "out" ? Infinity : 95;
     const sealed = under && room !== "garage" && room !== "out" && c.y < -1.6; if (forest) forest.visible = !sealed; for (const m of meshes){ if (m.userData.zone === "out"){ m.visible = !sealed; continue; } const b = ZB[m.userData.zone]; if (!b) continue; const d = b.distanceToPoint(c); m.visible = d < 14 || ((b.max.y < -.3) === under && d < far); }
-    const M = window.__models; if (M && M.ready) for (const g of M.groups){ const b = g.userData.box, d = b.distanceToPoint(c); g.visible = d < 10 || ((b.max.y < -.3) === under && d < (mode === "fly" ? 1e9 : 45)); } }
+    const M = window.__models; if (M) for (const g of M.groups){
+      const b = g.userData.box, d = b.distanceToPoint(c), z = g.userData.interior;
+      if (z && z.startsWith("br_")) g.visible = z === room || (d < 13 && c.y > b.min.y - 1 && c.y < b.min.y + 3.2);
+      else if (z && b.max.y < -.3) g.visible = z === room || d < 8 || (under && d < 12);
+      else g.visible = d < 10 || ((b.max.y < -.3) === under && d < (mode === "fly" ? 1e9 : 45));
+    } }
   /* ---------- materials that use the precomputed light ---------- */
+  function finishFor(zone,name){
+    if(zone==="garage" && name==="stone")return LOOK.concrete;
+    if(zone==="gsim" && name==="court")return LOOK.turf;
+    if(zone==="game" && name==="court")return LOOK.felt;
+    if(zone==="thr" && name==="rug")return LOOK.cinema;
+    return LOOK[name];
+  }
   function material(name, env, inside, kit, zone){
-    const L = zone === "garage" && name === "stone" ? LOOK.concrete : LOOK[name], probe = PROBE[zone], bedroom = zone.startsWith("br_");
+    const L = finishFor(zone,name), probe = PROBE[zone], bedroom = zone.startsWith("br_");
     const bounds = bedroom ? [[probe[0]-4, probe[1]-1.6, -17], [probe[0]+4, probe[1]+1.4, -8.9]]
       : zone === "kitchen" ? [[-3.9, 0, -8.85], [5.9, 3, -3.1]]
       : zone === "great" ? [[-22, 0, -20], [-3.9, 6.3, -5]] : null;
@@ -104,7 +119,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
         vec3 up = normalize((viewMatrix*vec4(.3, .9, .42, 0.)).xyz); float nd = clamp(1. + 1.05*dot(normal - nonPerturbedNormal, up), .5, 1.55); irradiance = bk*nd*uTint; iblIrradiance = vec3(0.); float lb = dot(bk, vec3(.3, .5, .2)); radiance *= clamp(lb*${L.M ? "1.6 + .25" : "1.15 + .04"}, 0., 1.)*uTint; }`); }; m.customProgramCacheKey = () => "dh" + (L.M ? 1 : 0) + (inside ? 1 : 0) + (kit ? "k" : "") + (bounds ? "box" : "") + (terrain ? "terrain" : concrete ? "slab" : "") + (gym ? "rubber" : inGym ? "gym" : ""); return m; }
   const glassMat = env => keep(new THREE.MeshStandardMaterial({ color: 0x05080a, roughness: .03, metalness: 0, transparent: true, opacity: .1, envMap: env, side: THREE.DoubleSide, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
   const clearMat = env => { const m = glassMat(env); m.color.set(0x1a2224); m.opacity = .16; m.roughness = .04; return m; };
-  const mats = new Map(), meshes = []; let off = 0; H.groups.forEach(g => { const n = g.p.length/3, G = keep(new THREE.BufferGeometry()), L = g.zone === "garage" && g.mat === "stone" ? LOOK.concrete : LOOK[g.mat]; G.setAttribute("position", new THREE.Float32BufferAttribute(g.p, 3)); G.setAttribute("normal", new THREE.Float32BufferAttribute(g.n, 3)); const u = new Float32Array(g.u); if (g.mat === "blue2") for (let i = 0; i < n; i++) if (Math.abs(g.n[i*3 + 1]) > .9){ u[i*2] = g.p[i*3]; u[i*2 + 1] = g.p[i*3 + 2]; } if (L && L.t && L.m !== 1) for (let i = 0; i < u.length; i++) u[i] /= L.m; G.setAttribute("uv", new THREE.BufferAttribute(u, 2)); G.setAttribute("color", new THREE.Float32BufferAttribute(g.c, 3));
+  const mats = new Map(), meshes = []; let off = 0; H.groups.forEach(g => { const n = g.p.length/3, G = keep(new THREE.BufferGeometry()), L = finishFor(g.zone,g.mat); G.setAttribute("position", new THREE.Float32BufferAttribute(g.p, 3)); G.setAttribute("normal", new THREE.Float32BufferAttribute(g.n, 3)); const u = new Float32Array(g.u); if (g.mat === "blue2" || L===LOOK.turf || L===LOOK.felt) for (let i = 0; i < n; i++) if (Math.abs(g.n[i*3 + 1]) > .9){ u[i*2] = g.p[i*3]; u[i*2 + 1] = g.p[i*3 + 2]; } if (L && L.t && L.m !== 1) for (let i = 0; i < u.length; i++) u[i] /= L.m; G.setAttribute("uv", new THREE.BufferAttribute(u, 2)); G.setAttribute("color", new THREE.Float32BufferAttribute(g.c, 3));
     const b = baked ? baked.subarray(off*4, (off + n)*4) : new Uint8Array(n*4); if (!baked) for (let i = 0; i < n; i++){ const ny = g.n[i*3 + 1], v = Math.round((g.zone === "out" ? 92 : 80) + ny*(ny > 0 ? 14 : 26) + g.n[i*3 + 2]*6); b[i*4] = v; b[i*4 + 1] = v; b[i*4 + 2] = Math.round(v*.96); b[i*4 + 3] = 0; } G.setAttribute("bake", new THREE.BufferAttribute(new Uint8Array(b), 4, true)); if (g.zone === "kitchen" && LM) G.setAttribute("lm", new THREE.BufferAttribute(g.l || new Float32Array(n*2).fill(-1), 2)); G.setIndex(n > 65535 ? new THREE.Uint32BufferAttribute(g.i, 1) : new THREE.Uint16BufferAttribute(g.i, 1)); off += n;
     const key = g.zone + "|" + g.mat; let m = mats.get(key); if (!m) mats.set(key, m = g.mat === "glass" ? glassMat(null) : g.mat === "clear" ? clearMat(null) : material(g.mat, null, g.zone !== "out", g.zone === "kitchen" && !!LM, g.zone)); m.userData = { zone: g.zone }; if (key === "kitchen|kfloor" && !LM) m.envMapIntensity = .35; const M = new THREE.Mesh(G, m); M.matrixAutoUpdate = false; M.userData = { zone: g.zone, mat: g.mat }; if (g.mat === "glass" || g.mat === "clear") M.renderOrder = 3; scene.add(M); meshes.push(M); });
   mats.forEach((m, k) => { const z = k.split("|")[0]; if (/^br_|^bth$/.test(z)) m.userData.tint = TINT[z] || (TINT[z] = { value: new THREE.Vector3(1, 1, 1) }); });
@@ -195,7 +210,11 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   function stepBack(){ if (mode !== "look" || (tween && tween.back)) return; say(""); help(""); tween = { back: true, t: 0, d: calm ? .01 : 1, f: pose(), to: { p: [me.x, me.y + EYE, me.z], yaw: me.yaw, pitch: me.pitch, fov: baseFov() }, done: () => { mode = "walk"; me.yaw2 = me.pitch2 = null; } }; }
   function goRoom(r){ closeRooms(); if (mode === "fly" || mode === "hold") return; say(""); help(""); const a = lookTo([r.at[0], r.at[1] + EYE, r.at[2]], r.look); el.classList.add("fade"); setTimeout(() => { me.x = r.at[0]; me.y = r.at[1]; me.z = r.at[2]; me.yaw = a.yaw; me.pitch = a.pitch; me.yaw2 = me.pitch2 = null; me.vx = me.vz = 0; tween = null; mode = "walk"; cam.fov = baseFov(); cam.updateProjectionMatrix(); setTimeout(() => el.classList.remove("fade"), 60); }, 260); }
   const rl = $(".dh-rl"), closeRooms = () => { rl.hidden = true; $(".dh-rb").setAttribute("aria-expanded", "false"); };
-  ROOMS.forEach(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.onclick = () => { goRoom(r); el.focus(); grab(); }; rl.appendChild(b); }); const rooms = $(".dh-rb").onclick = () => { rl.hidden = !rl.hidden; $(".dh-rb").setAttribute("aria-expanded", rl.hidden ? "false" : "true"); };
+  ROOMS.forEach(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.onclick = () => { goRoom(r); el.focus(); grab(); }; rl.appendChild(b); });
+  const credit = document.createElement("a");
+  credit.href = "/dreamhouse/media/CREDITS.md?v=20261217v3"; credit.target="_blank"; credit.rel="noopener";
+  credit.textContent="Model and photo credits"; credit.style.cssText="display:block;color:inherit;padding:12px;font-size:13px"; rl.appendChild(credit);
+  const rooms = $(".dh-rb").onclick = () => { rl.hidden = !rl.hidden; $(".dh-rb").setAttribute("aria-expanded", rl.hidden ? "false" : "true"); };
 
   /* ---------- mouse, touch, keys ---------- */
   const ray = new THREE.Raycaster(), solid = meshes.filter(m => !["glass", "clear", "leaf", "glow", "flower", "net", "curtain"].includes(m.userData.mat)), sph = new THREE.Sphere(), hitP = new THREE.Vector3();
@@ -219,7 +238,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   lis(window, "keydown", e => { const k = e.key.toLowerCase(); if (dead || (e.ctrlKey && !K[k]) || e.metaKey || e.altKey) return; if (e.ctrlKey) e.preventDefault(); if (k === " " && mode === "walk"){ e.preventDefault(); if (!me.air){ me.air = true; me.vy = 3.4; } return; } if (k === "escape"){ e.preventDefault(); if (wing && wing.panelOpen()){ wing.closeRemote(); return; } if (games && games.active()){ games.exit(); return; } if (mode === "fly") skip(); else if (mode === "look") stepBack(); else if (!rl.hidden) closeRooms(); else close(); return; } if (K[k]){ if (mode === "look" && !tween) stepBack(); keys.add(K[k]); if (k.startsWith("arrow")) e.preventDefault(); e.stopPropagation(); help(""); } else if (k === "e" && mode === "walk" && reachable){ e.preventDefault(); use(reachable); } else if ((k === "[" || k === "]") && mode !== "fly"){ sens = Math.round(Math.max(.4, Math.min(3.2, sens*(k === "]" ? 1.15 : 1/1.15)))*100)/100; try{ localStorage.setItem("bf-house-look", sens); }catch(x){} help(`Look speed ${sens.toFixed(1)}×  ·  [ slower  ] faster`); clearTimeout(help.t); help.t = setTimeout(() => { if (!dead) help(""); }, 2200); } else if (k === "r" && mode !== "fly" && mode !== "hold"){ letGo(); rooms(); } else if (k === "p" && /^(localhost|127\.)/.test(location.hostname)){ const d = new THREE.Vector3(); cam.getWorldDirection(d); ray.set(cam.position, d); const h = ray.intersectObjects(solid, false)[0]; console.log("standing", [me.x, me.y, me.z].map(v => +v.toFixed(2)), "looking at", h && h.point.toArray().map(v => +v.toFixed(2)), room); } }, true);
   lis(window, "keyup", e => { const k = K[e.key.toLowerCase()]; if (k) keys.delete(k); }, true); lis(window, "blur", () => keys.clear()); lis(window, "beforeunload", e => { if (keys.has("crouch")){ e.preventDefault(); e.returnValue = ""; } });   // Ctrl+W while crouching asks before closing the tab
   const tvs = addTVs({THREE,scene,cam}); tvs.connect(tv,3); tv.visible=true;
-  wing = wingParts({ tvs, THREE, scene, H, tex, mats, keep, el, S, help, me, letGo, TINT, UP, say, envFor: z => env[z] || env.out }); sports = sportsParts({ THREE, scene, H, keep, S, me, cam, say, setMode: m => { mode = m; } }); startModels = () => { if (!window.__models && !dead) window.__models = placeModels({ THREE, scene, H, renderer, cam, envFor: z => env[z] || env.out }); }; window.__tvs = tvs; addPlates({ THREE, scene }); SECL = [...SECRETS, ...wing.secrets]; ALL = [...SECL, ...wing.tools, ...sports.tools]; count(); $(".dh-x").onclick = () => close();
+  wing = wingParts({ tvs, THREE, scene, H, tex, mats, keep, el, S, help, me, letGo, TINT, UP, say, envFor: z => env[z] || env.out }); sports = sportsParts({ THREE, scene, H, keep, S, me, cam, say, setMode: m => { mode = m; } }); startModels = () => { if (!window.__models && !dead) window.__models = placeModels({ THREE, scene, H, renderer, cam, tint:TINT, stain:pics.stain, envFor: z => env[z] || env.out }); }; window.__tvs = tvs; addPlates({ THREE, scene }); SECL = [...SECRETS, ...wing.secrets]; ALL = [...SECL, ...wing.tools, ...sports.tools]; count(); $(".dh-x").onclick = () => close();
 
   /* ---------- the flight in: above the clouds, down around the house, up the driveway ---------- */
   const path = new THREE.CatmullRomCurve3(H.fly.path.map(p => new THREE.Vector3(...p)), false, "centripetal"), aim = new THREE.CatmullRomCurve3(H.fly.aim.map(p => new THREE.Vector3(...p)), false, "centripetal"); let flyT = 0; const FLY = 2.4;
