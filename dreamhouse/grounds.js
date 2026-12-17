@@ -76,7 +76,7 @@ export function addGrounds(K, h){
   // at the top: the stairwell is open to the sky under a glass canopy, with rails round it, off the gym's back walkway
   zone("out", () => { for (const x of [S2.x0 - .05, S2.x1 + .05]) { quad("glass", [x, GY, S2.zb], [0, 0, S2.zt - S2.zb], [0, 1.05, 0], { step: 9 }); box("chrome", x - .03, GY + 1.02, S2.zt, x + .03, GY + 1.07, S2.zb); }
     quad("glass", [S2.x0, GY, S2.zb + .05], [S2.x1 - S2.x0, 0, 0], [0, 1.05, 0], { step: 9 }); box("chrome", S2.x0, GY + 1.02, S2.zb + .02, S2.x1, GY + 1.07, S2.zb + .08);
-    for (const s of [-1, 1]) sheet("lstone", 20, 1, (u, q) => { const x = s < 0 ? S2.x0 : S2.x1, z = S2.zt + (S2.zb - S2.zt)*u, yb = GB + (GY - GB)*(1 - u); return [x, yb + (GY - yb)*q, z]; }, { flip: s > 0 });
+    for (const s of [-1, 1]) sheet("lstone", 20, 1, (u, q) => { const x = s < 0 ? S2.x0 : S2.x1, z = S2.zt + (S2.zb - S2.zt)*u, yb = GB + (GY - GB)*(1 - u); return [x, yb + (GY - yb)*q, z]; }, { both: true });
     box("metal", S2.x0 - .4, 2.9, S2.zt - .2, S2.x1 + .4, 3.05, S2.zb + .2); for (const [x, z] of [[S2.x0 - .3, S2.zb], [S2.x1 + .3, S2.zb]]) cbox("metal", x, GY, z, .1, 3.05 - GY, .1); can((S2.x0 + S2.x1)/2, 2.9, 11, 2); });
   block(S2.x0 - .12, S2.zt, S2.x0, S2.zb + .1, GB, GY + 1.1); block(S2.x1, S2.zt, S2.x1 + .12, S2.zb + .1, GB, GY + 1.1); block(S2.x0, S2.zb, S2.x1, S2.zb + .12, GY - .5, GY + 1.1);
   const holes = HOLES;

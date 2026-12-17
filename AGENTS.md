@@ -38,6 +38,11 @@ The dream house is a walk-through 3D lodge made with Three.js ES modules (`/vend
    await import('/dreamhouse/src/walk.js?' + Date.now())   // adds __fwalk([[x, z], ...]) which really walks and reports where it gets stuck
    ```
    `__dh.ROOMS` lists every room with `at` and `look` positions. `__dh.goRoom(room)` jumps there. Walk every route you touched. Stairs, doors and the spiral are where things break.
+
+   To find see-through walls, load `/dreamhouse/src/leak.js`. Then `__leaksBy([x, y, z])` lists every one-sided surface whose back is visible from that spot, which is exactly where you would see through it. `__spots(__leaks(p))` combined with `__what(p, points)` gives exact positions. Overlapping two-sided panels show up as small false alarms, so always check with a screenshot. Usual causes:
+   - a `wall(...)` with `null` for one side
+   - a `sheet` with `flip` instead of `both: true`
+   - a floor edge that faces an open space
 5. **Ship with a pull request.** Branch, commit, push, open a PR into `main`, merge. Pages goes live about a minute later.
 
 ### Conventions
