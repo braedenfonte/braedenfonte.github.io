@@ -1,15 +1,15 @@
 /* The Compound (was Josh's House): the boys' dream house you can walk through. Opened from the map sign by js/shell.js: const h = await open({...}); h.arrive().
    house.js = the model, light.bin = light worked out ahead of time by src/bake.mjs, secrets.js = things to click, textures.js + water.js = surfaces. */
 import * as THREE from "/vendor/three.module.min.js";
-import { readProps } from "./kit.js?v=20261217w4";
-import { buildHouse, UP } from "./house.js?v=20261217w4";
-import { PIC } from "./textures.js?v=20261217w4";
-import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217w4";
-import { SECRETS, ROOMS } from "./secrets.js?v=20261217w4";
-import { wingParts } from "./wingapp.js?v=20261217w4";
-import { sportsParts } from "./sportsapp.js?v=20261217w4";
-import { placeModels, addTVs, addPlates } from "./models.js?v=20261217w4";
-const V = "20261217w4", PI = Math.PI;
+import { readProps } from "./kit.js?v=20261217w5";
+import { buildHouse, UP } from "./house.js?v=20261217w5";
+import { PIC } from "./textures.js?v=20261217w5";
+import { makeSky, makeWater, makeFire, treetops } from "./water.js?v=20261217w5";
+import { SECRETS, ROOMS } from "./secrets.js?v=20261217w5";
+import { wingParts } from "./wingapp.js?v=20261217w5";
+import { sportsParts } from "./sportsapp.js?v=20261217w5";
+import { placeModels, addTVs, addPlates } from "./models.js?v=20261217w5";
+const V = "20261217w5", PI = Math.PI;
 // look of each material: t = texture, m = meters per tile, r = roughness, b = bump strength, c = color
 const LOOK = {
   turf: { t: "lawn", m: 2.4, c: 0x7ac77b, r: 1, b: .34 },
@@ -213,7 +213,7 @@ export async function open(o){ const T0 = performance.now(), marks = [], mark = 
   const rl = $(".dh-rl"), closeRooms = () => { rl.hidden = true; $(".dh-rb").setAttribute("aria-expanded", "false"); };
   ROOMS.forEach(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.name; b.onclick = () => { goRoom(r); el.focus(); grab(); }; rl.appendChild(b); });
   const credit = document.createElement("a");
-  credit.href = "/dreamhouse/media/CREDITS.md?v=20261217w4"; credit.target="_blank"; credit.rel="noopener";
+  credit.href = "/dreamhouse/media/CREDITS.md?v=20261217w5"; credit.target="_blank"; credit.rel="noopener";
   credit.textContent="Model and photo credits"; credit.style.cssText="display:block;color:inherit;padding:12px;font-size:13px"; rl.appendChild(credit);
   const rooms = $(".dh-rb").onclick = () => { rl.hidden = !rl.hidden; $(".dh-rb").setAttribute("aria-expanded", rl.hidden ? "false" : "true"); };
 
