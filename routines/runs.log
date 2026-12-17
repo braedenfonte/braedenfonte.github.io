@@ -1,4 +1,3 @@
-2026-11-12T07:06-05:00 | morning-text | OK | sent (6 due, 0 alerts) |
 2026-11-12T07:47-05:00 | health-check | OK | morning-update OK at 07:05 |
 2026-11-13T06:39-05:00 | morning-update | OK | Bills 7-1 (Thu injury news, next at NYJ), place Mount Fuji, S&P 500 Nov 12 close (−0.35%), brief; study decks MA376 L31, SS388 L24, EM481 L26, MA486 L32, MA481X L32; football kept (Week 10 recap, Nov 8 poll current) | flights and trip tracker skipped (Chrome not available; trip.enc kept, Nov 12 Google Flights email not merged)
 2026-11-13T07:06-05:00 | morning-text | OK | sent (6 due, 0 alerts) |
@@ -198,3 +197,4 @@
 2026-12-17T06:35-05:00 | morning-text | OK | sent (1 due, 0 alerts) |
 2026-12-17T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today; daily-presentation OK at 03:51, list.json first entry is today |
 2026-12-17T17:47-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-18); bedtime brief written (MA486 TEE due Fri) |
+2026-12-17T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:47 |
