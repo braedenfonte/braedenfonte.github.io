@@ -197,4 +197,4 @@
 2026-12-17T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today; daily-presentation OK at 03:51, list.json first entry is today |
 2026-12-17T17:47-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-18); bedtime brief written (MA486 TEE due Fri) |
 2026-12-17T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:47 |
-2026-12-18T03:46-05:00 | daily-presentation | OK | Pick the fast line (11 slides, voice ok, tool: Line Picker) |
+2026-12-18T03:46-05:00 | daily-presentation | OK | Pick the fast line (11 slides, voice ok, tool: Line Picker; Pages deploy succeeded) | live 200 check skipped: braedenfonte.com not allowed (403) from this run, fix: set Routines environment network access to Full
