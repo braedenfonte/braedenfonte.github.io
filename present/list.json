@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-18",
+  "title": "Pick the fast line",
+  "topic": "The math of the checkout line: why the other line usually wins, the express-lane trap, and one line versus many",
+  "blurb": "Each shopper costs about 41 seconds, as much as 14 items. Count heads, then carts: it finds the fastest line 85 times in 100.",
+  "tool": "Line Picker",
+  "toolBlurb": "Tap in the lines you see, a basket or cart per shopper: it names the fastest line, the odds it really is, and races them.",
+  "toolUrl": "/present/tools/line-picker/",
+  "minutes": 4,
+  "url": "/present/2026-12-18/"
+ },
+ {
   "date": "2026-12-17",
   "title": "Give up your seat",
   "topic": "Oversold flights: why airlines sell seats that don't exist, and when to take the gate agent's money",

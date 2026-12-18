@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Pick the Fast Line · Daily Brief</title>
+<meta name="description" content="Four checkout lines. Which one? The math of the grocery line: why the other line always seems faster, why the express lane can be a trap, and the one-line-versus-many surprise.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = a person (41 s each), blue = items (3 s each), green = your line / the good pick, red = snags and slowdowns, violet = one shared line */
+:root{--ppl:#fbbf24;--itm:#7dd3fc;--you:#34d399;--bad:#f87171;--one:#a78bfa}
+.ppl{color:var(--ppl)} .itm{color:var(--itm)} .you{color:var(--you)} .bad{color:var(--bad)} .one{color:var(--one)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.f1{height:min(32svh,290px);min-height:150px}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--you);color:#03140c;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#03140c;color:var(--you);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+.eq{font:700 clamp(17px,2.6vw,24px)/1.3 var(--mono);letter-spacing:-.02em}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.f1{height:25svh;min-height:120px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.f1{height:21svh;min-height:100px} .fig.cv{height:31svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .eq{font-size:15px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Pick the fast line",sub:"Four checkout lines. Which one? Why the other line always seems faster, why the express lane can be a trap, and the surprise about one long line.",date:"Fri 18 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. It's the week before Christmas, and the stores are packed. You walk up to the registers, and there are four lines. Which one do you pick? And why does the line next to you always seem to move faster? Today I worked out the math of the checkout line, and how to beat it.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Everyday math</p>
+ <h1 class="rv" style="--d:1">Pick the <span class="you glow">fast line.</span></h1>
+ <p class="lead rv" style="--d:2">Four registers, four lines, one cart. Which one do you join?</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="The other line"
+ data-say="First, the bad news. [[two]] With two lines that look the same, yours wins half the time. [[three]] With three, only a third of the time. [[five]] With five lines, just one race in five. [[lose]] So most days, some other line beats you. That isn't bad luck. It's just counting. The goal isn't to win every time. It's to stop picking badly.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the other line</p>
+ <h2 class="rv" style="--d:1">The other line <span class="bad">usually wins.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRace"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="two"><p class="num you" id="n2a">0%</p><p class="small">you win<br>with 2 lines</p></div>
+  <div class="rv" data-cue="three"><p class="num you" id="n2b">0%</p><p class="small">with<br>3 lines</p></div>
+  <div class="rv" data-cue="five"><p class="num you" id="n2c">0%</p><p class="small">with<br>5 lines</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="What a checkout costs"
+ data-say="Here's the key fact. A checkout has two parts. [[fix]] Every shopper costs about forty-one seconds, no matter what they buy. Hello, paying, the receipt, the bags. [[item]] Then each item takes about three seconds to scan. [[swap]] So one extra person is worth about fourteen items. A person in line costs far more than a few more things in a cart.">
+<div class="wrap">
+ <p class="kick rv">The intuition · two prices</p>
+ <h2 class="rv" style="--d:1">People cost more <span class="itm">than items.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCost"></canvas></div>
+ <p class="eq rv" data-cue="swap"><span class="ppl">1 person</span> = 41 s ≈ <span class="itm">14 items</span></p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="The pretend store"
+ data-say="To test it, I built a pretend store. [[shop]] Half the shoppers carry a basket, about eight items. Half push a cart, about thirty-five. [[snag]] Some cashiers are quicker than others, and eight shoppers in a hundred hit a snag, like a price check or a declined card. [[run]] Then I sent shoppers to the registers two hundred thousand times, and scored different ways of picking a line.">
+<div class="wrap">
+ <p class="kick rv">Methodology · a pretend store</p>
+ <h2 class="rv" style="--d:1">Shop it <span class="you">200,000 times.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvShop"></canvas></div>
+ <p class="small rv note" style="--d:3">Every visit: four lines of one to six shoppers. Times from 41 s a person + 3 s an item, plus luck.</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="The express trap"
+ data-say="Bottom line first, sir. The express lane is often a trap. [[exp]] Picture four people with ten items each. That's two hundred and eighty-four seconds, nearly five minutes. [[cart]] Now one person with a full cart of forty items. Just one hundred and sixty-one seconds, under three minutes. [[win]] The big cart wins by two minutes, because it pays the forty-one seconds only once.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the express lane</p>
+ <h2 class="rv" style="--d:1">One full cart beats <span class="ppl">four baskets.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvExp"></canvas></div>
+ <p class="small rv note" style="--d:3">Same 40 items either way. The express lane pays for four goodbyes.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Which rule wins"
+ data-say="So how should you choose? [[rand]] Picking at random finds the fastest of four lines a quarter of the time. [[ppl]] Counting people gets it seventy-two percent of the time. [[itm]] Counting items does a bit better, eighty percent. [[rule]] But the best is to do both. Forty-one seconds a person, three seconds an item. That finds the fastest line eighty-five times in a hundred, within nine seconds of perfect.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · how to choose</p>
+ <h2 class="rv" style="--d:1">Count heads, <span class="itm">then carts.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRules"></canvas></div>
+ <p class="small rv note" style="--d:3">Share of visits where the rule picked the line that really finished first. Right: seconds lost against a perfect pick.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="One long line"
+ data-say="What about stores with one long line that feeds every register? [[sim]] Here is a busy store, running live. Separate lines on the left, one shared line on the right. [[avg]] On paper, one line wins. The average wait drops from two minutes fifty-three to two minutes thirty-five. [[fair]] And it's fair. With separate lines, forty percent of shoppers watch someone who arrived later get served first.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · one line or many</p>
+ <h2 class="rv" style="--d:1">One line is <span class="one">fairer.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPool"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="avg"><p class="num ppl" id="n7a">0:00</p><p class="small">average wait,<br>separate lines</p></div>
+  <div class="rv" data-cue="avg"><p class="num one" id="n7b">0:00</p><p class="small">average wait,<br>one line</p></div>
+  <div class="rv" data-cue="fair"><p class="num bad" id="n7c">0%</p><p class="small">passed by<br>a later shopper</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Humans aren't machines"
+ data-say="But people aren't machines. [[study]] A study of a real supermarket found that cashiers with their own line work faster. With a shared line, checkout took about seven percent longer. [[curve]] In my busy store, a slowdown of just one percent wipes out the gain. [[blow]] At seven percent, the shared line ends up with nearly three times the wait. When a store is near its limit, small slowdowns snowball.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · the twist</p>
+ <h2 class="rv" style="--d:1">Cashiers <span class="bad">slow down</span> in one line.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSlow"></canvas></div>
+ <p class="small rv note" style="--d:3">Busy store: four cashiers, busy 9 minutes in 10. Average wait as shared-line cashiers slow down.</p>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats, sir. [[meyer]] The forty-one and three second numbers come from one teacher, Dan Meyer, timing one store. Your store and your cashier will differ. [[snag]] The snags are my guess, and one bad snag beats any rule. [[move]] And I didn't model people switching lines, or self checkout, where you are the cashier.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="meyer"><h3>One store, one stopwatch</h3><canvas class="mini" id="mn1"></canvas><p class="mute">A slow scanner at 5 s an item makes one person worth 8 items, not 14.</p></div>
+  <div class="card rv" data-cue="snag"><h3>Snags are a guess</h3><canvas class="mini" id="mn2"></canvas><p class="mute">8 in 100 shoppers, 1 to 2.5 extra minutes. A coupon fight can sink any pick.</p></div>
+  <div class="card rv" data-cue="move"><h3>Nobody switches</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Real people hop lines, and self-checkout runs at your own speed.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Count heads first. Each person costs about forty-one seconds, as much as fourteen items. [[b2]] Then add three seconds an item, and pick the smallest total. [[b3]] Don't trust the express sign. And when the lines look the same, don't take it personally. You'll lose most of those races. That's just counting.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Count heads. <span class="you glow">Then carts.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span style="font:inherit;color:inherit">Each person ≈ <b class="ppl">41 s</b> ≈ 14 items.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span style="font:inherit;color:inherit">Add <b class="itm">3 s an item.</b> Smallest total wins.</span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span style="font:inherit;color:inherit">The express sign isn't a promise.</span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="One more thing, for the holiday shopping ahead. I built you a tool called Line Picker. [[board]] Tap in the lines you see, with a basket or a cart for each person. [[call]] It names your best line, and the odds it really is the fastest. [[race]] Then press race, and watch the lines play out. [[btn]] Try it on your next grocery run. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Line <span class="you">Picker.</span></h2>
+ <p class="lead rv" style="--d:2">For the next time you're standing at the end of four lines.</p>
+ <canvas id="cvTool" class="rv" data-cue="board"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/line-picker/"><span>Open the Line Picker</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: 41 s a shopper, 3 s an item: Dan Meyer's checkout timings, reported by CBC News, Sep 2016. Shared-line slowdown (6.86%): Wang &amp; Zhou, "Impact of Queue Configuration on Service Time: Evidence from a Supermarket," Management Science, 2018. Lab result that cashiers with their own line work faster: Shunko, Niederhoff &amp; Rosokha, Management Science, 2018. Basket and cart sizes, snags, and all simulations: my own model.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={ppl:"#fbbf24",itm:"#7dd3fc",you:"#34d399",bad:"#f87171",one:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const mss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+/* a shopper: head + body; a cart: basket outline with wheels */
+const person=(g,x,y,z,c)=>{dot(g,x,y-z*.34,z*.2,c);g.fillStyle=c;rr(g,x-z*.26,y-z*.1,z*.52,z*.46,z*.16);g.fill()};
+const cart=(g,x,y,z,c,full)=>{g.strokeStyle=c;g.lineWidth=Math.max(1.5,z*.08);g.beginPath();g.moveTo(x-z*.42,y-z*.3);g.lineTo(x-z*.3,y+z*.12);g.lineTo(x+z*.32,y+z*.12);g.lineTo(x+z*.4,y-z*.22);g.closePath();g.stroke();if(full){g.fillStyle=c;g.globalAlpha*=.55;g.fill();g.globalAlpha/=.55}dot(g,x-z*.2,y+z*.27,z*.07,c);dot(g,x+z*.22,y+z*.27,z*.07,c);g.lineWidth=1};
+
+/* title / end background: lanes of shoppers inching toward registers */
+const laneBg=(id,seed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),L=Array.from({length:14},()=>({sp:.6+R()*.9,ph:R()*50,hi:R()<.25}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const n=Math.ceil(h/46),z=Math.min(30,Math.max(20,w/30));
+  for(let j=0;j<n;j++){const l=L[j%14],y=(j+.5)*h/n,f=Math.abs(y/h-.5);if(f<.22)continue;const a=Math.min(.7,(f-.18)*1.9);g.globalAlpha=a;g.strokeStyle="#1d2027";g.beginPath();g.moveTo(0,y+z*.45);g.lineTo(w,y+z*.45);g.stroke();
+   g.fillStyle="#1d2027";rr(g,w-z*1.6,y-z*.5,z*1.3,z*.95,4);g.fill();
+   const off=reduce?0:(t*l.sp*9+l.ph)%(z*1.4);for(let i=0;i<Math.ceil(w/(z*1.4));i++){const x=w-z*2.4-i*z*1.4+off;if(x>w-z*2.2)continue;person(g,x,y+z*.15,z*.9,l.hi&&i===2?COL.you:"#2b2e36")}g.globalAlpha=1}})};
+laneBg("#cvTitle",7);laneBg("#cvEnd",21);
+
+/* s02: equal lines racing; yours is green */
+(function(){const c=$("#cvRace"),s=c.closest(".slide");let L=2,t0=now(),R=rng(3),runs=[],wins=0,races=0;
+ const reset=n=>{L=n;t0=now();runs=Array.from({length:n},()=>{let a=[],tt=0;for(let i=0;i<4;i++){tt+=0.6+R()*1.2+(R()<.1?1.2:0);a.push(tt)}return a})};
+ const st=steps("s02",["two","three","five","lose"],{enter(){reset(2);wins=0;races=0;["#n2a","#n2b","#n2c"].forEach(q=>$(q).textContent="0%")},two(){reset(2);count($("#n2a"),50,{suf:"%"})},three(){reset(3);count($("#n2b"),33,{suf:"%"})},five(){reset(5);count($("#n2c"),20,{suf:"%"})},lose(){reset(4)}});
+ reset(2);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const el=reduce?9:(now()-t0)/1000*1.6,rh=Math.min(56,(h-24)/L),z=Math.min(rh*.62,30),reg=w-48,top=(h-rh*L)/2;
+  const fin=runs.map(a=>a[3]),best=Math.min(...fin),bi=fin.indexOf(best),done=el>Math.max(...fin)+.8;
+  if(done&&!reduce){races++;if(bi===0)wins++;reset(L)}
+  for(let k=0;k<L;k++){const y=top+(k+.5)*rh,mine=k===0,left=runs[k].filter(v=>v>el).length,col=mine?COL.you:"#5b5f6b";
+   g.fillStyle="#15161a";rr(g,0,y-rh*.42,w,rh*.84,8);g.fill();
+   g.fillStyle=mine?"rgba(52,211,153,.18)":"#1f2127";rr(g,reg,y-rh*.36,40,rh*.72,6);g.fill();F(g,11,700);T(g,"R"+(k+1),reg+20,y+4,mine?COL.you:COL.lab,"center");
+   for(let i=0;i<left;i++){const nx=reg-z*.9-i*z*1.15;const prevDone=runs[k][3-left]!==undefined?0:0;person(g,nx,y+z*.18,z,col)}
+   if(el>runs[k][3]&&bi===k){F(g,12,700);T(g,mine?"you win":"they win",reg-10,y+5,mine?COL.you:COL.bad,"right")}
+   if(mine){F(g,11,700);T(g,"you",6,y+4,COL.you)}}
+  F(g,11.5,600);T(g,L+" lines that look the same",0,12,COL.lab);if(st.lose>=0&&races>0)T(g,"live: you won "+wins+" of "+races,w,12,COL.soft,"right")})})();
+
+/* s03: cost bar: a 41 s amber block, then 3 s item ticks */
+(function(){const c=$("#cvCost"),s=c.closest(".slide");const st=steps("s03",["fix","item","swap"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const sc=(w-20)/(41+3*40),x0=10,bh=Math.min(54,h*.22),y1=h*.2,y2=h*.62;
+  F(g,12,600);T(g,"one shopper with 40 items",x0,y1-12,COL.lab);
+  const a=prog(st.fix,900,ease.inOut);if(a>0){g.fillStyle=COL.ppl;rr(g,x0,y1,41*sc*a,bh,6);g.fill();if(a>.6){F(g,13,700);T(g,"41 s",x0+41*sc/2,y1+bh/2+5,"#201600","center")}}
+  const k=st.item<0?0:reduce?40:Math.min(40,Math.floor((now()-st.item)/70));for(let i=0;i<k;i++){g.fillStyle=COL.itm;g.globalAlpha=.85;rr(g,x0+(41+3*i)*sc+1,y1,3*sc-2,bh,2);g.fill();g.globalAlpha=1}
+  if(k>0){F(g,13,700);T(g,"+ "+k+" items × 3 s = "+(3*k)+" s",x0+41*sc+6,y1+bh+20,COL.itm)}
+  const b=prog(st.swap,900,ease.inOut);if(b>0){g.globalAlpha=b;F(g,12,600);T(g,"same time",x0,y2-12,COL.lab);g.fillStyle=COL.ppl;rr(g,x0,y2,41*sc,bh,6);g.fill();F(g,13,700);T(g,"1 person",x0+41*sc/2,y2+bh/2+5,"#201600","center");
+   T(g,"=",x0+41*sc+16,y2+bh/2+5,"#fff","center");const xs=x0+41*sc+30;for(let i=0;i<14;i++){g.fillStyle=COL.itm;rr(g,xs+i*3*sc*b+1,y2,3*sc-2,bh,2);g.fill()}T(g,"14 items",xs+42*sc+8,y2+bh/2+5,COL.itm);g.globalAlpha=1}})})();
+
+/* s04: the pretend store: shoppers stream in, baskets and carts, some snag */
+(function(){const c=$("#cvShop"),s=c.closest(".slide");const st=steps("s04",["shop","snag","run"],{run(){count(cnt,200000,{dur:2400})}});const cnt={set textContent(v){cv=v}};let cv="0";const R=rng(11);const P=Array.from({length:60},()=>({big:R()<.5,sn:R()<.12,ph:R()}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=w>600?15:10,rows=Math.ceil(P.length/cols),cw=w/cols,ch=(h-34)/rows,z=Math.min(cw*.6,ch*.62);
+  P.forEach((p,i)=>{const x=(i%cols+.5)*cw,y=30+(Math.floor(i/cols)+.5)*ch,k=prog(st.shop<0?-1:st.shop+i*25,500);g.globalAlpha=st.shop<0?.25:.25+.75*k;
+   const sn=st.snag>=0&&p.sn,blink=sn&&!reduce?(.6+.4*Math.sin(t*6+i)):1,col=sn?COL.bad:p.big?COL.itm:COL.ppl;g.globalAlpha*=blink;person(g,x-z*.32,y,z*.8,col);cart(g,x+z*.32,y+z*.05,p.big?z*.75:z*.45,col,p.big);g.globalAlpha=1});
+  F(g,12,600);if(st.shop>=0){T(g,"basket ~8",0,12,COL.ppl);T(g,"cart ~35",92,12,COL.itm)}if(st.snag>=0)T(g,"snag",180,12,COL.bad);
+  if(st.run>=0){F(g,13,700);T(g,cv+" visits",w,12,"#fff","right")}})})();
+
+/* s05: express lane vs one cart, clock running */
+(function(){const c=$("#cvExp"),s=c.closest(".slide");const st=steps("s05",["exp","cart","win"]);const SP=40;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const rh=(h-20)/2,z=Math.min(rh*.4,30,w/16),reg=w-66;
+  const lane=(k,t0,label,people,items,total,col)=>{const y=10+(k+.5)*rh;g.fillStyle="#15161a";rr(g,0,y-rh*.44,w,rh*.88,10);g.fill();F(g,11.5,600);T(g,label,10,y-rh*.44+16,COL.lab);
+   g.fillStyle="#1f2127";rr(g,reg+4,y-rh*.3,58,rh*.6,6);g.fill();
+   const el=t0<0?0:reduce?total:Math.min(total,(now()-t0)/1000*SP);let tt=0,served=0;for(let i=0;i<people;i++){tt+=41+3*items;if(el>=tt)served++}
+   for(let i=served;i<people;i++){const x=reg-z*.7-(i-served)*z*1.7;person(g,x-z*.35,y+z*.25,z,col);cart(g,x+z*.35,y+z*.3,items>20?z*.95:z*.5,col,items>20)}
+   F(g,Math.min(20,rh*.26),700);T(g,mss(el),reg+33,y+7,el>=total&&t0>=0?col:"#fff","center");
+   if(el>=total&&t0>=0){F(g,12,700);T(g,"done · "+total+" s",reg-10,y-rh*.44+16,col,"right")}};
+  lane(0,st.exp,"express: 4 people × 10 items",4,10,284,COL.ppl);lane(1,st.cart,"regular: 1 person × 40 items",1,40,161,COL.itm);
+  const a=prog(st.win,700,ease.back);if(a>0){F(g,13,700);g.globalAlpha=cl(a);T(g,"cart wins by 2:03",w/2,h-2,COL.you,"center");g.globalAlpha=1}})})();
+
+/* s06: rule scoreboard */
+(function(){const c=$("#cvRules"),s=c.closest(".slide");const D=[["Pick at random","rand",25,237,"#5b5f6b"],["Fewest people","ppl",72,28,COL.ppl],["Fewest items","itm",80,15,COL.itm],["41 s + 3 s rule","rule",85,9,COL.you]];const st=steps("s06",["rand","ppl","itm","rule"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const rh=h/4,l=w>600?150:112,r=w>600?110:62,mw=w-l-r;
+  D.forEach(([n,cu,p,x,col],i)=>{const on=st[cu]>=0,k=prog(st[cu],1100,ease.inOut),y=i*rh,bh=Math.min(28,rh*.5),by=y+(rh-bh)/2;F(g,w>600?13:11.5,600);T(g,n,0,by+bh/2+5,on?"#fff":"#4b4e57");g.fillStyle="#17181c";rr(g,l,by,mw,bh,5);g.fill();if(!on)return;
+   const L=mw*p/100*k;g.fillStyle=col;rr(g,l,by,L,bh,5);g.fill();if(cu==="rule"&&!reduce){g.strokeStyle=COL.you;g.globalAlpha=.3+.3*Math.sin(t*4);rr(g,l-3,by-3,L+6,bh+6,7);g.stroke();g.globalAlpha=1}
+   F(g,13,700);T(g,Math.round(p*k)+"%",l+L-6,by+bh/2+5,cu==="rand"?"#fff":"#111","right");T(g,"+"+(x>=60?Math.round(x*k/60)+" min":Math.round(x*k)+" s"),w,by+bh/2+5,on?col==="#5b5f6b"?COL.soft:col:"#4b4e57","right")})})})();
+
+/* s07: live store: separate lines (left) vs one shared line (right) */
+(function(){const c=$("#cvPool"),s=c.closest(".slide");let S=null;const st=steps("s07",["sim","avg","fair"],{avg(){cnt7()},fair(){count($("#n7c"),40,{suf:"%"})},enter(){init();$("#n7a").textContent="0:00";$("#n7b").textContent="0:00";$("#n7c").textContent="0%"}});
+ const cnt7=()=>{const a=$("#n7a"),b=$("#n7b"),t0=now();const f=()=>{const k=reduce?1:ease.out(cl((now()-t0)/1300));a.textContent=mss(173*k);b.textContent=mss(155*k);if(k<1)requestAnimationFrame(f)};f()};
+ const init=()=>{const R=rng(5);S={R,t:0,next:0,sep:{lines:[[],[],[],[]],srv:[null,null,null,null]},one:{q:[],srv:[null,null,null,null]},id:0};for(let i=0;i<1500;i++)stepSim(1)};
+ const svc=R=>{const big=R()<.5,it=big?20+R()*40:3+R()*12;return (41+3*it)*(.75+R()*.5)+(R()<.08?60+R()*90:0)};
+ const stepSim=dt=>{S.t+=dt;while(S.t>=S.next){const a=svc(S.R),b=a;const id=S.id++;
+   const L=S.sep.lines.map((q,k)=>q.length+(S.sep.srv[k]?1:0));const m=Math.min(...L),cand=L.map((v,k)=>v===m?k:-1).filter(k=>k>=0);S.sep.lines[cand[Math.floor(S.R()*cand.length)]].push({id,s:b});
+   S.one.q.push({id,s:a});S.next+=-Math.log(1-S.R())*120/(4*.9)}
+  for(let k=0;k<4;k++){const sp=S.sep;if(sp.srv[k]&&(sp.srv[k].s-=dt)<=0)sp.srv[k]=null;if(!sp.srv[k]&&sp.lines[k].length)sp.srv[k]=sp.lines[k].shift();
+   const o=S.one;if(o.srv[k]&&(o.srv[k].s-=dt)<=0)o.srv[k]=null;if(!o.srv[k]&&o.q.length)o.srv[k]=o.q.shift()}};
+ init();let last=0;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const dt=last?Math.min(.1,t-last):0;last=t;if(st.sim>=0&&!reduce)for(let i=0;i<6;i++)stepSim(dt*60/6);if(reduce&&S.t<1)for(let i=0;i<600;i++)stepSim(1);
+  const pw=(w-16)/2,top=22,z=Math.min(16,(h-top)/12,pw/12);
+  [[0,"separate lines",COL.ppl,S.sep],[pw+16,"one shared line",COL.one,S.one]].forEach(([x0,lab,col,M],pi)=>{F(g,11.5,700);T(g,lab,x0,12,col);
+   const gx=pw/4;for(let k=0;k<4;k++){const x=x0+(k+.5)*gx,ry=top+4;g.fillStyle="#1f2127";rr(g,x-gx*.36,ry,gx*.72,z*1.3,4);g.fill();if(M.srv[k])person(g,x,ry+z*1.6+z*.6,z*1.2,col)}
+   if(pi===0){M.lines.forEach((q,k)=>{const x=x0+(k+.5)*gx;q.slice(0,9).forEach((p,i)=>person(g,x,top+z*3.9+i*z*1.25+z*.6,z*1.1,"#6b6f7b"))})}
+   else{const q=M.q.slice(0,24),cx=x0+pw/2,colN=4;q.forEach((p,i)=>{const r=Math.floor(i/colN),cc=r%2?colN-1-i%colN:i%colN,x=x0+(cc+.5)*gx;person(g,x,top+z*3.9+r*z*1.25+z*.6,z*1.1,"#6b6f7b")})}});
+  g.strokeStyle="#25272d";g.beginPath();g.moveTo(pw+8,0);g.lineTo(pw+8,h);g.stroke()})})();
+
+/* s08: average wait vs shared-line slowdown */
+(function(){const c=$("#cvSlow"),s=c.closest(".slide");const P=[[0,155],[1,176],[1.5,188],[2,201],[2.5,216],[3,232],[5,326],[6.86,498],[8,676]];const SEP=173;const st=steps("s08",["study","curve","blow"]);
+ const at=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,b]=[P[i-1],P[i]];return mix(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return P[P.length-1][1]};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:44,r:14,t:16,b:34},X=v=>m.l+v/8*(w-m.l-m.r),Y=v=>h-m.b-v/600*(h-m.t-m.b);
+  F(g,11);[0,120,240,360,480,600].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();T(g,mss(v),m.l-6,Y(v)+4,COL.lab,"right")});
+  [0,2,4,6,8].forEach(v=>T(g,v+"%",X(v),h-18,COL.lab,"center"));T(g,"how much slower shared-line cashiers work",(m.l+w)/2,h-3,COL.lab,"center");
+  g.strokeStyle=COL.ppl;g.lineWidth=2.5;g.setLineDash([6,5]);g.beginPath();g.moveTo(X(0),Y(SEP));g.lineTo(X(8),Y(SEP));g.stroke();g.setLineDash([]);g.lineWidth=1;F(g,11.5,700);T(g,"separate lines 2:53",X(8),Y(SEP)-8,COL.ppl,"right");
+  const sa=prog(st.study,900);if(sa>0){g.fillStyle="rgba(248,113,113,.12)";g.fillRect(X(6.86)-5,m.t,10*sa,h-m.t-m.b);F(g,11.5,700);g.globalAlpha=sa;T(g,"supermarket study: 6.9%",X(6.86)-8,Y(40),COL.bad,"right");g.globalAlpha=1}
+  const k=prog(st.curve,2200,ease.inOut)*8;if(k<=0)return;g.save();g.beginPath();g.rect(m.l,m.t-6,w,h);g.clip();g.strokeStyle=COL.one;g.lineWidth=3.5;g.lineJoin="round";g.beginPath();for(let x=0;x<=k;x+=.05){const y=Y(Math.min(at(x),640));x?g.lineTo(X(x),y):g.moveTo(X(0),y)}g.stroke();g.restore();g.lineWidth=1;
+  if(k>=1){dot(g,X(1),Y(176),5.5,COL.one);F(g,11.5,700);T(g,"1%: gain gone",X(1)+6,Y(176)+20,COL.one)}
+  const b=prog(st.blow,700,ease.back);if(b>0&&k>=6.86){const x=X(6.86),y=Y(498);dot(g,x,y,7*b,COL.bad);g.strokeStyle=COL.bad;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,13*b,0,7);g.stroke();g.globalAlpha=1;F(g,12.5,700);T(g,"8:18 · nearly 3×",x-14,y-8,COL.bad,"right")}})})();
+
+/* s09: small pictures */
+(function(){const s=$("#s09"),st=steps("s09",["meyer","snag","move"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k=prog(st.meyer,900),n=Math.round(mix(14,8,reduce?1:(Math.sin(t*.9)+1)/2)),z=Math.min(w/20,h*.7);g.fillStyle=COL.ppl;rr(g,2,h*.2,z*2,h*.6,4);g.fill();for(let i=0;i<14;i++){g.fillStyle=i<n?COL.itm:"#2c2e35";g.globalAlpha=.3+.7*k;rr(g,z*2.6+i*z*.95,h*.2,z*.7,h*.6,2);g.fill()}g.globalAlpha=1;
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const zz=w/26;for(let i=0;i<25;i++){const sn=i===7||i===18;dot(g,(i+.8)*zz,h/2,Math.min(h*.2,zz*.34)*(sn&&!reduce?1+.25*Math.sin(t*5):1),sn&&st.snag>=0?COL.bad:"#3a3d46")}
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const u=reduce?.5:(t*.35)%1,y1=h*.3,y2=h*.75,x=mix(w*.2,w*.7,u);g.strokeStyle="#3a3d46";[y1,y2].forEach(y=>{g.beginPath();g.moveTo(8,y);g.lineTo(w-8,y);g.stroke()});const yy=mix(y1,y2,ease.inOut(cl(u*1.6-.3)));dot(g,x,yy,5,st.move>=0?COL.you:COL.lab)})})();
+
+/* tool preview: four lanes, the pick, a race */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["board","call","race","btn"]);const L=[[1,1,0],[0,0,0,0],[1,0],[0,1,0]],EST=L.map(l=>l.reduce((a,b)=>a+41+3*(b?36:8),0)),best=EST.indexOf(Math.min(...EST));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#f4f1ea";rr(g,0,0,w,h,12);g.fill();const pad=14,rh=(h-pad*2-22)/4,z=Math.min(rh*.62,26);F(g,11.5,700);T(g,"LINE PICKER",pad,pad+8,"#6b6658");
+  const race=st.race>=0,el=race?reduce?160:Math.min(400,((now()-st.race)/1000*45)%560):0;
+  L.forEach((l,k)=>{const y=pad+22+(k+.5)*rh,pick=st.call>=0&&k===best;g.fillStyle=pick?"#103d2b":"#e4dfd3";rr(g,pad,y-rh*.42,w-pad*2,rh*.84,8);g.fill();F(g,13,800);T(g,String(k+1),pad+14,y+5,pick?"#7ff0c0":"#3b3830","center");
+   let tt=0,left=0;l.forEach(b=>{tt+=41+3*(b?36:8);if(tt>el)left++});const sh=l.slice(l.length-left);
+   sh.forEach((b,i)=>{const x=pad+40+i*z*1.6;person(g,x,y+z*.2,z*.9,pick?"#7ff0c0":"#4a463c");cart(g,x+z*.55,y+z*.25,b?z*.7:z*.4,pick?"#7ff0c0":"#4a463c",b)});
+   F(g,12.5,700);T(g,mss(Math.max(0,EST[k]-(race?el:0))),w-pad-10,y+5,pick?"#7ff0c0":"#3b3830","right")});
+  if(st.call>=0){F(g,12,800);T(g,"BEST: LINE "+(best+1),w-pad,pad+8,"#103d2b","right")}})})();
+})();
+</script>
+</body>
+</html>

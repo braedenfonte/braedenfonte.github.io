@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Line Picker · which checkout line is fastest</title>
+<meta name="description" content="Tap in the checkout lines you see, a basket or a cart for each shopper. It names the fastest line, the odds it really is, and races them so you can watch.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:light;--paper:#f4f1ea;--ink:#1d1b16;--soft:#3d3a32;--mute:#6b6658;--line:#d6d0c2;--go:#0f6b47;--go2:#d7efe3;--ppl:#b7791f;--itm:#2a6f97;--bad:#b3261e}
+html{scroll-snap-type:none;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);padding:0 0 60px}
+.in{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{display:flex;justify-content:space-between;gap:12px;padding:16px 0 22px}
+.top a{color:var(--ink);text-decoration:none;font-weight:650;font-size:14px;min-height:32px;display:flex;align-items:center}
+h1{font-size:clamp(40px,9vw,86px);font-weight:800;letter-spacing:-.05em;line-height:.92}
+h1 span{color:var(--go)}
+.lead{color:var(--soft);margin-top:12px;font-size:clamp(16px,2.2vw,19px);max-width:52ch}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border-radius:3px;border:2px solid var(--ink);background:none;min-height:44px;padding:8px 14px;font-size:14.5px;font-weight:700}
+.chip.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;gap:26px;margin-top:26px}
+@media (min-width:900px){.grid{grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}}
+/* the registers */
+.lanes{display:flex;flex-direction:column;gap:10px}
+.lane{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:stretch;background:#ebe6da;border-radius:6px;padding:8px;border:2px solid transparent;transition:border-color .2s,background .2s}
+.lane.best{border-color:var(--go);background:var(--go2)}
+.reg{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);border-radius:4px;font:800 22px/1 var(--mono)}
+.reg small{font:600 9.5px/1 var(--mono);letter-spacing:.08em;margin-top:4px;opacity:.75}
+.lane.best .reg{background:var(--go)}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:40px}
+.tok{height:40px;min-width:40px;padding:0 8px;border-radius:4px;background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;gap:5px;font:700 12px/1 var(--mono);color:var(--soft)}
+.tok svg{width:22px;height:22px}
+.tok.b{color:var(--ppl)}.tok.h{color:#8a5a12}.tok.f{color:var(--itm)}
+.add{height:40px;padding:0 10px;border-radius:4px;border:1.5px dashed #a59f8f;font:700 12.5px/1 var(--mono);color:var(--mute)}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.lrow .t{font:700 13px/1 var(--mono);color:var(--mute)}
+.spd{display:flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+.spd button{min-height:34px;padding:0 9px;font:700 11.5px/1 var(--mono);color:var(--mute)}
+.spd button.on{background:var(--ink);color:var(--paper)}
+.lbtn{display:flex;gap:8px;margin-top:12px}
+.lbtn button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:3px;font-weight:700;font-size:14px}
+.hint{font-size:13.5px;color:var(--mute);margin-top:10px}
+/* the receipt */
+.rcpt{background:#fffdf8;border-radius:2px;padding:22px 20px 26px;box-shadow:0 1px 0 #e2dccd,0 18px 40px rgba(60,50,20,.12);font-family:var(--mono);position:relative}
+.rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,#fffdf8 6px,transparent 6.5px) 0 0/12px 10px repeat-x}
+.rcpt .hd{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px dashed var(--line);padding-bottom:10px}
+.say{font:800 clamp(40px,9vw,64px)/1 Inter,sans-serif;letter-spacing:-.05em;margin-top:16px;color:var(--go)}
+.why{font-size:14px;line-height:1.55;color:var(--soft);margin-top:10px;min-height:4.6em}
+.rows{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:10px}
+.r{display:grid;grid-template-columns:62px 1fr 60px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.r .bar{height:12px;background:#eee8da;border-radius:2px;overflow:hidden}
+.r .bar i{display:block;height:100%;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.r.best .bar i{background:var(--go)} .r.best{font-weight:800;color:var(--go)}
+.r b{text-align:right}
+.cap{font-size:11.5px;color:var(--mute);margin-top:6px}
+#race{display:block;width:100%;height:220px;margin-top:14px;background:#f1ece1;border-radius:4px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:50px;padding:0 22px;border-radius:3px;background:var(--ink);color:var(--paper);font-weight:750}
+.btn.g{background:var(--go)}
+.toast{font:600 12px/1.4 var(--mono);color:var(--go);overflow-wrap:anywhere}
+.sl{padding:12px 0;border-bottom:1.5px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px}.sl output{font:700 15.5px/1.5 var(--mono)}
+.sl small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{background:var(--paper);border:3px solid var(--ink);box-shadow:none}
+input[type=range]::-moz-range-thumb{background:var(--paper);border:3px solid var(--ink)}
+h2{font-size:clamp(24px,4.4vw,36px);font-weight:800;margin-top:34px}
+.stk{position:fixed;left:0;right:0;bottom:0;background:var(--go);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom));font:700 15px/1.2 var(--mono);z-index:5;transform:translateY(0);transition:transform .25s}
+.stk a{color:#fff;font-size:13px}
+.stk.hide{transform:translateY(110%)}
+@media (min-width:900px){.stk{display:none}}
+.how{padding-top:30px!important;color:var(--mute);font-size:14.5px;line-height:1.6}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-18/">Watch the brief</a></div>
+ <h1>Line <span>Picker</span></h1>
+ <p class="lead">Tap in the lines in front of you: a basket, a half cart or a full cart for each shopper. Tap a shopper to change their load.</p>
+ <div class="pre" id="pre"><button type="button" class="chip" data-p="week">Weeknight</button><button type="button" class="chip" data-p="rush">Holiday rush</button><button type="button" class="chip" data-p="exp">Express trap</button><button type="button" class="chip" data-p="club">Warehouse club</button></div>
+
+ <div class="grid">
+  <div>
+   <div class="lanes" id="lanes"></div>
+   <div class="lbtn"><button type="button" id="lAdd">+ Line</button><button type="button" id="lRem">− Line</button><button type="button" id="clr">Clear</button></div>
+   <p class="hint">Fast or slow cashier? Set it per line. A slow one scans about a third slower.</p>
+   <h2>Your store</h2>
+   <div class="sl"><label for="fx">Each shopper <output id="fxO"></output></label><small>Hello, paying, receipt, bags. Dan Meyer timed about 41 seconds.</small><input type="range" id="fx" min="20" max="80" step="1"></div>
+   <div class="sl"><label for="it">Each item <output id="itO"></output></label><small>About 3 seconds at a staffed register. Bagging yourself is slower.</small><input type="range" id="it" min="1.5" max="6" step=".5"></div>
+   <div class="sl"><label for="sn">Snags <output id="snO"></output></label><small>Price checks, declined cards, coupons: each adds one to two and a half minutes.</small><input type="range" id="sn" min="0" max="25" step="1"></div>
+  </div>
+
+  <div>
+   <div class="rcpt" aria-live="polite">
+    <div class="hd"><span>Your pick</span><span id="when"></span></div>
+    <p class="say" id="say">Line 1</p>
+    <p class="why" id="why"></p>
+    <div class="rows" id="rows"></div>
+    <p class="cap">Chance each line really finishes first, from 4,000 simulated checkouts.</p>
+    <canvas id="race" role="img" aria-label="A race of the lines"></canvas>
+    <div class="acts"><button type="button" class="btn g" id="go">Race them</button><button type="button" class="btn" id="share">Share this</button><span class="toast" id="toast"></span></div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="stk" id="stk"><span id="stkT"></span><a href="#say">See why ↓</a></div>
+<p class="in how"><b>How it works.</b> Every shopper costs a fixed time (default 41 seconds) plus a time per item (default 3 seconds), the numbers former teacher Dan Meyer timed at a grocery store. A basket counts as about 8 items, a half cart about 20 and a full cart about 40, each with some spread, since you can't count someone else's groceries. Each checkout also gets random cashier luck, and a snag now and then. It plays the scene 4,000 times, and picks the line with the lowest average wait. The range is the middle and the unlucky one-in-ten. It can't see coupons, chatty cashiers, or the person about to pay in coins, so treat it as a steady second opinion. Your lines and settings stay on this device.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SIZE={b:{n:"basket",mu:8,sd:.5},h:{n:"half",mu:20,sd:.35},f:{n:"full",mu:40,sd:.3}},NEXT={b:"h",h:"f",f:null};
+const SPD={fast:.8,norm:1,slow:1.35};
+const PRE={week:{L:[["f","b"],["b","b","b"],["h"],["f","f"]],fx:41,it:3,sn:8},rush:{L:[["f","f","h","b"],["f","h","f"],["b","b","b","b","b"],["f","f","f"],["h","h","f","b"]],fx:41,it:3,sn:10},exp:{L:[["b","b","b","b"],["f"]],fx:41,it:3,sn:8},club:{L:[["f","f","f"],["f","f"],["f","f","h","f"]],fx:55,it:3.5,sn:6}};
+const mss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0").replace("60","59");
+let S=null;
+const fromHash=()=>{try{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("v1|"))return null;const[,ls,fx,it,sn]=h.split("|");return{L:ls.split(",").map(x=>x.replace(/[^bhf]/g,"").split("").filter(Boolean)),sp:ls.split(",").map(x=>x.includes("!")?"slow":x.includes("^")?"fast":"norm"),fx:+fx,it:+it,sn:+sn,p:null}}catch(e){return null}};
+const toHash=()=>"v1|"+S.L.map((l,i)=>l.join("")+(S.sp[i]==="slow"?"!":S.sp[i]==="fast"?"^":"")).join(",")+"|"+S.fx+"|"+S.it+"|"+S.sn;
+const load=p=>{const q=PRE[p];S={L:q.L.map(l=>l.slice()),sp:q.L.map(()=>"norm"),fx:q.fx,it:q.it,sn:q.sn,p}};
+S=fromHash()||get("lp-state");if(!S||!Array.isArray(S.L)||!S.L.length)load("week");if(!S.sp||S.sp.length!==S.L.length)S.sp=S.L.map((_,i)=>(S.sp||[])[i]||"norm");
+/* random numbers */
+let seed=12345;const R=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const N=()=>{let u=0,v=0;while(!u)u=R();v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+const shopper=(sz,sp)=>{const z=SIZE[sz],items=Math.max(1,Math.round(z.mu*Math.exp(z.sd*N()-z.sd*z.sd/2)));return(S.fx+S.it*SPD[sp]*items)*Math.exp(.25*N()-.03)+(R()<S.sn/100?60+R()*90:0)};
+const lineTime=k=>S.L[k].reduce((a,sz)=>a+shopper(sz,S.sp[k]),0);
+let RES=null;
+function solve(){seed=777;const L=S.L.length,K=4000,T=S.L.map(()=>new Float64Array(K)),win=new Array(L).fill(0);
+ for(let j=0;j<K;j++){let b=1e9,bi=0;for(let k=0;k<L;k++){const v=lineTime(k);T[k][j]=v;if(v<b-1e-9){b=v;bi=k}else if(Math.abs(v-b)<1e-9&&R()<.5)bi=k}win[bi]++}
+ const st=T.map(a=>{const s=Array.from(a).sort((x,y)=>x-y);return{mean:s.reduce((x,y)=>x+y,0)/K,med:s[K>>1],p90:s[Math.floor(K*.9)]}});
+ const best=st.map(x=>x.mean).indexOf(Math.min(...st.map(x=>x.mean)));RES={st,win:win.map(x=>x/K),best}}
+/* drawing tokens */
+const ic=sz=>sz==="b"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10h16l-2 9H6z"/><path d="M8 10l3-5M16 10l-3-5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 4h3l2 11h12l2-8H6"/>'+(sz==="f"?'<path d="M8 9h12l-1.3 5H9z" fill="currentColor"/>':'<path d="M8 11h11" />')+'<circle cx="9" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></svg>';
+function render(){const box=$("#lanes");box.innerHTML="";
+ S.L.forEach((l,k)=>{const d=document.createElement("div");d.className="lane"+(RES&&RES.best===k?" best":"");
+  d.innerHTML=`<div class="reg">${k+1}<small>REG</small></div><div><div class="ppl">${l.map((sz,i)=>`<button type="button" class="tok ${sz}" data-k="${k}" data-i="${i}" aria-label="Shopper with ${SIZE[sz].n}, tap to change">${ic(sz)}${sz==="b"?"8":sz==="h"?"20":"40"}</button>`).join("")}<button type="button" class="add" data-k="${k}" data-a="b">+ basket</button><button type="button" class="add" data-k="${k}" data-a="f">+ cart</button></div>
+  <div class="lrow"><span class="t">${l.length} ${l.length===1?"shopper":"shoppers"}${RES?" · usually "+mss(RES.st[k].med):""}</span><div class="spd">${["fast","norm","slow"].map(v=>`<button type="button" data-k="${k}" data-s="${v}" class="${S.sp[k]===v?"on":""}">${v==="norm"?"normal":v}</button>`).join("")}</div></div></div>`;box.appendChild(d)});
+ const R2=RES;if(!R2)return;const b=R2.best,sb=R2.st[b];
+ const emptyBest=!S.L[b].length;$("#say").textContent=emptyBest?"Line "+(b+1)+". Walk up.":"Line "+(b+1)+".";
+ const sorted=R2.st.map(x=>x.mean).slice().sort((x,y)=>x-y),gap=sorted[1]!==undefined?sorted[1]-sorted[0]:0;
+ $("#why").textContent=emptyBest?"Nobody's there. Go.":`Usually about ${mss(sb.med)}, unlucky ${mss(sb.p90)}. It finishes first ${Math.round(R2.win[b]*100)} times in 100.`+(gap<15?" It's nearly a coin flip with the next line, so pick the nicer cashier.":gap>90?" Not close: it's worth the walk.":"");
+ $("#rows").innerHTML=R2.st.map((x,k)=>`<div class="r${k===b?" best":""}"><span>LINE ${k+1}</span><span class="bar"><i style="width:${Math.max(1,R2.win[k]*100)}%"></i></span><b>${Math.round(R2.win[k]*100)}%</b></div>`).join("");
+ $("#when").textContent=new Date().toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+ $("#stkT").textContent=`Line ${b+1} · usually ${mss(sb.med)} · ${Math.round(R2.win[b]*100)}%`;
+ document.querySelectorAll("#pre .chip").forEach(c=>c.classList.toggle("on",c.dataset.p===S.p))}
+const sl=(id,key,fmt)=>{const e=$("#"+id),o=$("#"+id+"O");const paint=()=>{e.value=S[key];o.textContent=fmt(S[key]);e.style.setProperty("--p",(S[key]-e.min)/(e.max-e.min)*100+"%")};e.oninput=()=>{S[key]=+e.value;S.p=null;paint();upd()};return paint};
+const P1=sl("fx","fx",v=>v+" s"),P2=sl("it","it",v=>v+" s"),P3=sl("sn","sn",v=>v+" in 100");
+function upd(){put("lp-state",S);solve();render();P1();P2();P3();run=null;cancelAnimationFrame(raf);drawRace(-1)}
+$("#lanes").onclick=e=>{const t=e.target.closest("button");if(!t)return;const k=+t.dataset.k;
+ if(t.classList.contains("tok")){const i=+t.dataset.i,nx=NEXT[S.L[k][i]];if(nx)S.L[k][i]=nx;else S.L[k].splice(i,1)}
+ else if(t.dataset.a){if(S.L[k].length<9)S.L[k].push(t.dataset.a)}
+ else if(t.dataset.s)S.sp[k]=t.dataset.s;S.p=null;upd()};
+$("#lAdd").onclick=()=>{if(S.L.length<6){S.L.push(["b"]);S.sp.push("norm");S.p=null;upd()}};
+$("#lRem").onclick=()=>{if(S.L.length>2){S.L.pop();S.sp.pop();S.p=null;upd()}};
+$("#clr").onclick=()=>{S.L=S.L.map(()=>[]);S.p=null;upd()};
+$("#pre").onclick=e=>{const t=e.target.closest(".chip");if(t){load(t.dataset.p);upd()}};
+/* race: one random run, played fast */
+const cv=$("#race");let raceT=-1,run=null,raf=0;
+function drawRace(t0){const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const L=S.L.length,rh=(h-24)/L,el=t0<0?0:(performance.now()-t0)/1000*45;const ends=run?run.map(a=>a[a.length-1]||0):null,first=ends?ends.indexOf(Math.min(...ends)):-1;
+ g.font="700 11px JetBrains Mono";g.fillStyle="#6b6658";g.fillText(t0<0?"Press race: one possible checkout, 45× speed":"clock "+mss(el),10,15);
+ for(let k=0;k<L;k++){const y=22+k*rh,cy=y+rh/2,best=RES&&RES.best===k;g.fillStyle=best?"#0f6b47":"#1d1b16";g.beginPath();g.roundRect(w-40,y+3,32,rh-6,3);g.fill();g.fillStyle="#f4f1ea";g.textAlign="center";g.fillText(k+1,w-24,cy+4);g.textAlign="left";
+  const done=run?run[k].filter(v=>v<=el).length:0,left=S.L[k].slice(done),z=Math.min(rh*.5,18);
+  left.forEach((sz,i)=>{const x=w-58-i*z*1.6,col=best?"#0f6b47":"#4a463c",pr=i===0&&run&&el>0?Math.min(1,(el-(done?run[k][done-1]:0))/((run[k][done]||1)-(done?run[k][done-1]:0))):0;
+   g.fillStyle=col;g.beginPath();g.arc(x,cy-z*.25,z*.22,0,7);g.fill();g.beginPath();g.roundRect(x-z*.28,cy,z*.56,z*.42,3);g.fill();
+   g.fillStyle=sz==="b"?"#b7791f":sz==="h"?"#8a5a12":"#2a6f97";g.fillRect(x-z*.4,cy+z*.52,z*.8*(1-pr*.9),3)});
+  if(run&&done===run[k].length&&run[k].length){g.font="700 12px JetBrains Mono";g.fillStyle=k===first?"#0f6b47":"#6b6658";g.textAlign="right";g.fillText((k===first?"FIRST · ":"")+mss(ends[k]),w-50,cy+4);g.textAlign="left"}
+  if(run&&!run[k].length){g.font="700 12px JetBrains Mono";g.fillStyle="#6b6658";g.textAlign="right";g.fillText("open",w-50,cy+4);g.textAlign="left"}}
+ return run&&el>Math.max(...ends)+5}
+$("#go").onclick=()=>{seed=(Date.now()&0xffff)+1;run=S.L.map((l,k)=>{let t=0;return l.map(sz=>t+=shopper(sz,S.sp[k]))});raceT=performance.now();cancelAnimationFrame(raf);const f=()=>{const fin=drawRace(raceT);if(!fin)raf=requestAnimationFrame(f)};f()};
+$("#share").onclick=async()=>{const url=location.origin+location.pathname+"#"+encodeURIComponent(toHash()),txt=RES?`Line Picker says line ${RES.best+1}: about ${mss(RES.st[RES.best].mean)}.`:"Line Picker";
+ try{if(navigator.share){await navigator.share({title:"Line Picker",text:txt,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);$("#toast").textContent="Link copied."}catch(e){$("#toast").textContent=url}};
+addEventListener("resize",()=>drawRace(raceT));
+try{new IntersectionObserver(es=>es.forEach(e=>$("#stk").classList.toggle("hide",e.isIntersecting))).observe(document.querySelector(".rcpt"))}catch(e){}
+upd();
+})();
+</script>
+</body>
+</html>
