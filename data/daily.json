@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:31:00-05:00",
+ "updated": "2026-12-18T06:55:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -518,78 +518,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Simien Mountains National Park",
-  "wiki": "Simien_Mountains_National_Park",
-  "country": "Ethiopia",
-  "region": "North Gondar Zone, Amhara Region, northern Ethiopia",
-  "lat": 13.183,
-  "lon": 38.067,
-  "tagline": "Ethiopia's 'Roof of Africa': sheer escarpments, grass-eating monkeys and the country's highest peak.",
-  "intro": "The Simien Mountains rise in northern Ethiopia, cut by cliffs that drop as much as 1,500 meters into the lowlands. The national park, founded in 1969, protects animals found nowhere else on Earth, like the gelada and the walia ibex. It was one of the very first places named a UNESCO World Heritage Site.",
+  "name": "Tongariro National Park",
+  "wiki": "Tongariro_National_Park",
+  "country": "New Zealand",
+  "region": "Central North Island (Manawatū-Whanganui and Waikato)",
+  "lat": -39.291,
+  "lon": 175.562,
+  "tagline": "New Zealand's oldest national park: three active volcanoes, emerald crater lakes and a gift from a Māori chief.",
+  "intro": "Tongariro National Park sits in the middle of New Zealand's North Island, around the active volcanoes Ruapehu, Ngauruhoe and Tongariro. Its sacred peaks were given to the Crown in 1887 by the Ngāti Tūwharetoa chief Te Heuheu Tūkino IV so they would be protected forever. Today it is a UNESCO World Heritage Site for both its nature and its Māori culture.",
   "stats": [
    {
     "label": "Area",
-    "value": "412 km² (159 sq mi)"
+    "value": "796 km² (307 sq mi)"
    },
    {
     "label": "Highest peak",
-    "value": "Ras Dashen, 4,550 m (14,930 ft)"
+    "value": "Mount Ruapehu, 2,797 m (9,177 ft)"
    },
    {
-    "label": "Established",
-    "value": "1969 (UNESCO site 1978)"
+    "label": "Peaks gifted",
+    "value": "23 September 1887"
    },
    {
-    "label": "Large mammal species",
-    "value": "21"
+    "label": "UNESCO",
+    "value": "1990 (natural), 1993 (cultural too)"
    }
   ],
   "facts": [
-   "Geladas, which live only in the Ethiopian Highlands, are the only primates that mainly graze: grass makes up as much as 90% of their diet.",
-   "Male geladas have a bright red, hourglass-shaped patch of bare skin on the chest, which earned them the nickname 'bleeding-heart monkey'.",
-   "The walia ibex lives only in the mountains of northern Ethiopia; just 200 to 250 were left in the mid-1990s, and males' horns can reach 110 cm (43 in).",
-   "UNESCO kept the park on its List of World Heritage in Danger from 1996 to 2017.",
-   "The first recorded ascent of Ras Dashen, Ethiopia's highest mountain, was in 1841 by two French officers, Ferret and Galinier."
+   "It was one of the first places in the world to be listed by UNESCO for both natural and cultural values, gaining its cultural status in 1993.",
+   "Ruapehu, the highest point on the North Island, was called the 'most active composite volcano in the world' in the park's 1990 World Heritage nomination.",
+   "Peter Jackson filmed The Lord of the Rings on Mount Ruapehu, using it for scenes of Mordor, Ithilien and Mount Doom.",
+   "Walkers on the Tongariro Alpine Crossing grew from 10,000 in 1990 to 125,000 in 2015, so a booking system was added in 2023.",
+   "In 2012 the Upper Te Maari Crater on Tongariro erupted and damaged nearby huts and tracks."
   ],
-  "bestTime": "October to March, the dry season, with clear views after the summer rains (September and October are the greenest).",
-  "gettingThere": "Fly from New York to Addis Ababa on Ethiopian Airlines, connect to Gondar, then drive about 2-3 hours to the park gateway town of Debark, where permits, scouts and guides are arranged.",
-  "tip": "Hike near the Sankaber or Chennek camps in the morning, when big herds of geladas come up from the cliff edges to graze."
+  "bestTime": "December to March (the southern summer) for hiking the Alpine Crossing; June to October for skiing on Ruapehu.",
+  "gettingThere": "Fly from New York to Auckland (nonstop on Air New Zealand or United from JFK/EWR, about 17-18 hours), then drive about 4.5 hours south to Whakapapa Village or National Park Village.",
+  "tip": "Book a Tongariro Alpine Crossing shuttle and start early: the weather on the high saddle changes fast, so check the mountain forecast the night before."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Wed Dec 16 close",
-  "story": "Stocks snapped a losing streak as chipmakers rallied on reports that the U.S. will allow more chip exports to China after a Trump-Xi meeting, and on Apple's $8.5 billion memory deal with Micron.",
+  "asOf": "Thu Dec 17 close",
+  "story": "Stocks had one of their best days of the year as Nvidia jumped 12%, leading an AI rally after Commerce Secretary Howard Lutnick defended his handling of AI chip exports to China. All 11 S&P sectors rose, and the Nasdaq gained 4.1%.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "6,974",
-    "chg": 1.17
+    "value": "7,197",
+    "chg": 3.2
    }
   ],
   "movers": [
    {
-    "sym": "WOR",
-    "move": "+19.61%",
+    "sym": "NVDA",
+    "move": "+12.06%",
     "dir": 1,
-    "why": "Worthington Enterprises beat quarterly earnings estimates"
+    "why": "Led the market as the AI chip rally returned"
+   },
+   {
+    "sym": "MRNA",
+    "move": "+11.65%",
+    "dir": 1,
+    "why": "Among the top S&P 500 gainers in the broad rally"
+   },
+   {
+    "sym": "STX",
+    "move": "+11.21%",
+    "dir": 1,
+    "why": "Storage and chip stocks surged with tech"
    },
    {
     "sym": "AMD",
-    "move": "+9.30%",
+    "move": "+10.59%",
     "dir": 1,
-    "why": "Chip rally on improved U.S.-China trade hopes"
+    "why": "Chipmakers rallied alongside Nvidia"
    },
    {
     "sym": "MU",
-    "move": "+7.88%",
-    "dir": 1,
-    "why": "An $8.5 billion memory supply deal with Apple; led chip stocks higher"
-   },
-   {
-    "sym": "STLA",
-    "move": "−9.60%",
+    "move": "−5% after hours",
     "dir": -1,
-    "why": "Reports of delays in payments to suppliers"
+    "why": "Fell as much as 5% in choppy after-hours trade on its earnings night"
    }
   ],
   "lines": [
@@ -643,6 +649,6 @@
     "p": 86
    }
   ],
-  "sources": "S&P 500 close: AP via Yahoo Finance (Dec 16); story and movers: Motley Fool (Dec 16); lines: DraftKings via ESPN (Dec 14); win probabilities: ESPN FPI matchup predictor (Dec 14)."
+  "sources": "AP via La Nación (Dec 17 close), Reuters Trading Day, investingLive (Dec 17); lines and probabilities from the Dec 16-17 runs"
  }
 }
