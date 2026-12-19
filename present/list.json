@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-19",
+  "title": "The Secret Santa hat",
+  "topic": "Secret Santa math: why most hat draws fail, why the put-it-back fix jams and plays favourites, couples, and loops",
+  "blurb": "63 in 100 hats fail the first time. If anyone draws their own name, everyone redraws: the put-it-back fix jams 9 times in 100 and isn't fair.",
+  "tool": "Santa Draw",
+  "toolBlurb": "Add your group and who can't draw whom: it draws fairly, shows your odds, and gives each person a private link with only their own name.",
+  "toolUrl": "/present/tools/santa-draw/",
+  "minutes": 4,
+  "url": "/present/2026-12-19/"
+ },
+ {
   "date": "2026-12-18",
   "title": "Pick the fast line",
   "topic": "The math of the checkout line: why the other line usually wins, the express-lane trap, and one line versus many",

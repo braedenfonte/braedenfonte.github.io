@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Santa Draw · a fair Secret Santa</title>
+<meta name="description" content="A fair Secret Santa draw with house rules (couples, one big loop, no swaps) and a private link for each person.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--paper:#efe7d6;--paper2:#e4dac4;--red:#e0604c;--pine:#4fb489;--cpl:#a78bfa;--amber:#fbbf24}
+.red{color:var(--red)} .pine{color:var(--pine)} .cpl{color:var(--cpl)} .amb{color:var(--amber)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:22px auto 0;color:var(--mute);font-size:14.5px}
+#tool{max-width:1180px;margin:0 auto}
+.tbox{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:22px;background:#0d0e11}
+@media (min-width:980px){.tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start}.right{border-left:1px dashed var(--line);padding-left:28px}}
+.tq{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:40px;font-size:14.5px;padding:8px 14px}
+.seg .chip.on{background:var(--paper);border-color:var(--paper);color:#2a241a}
+.col{display:flex;flex-direction:column;gap:18px}
+.f2{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.in{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0a0b0d;color:#fff;padding:0 12px;font:inherit;font-size:15px}
+select.in{padding-right:6px}
+/* the name list is a stack of paper slips */
+.list{display:flex;flex-direction:column;gap:7px}
+.slip{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,.9fr) 36px;gap:8px;align-items:center;padding:6px 6px 6px 10px;border-radius:6px;background:var(--paper);color:#2a241a;position:relative}
+.slip:nth-child(even){background:var(--paper2);transform:rotate(-.25deg)} .slip:nth-child(odd){transform:rotate(.2deg)}
+.slip b{font:800 13px/1 var(--mono);color:#8b7f68}
+.slip input,.slip select{min-height:38px;border:0;border-bottom:1.5px dashed #b9ad94;background:transparent;color:#2a241a;font:600 15.5px/1 Inter,sans-serif;padding:0 4px;border-radius:0;width:100%}
+.slip select{font-size:13.5px;color:#5c5240}
+.slip select.set{color:#5b3fb0;font-weight:700}
+.slip .x{width:34px;height:34px;border-radius:50%;color:#8b7f68;font-size:20px;line-height:1}
+.slip .x:hover{background:rgba(0,0,0,.07)}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+.btn.draw{min-height:60px;width:100%;font-size:18px;background:var(--red);color:#fff;border-radius:14px;letter-spacing:-.01em}
+.odds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.odds .num{font-size:clamp(30px,5vw,44px)}
+.odds .small{line-height:1.35}
+#hatCv{width:100%;height:150px;display:block;border-radius:14px;background:#0a0b0d;border:1px solid #1e2025}
+.res{display:flex;flex-direction:column;gap:7px}
+.tag{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:8px;background:#121317;border:1px solid var(--line)}
+.tag span{font-weight:650}
+.tag em{font-style:normal;font:600 12.5px/1 var(--mono);color:var(--pine)}
+.tag .chip{min-height:36px;padding:6px 12px;font-size:13px}
+.state{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border-radius:999px;background:#17181c;color:var(--mute);display:inline-block}
+.state.ok{background:rgba(79,180,137,.15);color:var(--pine)} .state.no{background:rgba(224,96,76,.15);color:var(--red)}
+.test{border-top:1px dashed var(--line);padding-top:16px}
+#testCv{width:100%;height:150px;display:block}
+/* reveal: one person's slip */
+#reveal{display:none;min-height:80svh;place-items:center;text-align:center}
+body.rv-mode #reveal{display:grid} body.rv-mode #tool,body.rv-mode .head,body.rv-mode .how{display:none}
+.card2{width:min(440px,100%);display:flex;flex-direction:column;gap:18px;align-items:center}
+.big-slip{width:100%;min-height:200px;border-radius:10px;background:var(--paper);color:#2a241a;display:grid;place-items:center;padding:26px;cursor:pointer;transform:rotate(-1.2deg);box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.big-slip .fold{position:absolute;inset:0;background:var(--paper2);display:grid;place-items:center;transition:transform .8s cubic-bezier(.6,0,.2,1);transform-origin:top;font:800 14px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8b7f68}
+.big-slip.open .fold{transform:rotateX(180deg) translateY(-30px);opacity:0;transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .2s .6s}
+.big-slip h2{font-size:clamp(40px,11vw,72px);color:#2a241a}
+.big-slip p{color:#6b604c;font-weight:600}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-19/">Watch the brief ▶</a></div>
+
+<div id="reveal"><div class="card2">
+ <p class="kick" id="rvEvent">Secret Santa</p>
+ <h2 style="font-size:clamp(30px,8vw,48px)">Hi <span class="red" id="rvName">there</span>.</h2>
+ <div class="big-slip" id="rvSlip"><div><p>You're buying for</p><h2 id="rvTo">?</h2><p id="rvBudget"></p></div><div class="fold">Tap to open your slip</div></div>
+ <p class="small">Only you got this link. Keep it to yourself.</p>
+ <a class="btn ghost" href="/present/tools/santa-draw/" style="display:inline-grid;place-items:center;text-decoration:none">Run your own draw</a>
+</div></div>
+
+<div class="head"><p class="kick">Tool · from the brief of Sat 19 Dec 2026</p><h1>Santa <span class="red">Draw</span></h1><p class="lead">A fair Secret Santa, house rules included. Add your group, mark who can't draw whom, draw, and send each person a link that shows only their own name.</p></div>
+
+<div id="tool"><div class="tbox">
+ <div class="col left">
+  <div><p class="tq">Start from</p><div class="seg" id="presets"></div></div>
+  <div class="f2"><div><p class="tq">Event</p><input class="in" id="ev" maxlength="40" placeholder="Fonte family Christmas"></div><div><p class="tq">Budget</p><input class="in" id="bud" maxlength="14" placeholder="$30"></div></div>
+  <div><p class="tq">Who's in · and who they can't draw</p><div class="list" id="list"></div>
+   <div class="row" style="margin-top:10px"><button class="btn ghost" id="add" type="button">+ Add a person</button></div></div>
+  <div><p class="tq">House rules</p><div class="seg" id="rules"><button class="chip" type="button" data-r="pair">Partners rule both ways</button><button class="chip" type="button" data-r="loop">One big loop</button><button class="chip" type="button" data-r="swap">No two buy for each other</button></div></div>
+ </div>
+ <div class="col right">
+  <div><p class="tq">Your odds</p>
+   <div class="odds">
+    <div><p class="num pine" id="oHat">0%</p><p class="small" id="oHatL">of plain hat draws work</p></div>
+    <div><p class="num" id="oTries">0</p><p class="small">fair redraws, on average</p></div>
+    <div><p class="num red" id="oJam">0%</p><p class="small">jam with the put-it-back fix</p></div>
+    <div><p class="num cpl" id="oWays">0</p><p class="small" id="oWaysL">fair outcomes to choose from</p></div>
+   </div></div>
+  <canvas id="hatCv"></canvas>
+  <button class="btn draw" id="go" type="button">Draw names fairly</button>
+  <div><div class="row" style="justify-content:space-between"><span class="state" id="state">Not drawn yet</span><button class="chip" id="peek" type="button">Show me the list</button></div></div>
+  <div class="res" id="res"></div>
+  <div class="row"><button class="btn ghost" id="share" type="button">Share all links</button><button class="btn ghost" id="reset" type="button">Start over</button></div>
+  <div class="test"><div class="row" style="justify-content:space-between"><p class="tq" style="margin:0">Test the hat: 1,000 draws your way</p><button class="chip" id="runTest" type="button">Run 1,000</button></div><canvas id="testCv"></canvas><p class="small" id="testL">Plain hat vs the put-it-back fix, with your group and rules.</p></div>
+ </div>
+</div></div>
+
+<p class="how">How it works: Santa Draw shuffles every name at once and keeps the draw only if it breaks none of your rules; if it does, it throws the whole thing away and shuffles again. That is the paper "everyone puts their slip back" rule, done in a split second, and it makes every allowed outcome equally likely. The put-it-back fix (one person redraws alone) is unfair and can jam, which the odds above show for your group. "One big loop" shuffles names into a circle and each person buys for the next. Private links carry the giftee's name scrambled (not encrypted), so a person can't read it without opening the link. Your group and last draw are saved on this device only.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ease={out:t=>1-Math.pow(1-t,3),inOut:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function count(el,to,o={}){const from=o.from||0,dur=o.dur||700,suf=o.suf||"",dec=o.dec||0,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/dur),v=from+(to-from)*ease.out(k);el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sharp=c=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}};
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+
+/* ---------- private links: name scrambled with XOR + base64url (not encryption) ---------- */
+const KEY="santa-draw-2026";
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));const x=b.map((v,i)=>v^KEY.charCodeAt(i%KEY.length));let s="";x.forEach(v=>s+=String.fromCharCode(v));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const dec=t=>{const s=atob(t.replace(/-/g,"+").replace(/_/g,"/"));const b=Uint8Array.from(s,(c,i)=>c.charCodeAt(0)^KEY.charCodeAt(i%KEY.length));return JSON.parse(new TextDecoder().decode(b))};
+const BASE=location.origin+"/present/tools/santa-draw/";
+
+/* reveal mode */
+if(/^#r=/.test(location.hash)){try{const o=dec(location.hash.slice(3));document.body.classList.add("rv-mode");$("#rvName").textContent=o.f;$("#rvTo").textContent=o.t;$("#rvEvent").textContent=o.e||"Secret Santa";$("#rvBudget").textContent=o.b?"Budget: "+o.b:"";
+ $("#rvSlip").onclick=()=>$("#rvSlip").classList.add("open")}catch(e){}}
+
+/* ---------- state ---------- */
+const PRESETS={
+ family:{label:"Family of 8, 4 couples",ev:"Family Christmas",bud:"$40",people:[["Mom",1],["Dad",0],["Kate",3],["Sam",2],["Ana",5],["Jo",4],["Lee",7],["Max",6]],rules:{pair:true,loop:false,swap:false}},
+ office:{label:"Office of 12",ev:"Office Secret Santa",bud:"$25",people:["Avery","Blake","Casey","Devon","Ellis","Finn","Gray","Harper","Indy","Jules","Kai","Logan"].map(n=>[n,-1]),rules:{pair:false,loop:true,swap:false}},
+ friends:{label:"6 friends",ev:"Friendsmas",bud:"$20",people:[["Braeden",-1],["Chris",-1],["Dana",-1],["Eli",-1],["Fran",-1],["Gus",-1]],rules:{pair:false,loop:false,swap:true}},
+ rooms:{label:"4 roommates",ev:"Apartment 4B",bud:"$15",people:[["Ari",-1],["Bo",-1],["Cy",-1],["Di",-1]],rules:{pair:false,loop:false,swap:false}}};
+const load=()=>{try{return JSON.parse(localStorage.getItem("santa-draw"))}catch(e){return null}};
+let S=load()||null;
+const fromPreset=k=>{const p=PRESETS[k];return{preset:k,ev:p.ev,bud:p.bud,people:p.people.map(([n,x])=>({n,x})),rules:{...p.rules},draw:null}};
+if(!S||!Array.isArray(S.people))S=fromPreset("family");
+const save=()=>{try{localStorage.setItem("santa-draw",JSON.stringify(S))}catch(e){}};
+
+/* rules: bad(i,j) = i may not buy for j */
+const badFn=()=>{const P=S.people,n=P.length;const B=Array.from({length:n},()=>new Uint8Array(n));for(let i=0;i<n;i++){B[i][i]=1;const x=P[i].x;if(x>=0&&x<n){B[i][x]=1;if(S.rules.pair)B[x][i]=1}}return B};
+const shuffle=n=>{const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};
+const propose=n=>{if(!S.rules.loop)return shuffle(n);const o=shuffle(n),p=new Array(n);for(let k=0;k<n;k++)p[o[k]]=o[(k+1)%n];return p};
+const ok=(p,B)=>{for(let i=0;i<p.length;i++){if(B[i][p[i]])return false;if(S.rules.swap&&p[p[i]]===i)return false}return true};
+/* exact count of allowed outcomes (plain rules, no loop/swap options) by bitmask DP */
+const exactCount=B=>{const n=B.length;if(n>16)return null;const f=new Float64Array(1<<n);f[0]=1;for(let m=0;m<(1<<n);m++){if(!f[m])continue;let i=0,x=m;while(x){i+=x&1;x>>=1}if(i>=n)continue;for(let j=0;j<n;j++)if(!(m>>j&1)&&!B[i][j])f[m|1<<j]+=f[m]}return f[(1<<n)-1]};
+const fact=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
+/* put-it-back: each person draws from what's left, redrawing their own or a banned slip; jams if nothing left */
+const putBack=B=>{const n=B.length,rem=[...Array(n).keys()];for(let i=0;i<n;i++){const c=rem.filter(j=>!B[i][j]);if(!c.length)return false;rem.splice(rem.indexOf(c[Math.floor(Math.random()*c.length)]),1)}return true};
+
+let stats={};
+function computeStats(){const B=badFn(),n=B.length;stats={n};if(n<3){stats.bad=true;return}
+ const plain=!S.rules.loop&&!S.rules.swap;let rate,ways=null;
+ if(plain){ways=exactCount(B);rate=ways!=null?ways/fact(n):null}
+ if(rate==null&&n<=9){/* exact: walk every assignment (Heap's algorithm) */const p=[...Array(n).keys()],c=new Array(n).fill(0);let good=0,tot=0;const isLoop=q=>{let j=0,L=0;do{j=q[j];L++}while(j!==0);return L===n};
+  const chk=()=>{if(S.rules.loop&&!isLoop(p))return;tot++;if(ok(p,B))good++};chk();let i=0;while(i<n){if(c[i]<i){const k=i%2?c[i]:0;[p[k],p[i]]=[p[i],p[k]];chk();c[i]++;i=0}else{c[i]=0;i++}}
+  rate=good/tot;ways=good}
+ if(rate==null){let hit=0;const N=20000;for(let k=0;k<N;k++)if(ok(propose(n),B))hit++;rate=hit/N;if(!plain&&!S.rules.loop)ways=null}
+ if(S.rules.loop&&ways==null)ways=Math.round(rate*fact(n-1));
+ if(ways==null)ways=Math.round(rate*fact(n));
+ let jam=0;const J=3000;for(let k=0;k<J;k++)if(!putBack(B))jam++;
+ Object.assign(stats,{rate,ways,jam:jam/J,tries:rate>0?1/rate:Infinity})}
+
+/* ---------- render ---------- */
+let last={hat:0,jam:0,tries:0};
+function render(){save();computeStats();
+ $("#presets").innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button class="chip ${S.preset===k?"on":""}" type="button" data-p="${k}">${p.label}</button>`).join("");
+ $$("#presets .chip").forEach(b=>b.onclick=()=>{S=fromPreset(b.dataset.p);render()});
+ $("#ev").value=S.ev||"";$("#bud").value=S.bud||"";
+ const P=S.people;
+ $("#list").innerHTML=P.map((p,i)=>`<div class="slip"><b>${String(i+1).padStart(2,"0")}</b><input value="${esc(p.n)}" data-i="${i}" maxlength="24" aria-label="Name ${i+1}"><select data-i="${i}" class="${p.x>=0?"set":""}" aria-label="Can't draw"><option value="-1">anyone is fine</option>${P.map((q,j)=>j===i?"":`<option value="${j}" ${p.x===j?"selected":""}>not ${esc(q.n||"#"+(j+1))}</option>`).join("")}</select><button class="x" type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join("");
+ $$("#list input").forEach(el=>el.oninput=()=>{S.people[+el.dataset.i].n=el.value;S.draw=null;S.preset=null;save();clearTimeout(rt);rt=setTimeout(render,700)});
+ $$("#list select").forEach(el=>el.onchange=()=>{S.people[+el.dataset.i].x=+el.value;S.draw=null;S.preset=null;render()});
+ $$("#list .x").forEach(el=>el.onclick=()=>{if(S.people.length<=3)return;const i=+el.dataset.i;S.people.splice(i,1);S.people.forEach(p=>{if(p.x===i)p.x=-1;else if(p.x>i)p.x--});S.draw=null;S.preset=null;render()});
+ $$("#rules .chip").forEach(b=>b.classList.toggle("on",!!S.rules[b.dataset.r]));
+ /* odds */
+ if(stats.bad){$("#oHat").textContent="—";$("#oTries").textContent="—";$("#oJam").textContent="—";$("#oWays").textContent="—"}
+ else{const hp=Math.round(stats.rate*1000)/10,jp=Math.round(stats.jam*100);
+  count($("#oHat"),hp,{from:last.hat,suf:"%",dec:hp<10?1:0});$("#oHatL").textContent=S.rules.loop?"of circle shuffles work":"of plain hat draws work";
+  if(isFinite(stats.tries)){count($("#oTries"),stats.tries,{from:last.tries,dec:1})}else $("#oTries").textContent="∞";
+  if(S.rules.loop){$("#oJam").textContent="n/a"}else count($("#oJam"),jp,{from:last.jam,suf:"%"});
+  $("#oWays").textContent=stats.ways>=1e6?(stats.ways/1e6).toFixed(1)+"M":Math.round(stats.ways).toLocaleString();$("#oWaysL").textContent=stats.ways<1?"no fair outcome: loosen a rule":"fair outcomes to choose from";
+  last={hat:hp,jam:jp,tries:isFinite(stats.tries)?stats.tries:0}}
+ renderDraw();hatAnim.idle()}
+let rt=null;
+$("#ev").oninput=e=>{S.ev=e.target.value;save()};$("#bud").oninput=e=>{S.bud=e.target.value;save()};
+$("#add").onclick=()=>{if(S.people.length>=24)return;S.people.push({n:"Person "+(S.people.length+1),x:-1});S.draw=null;S.preset=null;render()};
+$$("#rules .chip").forEach(b=>b.onclick=()=>{S.rules[b.dataset.r]=!S.rules[b.dataset.r];S.draw=null;S.preset=null;render()});
+
+/* ---------- the draw ---------- */
+let peek=false;
+const link=(i)=>{const d=S.draw,P=S.people;return BASE+"#r="+enc({f:P[i].n,t:P[d.p[i]].n,e:S.ev||"",b:S.bud||""})};
+function renderDraw(){const d=S.draw,st=$("#state");
+ if(!d){st.className="state";st.textContent="Not drawn yet";$("#res").innerHTML="";return}
+ st.className="state ok";st.textContent="Drawn fairly · try "+d.tries.toLocaleString();
+ $("#res").innerHTML=S.people.map((p,i)=>`<div class="tag"><span>${esc(p.n)}</span><em>${peek?"→ "+esc(S.people[d.p[i]].n):"private link"}</em><button class="chip" type="button" data-c="${i}">Copy link</button></div>`).join("");
+ $$("#res .chip").forEach(b=>b.onclick=async()=>{const u=link(+b.dataset.c);try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:"Your Secret Santa",url:u})}else{await navigator.clipboard.writeText(u);b.textContent="Copied"}}catch(e){b.textContent="Copy failed";console.log(u)}})}
+$("#peek").onclick=()=>{peek=!peek;$("#peek").textContent=peek?"Hide the list":"Show me the list";renderDraw()};
+$("#go").onclick=()=>{const B=badFn(),n=B.length;if(n<3){$("#state").className="state no";$("#state").textContent="Add at least 3 people";return}
+ let t=0,p=null;const MAX=3e6;while(t<MAX){t++;const q=propose(n);if(ok(q,B)){p=q;break}}
+ if(!p){S.draw=null;save();$("#state").className="state no";$("#state").textContent="No fair draw fits these rules";hatAnim.fail();$("#res").innerHTML="";return}
+ S.draw={p,tries:t,at:Date.now()};peek=false;$("#peek").textContent="Show me the list";save();hatAnim.run(t,()=>renderDraw());$("#res").innerHTML="";$("#state").className="state";$("#state").textContent="Drawing…"};
+$("#share").onclick=async()=>{if(!S.draw)return;const txt=(S.ev||"Secret Santa")+(S.bud?" ("+S.bud+")":"")+": open only your own link.\n\n"+S.people.map((p,i)=>p.n+": "+link(i)).join("\n");
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied all"}catch(e){}};
+$("#reset").onclick=()=>{S.draw=null;save();render()};
+
+/* ---------- hat canvas: slips tumble; each failed try flashes red, the good one lands green ---------- */
+const hatAnim=(function(){const c=$("#hatCv");let mode="idle",t0=0,target=0,done=null,raf=0;
+ const draw=()=>{const{g,w,h}=sharp(c);g.clearRect(0,0,w,h);const P=S.people,n=P.length,now=performance.now(),el=(now-t0)/1000;
+  const shown=mode==="run"?Math.min(target,Math.max(1,Math.floor(target*ease.out(Math.min(1,el/1.6))))):0;
+  const fin=mode==="run"&&el>1.7;
+  /* slips */
+  const cols=Math.min(n,w>520?8:6),rows=Math.ceil(n/cols),sw=Math.min(84,(w-20)/cols-8),sh=26,top=34;
+  for(let i=0;i<n;i++){const cx=10+(i%cols+.5)*(w-20)/cols,cy=top+Math.floor(i/cols)*(sh+10)+sh/2;
+   const jig=mode==="run"&&!fin&&!reduce?Math.sin(now/70+i*2.1)*4:0,rot=mode==="run"&&!fin&&!reduce?Math.sin(now/90+i)*.08:0;
+   g.save();g.translate(cx+jig,cy);g.rotate(rot);g.fillStyle=fin?"#efe7d6":mode==="run"?(Math.random()<.4?"#e0604c":"#e4dac4"):"#2b2e36";rr(g,-sw/2,-sh/2,sw,sh,4);g.fill();
+   g.font="700 12px Inter";g.textAlign="center";g.fillStyle=fin||mode==="run"?"#2a241a":"#8d919b";const nm=(P[i].n||"#"+(i+1)).slice(0,10);g.fillText(nm,0,4);g.restore()}
+  g.font="700 12px JetBrains Mono";g.textAlign="left";
+  if(mode==="run"){g.fillStyle=fin?"#4fb489":"#e0604c";g.fillText(fin?"TRY "+target.toLocaleString()+" ✓ EVERY RULE KEPT":"TRY "+shown.toLocaleString()+" × REDRAW ALL",10,18)}
+  else if(mode==="fail"){g.fillStyle="#e0604c";g.fillText("NO DRAW FITS THESE RULES",10,18)}
+  else{g.fillStyle="#8d919b";g.fillText(S.draw?"LAST DRAW KEPT ON TRY "+S.draw.tries:"READY · "+n+" NAMES IN THE HAT",10,18)}
+  if(mode==="run"&&!fin)raf=requestAnimationFrame(draw);else if(mode==="run"&&fin&&done){const d=done;done=null;d()}};
+ return{run(t,cb){mode="run";t0=performance.now();target=t;done=cb;cancelAnimationFrame(raf);if(reduce){t0-=5000}draw()},fail(){mode="fail";draw()},idle(){if(mode!=="run")mode="idle";draw()}}})();
+
+/* ---------- test the hat: 1,000 plain draws and 1,000 put-back draws ---------- */
+$("#runTest").onclick=()=>{const B=badFn(),n=B.length;if(n<3)return;const c=$("#testCv");const A=[],Pb=[];for(let k=0;k<1000;k++){A.push(ok(propose(n),B));Pb.push(S.rules.loop?null:putBack(B))}
+ const t0=performance.now();const f=()=>{const{g,w,h}=sharp(c);g.clearRect(0,0,w,h);const k=reduce?1:Math.min(1,(performance.now()-t0)/1400),m=Math.floor(1000*k),cols=50,cw=(w)/cols,ch=Math.min(5,(h/2-22)/20);
+  [[A,"plain hat",0,"#4fb489"],[Pb,"put-it-back",h/2,"#fbbf24"]].forEach(([arr,lab,y0,col])=>{g.font="700 11px JetBrains Mono";g.fillStyle="#8d919b";const good=arr.slice(0,m).filter(Boolean).length;
+   if(arr[0]===null){g.fillText(lab+": n/a with one big loop",0,y0+11);return}
+   g.fillText(lab+": "+good+" of "+m+" work",0,y0+11);for(let i=0;i<m;i++){g.fillStyle=arr[i]?col:"#3a2526";g.fillRect((i%cols)*cw,y0+16+Math.floor(i/cols)*ch,Math.max(1,cw-1),Math.max(1,ch-1))}});
+  if(k<1)requestAnimationFrame(f);else{const a=A.filter(Boolean).length;$("#testL").textContent=S.rules.loop?`${a} of 1,000 circle shuffles kept every rule.`:`${a} of 1,000 plain draws worked; the put-it-back fix finished ${Pb.filter(Boolean).length} of 1,000, but even when it finishes it is not fair.`}};f()};
+
+(function(){const{g,w,h}=sharp($("#testCv"));g.font="600 12px JetBrains Mono";g.fillStyle="#3a3d46";for(let i=0;i<100;i++){g.fillRect((i%50)*w/50,h/2-8+Math.floor(i/50)*8,Math.max(1,w/50-1),6)}})();
+render();
+addEventListener("resize",()=>hatAnim.idle());
+})();
+</script>
+</body>
+</html>

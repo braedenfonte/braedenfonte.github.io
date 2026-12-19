@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>The Secret Santa Hat · Daily Brief</title>
+<meta name="description" content="Eight names in a hat. Why most Secret Santa draws fail the first time, why the usual put-it-back fix is a trap, and the fair way to draw.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: blue = people and names, red = drew yourself / jammed, amber = the put-it-back shortcut, green = the fair full redraw, violet = couples and loops */
+:root{--ppl:#7dd3fc;--bad:#f87171;--pb:#fbbf24;--fair:#34d399;--cpl:#a78bfa}
+.ppl{color:var(--ppl)} .bad{color:var(--bad)} .pb{color:var(--pb)} .fair{color:var(--fair)} .cpl{color:var(--cpl)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--fair);color:#03140c;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#03140c;color:var(--fair);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+.eq{font:700 clamp(17px,2.6vw,24px)/1.3 var(--mono);letter-spacing:-.02em}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s10 .card p{font-size:13px;line-height:1.35} #s10 .mini{height:24px} #s10 .card{padding:9px 13px;gap:5px} #s10 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:31svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .eq{font-size:15px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"The Secret Santa hat",sub:"Eight names in a hat. Why most draws fail the first time, why the usual quick fix is a trap, and the fair way to draw.",date:"Sat 19 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. It's Christmas week, and somewhere tonight a family is drawing Secret Santa names out of a hat. Someone will pull their own name. What happens next is usually a quick fix that quietly breaks the game. Today I worked out the math of the Secret Santa hat, and the fair way to draw.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Everyday math</p>
+ <h1 class="rv" style="--d:1">The Secret Santa <span class="fair glow">hat.</span></h1>
+ <p class="lead rv" style="--d:2">Eight names, one hat, and the quick fix that quietly breaks the game.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Most hats fail"
+ data-say="Start with eight people and a hat. [[hats]] Here are a hundred families drawing at once. [[fail]] In about sixty-three of them, at least one person pulls their own name. [[any]] And here's the strange part. That number barely moves with group size. Six people, twenty, or fifty, it stays near sixty-three percent. Most hats fail the first time.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the first draw</p>
+ <h2 class="rv" style="--d:1">Most hats <span class="bad">fail.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvHats"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="fail"><p class="num bad" id="n2a">0%</p><p class="small">someone draws<br>themselves · 8</p></div>
+  <div class="rv" data-cue="any"><p class="num bad" id="n2b">0%</p><p class="small">with<br>20 people</p></div>
+  <div class="rv" data-cue="any"><p class="num bad" id="n2c">0%</p><p class="small">with<br>50 people</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="Exactly one, on average"
+ data-say="Why doesn't a bigger group help? [[one]] Each person has a one in eight chance of drawing their own name. Eight people, eight small chances. On average, exactly one person draws themselves. [[big]] With twenty people, each chance is smaller, but there are more people. Still one on average. [[dist]] So a clean draw, with nobody holding their own name, happens only about thirty-seven times in a hundred.">
+<div class="wrap">
+ <p class="kick rv">The intuition · small chances add up</p>
+ <h2 class="rv" style="--d:1">Always about <span class="bad">one</span> unlucky slip.</h2>
+ <p class="eq rv" data-cue="one" id="eq3"><span class="ppl">8 people</span> × <span class="bad">1 in 8</span> = 1 on average</p>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSelf"></canvas></div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I checked"
+ data-say="Here's how I checked it. [[all]] For eight people, there are forty thousand, three hundred and twenty ways the names can come out of the hat. I counted every one. [[sim]] Then I ran each way of fixing a bad draw a hundred thousand times. [[test]] Finally, I used a chi-square test. In plain words, it asks: are some people drawing certain names more often than pure chance allows?">
+<div class="wrap">
+ <p class="kick rv">Methodology · count, simulate, test</p>
+ <h2 class="rv" style="--d:1">Every order, <span class="ppl">then 100,000 draws.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <p class="small rv note" style="--d:3">Exact counts for 8 people, simulations for each fix, and a chi-square test of fairness.</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="The jam"
+ data-say="Bottom line first, sir. The usual fix is a trap. [[back]] Someone draws their own name, puts it back, and draws again. [[stuck]] But nine times in a hundred, the last person reaches into the hat and finds only their own name. Everyone has to start over anyway. [[couple]] Add a rule that partners can't draw each other, and it jams twenty-nine times in a hundred.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the put-it-back fix</p>
+ <h2 class="rv" style="--d:1">The last person <span class="bad">gets stuck.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvStuck"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="stuck"><p class="num bad" id="n5a">0%</p><p class="small">jams,<br>8 people</p></div>
+  <div class="rv" data-cue="couple"><p class="num cpl" id="n5b">0%</p><p class="small">jams with<br>4 couples</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="It isn't fair"
+ data-say="Worse, the shortcut isn't fair. [[bars]] Watch who the last person in line ends up buying for. In a fair draw, each of the other seven comes up about fourteen percent of the time. [[skew]] With the put-back fix, it's the person just before them, twenty-two percent of the time. [[test]] The test is not close. A fair draw passes easily. The put-back fix fails it beyond any doubt.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · who the last person gets</p>
+ <h2 class="rv" style="--d:1">The shortcut <span class="pb">picks favourites.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvBias"></canvas></div>
+ <p class="small rv note" style="--d:3">100,000 draws each. Person 8's giftee, by place in line. Chi-square: fair redraw 5.3 (passes, p = 0.51), put-back 5,900 (fails, p ≈ 0).</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Couples"
+ data-say="Couples make it harder. [[pairs]] Take four couples, where nobody can draw themselves or their partner. [[rate]] Now only twelve hat draws in a hundred work. [[tries]] That means about eight and a half full redraws, on average, before you get a good one. Without couples, it's under three. That's the price of a fair draw, and it's worth paying.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · four couples</p>
+ <h2 class="rv" style="--d:1">Couples cost <span class="cpl">redraws.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCpl"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="rate"><p class="num cpl" id="n7a">0%</p><p class="small">of hat draws<br>work</p></div>
+  <div class="rv" data-cue="tries"><p class="num fair" id="n7b">0</p><p class="small">tries on average<br>(2.7 without)</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Loops"
+ data-say="One more surprise. [[loop]] Follow the gifts, person to person. A third of the time, the gifts make one big loop through all eight people. [[pair]] But thirty-nine times in a hundred, at least two people end up buying for each other. [[fix]] If you want one big loop, there's a simple trick. Shuffle the names into a circle, and everyone buys for the next person.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · follow the gifts</p>
+ <h2 class="rv" style="--d:1">One loop, or <span class="cpl">little circles?</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLoop"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="loop"><p class="num cpl" id="n8a">0%</p><p class="small">one big loop</p></div>
+  <div class="rv" data-cue="pair"><p class="num pb" id="n8b">0%</p><p class="small">two buy for<br>each other</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Group size"
+ data-say="How does group size change things? [[size]] The chance of a clean first draw hardly moves. It's thirty-seven percent for six people or sixty. [[jam]] The put-back jam does shrink, from fourteen in a hundred with four people to four in a hundred with twenty. [[loop]] And one big loop gets rarer. Two in three with four people, but only one in seven with twenty.">
+<div class="wrap">
+ <p class="kick rv">Result 5 · bigger groups</p>
+ <h2 class="rv" style="--d:1">Size changes <span class="cpl">the loops,</span> not the odds.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSize"></canvas></div>
+ <p class="small rv note" style="--d:3">Exact values by group size, 3 to 20 people, no couples.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Caveats"
+ data-say="Three caveats. [[shuffle]] All of this assumes a well mixed hat. Folded slips stick together, and the last names in are often the first out. [[peek]] People trade and peek, and no math can stop that. [[small]] And rules can box you in. Two couples alone leave just four allowed draws out of twenty-four, so it's easy to guess who has whom.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="shuffle"><h3>A lazy shuffle</h3><canvas class="mini" id="mn1"></canvas><p class="mute">The math assumes every slip is equally likely. Shake the hat, then shake it again.</p></div>
+  <div class="card rv" data-cue="peek"><h3>Peeking and trading</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Swaps after the draw undo any fairness the draw had.</p></div>
+  <div class="card rv" data-cue="small"><h3>Rules box you in</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Two couples alone: only 4 of 24 draws allowed. Easy to guess.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s11" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] If anyone draws their own name, everyone puts their slip back, and you redraw from scratch. [[b2]] Expect about three tries, or eight with couples. Don't trade a fair game for a quick fix. [[b3]] And if you want one big loop, use the circle trick.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Bad slip? <span class="fair glow">Everyone redraws.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Never put back just one slip.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Expect <b class="fair">~3 tries</b>, <b class="cpl">~8 with couples.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>One big loop? Shuffle into a circle.</span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="I built you a tool for this, called Santa Draw. [[names]] Type in your group, and mark who can't draw whom, like couples. [[draw]] It draws fairly, redrawing from scratch as many times as it takes, and shows you the odds. [[links]] Then it gives each person a private link that shows only their own name. Nobody, not even you, has to see the list. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Santa <span class="fair">Draw.</span></h2>
+ <p class="lead rv" style="--d:2">A fair draw, house rules included, with a private link for everyone.</p>
+ <canvas id="cvTool" class="rv" data-cue="names"></canvas>
+ <a class="open rv" data-cue="links" href="/present/tools/santa-draw/"><span>Open Santa Draw</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="links">Sources: derangement math, Pierre de Montmort (1708) and Leonhard Euler (1753): the chance nobody draws themselves tends to 1/e ≈ 36.8%. All counts (8! = 40,320 orders, 14,833 clean, 4,752 with four couples), the put-back probabilities, the 100,000-draw simulations and the chi-square tests (scipy): my own.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={ppl:"#7dd3fc",bad:"#f87171",pb:"#fbbf24",fair:"#34d399",cpl:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)",slip:"#efe7d6"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const shuffle=(n,R)=>{const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};
+/* a paper slip with a number */
+const slip=(g,x,y,w,h,lab,col,rot=0,ink="#2a241a")=>{g.save();g.translate(x,y);g.rotate(rot);g.fillStyle=col;rr(g,-w/2,-h/2,w,h,3);g.fill();if(lab!==""){F(g,Math.max(8,h*.5),800);T(g,String(lab),0,h*.18,ink,"center")}g.restore()};
+/* a top hat */
+const hat=(g,x,y,s,c)=>{g.fillStyle=c;rr(g,x-s*.5,y-s*.12,s,s*.16,s*.06);g.fill();rr(g,x-s*.32,y-s*.62,s*.64,s*.56,s*.06);g.fill()};
+/* a person */
+const person=(g,x,y,z,c)=>{dot(g,x,y-z*.34,z*.2,c);g.fillStyle=c;rr(g,x-z*.26,y-z*.1,z*.52,z*.46,z*.16);g.fill()};
+
+/* title / end: paper slips drifting down, a few red ones */
+const slipBg=(id,seed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),S=Array.from({length:46},()=>({x:R(),y:R(),v:.02+R()*.04,r:R()*6,vr:(R()-.5)*.8,bad:R()<.14,n:1+Math.floor(R()*8)}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const z=Math.min(34,Math.max(20,w/26));
+  S.forEach(p=>{const y=((p.y+(reduce?0:t*p.v))%1.15-.07)*h,x=p.x*w+Math.sin(t*.6+p.r)*14,f=Math.abs(y/h-.5);if(f<.2&&Math.abs(p.x-.35)<.4)return;g.globalAlpha=.55;slip(g,x,y,z,z*.6,p.n,p.bad?"#5a2a2a":"#2b2e36",p.r+(reduce?0:t*p.vr),p.bad?"#f5b3b3":"#8d919b")});g.globalAlpha=1})};
+slipBg("#cvTitle",7);slipBg("#cvEnd",21);
+
+/* s02: 100 hats, each a real random draw of 8; red if anyone drew themselves */
+(function(){const c=$("#cvHats"),s=c.closest(".slide");let H=[],R=rng(19);const make=()=>{H=Array.from({length:100},()=>{const p=shuffle(8,R);return p.some((v,i)=>v===i)})};make();
+ const st=steps("s02",["hats","fail","any"],{enter(){["#n2a","#n2b","#n2c"].forEach(q=>$(q).textContent="0%")},hats(){make()},fail(){count($("#n2a"),63,{suf:"%"})},any(){count($("#n2b"),63,{suf:"%"});count($("#n2c"),63,{suf:"%"})}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=w>600?20:10,rows=100/cols,top=22,cw=w/cols,ch=(h-top)/rows,z=Math.min(cw,ch)*.78;
+  let shown=0,red=0;H.forEach((bad,i)=>{const x=(i%cols+.5)*cw,y=top+(Math.floor(i/cols)+.5)*ch+z*.25,k=prog(st.hats<0?-1:st.hats+i*14,400);const on=k>0;if(on)shown++;
+   const isRed=on&&bad&&st.fail>=0;if(isRed)red++;const col=!on?"#22242a":isRed?COL.bad:bad&&st.fail<0?COL.ppl:st.fail>=0?COL.fair:COL.ppl;
+   hat(g,x,y,z*(on?.75+.25*k:1),col);
+   if(st.any>=0&&!reduce&&isRed){g.globalAlpha=.25+.2*Math.sin(t*3+i);dot(g,x,y-z*.3,z*.6,COL.bad);g.globalAlpha=1}});
+  F(g,11.5,600);T(g,w>480?"100 families · 8 names each":"100 hats of 8",0,12,COL.lab);if(st.fail>=0){F(g,12,700);T(g,"this run: "+red+" failed",w,12,COL.bad,"right")}})})();
+
+/* s03: how many people draw themselves (8 people): 0,1,2,3,4+ */
+(function(){const c=$("#cvSelf"),s=c.closest(".slide");const D=[36.8,36.8,18.4,6.1,1.9];/* bar heights scale to 40% */const st=steps("s03",["one","big","dist"],{enter(){$("#eq3").innerHTML='<span class="ppl">8 people</span> × <span class="bad">1 in 8</span> = 1 on average'},big(){$("#eq3").innerHTML='<span class="ppl">20 people</span> × <span class="bad">1 in 20</span> = 1 on average'}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  /* top strip: a row of people, about one of them lit red */
+  const n=st.big>=0?20:8,z=Math.min(28,(w-20)/n/1.25),y0=z*.9;const hot=Math.floor(((reduce?0:t)*.8)%n);
+  for(let i=0;i<n;i++){const x=(i+.5)*w/n;const k=st.one>=0?1:.35;g.globalAlpha=k;person(g,x,y0,z,i===hot&&st.one>=0?COL.bad:COL.ppl);g.globalAlpha=1}
+  const m={l:8,r:8,t:y0+z*1.1+24,b:24},bw=(w-m.l-m.r)/5;
+  D.forEach((v,i)=>{const k=prog(st.dist<0?-1:st.dist+i*160,900,ease.inOut),bh=(h-m.t-m.b)*v/46*k,x=m.l+i*bw+bw*.15,y=h-m.b-bh;g.fillStyle=i===0?COL.fair:COL.bad;g.globalAlpha=i===0?1:.55+.12*(4-i);rr(g,x,y,bw*.7,bh,5);g.fill();g.globalAlpha=1;
+   F(g,11.5,600);T(g,["nobody","1","2","3","4+"][i],x+bw*.35,h-8,COL.lab,"center");if(k>.3){F(g,13,700);T(g,Math.round(v*k)+"%",x+bw*.35,y-6,i===0?COL.fair:"#fff","center")}});
+  if(st.dist>=0){F(g,11.5,600);T(g,w>480?"how many draw themselves · 8 in the hat":"how many draw themselves",0,m.t-12,COL.lab)}})})();
+
+/* s04: three panels: orders counted, draws simulated, the test */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide");const st=steps("s04",["all","sim","test"]);
+ const chi=(x,k)=>Math.pow(x,k/2-1)*Math.exp(-x/2);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const wide=w>560,pw=wide?(w-24)/3:w,ph=wide?h:(h-16)/3;
+  const P=i=>wide?[i*(pw+12),0]:[0,i*(ph+8)];
+  /* panel 1: dot field of 40,320 orders (one dot = 40) */
+  {const[x0,y0]=P(0);g.fillStyle="#101114";rr(g,x0,y0,pw,ph,10);g.fill();const k=prog(st.all,2200,ease.inOut),N=1008,cols=wide?28:72,rows=Math.ceil(N/cols),cs=Math.min((pw-16)/cols,(ph-34)/rows);const R=rng(3);
+   for(let i=0;i<N;i++){const on=i/N<k,clean=R()<.368;if(!on)continue;g.fillStyle=clean?COL.fair:"#3a3d46";g.fillRect(x0+8+(i%cols)*cs,y0+26+Math.floor(i/cols)*cs,Math.max(1,cs-1),Math.max(1,cs-1))}
+   F(g,11.5,700);T(g,Math.round(40320*k).toLocaleString()+" orders",x0+8,y0+16,st.all>=0?"#fff":COL.lab);if(k>=1)T(g,"14,833 clean",x0+pw-8,y0+16,COL.fair,"right")}
+  /* panel 2: counter + streaming slips */
+  {const[x0,y0]=P(1);g.fillStyle="#101114";rr(g,x0,y0,pw,ph,10);g.fill();const k=prog(st.sim,2400,ease.inOut);F(g,Math.min(26,ph*.28),800);T(g,Math.round(100000*k).toLocaleString(),x0+pw/2,y0+ph*.52,st.sim>=0?COL.ppl:"#3a3d46","center");F(g,11.5,600);T(g,"simulated draws per fix",x0+pw/2,y0+ph*.52+18,COL.lab,"center");
+   if(st.sim>=0&&!reduce){for(let i=0;i<6;i++){const u=(t*.9+i/6)%1;g.globalAlpha=Math.sin(u*Math.PI)*.8;slip(g,x0+12+u*(pw-24),y0+ph*.18,16,10,"",i%3?COL.slip:COL.pb,u*3);g.globalAlpha=1}}}
+  /* panel 3: chi-square curve, fair zone, the two scores */
+  {const[x0,y0]=P(2);g.fillStyle="#101114";rr(g,x0,y0,pw,ph,10);g.fill();const k=prog(st.test,1400,ease.inOut);const X=v=>x0+10+v/22*(pw-20),Y=v=>y0+ph-16-v/.16*(ph-34);
+   g.strokeStyle=st.test>=0?COL.fair:"#3a3d46";g.lineWidth=2;g.beginPath();for(let v=.1;v<=22*k+.01;v+=.2){const y=Y(chi(v,6)/(Math.pow(2,3)*2));v<.2?g.moveTo(X(v),y):g.lineTo(X(v),y)}g.stroke();g.lineWidth=1;
+   F(g,11,600);T(g,"chi-square test",x0+10,y0+16,COL.lab);if(k>=1){g.fillStyle="rgba(52,211,153,.12)";g.fillRect(X(0),y0+22,X(12.6)-X(0),ph-38);T(g,"fair zone",X(6),y0+ph-4,COL.fair,"center");
+    g.strokeStyle=COL.pb;g.setLineDash([4,4]);g.beginPath();g.moveTo(x0+pw-14,y0+22);g.lineTo(x0+pw-14,y0+ph-16);g.stroke();g.setLineDash([]);T(g,"5,900 →",x0+pw-18,y0+34,COL.pb,"right")}}})})();
+
+/* s05: put-back draws played live; the last person sometimes holds only their own name */
+(function(){const c=$("#cvStuck"),s=c.closest(".slide");let R=rng(41),run=null,tally={n:0,stuck:0};
+ const newRun=()=>{const rem=[...Array(8).keys()],draws=[];let jam=false;for(let i=0;i<8;i++){const ok=rem.filter(j=>j!==i);if(!ok.length){jam=true;break}const j=ok[Math.floor(R()*ok.length)];draws.push({who:i,got:j,back:rem.includes(i)&&R()<1/rem.length});rem.splice(rem.indexOf(j),1)}run={t0:now(),draws,jam};};
+ /* bias toward showing a jam now and then so the picture matches the words */
+ const st=steps("s05",["back","stuck","couple"],{enter(){$("#n5a").textContent="0%";$("#n5b").textContent="0%";tally={n:0,stuck:0};newRun()},stuck(){count($("#n5a"),9,{suf:"%"});forceJam()},couple(){count($("#n5b"),29,{suf:"%"})}});
+ const forceJam=()=>{for(let k=0;k<200;k++){newRun();if(run.jam)break}};newRun();
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);if(!run)return;const SP=reduce?99:520,el=(now()-run.t0)/SP,z=Math.min(46,h*.17,w/12),rowY=h*.42,hx=w/2,hy=h*.86;
+  const D=run.draws,n=D.length;const shown=Math.min(n,Math.floor(el));
+  for(let i=0;i<8;i++){const x=(i+.5)*w/8;const d=D[i];const done=i<shown;const active=i===shown&&!(run.jam&&i===n&&el>n+.6);
+   person(g,x,rowY,z,i===7&&run.jam&&el>n+.3?COL.bad:active?"#fff":COL.ppl);F(g,10.5,700);T(g,"#"+(i+1),x,rowY+z*.75,COL.lab,"center");
+   if(done){const a=cl(el-i);slip(g,x,mix(hy,rowY-z*1.1,ease.out(cl(a*1.6))),z*.9,z*.55,d.got+1,COL.slip,0);if(d.back&&a<1&&st.back>=0){F(g,10,700);T(g,"put back",x,rowY-z*1.7,COL.pb,"center")}}}
+  hat(g,hx,hy,Math.min(110,h*.36),"#2b2e36");
+  if(run.jam&&el>n+.3){const k=cl((el-n-.3)*2);g.globalAlpha=k;slip(g,(7.5)*w/8,rowY-z*1.1,z*.9,z*.55,8,COL.bad,.1,"#fff");F(g,12.5,800);T(g,"only #8 left:",8,h-22,COL.bad);T(g,"jammed",8,h-6,COL.bad);g.globalAlpha=1}
+  if(el>n+2.4){tally.n++;if(run.jam)tally.stuck++;newRun()}
+  F(g,11.5,600);T(g,"put it back and draw again",0,14,COL.pb)})})();
+
+/* s06: last person's giftee, fair vs put-back */
+(function(){const c=$("#cvBias"),s=c.closest(".slide");const FA=[14.2,14.1,14.3,14.3,14.4,14.3,14.4],PB=[11.5,11.8,12.2,12.7,13.7,15.7,22.3];const st=steps("s06",["bars","skew","test"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:30,r:8,t:40,b:24},gw=(w-m.l-m.r)/7,Y=v=>h-m.b-v/25*(h-m.t-m.b);
+  [0,10,20].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();F(g,10.5);T(g,v+"%",m.l-4,Y(v)+4,COL.lab,"right")});
+  g.strokeStyle=COL.soft;g.setLineDash([5,5]);g.beginPath();g.moveTo(m.l,Y(14.3));g.lineTo(w-m.r,Y(14.3));g.stroke();g.setLineDash([]);
+  for(let i=0;i<7;i++){const x=m.l+i*gw,bw=gw*.36;const a=prog(st.bars<0?-1:st.bars+i*90,800,ease.inOut),b=prog(st.skew<0?-1:st.skew+i*90,900,ease.inOut);
+   g.fillStyle=COL.fair;rr(g,x+gw*.1,Y(FA[i]*a),bw,Y(0)-Y(FA[i]*a),3);g.fill();
+   g.fillStyle=COL.pb;rr(g,x+gw*.1+bw+2,Y(PB[i]*b),bw,Y(0)-Y(PB[i]*b),3);g.fill();
+   F(g,10.5,600);T(g,"#"+(i+1),x+gw*.5,h-8,i===6&&st.skew>=0?COL.pb:COL.lab,"center")}
+  if(st.skew>=0){const x=m.l+6*gw+gw*.1+gw*.36+2+gw*.18,y=Y(22.3);F(g,12,800);T(g,"22%",x,y-6,COL.pb,"center")}
+  F(g,11,700);T(g,"■ fair redraw",0,12,COL.fair);T(g,"■ put-back",112,12,COL.pb);T(g,"-- fair 14.3%",w,12,COL.soft,"right");
+  if(st.test>=0){const k=prog(st.test,700,ease.back);g.globalAlpha=cl(k);F(g,11.5,800);T(g,"test: fair passes · put-back fails",0,30,"#fff");g.globalAlpha=1}})})();
+
+/* s07: live full redraws with 4 couples until one works */
+(function(){const c=$("#cvCpl"),s=c.closest(".slide");let R=rng(77),tries=[],t0=0,tot={d:0,ok:0};
+ const bad=(i,j)=>i===j||j===(i^1);
+ const one=()=>{const p=shuffle(8,R);return p.every((v,i)=>!bad(i,v))};
+ const st=steps("s07",["pairs","rate","tries"],{enter(){$("#n7a").textContent="0%";$("#n7b").textContent="0";tries=[];t0=now()},rate(){count($("#n7a"),12,{suf:"%"})},tries(){count($("#n7b"),8.5,{dec:1})}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const z=Math.min(26,w/14);
+  /* the four couples, joined by violet links */
+  for(let k=0;k<4;k++){const cx=(k+.5)*w/4,y=z*1.1;const on=prog(st.pairs<0?-1:st.pairs+k*150,600);g.globalAlpha=.35+.65*on;person(g,cx-z*.55,y,z,COL.ppl);person(g,cx+z*.55,y,z,COL.ppl);g.strokeStyle=COL.cpl;g.lineWidth=2.5;g.beginPath();g.moveTo(cx-z*.5,y+z*.55);g.quadraticCurveTo(cx,y+z*1.05,cx+z*.5,y+z*.55);g.stroke();g.lineWidth=1;g.globalAlpha=1}
+  if(st.rate<0)return;
+  /* tries stream: a slip per full redraw, red until one works */
+  const per=reduce?0:260;const want=reduce?20:Math.floor((now()-st.rate)/per);while(tries.length<want){const ok=one();tries.push(ok);tot.d++;if(ok)tot.ok++;if(tries.length>60)tries.splice(0,tries.length-60)}
+  const cols=w>600?20:12,top=z*2.6,cw=w/cols,rh=Math.min(48,(h-top-22)/3);
+  tries.slice(-cols*3).forEach((ok,i)=>{const x=(i%cols+.5)*cw,y=top+Math.floor(i/cols)*rh+rh/2;slip(g,x,y,Math.min(cw*.8,48),rh*.6,ok?"✓":"×",ok?COL.fair:"#3a2526",0,ok?"#03140c":COL.bad)});
+  F(g,11.5,700);T(g,"live: "+tot.ok+" good of "+tot.d+" full redraws",0,h-4,COL.soft)})})();
+
+/* s08: gift arrows around a circle */
+(function(){const c=$("#cvLoop"),s=c.closest(".slide");const LOOP=[3,6,0,5,1,7,4,2],PAIR=[1,0,4,6,2,7,3,5];
+ const st=steps("s08",["loop","pair","fix"],{enter(){$("#n8a").textContent="0%";$("#n8b").textContent="0%"},loop(){count($("#n8a"),34,{suf:"%"})},pair(){count($("#n8b"),39,{suf:"%"})}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cx=w/2,cy=h/2+4,r=Math.min(w*.4,h*.38),z=Math.min(24,r*.32);
+  const mode=st.fix>=0?"fix":st.pair>=0?"pair":"loop";const P=mode==="pair"?PAIR:mode==="fix"?[1,2,3,4,5,6,7,0]:LOOP;
+  const pos=i=>{const a=-Math.PI/2+i/8*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+  const t0=mode==="fix"?st.fix:mode==="pair"?st.pair:st.loop;const k=t0<0?0:reduce?8:Math.min(8,(now()-t0)/380);
+  /* order arrows as you'd follow them */
+  let order=[];if(mode==="pair"){order=[0,1,2,4,3,6,5,7]}else{let j=0;for(let q=0;q<8;q++){order.push(j);j=P[j]}}
+  order.forEach((i,q)=>{const a=cl(k-q);if(a<=0)return;const[x1,y1]=pos(i),[x2,y2]=pos(P[i]);const mutual=P[P[i]]===i;const col=mode==="pair"&&mutual?COL.pb:COL.cpl;
+   const mx=mix(x1,x2,.5)+(cy-mix(y1,y2,.5))*.12,my=mix(y1,y2,.5)-(cx-mix(x1,x2,.5))*.12;g.strokeStyle=col;g.lineWidth=2.4;g.globalAlpha=.9;g.beginPath();g.moveTo(x1,y1);
+   const ex=mix(x1,x2,a),ey=mix(y1,y2,a);g.quadraticCurveTo(mix(x1,mx,a),mix(y1,my,a),ex,ey);g.stroke();
+   if(a>=1){const ang=Math.atan2(y2-my,x2-mx),hx=x2-Math.cos(ang)*z*.75,hy=y2-Math.sin(ang)*z*.75;g.fillStyle=col;g.beginPath();g.moveTo(hx,hy);g.lineTo(hx-Math.cos(ang-.45)*9,hy-Math.sin(ang-.45)*9);g.lineTo(hx-Math.cos(ang+.45)*9,hy-Math.sin(ang+.45)*9);g.fill()}g.globalAlpha=1;g.lineWidth=1});
+  for(let i=0;i<8;i++){const[x,y]=pos(i);dot(g,x,y,z*.62,"#121316");person(g,x,y+z*.15,z*.9,COL.ppl)}
+  F(g,11.5,700);T(g,mode==="fix"?"circle trick: shuffle, give to the next seat":mode==="pair"?"little circles: some buy for each other":"one big loop through all 8",0,12,mode==="pair"?COL.pb:COL.cpl)})})();
+
+/* s09: small pictures */
+(function(){const s=$("#s10"),st=steps("s10",["shuffle","peek","small"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const zz=Math.min(26,w/10);for(let i=0;i<8;i++){const j=reduce?0:Math.sin(t*2+i*1.7)*(st.shuffle>=0?4:1);slip(g,(i+.6)*w/8.4,h/2+j,zz,zz*.55,"",i<3?COL.pb:COL.slip,j*.05)}
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const u=reduce?.5:(Math.sin(t*1.4)+1)/2;slip(g,mix(w*.3,w*.7,u),h*.35,28,16,"",COL.slip,0);slip(g,mix(w*.7,w*.3,u),h*.68,28,16,"",st.peek>=0?COL.pb:COL.slip,0);
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const sw=w/24;for(let i=0;i<24;i++){const okk=i===3||i===9||i===14||i===20,k=st.small>=0?1:0;slip(g,(i+.5)*sw,h/2,sw*.8,Math.min(h*.6,sw*1.2),"",okk&&k?COL.fair:okk?"#4a4d55":"#2b2e36",0)}})})();
+
+/* s09: group size curves */
+(function(){const c=$("#cvSize"),s=c.closest(".slide");const N=[3,4,5,6,8,10,12,15,20],CL=[33.3,37.5,36.7,36.8,36.8,36.8,36.8,36.8,36.8],JM=[25,13.9,13.2,11.3,9.0,7.6,6.5,5.4,4.2],LP=[100,66.7,54.5,45.3,34.0,27.2,22.7,18.1,13.6];const st=steps("s09",["size","jam","loop"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:36,r:12,t:20,b:26},X=n=>m.l+(n-3)/17*(w-m.l-m.r),Y=v=>h-m.b-v/100*(h-m.t-m.b);
+  F(g,10.5);[0,25,50,75,100].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();T(g,v+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  [4,8,12,16,20].forEach(n=>T(g,String(n),X(n),h-10,COL.lab,"center"));
+  const line=(D,t0,col,lab,lx)=>{const k=prog(t0,1500,ease.inOut);if(k<=0)return;const last=Math.max(1,Math.floor(k*(D.length-1)))+(k>=1?0:0);g.strokeStyle=col;g.lineWidth=3;g.lineJoin="round";g.beginPath();
+   const xmax=3+17*k;let px=0,py=0;for(let i=0;i<D.length;i++){if(N[i]>xmax){const a=(xmax-N[i-1])/(N[i]-N[i-1]),v=D[i-1]+(D[i]-D[i-1])*a;g.lineTo(X(xmax),Y(v));px=X(xmax);py=Y(v);break}const x=X(N[i]),y=Y(D[i]);i?g.lineTo(x,y):g.moveTo(x,y);px=x;py=y}g.stroke();g.lineWidth=1;dot(g,px,py,4.5,col);
+   if(k>=1){F(g,11.5,700);T(g,lab,X(lx[0]),Y(lx[1]),col,lx[2]||"left")}};
+  line(CL,st.size,COL.fair,"clean first draw ~37%",[20,44,"right"]);line(JM,st.jam,COL.pb,"put-back jams",[3.5,1]);line(LP,st.loop,COL.cpl,"one big loop",[6,72]);
+  if(st.loop>=0&&prog(st.loop,1500)>=1){F(g,12,800);T(g,"1 in 7",X(20)-6,Y(13.6)-10,COL.cpl,"right")}})})();
+
+/* tool preview: name slips, a fair redraw counter, private links */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const NM=["Mom","Dad","Kate","Sam","Ana","Jo","Lee","Max"];const st=steps("tool",["names","draw","links"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#f4efe4";rr(g,0,0,w,h,12);g.fill();const pad=14;F(g,11.5,800);T(g,"SANTA DRAW",pad,pad+8,"#7a3b32");
+  const cols=4,cw=(w-pad*2)/cols,rh=(h-pad*2-30)/2;
+  NM.forEach((n,i)=>{const x=pad+(i%cols)*cw+cw/2,y=pad+26+Math.floor(i/cols)*rh+rh*.42,flip=st.draw>=0?prog(st.draw+i*120,500):0;const k=prog(st.names<0?-1:st.names+i*80,400);g.globalAlpha=.3+.7*k;
+   g.fillStyle=i%2?"#e7dfcd":"#ece5d5";rr(g,x-cw*.44,y-rh*.34,cw*.88,rh*.68,6);g.fill();F(g,Math.min(14,cw*.15),800);T(g,n,x,y-2,"#2a241a","center");
+   if(i%2===0&&i<7){g.strokeStyle="#7c5cc4";g.lineWidth=2;g.beginPath();g.moveTo(x+cw*.3,y+rh*.24);g.lineTo(x+cw*.7,y+rh*.24);g.stroke();g.lineWidth=1}
+   if(flip>0){F(g,10.5,700);g.globalAlpha=flip;T(g,st.links>=0?"link ↗":"→ ? ?",x,y+rh*.2,st.links>=0?"#1f6b4b":"#7a3b32","center")}g.globalAlpha=1});
+  if(st.draw>=0){const n=Math.min(9,1+Math.floor((now()-st.draw)/240));F(g,11.5,800);T(g,n<9?"TRY "+n+" ×":"TRY 9 ✓ FAIR",w-pad,pad+8,n<9?"#b4473b":"#1f6b4b","right")}})})();
+})();
+</script>
+</body>
+</html>
