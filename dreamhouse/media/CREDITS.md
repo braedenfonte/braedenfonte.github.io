@@ -106,3 +106,11 @@ Mint CC0 models, optimized for the browser
 - [Fir Tree](https://mint.gg/free-3d-models/fir-tree)
 
 [Poly Haven Shrub 02](https://polyhaven.com/a/shrub_02), CC0. One variant converted to GLB with WebP textures.
+
+## Play and bedroom props
+
+Optimized Mint CC0 models
+
+- [RC car](https://mint.gg/free-3d-models/remote-control-car)
+- [Shortboard](https://mint.gg/free-3d-models/shortboard-surfboard)
+- [Red go-kart](https://mint.gg/free-3d-models/red-go-kart)

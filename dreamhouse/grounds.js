@@ -20,7 +20,7 @@ export function addGrounds(K, h){
     lathe("lstone", LC[0], GY, LC[1], [[3.2, 0], [3.2, .55], [2.9, .6], [2.9, .3], [.001, .3]], 48); lathe("pooltile", LC[0], GY + .29, LC[1], [[2.88, .2], [.001, .2]], 40);
     lathe("cap", LC[0], GY + .3, LC[1], [[.35, 0], [.3, 1.1], [1.2, 1.15], [1.15, 1.3], [.2, 1.3], [.16, 2.1], [.7, 2.15], [.65, 2.3], [.1, 2.3], [.06, 2.9], [.001, 3]], 32);
     for (let i = 0; i < 10; i++){ const a = (i + .5)/10*2*PI, x = LC[0] + Math.cos(a)*(LR1 + 1.3), z = LC[1] + Math.sin(a)*(LR1 + 1.3); if (z < LC[1] + 2 || Math.abs(x - LC[0]) < 6 || (x > -3 && z > 33)) continue; lantern(x, GY, z, 1, 4); }
-    for (let i = 0; i < 12; i++){ const a = (i + .5)/12*2*PI, r = 5.2; cards(LC[0] + Math.cos(a)*r, GY + .3, LC[1] + Math.sin(a)*r, .6, 30, .3, [.8, 1, .7]); } });
+  });
   post(LC[0], LC[1], 3.4, -1, 3);
   // the road out: from the far side of the ring, downhill and away
   zone("out", () => sheet("asphalt", 2, 30, (s, q) => { const z = 37 + q*96, x = -13 + Math.sin(q*2.6)*12 + (s - .5)*6.6; return [x, land(x, z) + .05, z]; }, { flip: true, uv: (s, q, p) => [p[0]*.5, -p[2]*.5] }));

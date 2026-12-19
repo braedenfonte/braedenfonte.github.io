@@ -10,6 +10,7 @@ export function interiors(H, add){
   for(const room of H.wing){
     const { x,z,hw,D,bx } = room.frame, bed=x+bx, lake=z-D, west=x-hw, desk=z-1.7;
     const put=(name,px,h,pz,size,yaw=0,solid=false,shadow=true)=>add([name,room.zone,[px,room.y+h,pz],size,yaw,solid,shadow]);
+    if(room.id==="owen")put("shortboard-surfboard",x+1.55,.035,z-5.4,[.58,.18,2.08],-1.16,false,false);
     put(beds[room.id],bed,.155,lake+1.15,[1.97,1.17,2.21],0,false,false);
     for(const s of [-1,1]){
       put("wooden-nightstand",bed+s*1.31,0,lake+.27,[.53,.58,.44]);
@@ -50,7 +51,7 @@ export function interiors(H, add){
   lower("thr","striped-popcorn-bucket",-10,1.6,4.3,[.23,.27,.23],0,false);
   for(const [i,name] of ["arcade-claw-machine","pinball-machine","retro-jukebox","pinball-machine"].entries()){
     const pin=name==="pinball-machine";
-    lower("game",name,-7.6+i*1.2,0,pin?4.08:4.32,[.825,pin?1.7:1.91,pin?1.43:.91],Math.PI);
+    lower("game",name,-3.8+i*1.2,0,pin?4.08:4.32,[.825,pin?1.7:1.91,pin?1.43:.91],Math.PI);
   }
   lower("game","round-dartboard",-8.78,1.73,-5.5,[.527,.527,.072],Q,false,false);
   for(let i=0;i<6;i++){

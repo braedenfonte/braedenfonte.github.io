@@ -1,13 +1,13 @@
 /* The Compound's lower level, under the main house: the game room (arcade, poker, darts, beer pong), the home theater,
    the golf simulator, the speakeasy behind a bookshelf, and a secret tunnel from a hollow wall panel to the garage lounge.
-   The stair comes down from the library's east end. Bookshelf and panel move in sportsapp.js (H.sliders). */
+   The stair comes down from the great room beside the kitchen. Bookshelf and panel move in sportsapp.js (H.sliders). */
 export function addLower(K, h){
   const { at, zone, quad, box, cbox, soft, lathe, cyl, ball, tube, sheet, wall, block, blockAt, floor, light, rnd, seed } = K, PI = Math.PI;
   const { can, WARM } = h, BY = -3.6, CH = BY + 3, T = .3, zones = [], Z = (x0, z0, x1, z1, n) => zones.push([x0, z0, x1, z1, BY - .5, -.35, n]);
   const R = (z, m = "wall", t) => [z, m, t], COOL = [.8, .9, 1];
   const fl = (z, m, x0, z0, x1, z1, y = BY) => { zone(z, () => quad(m, [x0, y, z1], [x1 - x0, 0, 0], [0, 0, z0 - z1], { step: .45 })); floor(x0, z0, x1, z1, y); };
   const cl = (z, m, x0, z0, x1, z1, y = CH) => zone(z, () => quad(m, [x0, y, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0], { step: .6 }));
-  const S1 = { x0: 10.55, x1: 11.85, zt: 3.4, zb: -1.6 };
+  const S1 = { x0:-6.2, x1:-4.5, zt:-2.9, zb:2.1 };
 
   /* ---------- shell: outer walls, rooms, floors and ceilings ---------- */
   wall("z", -22, T, -8, 5, BY, -.3, [], R("thr", "rug"), R("thr")); wall("z", -22, T, -20, -8, BY, -.3, [], R("bar", "timber"), R("bar"));
@@ -18,19 +18,31 @@ export function addLower(K, h){
   wall("x", -8, T, -22, -4, BY, CH, [[-7.2, -5.6, BY, BY + 2.3]], R("game"), R("bar", "timber")); wall("x", -8, T, -4, 12, BY, CH, [[4, 5.6, BY, BY + 2.3]], R("game"), R("gsim"));
   wall("z", -4, T, -20, -8, BY, CH, [], R("gsim"), R("bar", "timber"));
   fl("game", "wood", -9, -8, 12, 5); fl("thr", "rug", -22, -8, -9, 5); fl("bar", "wood", -22, -20, -4, -8); fl("gsim", "court", -4, -20, 12, -8);
-  cl("game", "ceil", -9, -8, S1.x0, 5); cl("game", "ceil", S1.x1, -8, 12, 5); cl("game", "ceil", S1.x0, -8, S1.x1, S1.zb - .05); cl("thr", "black", -22, -8, -9, 5); cl("bar", "ceilwood", -22, -20, -4, -8); cl("gsim", "ceil", -4, -20, 12, -8);
+  cl("game", "ceil", -9, -8, S1.x0, 5); cl("game", "ceil", S1.x1, -8, 12, 5); cl("game", "ceil", S1.x0, -8, S1.x1, S1.zt); cl("game","ceil",S1.x0,S1.zb,S1.x1,5); cl("thr", "black", -22, -8, -9, 5); cl("bar", "ceilwood", -22, -20, -4, -8); cl("gsim", "ceil", -4, -20, 12, -8);
   Z(-9, -8, 12, 5, "game"); Z(-22, -8, -9, 5, "thr"); Z(-22, -20, -4, -8, "bar"); Z(-4, -20, 12, -8, "gsim");
 
-  /* ---------- the stair down from the library ---------- */
-  zone("game", () => { const n = 18; for (let i = 0; i < n; i++){ const z1 = S1.zt - i*(S1.zt - S1.zb)/n, z0 = z1 - (S1.zt - S1.zb)/n, y = -(i + 1)*3.6/n; box("oak", S1.x0, y - .06, z0, S1.x1, y + .02, z1); }
-    { const ty = z => BY + (z - S1.zb)/(S1.zt - S1.zb)*3.6, X = S1.x0 - .06, Zb = S1.zb + .05;   // under the stair: a painted wall, an oak stringer and a glass rail that follows the steps down
-      sheet("wall", 12, 4, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X, BY + q*(ty(z) - .12 - BY), z]; }, { both: true });
-      sheet("oak", 12, 1, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X - .015, ty(z) - .12 + q*.26, z]; }, { both: true });
-      sheet("glass", 1, 1, (u, q) => { const z = Zb + (S1.zt - Zb)*u; return [X, ty(z) + .14 + q*.86, z]; }, { both: true }); tube("chrome", [[X, BY + 1.02, Zb], [X, 1.02, S1.zt]], .025, 8); }
-    quad("glass", [S1.x0 - .05, 0, S1.zb - .05], [0, 0, S1.zt - S1.zb + .05], [0, 1.05, 0], { step: 9 }); quad("glass", [S1.x0, 0, S1.zb - .05], [S1.x1 - S1.x0, 0, 0], [0, 1.05, 0], { step: 9 });
-    box("chrome", S1.x0 - .07, 1.03, S1.zb - .08, S1.x0 - .02, 1.08, S1.zt); box("chrome", S1.x0, 1.03, S1.zb - .08, S1.x1, 1.08, S1.zb - .03);
-    for (let i = 0; i < 6; i++){ const z = S1.zt - .5 - i*.85, y = -3.6*(S1.zt - z)/(S1.zt - S1.zb); quad("led", [S1.x1 - .01, y + .3, z - .2], [0, 0, .4], [0, .04, 0], { t: [1, .8, .55] }); } });
-  block(S1.x0 - .15, S1.zb - .1, S1.x0 - .02, S1.zt, -.2, 1.1); block(S1.x0 - .15, S1.zb + .3, S1.x0 - .02, S1.zt, BY, -.2); block(S1.x0, S1.zb - .1, S1.x1, S1.zb - .02, -.2, 1.1);
+  /* Direct access off the great room, next to the kitchen. */
+  zone("game",()=>{
+    const {x0,x1,zt,zb}=S1, step=(zb-zt)/18;
+    for(let i=0;i<18;i++){
+      const z=zt+i*step, y=(i+1)*BY/18;
+      box("oak",x0,y-.055,z,x1,y,z+step);
+      box("wood",x0,y,z,x1,y+.2,z+.035);
+      if(i%3===1){box("led",x0+.07,y+.024,z-.005,x1-.07,y+.045,z,{t:[1,.72,.38]}); light(x0+.8,y+.18,z-.13,.29,WARM);}
+    }
+    for(const x of [x0-.045,x1+.045]){
+      box("wall",x-.045,BY,zt,x+.045,0,zb);
+      quad("glass",[x,0,zt],[0,0,zb-zt],[0,1.04,0],{both:true,step:9});
+      box("oak",x-.045,1.04,zt,x+.045,1.1,zb);
+      block(x-.045,zt,x+.045,zb,BY,1.1);
+    }
+    box("wall",x0,BY,zt-.08,x1,0,zt);
+    block(x0,zt-.08,x1,zt,BY,-.3);
+    box("wood",x0,CH,zb,x1,0,zb+.08);
+    quad("glass",[x0,0,zb],[x1-x0,0,0],[0,1.04,0],{both:true,step:9});
+    box("oak",x0,1.04,zb,x1,1.1,zb+.08);
+    block(x0,zb,x1,zb+.08,CH,1.1);
+  });
 
   /* ---------- game room: arcade row, poker table, darts, beer pong, a sectional and a neon sign ---------- */
   zone("game", () => { for (const [x, z] of [[-6, 2], [-1, 2], [4, 2], [-6, -4], [-1, -4], [4, -4], [8.5, -5]]) can(x, CH, z, 3);
@@ -88,10 +100,10 @@ export function addLower(K, h){
   const sliders = [{ id: "bookshelf", label: "Pull the red book", open: "Close the bookshelf", box: [-7.2, BY, -8.15, -5.6, BY + 2.3, -7.85], kind: "shelf", slide: [1.6, 0, 0], col: shelfCol, at: [-6.1, BY + 1.45, -7.75], say: "The whole shelf rolls aside. A speakeasy." },
     { id: "panel", label: "Knock on this panel", open: "Close the panel", box: [11.85, BY, -6.6, 12.15, BY + 2.3, -5], kind: "panel", slide: [0, 0, 1.6], col: panelCol, at: [11.8, BY + 1.3, -5.8], say: "Hollow. It slides open onto a tunnel to the garage." }];
   const stairY = (x, z, y) => { let v = null;
-    if (x >= S1.x0 - .02 && x <= S1.x1 + .02 && z >= S1.zb - .02 && z <= S1.zt + .02) v = Math.min(0, Math.max(BY, -3.6*(S1.zt - z)/(S1.zt - S1.zb)));
+    if (x >= S1.x0 - .02 && x <= S1.x1 + .02 && z >= S1.zt - .02 && z <= S1.zb + .02) v = Math.min(0, Math.max(BY, -3.6*(S1.zt - z)/(S1.zt - S1.zb)));
     return v !== null && v <= y + .55 ? v : null; };
   zones.sort((a, b) => (a[2] - a[0])*(a[3] - a[1]) - (b[2] - b[0])*(b[3] - b[1]));
-  const rooms = [{ name: "Basement game room", at: [2, BY, 3.4], look: [3.5, BY + .9, -1.5] }, { name: "Home theater", at: [-12.5, BY + .8, -1.5], look: [-21.8, BY + 1.6, -1.5] }, { name: "Golf simulator", at: [4, BY, -11], look: [4, BY + 1.3, -19.8] }];
+  const rooms = [{ name: "Basement game room", at: [2, BY, 3.4], look: [3.5, BY + .9, -1.5] }, { name: "Home theater", at: [-12.5, BY + .8, -1.5], look: [-21.8, BY + 1.6, -1.5] }, { name: "Golf simulator", at: [4, BY, -11], look: [4, BY + 1.3, -19.8] }, {name:"Basement stairs", at:[-5.35,0,-4.2], look:[-5.35,-.5,-.6]}];
   const zinfo = { game: { probe: [2, BY + 1.6, -1], exp: 1.15 }, thr: { probe: [-15, BY + 1.6, -1.5], exp: 1.3 }, bar: { probe: [-14, BY + 1.6, -13], exp: 1.35 }, gsim: { probe: [4, BY + 1.6, -13], exp: 1.15 }, tun: { probe: [24, BY + 1.4, -5.8], exp: 1.3 } };
   return { zones, rooms, zinfo, stairY, sliders, golfsim: [4, BY + .07, -13.7] };
 }

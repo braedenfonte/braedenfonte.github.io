@@ -1,20 +1,20 @@
-import { furnish } from "./collection.js?v=20261217w5";
+import { furnish } from "./collection.js?v=20261217x6";
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217w5";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217x6";
 
-const V = "?v=20261217w5";
+const V = "?v=20261217x6";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
   /* ---------- library, west end: a reading lounge by the shelves ---------- */
-  { m: "sofa_02", p: [-4.6, 0, 2.6], ry: Math.PI, z: "lib" },
-  { m: "ArmChair_01", p: [-6.6, 0, .4], ry: Math.PI*.7, z: "lib" },
-  { m: "ArmChair_01", p: [-2.6, 0, .4], ry: -Math.PI*.7, z: "lib" },
-  { m: "coffee_table_round_01", p: [-4.6, 0, 1], z: "lib" },
-  { m: "Ottoman_01", p: [-4.6, 0, -.6], z: "lib" },
-  { m: "side_table_01", p: [-6.4, 0, 2.7], z: "lib" },
+  { m: "sofa_02", p: [-2.35, 0, 2.6], ry: Math.PI, z: "lib" },
+  { m: "ArmChair_01", p: [-3.68, 0, .4], ry: Math.PI*.7, z: "lib" },
+  { m: "ArmChair_01", p: [-.8, 0, .4], ry: -Math.PI*.7, z: "lib" },
+  { m: "coffee_table_round_01", p: [-2.35, 0, 1], z: "lib" },
+  { m: "Ottoman_01", p: [-2.35, 0, -.6], z: "lib" },
+  { m: "side_table_01", p: [-4.1, 0, 2.9], z: "lib" },
   { m: "potted_plant_04", p: [-7.4, 0, -2.65], z: "lib" },
   /* ---------- library, middle: the existing leather sofa gets a table and chairs ---------- */
   { m: "round_wooden_table_01", p: [3, 0, -.9], z: "lib" },

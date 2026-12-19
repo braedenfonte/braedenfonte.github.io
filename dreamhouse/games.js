@@ -1,7 +1,7 @@
 /* Things you do on the extra levels (levels.js has the geometry): the elevator's floor buttons, the bookshelf door to the speakeasy,
    the theater, the lounge TV, the arcade (two cabinets open the site's own games), the hot tub, the diving board and slide, and three
    mini-games with scores: beer pong, darts, golf simulator. Called once from app.js: const gp = gameParts({...}). */
-import { BASE } from "./levels.js?v=20261217w5";
+import { BASE } from "./levels.js?v=20261217x6";
 const cabs0 = [], PI = Math.PI, SECT = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 export function gameParts(X){
   const { THREE, scene, H, keep, el, S, say, help, me, cam, letGo, mode, makeWater, TINT, UP } = X, L = H.levels, Y = BASE.y, tools = [], secrets = []; let open = null;
