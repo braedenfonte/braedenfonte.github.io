@@ -1,10 +1,10 @@
-import { furnish } from "./collection.js?v=20261217x6";
+import { furnish } from "./collection.js?v=20261218x7";
 /* Furniture from free CC0 model libraries (Poly Haven), placed around the house.
    The house shell and the light in it are baked; these models are lit by the fill light and the room lights,
    sit on a soft contact shadow, and each one adds its own collider once it has loaded. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217x6";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261218x7";
 
-const V = "?v=20261217x6";
+const V = "?v=20261218x7";
 
 // m: model, p: [x, y, z] of the model's floor center, ry: turn, s: scale, z: zone name (for the reflections), col: false for things you can walk through
 export const PLACES = [
