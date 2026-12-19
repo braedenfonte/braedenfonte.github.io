@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T06:55:00-05:00",
+ "updated": "2026-12-19T06:50:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,35 @@
   }
  ],
  "football": {
-  "label": "Army-Navy week recap",
+  "label": "CFP first round & bowls (Dec 18)",
   "results": [
+   {
+    "away": "Indiana",
+    "home": "BYU",
+    "as": 21,
+    "hs": 31,
+    "awayRank": 8,
+    "homeRank": 10,
+    "blurb": "BYU knocked out defending national champion Indiana at LaVell Edwards Stadium to open the College Football Playoff.",
+    "stats": [
+     "Bear Bachmeier: 15/20, 169 yds, 3 TD, 1 INT",
+     "Josh Hoover: 16/24, 224 yds, 2 TD, 2 INT",
+     "Charlie Becker: 6 rec, 116 yds, TD"
+    ]
+   },
+   {
+    "away": "Cincinnati",
+    "home": "Alabama",
+    "as": 27,
+    "hs": 37,
+    "homeRank": 13,
+    "blurb": "Alabama beat Cincinnati in the Gasparilla Bowl in Tampa to finish 10-3.",
+    "stats": [
+     "Keelon Russell: 23/33, 263 yds, 4 TD",
+     "Rico Scott: 8 rec, 142 yds",
+     "Cole Tabb: 20 car, 146 yds, TD"
+    ]
+   },
    {
     "away": "Navy",
     "home": "Army",
@@ -468,21 +495,6 @@
    }
   ],
   "upcoming": [
-   {
-    "away": "Cincinnati",
-    "home": "Alabama",
-    "kick": "2026-12-18T19:30:00Z",
-    "note": "Gasparilla Bowl · ESPN · Raymond James Stadium, Tampa",
-    "homeRank": 13
-   },
-   {
-    "away": "Indiana",
-    "home": "BYU",
-    "kick": "2026-12-19T01:00:00Z",
-    "note": "CFP First Round · ESPN · LaVell Edwards Stadium, Provo",
-    "awayRank": 8,
-    "homeRank": 10
-   },
    {
     "away": "Iowa",
     "home": "Tennessee",
@@ -518,120 +530,115 @@
   "poll": "AP Top 25, Week 15 (Dec 6)"
  },
  "location": {
-  "name": "Tongariro National Park",
-  "wiki": "Tongariro_National_Park",
-  "country": "New Zealand",
-  "region": "Central North Island (Manawatū-Whanganui and Waikato)",
-  "lat": -39.291,
-  "lon": 175.562,
-  "tagline": "New Zealand's oldest national park: three active volcanoes, emerald crater lakes and a gift from a Māori chief.",
-  "intro": "Tongariro National Park sits in the middle of New Zealand's North Island, around the active volcanoes Ruapehu, Ngauruhoe and Tongariro. Its sacred peaks were given to the Crown in 1887 by the Ngāti Tūwharetoa chief Te Heuheu Tūkino IV so they would be protected forever. Today it is a UNESCO World Heritage Site for both its nature and its Māori culture.",
+  "name": "Chocolate Hills",
+  "wiki": "Chocolate_Hills",
+  "country": "Philippines",
+  "region": "Bohol (Central Visayas)",
+  "lat": 9.917,
+  "lon": 124.167,
+  "tagline": "More than a thousand grassy limestone domes that turn chocolate-brown in the dry season.",
+  "intro": "The Chocolate Hills are a field of at least 1,260 cone-shaped hills spread across more than 50 square kilometers in the middle of Bohol island in the Philippines. They are grass-covered limestone mounds that turn brown when the grass dries out, which gives them their name. They are a national geological monument and appear on Bohol's provincial flag.",
   "stats": [
    {
+    "label": "Hills",
+    "value": "1,260 to about 1,776"
+   },
+   {
     "label": "Area",
-    "value": "796 km² (307 sq mi)"
+    "value": "Over 50 km² (20 sq mi)"
    },
    {
-    "label": "Highest peak",
-    "value": "Mount Ruapehu, 2,797 m (9,177 ft)"
+    "label": "Typical height",
+    "value": "30-50 m (98-164 ft); tallest 120 m"
    },
    {
-    "label": "Peaks gifted",
-    "value": "23 September 1887"
-   },
-   {
-    "label": "UNESCO",
-    "value": "1990 (natural), 1993 (cultural too)"
+    "label": "Geological monument",
+    "value": "Since June 18, 1988"
    }
   ],
   "facts": [
-   "It was one of the first places in the world to be listed by UNESCO for both natural and cultural values, gaining its cultural status in 1993.",
-   "Ruapehu, the highest point on the North Island, was called the 'most active composite volcano in the world' in the park's 1990 World Heritage nomination.",
-   "Peter Jackson filmed The Lord of the Rings on Mount Ruapehu, using it for scenes of Mordor, Ithilien and Mount Doom.",
-   "Walkers on the Tongariro Alpine Crossing grew from 10,000 in 1990 to 125,000 in 2015, so a booking system was added in 2023.",
-   "In 2012 the Upper Te Maari Crater on Tongariro erupted and damaged nearby huts and tracks."
+   "They are not volcanic: they are cockpit karst, marine limestone full of fossil corals, shells and algae that was lifted above the sea and worn into cones by rain and streams.",
+   "Local legends say they are mud thrown by two fighting giants, or the dried tears of a giant named Arogo mourning a human woman named Aloya.",
+   "The M7.2 Bohol earthquake of October 15, 2013 was centered near Sagbayan, collapsed part of one hill and destroyed the main viewing deck.",
+   "A resort built in among the protected hills caused a national scandal in 2024 and led to the six-month suspension of 68 local officials, including Bohol's governor.",
+   "The Philippines nominated the hills to UNESCO's World Heritage list in 2006, and they became a national park under a 2018 law."
   ],
-  "bestTime": "December to March (the southern summer) for hiking the Alpine Crossing; June to October for skiing on Ruapehu.",
-  "gettingThere": "Fly from New York to Auckland (nonstop on Air New Zealand or United from JFK/EWR, about 17-18 hours), then drive about 4.5 hours south to Whakapapa Village or National Park Village.",
-  "tip": "Book a Tongariro Alpine Crossing shuttle and start early: the weather on the high saddle changes fast, so check the mountain forecast the night before."
+  "bestTime": "The dry months, roughly February to May, when the grass browns and the hills look most like chocolate; it is green the rest of the year.",
+  "gettingThere": "Fly from New York to Manila (Philippine Airlines flies nonstop from JFK), connect to Bohol-Panglao airport, then drive about 1.5 to 2 hours inland to the viewing complex in Carmen.",
+  "tip": "Go to the Carmen viewing deck early in the morning or near sunset for softer light and fewer crowds, and add Sagbayan Peak, 18 km away, for a second angle."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Thu Dec 17 close",
-  "story": "Stocks had one of their best days of the year as Nvidia jumped 12%, leading an AI rally after Commerce Secretary Howard Lutnick defended his handling of AI chip exports to China. All 11 S&P sectors rose, and the Nasdaq gained 4.1%.",
+  "asOf": "Fri Dec 18 close",
+  "story": "Stocks rallied a third straight day on a record quadruple-witching expiration, with cybersecurity, cruise and restaurant stocks leading after strong earnings, while memory-chip stocks fell after Micron's guidance.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,197",
-    "chg": 3.2
+    "value": "7,301",
+    "chg": 1.46
    }
   ],
   "movers": [
    {
-    "sym": "NVDA",
-    "move": "+12.06%",
+    "sym": "FTNT",
+    "move": "+9%",
     "dir": 1,
-    "why": "Led the market as the AI chip rally returned"
+    "why": "Led a cybersecurity rally amid AI-driven hacking worries (late morning)"
    },
    {
-    "sym": "MRNA",
-    "move": "+11.65%",
+    "sym": "CCL",
+    "move": "+7%",
     "dir": 1,
-    "why": "Among the top S&P 500 gainers in the broad rally"
+    "why": "Earnings beat and a 33% dividend increase"
    },
    {
-    "sym": "STX",
-    "move": "+11.21%",
+    "sym": "DRI",
+    "move": "+7%",
     "dir": 1,
-    "why": "Storage and chip stocks surged with tech"
-   },
-   {
-    "sym": "AMD",
-    "move": "+10.59%",
-    "dir": 1,
-    "why": "Chipmakers rallied alongside Nvidia"
+    "why": "Strong Olive Garden same-store sales and an Uber Eats deal"
    },
    {
     "sym": "MU",
-    "move": "−5% after hours",
+    "move": "−8%",
     "dir": -1,
-    "why": "Fell as much as 5% in choppy after-hours trade on its earnings night"
+    "why": "Revenue guidance only narrowly beat expectations"
+   },
+   {
+    "sym": "NKE",
+    "move": "−3%",
+    "dir": -1,
+    "why": "Quarterly revenue and earnings missed"
    }
   ],
   "lines": [
    {
     "game": "Chicago Bears @ Buffalo Bills",
     "kick": "2026-12-20T01:20:00Z",
-    "spread": "BUF −2.5",
-    "total": "53.5",
-    "ml": "CHI +121 / BUF −143",
+    "spread": "BUF −3",
+    "total": "55.5",
+    "ml": "not posted",
     "bills": true
    },
    {
-    "game": "Indiana @ BYU",
-    "kick": "2026-12-19T01:00:00Z",
-    "spread": "BYU −1.5",
-    "total": "44.5",
-    "ml": "IND +105 / BYU −125"
+    "game": "Iowa @ Tennessee",
+    "kick": "2026-12-19T17:00:00Z",
+    "spread": "TENN −4",
+    "total": "36.5",
+    "ml": "not posted"
    },
    {
     "game": "Texas Tech @ Miami",
     "kick": "2026-12-20T00:30:00Z",
-    "spread": "MIA −7",
-    "total": "64.5",
-    "ml": "TTU +215 / MIA −265"
+    "spread": "MIA −7.5",
+    "total": "63.5",
+    "ml": "not posted"
    }
   ],
   "probs": [
    {
     "game": "Seahawks @ Eagles",
     "fav": "Seahawks",
-    "p": 89
-   },
-   {
-    "game": "Cincinnati vs Alabama",
-    "fav": "Alabama",
-    "p": 89
+    "p": 88
    },
    {
     "game": "Dolphins @ Packers",
@@ -641,14 +648,19 @@
    {
     "game": "Boise State @ Texas",
     "fav": "Texas",
-    "p": 87
+    "p": 86
    },
    {
-    "game": "49ers @ Chargers",
-    "fav": "49ers",
+    "game": "Patriots @ Chiefs",
+    "fav": "Chiefs",
     "p": 86
+   },
+   {
+    "game": "Broncos @ Raiders",
+    "fav": "Broncos",
+    "p": 83
    }
   ],
-  "sources": "AP via La Nación (Dec 17 close), Reuters Trading Day, investingLive (Dec 17); lines and probabilities from the Dec 16-17 runs"
+  "sources": "AP via La Nación (Dec 18 close), CNBC movers (intraday Dec 18); lines DraftKings via ESPN; probabilities ESPN FPI/matchup predictor (Dec 19)"
  }
 }
