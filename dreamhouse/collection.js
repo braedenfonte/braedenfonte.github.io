@@ -1,8 +1,8 @@
-import { landscape } from "./landscape.js?v=20261217x6";
-import { interiors } from "./interiors.js?v=20261217x6";
+import { landscape } from "./landscape.js?v=20261218x7";
+import { interiors } from "./interiors.js?v=20261218x7";
 /* Downloaded CC0 models. Dimensions are width, height and depth in metres before rotation.
    All copies use the same mesh and textures. The garage loads only below ground. */
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217x6";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261218x7";
 const half = Math.PI/2, GB = -3.6;
 const furniture = [
   ["metal_tool_chest","garage",[28.5,GB,10.2],[1.3,1.17,.65],-half],
@@ -49,7 +49,7 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
   footprint.magFilter=footprint.minFilter=THREE.LinearFilter; footprint.needsUpdate=true; resources.add(footprint);
   let stopped=false, active=0, last=-1;
   const load=name=>{
-    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261217x6" : "/dreamhouse/models/collection/"+name+".glb?v=20261217x6").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
+    if(!cache.has(name)) cache.set(name,loader.loadAsync(name==="metal_tool_chest" ? "/dreamhouse/models/metal_tool_chest/metal_tool_chest.gltf?v=20261218x7" : "/dreamhouse/models/collection/"+name+".glb?v=20261218x7").then(g=>g.scene).catch(e=>{cache.delete(name); throw e;}));
     return cache.get(name);
   };
   const add=([name,zone,p,size,angle,solid=true,shadow=true],interior=false)=>{
@@ -62,7 +62,7 @@ export function furnish({THREE,scene,cam,H,envFor,tint,stain,shadowTex,out,telev
   interiors(H,entry=>add(entry,true));
   const owen=H.wing.find(r=>r.id==="owen");
   const basement = new Set(["game","garage","glounge","bar","thr","gsim"]);
-  const photo=new THREE.TextureLoader().load("/dreamhouse/media/Golf2.jpg?v=20261217x6");
+  const photo=new THREE.TextureLoader().load("/dreamhouse/media/Golf2.jpg?v=20261218x7");
   photo.colorSpace=THREE.SRGBColorSpace;
   photo.repeat.set(1,.3); photo.offset.set(0,.422);
   const projection=new THREE.Mesh(new THREE.PlaneGeometry(12.01,2.71),new THREE.MeshBasicMaterial({map:photo,toneMapped:false}));

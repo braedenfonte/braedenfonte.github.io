@@ -1,4 +1,4 @@
-import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261217x6";
+import { GLTFLoader } from "/vendor/tiles3d.module.min.js?v=20261218x7";
 
 /* A closed track sampled at short intervals. The car moves in world space.
    The closest track segment supplies the road height, curbs and lap progress. */
@@ -121,7 +121,7 @@ export function playControls({THREE,scene,H,el,cam,me,S,keys,keep,letGo,closeRoo
   const loader=new GLTFLoader();
   function loadCar(){
     if(loading)return;loading=true;
-    loader.load("/dreamhouse/models/collection/remote-control-car.glb?v=20261217x6",g=>{
+    loader.load("/dreamhouse/models/collection/remote-control-car.glb?v=20261218x7",g=>{
       const obj=g.scene, box=new THREE.Box3().setFromObject(obj), center=box.getCenter(new THREE.Vector3());
       obj.traverse(m=>{if(!m.isMesh)return;for(const item of [m.geometry,m.material,...Object.values(m.material).filter(t=>t?.isTexture)])dead?item.dispose():keep(item);});
       if(dead)return;
