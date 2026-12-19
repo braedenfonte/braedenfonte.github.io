@@ -1,4 +1,3 @@
-2026-11-14T07:05-05:00 | morning-text | OK | sent (6 due, 0 alerts) |
 2026-11-14T07:47-05:00 | health-check | OK | morning-update OK at 06:39 |
 2026-11-14T17:45-05:00 | nightly-prep | OK | No classes tomorrow (2026-11-15) |
 2026-11-14T18:44-05:00 | health-check | OK | nightly-prep OK at 17:45 |
@@ -198,3 +197,4 @@
 2026-12-19T03:49-05:00 | daily-presentation | OK | The Secret Santa hat (12 slides, voice ok, tool: Santa Draw) |
 2026-12-19T06:34-05:00 | morning-update | OK | Football CFP R1 (BYU 31-21 Indiana) + Gasparilla (Alabama 37-27), Bills 11-2 news refreshed (vs CHI tonight), place Chocolate Hills, markets Fri Dec 18 close (S&P +1.46%), lines/probs updated, study decks kept (Christmas break, no lessons in 7 days), brief/alarm/tonight/song written (break mode); flights skipped (laptop off; winter leave); trip tracker skipped (Chrome off, trip.enc kept; no new Google Flights email since Dec 16) |
 2026-12-19T06:44-05:00 | morning-text | OK | sent (0 due, 0 alerts; Christmas break) |
+2026-12-19T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today; daily-presentation OK at 03:49, list.json first entry is today |
