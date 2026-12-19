@@ -1,4 +1,4 @@
-import { monitorMount } from "./interiors.js?v=20261217w5";
+import { monitorMount } from "./interiors.js?v=20261217x6";
 /* Each boy's posters, pennants, monitor screens, board shorts, and the things in his room you can walk up to and use.
    Everything here is drawn on canvases at load (no image files). Places are in the room's frame (see boys.js):
    W1 = big spot on the west wall, W2 = west wall over the desk, N/N2 = back wall left/right of the window, C = hallway wall by the desk.

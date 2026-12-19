@@ -53,3 +53,46 @@ button.dh-b{cursor:pointer}button.dh-b:hover{background:rgba(30,33,42,.92)}
 .dh-game b{display:block;font-size:17px;margin-bottom:4px}.dh-game p{margin:0 0 10px;opacity:.9}.dh-game small{opacity:.6;font-size:11px}
 .dh-gbar{position:relative;display:block;width:auto;left:auto;top:auto;height:12px;border-radius:6px;background:rgba(255,255,255,.15);margin:0 0 8px;overflow:hidden}.dh-gbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444)}.dh-gbar u{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px #fff}.dh-gbar.side i{background:rgba(255,255,255,.12)}
 .dh-arcade{position:absolute;inset:0;z-index:9;background:#000;display:flex;flex-direction:column}.dh-arcade iframe{flex:1;border:0;width:100%}.dh-arcade button{align-self:flex-start;margin:8px;padding:8px 14px;border-radius:10px;border:0;background:#fff;color:#111;font:600 14px system-ui;cursor:pointer}
+
+.dh-play,.dh-rate{position:absolute;z-index:3;right:100px;top:calc(12px + env(safe-area-inset-top))}
+.dh-rate{left:12px;right:auto;top:auto;bottom:10px;background:#12151dd9;color:white;padding:6px 10px;font:600 12px monospace;border-radius:7px;pointer-events:none}
+.dh-panel,.dh-gamepad{font:500 15px system-ui;color:#f6f6f5;position:absolute;z-index:10}
+.dh-panel{top:calc(66px + env(safe-area-inset-top));right:12px;width:min(360px,calc(100% - 24px));padding:16px;box-sizing:border-box;max-height:calc(100dvh - 90px - env(safe-area-inset-top));overflow:auto;background:#151821f7;box-shadow:0 16px 60px #0005;border:1px solid #ffffff25;border-radius:16px;touch-action:pan-y}
+.dh-panel header,.dh-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
+.dh-panel header{font-weight:700;font-size:18px;margin-bottom:12px}
+.dh-panel h3{margin:18px 0 8px;font-size:13px;color:#eab999}
+.dh-panel button,.dh-panel select,.dh-gamepad button{appearance:none;color:white;border:1px solid #ffffff28;background:#303340;border-radius:10px;min-height:42px;padding:6px 12px;font:600 14px system-ui;cursor:pointer;touch-action:manipulation}
+.dh-panel button:hover,.dh-gamepad button:active{background:#554350}
+.dh-panel button[aria-pressed=true],.dh-gamepad [data-drive=f],.dh-gamepad [data-hit]{background:#fad0ad;color:#18141a}
+.dh-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dh-panel input{accent-color:#fad0ad;max-width:40%}
+.dh-panel input[type=checkbox]{width:20px;height:20px}
+.dh-panel output{width:3.3em;text-align:right;font-variant-numeric:tabular-nums}
+.dh-gamepad{inset:0;pointer-events:auto;touch-action:none}
+.dh-gamepad button{background:#131822dc;touch-action:none}
+.dh-toolbar,.dh-wheel{position:absolute;display:flex;gap:7px;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));white-space:nowrap}
+.dh-timing{position:absolute;top:calc(65px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:20px;text-align:center;width:max-content;max-width:88%;background:#141821dc;font-variant-numeric:tabular-nums}
+.dh-wheel{top:auto;bottom:max(18px,env(safe-area-inset-bottom));width:min(92%,820px)}
+.dh-wheel button{width:clamp(52px,18vw,94px);height:64px;font-size:17px}
+.dh-wheel button:nth-child(3){margin-left:auto;font-size:14px}
+.dh-skill{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:min(84%,440px);text-align:center;padding:15px;border-radius:14px;background:#10131aed}
+.dh-skill p{margin:0 0 14px}
+.dh-skill div{position:relative;height:18px;background:#646978;border-radius:6px;margin:16px}
+.dh-skill i,.dh-skill b{position:absolute;left:var(--goal);width:var(--width);height:100%;background:#41b681;transform:translateX(-50%)}
+.dh-skill b{width:4px;background:white;height:150%;top:-25%;border-radius:4px}
+.dh-skill button{width:100%}
+.dh:not(.live) .dh-play,.dh.playing-game :is(.dh-play,.dh-top,.dh-rooms,.dh-aim,.dh-use,.dh-help),.dh-gamepad.skill :is(.dh-wheel,[data-view],[data-assist]),.dh-gamepad:not(.skill) .dh-skill{display:none}
+@media(max-width:580px){.dh-play{top:calc(64px + env(safe-area-inset-top));right:12px}.dh.configuring .dh-play,.dh:has(.dh-rl:not([hidden])) .dh-play{display:none}.dh-toolbar button{padding:5px 8px;font-size:13px}}
+
+.dh-track{position:absolute;right:14px;top:22%;height:min(30%,175px);padding:4px;background:#080d1888;border-radius:18px;border:1px solid #ffffff2b}
+.dh-track path{fill:none;stroke:#fff9;stroke-width:1.7;stroke-linejoin:round}
+.dh-track circle{stroke:#24192a;stroke-width:.5}
+.dh-gamepad.skill .dh-track,.dh.playing-game .dh-use{display:none}
+.dh.playing-game .dh-rate{bottom:auto;top:12px}
+.dh.configuring .dh-rooms,.dh.configuring .dh-use{visibility:hidden}
+@media(max-width:520px){.dh.playing-game .dh-rate{top:108px}.dh-track{top:32%;height:20%}}
+
+.dh-bull,.dh-cross,.dh-flightball{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
+.dh-bull{border:2px solid #fff;border-radius:50%;background:radial-gradient(circle,#fe5029 19%,white 20% 39%,#fa5231 40% 60%,white 61%);box-shadow:0 1px 8px #151219}
+.dh-cross{color:#82eecc;font:600 36px monospace;text-shadow:0 1px 3px black,-1px -1px 2px black}
+.dh-flightball{width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 10px 3px #fbcd64;margin:-6px}

@@ -155,7 +155,7 @@ export function addLodge(K, h){
   /* ---------- ground floor inside ---------- */
   // floors and ceilings
   slab("great", "wood", null, -22, -20, -3.9, -5, 0); fl("great", "wood", -8, -5, -3.9, -3.1, 0); slab("foyer", "sfloor", null, -18, -5, -8, 5, 0); fl("foyer", "wood", -22, -5, -18, 5, 0);
-  fl("din", "wood", -3.9, -20, 12, -9.15, 0); fl("hall", "wood", 5.9, -9.15, 12, -3.1, 0); fl("lib", "wood", -8, -3.1, 10.55, 5, 0); fl("lib", "wood", 11.85, -3.1, 12, 5, 0); fl("lib", "wood", 10.55, 3.4, 11.85, 5, 0); fl("lib", "wood", 10.55, -3.1, 11.85, -1.6, 0);
+  fl("din", "wood", -3.9, -20, 12, -9.15, 0); fl("hall", "wood", 5.9, -9.15, 12, -3.1, 0); fl("lib","wood",-8,-3.1,-6.2,5,0); fl("lib","wood",-4.5,-3.1,12,5,0); fl("lib","wood",-6.2,-3.1,-4.5,-2.9,0); fl("lib","wood",-6.2,2.1,-4.5,5,0);
   cl("great", "ceilwood", -22, -20, -4.2, -5.5, R2 - .3); cl("foyer", "ceilwood", -18, -3.4, -8, 5, R2 - .3); cl("foyer", "ceil", -22, -5, -18, 5, UP - .3); 
   cl("din", "ceil", -4.2, -20, 12, -8.85, UP - .3); cl("kitchen", "ceil", -3.9, -8.85, 5.9, -3.1, UP - .27); cl("hall", "ceil", 5.9, -8.85, 12, -3.1, UP - .3); cl("lib", "ceil", -8, -3.1, 12, 5, UP - .3);
   Z(-22, -20, -3.9, -3.1, -1, R2 - .3, "great"); Z(-22, -5, -8, 5, -1, R2 - .3, "foyer"); Z(-4.2, -20, 12, -8.85, -1, UP - .1, "din"); Z(-3.9, -8.85, 5.9, -3.1, -1, UP - .1, "kitchen"); Z(5.9, -8.85, 12, -3.1, -1, UP - .1, "hall"); Z(-8, -3.1, 12, 5, -1, UP - .1, "lib");
@@ -191,7 +191,7 @@ export function addLodge(K, h){
   zone("din", () => { const tz = -14.6; box("timber", -1, .72, tz - .7, 9, .8, tz + .7); for (const x of [-.6, 8.6]) box("metal", x - .05, 0, tz - .55, x + .05, .72, tz + .55); block(-1, tz - .7, 9, tz + .7, 0, .9);
     for (let i = 0; i < 4; i++) pendant(.4 + i*2.6, UP - .3, tz, 1.1, 3); for (const x of [8, 11]) can(x, UP - .3, -11, 2); });
   zone("hall", () => { for (const z of [-7.5, -4.5]) can(9, UP - .3, z, 2.5); });
-  zone("lib", () => { for (const x of [-6, -1, 4, 9]) can(x, UP - .3, 1, 2.5); for (const [a, b] of [[-7.7, -6.25], [-3.75, -1.25], [1.25, 3.75], [6.25, 8.75], [11.25, 11.8]]) shelves(a, b, 0, 2.75); for (const [a, b] of [[-6, -4], [-1, 1], [4, 6], [9, 11]]) shelves(a, b, 0, .85); shelvesW(-7.85, -2.2, 4.4, 0, 2.75); soft("rug", -4.6, 0, 1.2, 4.6, .025, 4.4, .012, { seg: 10, t: [.7, .62, .55] }); soft("leather", 3, .1, .2, 3, .42, .95, .08, { seg: 6 }); block(1.5, -.3, 4.5, .7, 0, .8); });
+  zone("lib", () => { for (const x of [-6, -1, 4, 9]) can(x, UP - .3, 1, 2.5); for (const [a, b] of [[-7.7, -6.25], [-3.75, -1.25], [1.25, 3.75], [6.25, 8.75], [11.25, 11.8]]) shelves(a, b, 0, 2.75); for (const [a, b] of [[-6, -4], [-1, 1], [4, 6], [9, 11]]) shelves(a, b, 0, .85); shelvesW(-7.85, -2.2, 4.4, 0, 2.75); soft("rug", -2.35, 0, 1.2, 3.55, .025, 4.4, .012, { seg: 10, t: [.7, .62, .55] }); soft("leather", 3, .1, .2, 3, .42, .95, .08, { seg: 6 }); block(1.5, -.3, 4.5, .7, 0, .8); });
   zone("foyer", () => { for (const z of [-3, 3]) can(-20, UP - .3, z, 2.5); });   /* powder room (front half) + coat closet (back half) in the room behind the left stair */
   wall("x", 0, .12, -21.85, -18.15, 0, UP - .3, [[-19.55, -18.7, 0, 2.15]], room("foyer", "wall"), room("foyer", "wall"));
   zone("foyer", () => { box("darkwood", -18.74, 0, .06, -18.7, 2.12, .9); box("brass", -18.8, .98, .78, -18.74, 1.02, .86); block(-18.76, .06, -18.68, .9, 0, 2.12);

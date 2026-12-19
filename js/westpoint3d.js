@@ -1227,10 +1227,10 @@ export async function create(o){
     flyHome(instant){ atHome = true; fly(homeFor(), instant ? 0 : 520); },
     focus(id, done){ const l = o.landmarks.find(q => q.id === id); if (!l){ if (done) done(); return; } atHome = false; const p = V(l.x, l.y, (l.h || 0)/2);
       fly(tilesOn ? { tx: p.x, ty: p.y, tz: p.z, az: HOME3D.az + 0.35, pol: 1.22, dist: 9 } : { tx: p.x, ty: p.y, tz: p.z, az: HOME.az + 0.4, pol: 1.08, dist: 17 }, 650, done); },
-    flyAway(ms, done){
+    flyAway(ms, done, at){
       atHome=false;
-      const rise=Math.max(12,cur.dist*.6);
-      fly({ ...cur, ty:cur.ty+rise, dist:cur.dist*1.22, pol:Math.min(1.45,cur.pol+.38) },ms,done,k=>k*k*(2-k));
+      const p=V(at.xy[0],at.xy[1],at.h);
+      fly({...cur,tx:p.x,ty:p.y+2,tz:p.z,dist:Math.max(3,cur.dist*.24),pol:Math.min(1.28,cur.pol+.12)},ms,done,k=>k*k*(3-2*k));
     },
     playIntro(done){ const to = homeFor(), p = V(650, 1250, 0); atHome = true; Object.assign(cur, { tx: p.x, ty: 0, tz: p.z, az: 0.15, pol: 1.44, dist: 200 }); fly(to, 4600, done); },
     dispose(){ dead = true; if (aerial) aerial.dispose(); world.panel.remove(); if (card) card.remove(); stage.querySelectorAll(".legend-banner").forEach(q => q.remove()); if (tiles){ tiles.dispose(); tiles = null; } if (credit) credit.remove(); if (raf) cancelAnimationFrame(raf); off.forEach(f => f()); if (ro) ro.disconnect(); disposables.forEach(d => d.dispose()); renderer.dispose(); }
