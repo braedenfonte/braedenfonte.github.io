@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-19T06:50:00-05:00",
+ "updated": "2026-12-20T07:05:00-05:00",
  "team": "Buffalo Bills",
  "record": {
-  "w": 11,
+  "w": 12,
   "l": 2
  },
- "standing": "Leads the AFC East by 4 games",
- "pf": 390,
- "pa": 281,
+ "standing": "Clinched the AFC East",
+ "pf": 424,
+ "pa": 309,
  "results": [
   {
    "wk": 1,
@@ -121,12 +121,21 @@
    "os": 37,
    "res": "W",
    "note": "Rallied from 30-13 down; Allen 1-yd sneak with 21 seconds left"
+  },
+  {
+   "wk": 14,
+   "date": "Dec 19",
+   "opp": "vs Chicago",
+   "bs": 34,
+   "os": 28,
+   "res": "W",
+   "note": "Rallied from 14-0 down; clinched the AFC East"
   }
  ],
  "afcEast": [
   {
    "team": "Buffalo Bills",
-   "w": 11,
+   "w": 12,
    "l": 2,
    "me": true
   },
@@ -147,41 +156,34 @@
   }
  ],
  "lastGame": {
-  "title": "Bills 40, Packers 37",
+  "title": "Bills 34, Bears 28",
   "stats": [
-   "Josh Allen: 28/34, 256 yds, 4 TD, 1 INT; 10 rush, 49 yds, game-winning TD",
-   "James Cook III: 14 rush, 96 yds, 1 TD (34-yd run); 3 rec, 21 yds, 1 TD",
-   "DJ Moore: 7 rec, 98 yds, 1 TD",
-   "Khalil Shakir: 9 rec, 68 yds, 1 TD",
-   "Ray Davis: 4 kick returns, 141 yds"
+   "Josh Allen: 17/28, 296 yds, 4 TD, 1 INT",
+   "DJ Moore: 2 TD vs. his old team, incl. the go-ahead 4-yarder in the 3rd",
+   "James Cook: 115 rush yds",
+   "Tyler Bass: 2 FG, incl. 45-yd go-ahead kick with 23 seconds left",
+   "Khalil Shakir and Keon Coleman: 1 TD each"
   ]
  },
  "news": [
   {
-   "h": "A win clinches the AFC East",
-   "b": "At 11-2 with a four-game lead and four games left, Buffalo locks up the division with a win over Chicago on Saturday night at Highmark Stadium."
+   "h": "AFC East champs again",
+   "b": "The comeback win over Chicago clinched Buffalo's sixth division title in seven years and a team-record eighth straight playoff berth."
   },
   {
-   "h": "Latu out, Rousseau questionable",
-   "b": "TE Keleki Latu (thumb) was ruled out after missing practice all week. Greg Rousseau (knee) is questionable after being limited all week; the Bills had no sacks at Green Bay without him."
+   "h": "Best start since 1991",
+   "b": "At 12-2 the Bills are the AFC's top team, and the No. 1 seed is on the line Friday at Denver."
   },
   {
-   "h": "Alford to IR, Pettus signed",
-   "b": "Nickel corner Dee Alford went on injured reserve with an arm injury. Te'Cory Couch was promoted and Jordan Hancock will share the nickel role, and former Patriots safety Dell Pettus joined the practice squad."
+   "h": "Landon Jackson concussion",
+   "b": "DL Landon Jackson was ruled out in the first quarter with a concussion. Greg Rousseau (knee) missed his second straight game and TE Keleki Latu (thumb) also sat."
   },
   {
-   "h": "DJ Moore faces his old team",
-   "b": "Buffalo traded for DJ Moore to fill its need for a No. 1 receiver after his three seasons in Chicago; he gets the Bears in a matchup of 11-2 teams on Saturday night."
+   "h": "Onside recovery sealed it",
+   "b": "After Chicago cut it to 31-28, Buffalo recovered Ben Johnson's onside kick, ran down the Bears' timeouts and got Bass's late field goal."
   }
  ],
  "schedule": [
-  {
-   "kick": "2026-12-19T20:20-05:00",
-   "opp": "Chicago Bears",
-   "home": true,
-   "venue": "Highmark Stadium",
-   "note": "Saturday night, NBC"
-  },
   {
    "kick": "2026-12-25T16:30-05:00",
    "opp": "Denver Broncos",
@@ -204,5 +206,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "buffalobills.com injury report (Dec 17), ESPN (Dec 19)"
+ "source": "AP via ABC News and ESPN recap, Fox Sports box score (Dec 19-20)"
 }

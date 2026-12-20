@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:50:00-05:00",
+ "updated": "2026-12-20T07:05:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,47 @@
   }
  ],
  "football": {
-  "label": "CFP first round & bowls (Dec 18)",
+  "label": "CFP first round recap (Dec 18-19)",
   "results": [
+   {
+    "away": "Texas Tech",
+    "home": "Miami",
+    "as": 33,
+    "hs": 35,
+    "awayRank": 9,
+    "homeRank": 6,
+    "blurb": "Miami won in double overtime on Darian Mensah's 3-yard TD pass to Cooper Barkate, then stopped Texas Tech's 2-point try to reach the Fiesta Bowl vs. Utah.",
+    "stats": [
+     "Darian Mensah: 41/52, 360 yds",
+     "Thomas Castellanos: 18/36, 240 yds, 3 TD; 1 rush TD"
+    ]
+   },
+   {
+    "away": "Iowa",
+    "home": "Tennessee",
+    "as": 25,
+    "hs": 24,
+    "awayRank": 11,
+    "homeRank": 7,
+    "blurb": "Iowa won its first CFP game at Neyland Stadium, holding on after Tennessee's late 2-point try failed, and gets Notre Dame in the Cotton Bowl.",
+    "stats": [
+     "L.J. Phillips Jr.: 22 car, 109 yds, TD",
+     "Hank Brown: game-winning 17-yd TD run",
+     "Cam Buffington: 18 tackles"
+    ]
+   },
+   {
+    "away": "Boise State",
+    "home": "Texas",
+    "as": 18,
+    "hs": 44,
+    "awayRank": 21,
+    "homeRank": 5,
+    "blurb": "Texas led 24-0 at halftime and rolled into a Rose Bowl quarterfinal against Wake Forest on Jan. 1.",
+    "stats": [
+     "Ryan Wingo: 7 rec, 105 yds, 3 TD (program postseason record)"
+    ]
+   },
    {
     "away": "Indiana",
     "home": "BYU",
@@ -496,28 +535,24 @@
   ],
   "upcoming": [
    {
-    "away": "Iowa",
-    "home": "Tennessee",
-    "kick": "2026-12-19T17:00:00Z",
-    "note": "CFP First Round · ABC/ESPN · Neyland Stadium, Knoxville",
-    "awayRank": 11,
-    "homeRank": 7
+    "away": "Washington",
+    "home": "Arizona State",
+    "kick": "2026-12-23T01:30:00Z",
+    "note": "Independence Bowl · ESPN · Tue Dec 22",
+    "awayRank": 19
    },
    {
-    "away": "Boise State",
-    "home": "Texas",
-    "kick": "2026-12-19T20:30:00Z",
-    "note": "CFP First Round · TNT/truTV/HBO Max · DKR-Texas Memorial Stadium, Austin",
-    "awayRank": 21,
-    "homeRank": 5
+    "away": "Air Force",
+    "home": "UTSA",
+    "kick": "2026-12-23T22:30:00Z",
+    "note": "Armed Forces Bowl · ESPN · Wed Dec 23"
    },
    {
-    "away": "Texas Tech",
-    "home": "Miami",
-    "kick": "2026-12-20T00:30:00Z",
-    "note": "CFP First Round · TNT/truTV/HBO Max · Hard Rock Stadium",
-    "awayRank": 9,
-    "homeRank": 6
+    "away": "Liberty",
+    "home": "New Mexico",
+    "kick": "2026-12-24T02:00:00Z",
+    "note": "Frisco Bowl · ESPN · Wed Dec 23",
+    "homeRank": 25
    },
    {
     "away": "Army",
@@ -527,45 +562,45 @@
     "army": true
    }
   ],
-  "poll": "AP Top 25, Week 15 (Dec 6)"
+  "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Chocolate Hills",
-  "wiki": "Chocolate_Hills",
-  "country": "Philippines",
-  "region": "Bohol (Central Visayas)",
-  "lat": 9.917,
-  "lon": 124.167,
-  "tagline": "More than a thousand grassy limestone domes that turn chocolate-brown in the dry season.",
-  "intro": "The Chocolate Hills are a field of at least 1,260 cone-shaped hills spread across more than 50 square kilometers in the middle of Bohol island in the Philippines. They are grass-covered limestone mounds that turn brown when the grass dries out, which gives them their name. They are a national geological monument and appear on Bohol's provincial flag.",
+  "name": "Mount Roraima",
+  "wiki": "Mount_Roraima",
+  "country": "Venezuela, Brazil and Guyana",
+  "region": "Canaima National Park, Gran Sabana (Pakaraima Mountains)",
+  "lat": 5.143,
+  "lon": -60.763,
+  "tagline": "A flat-topped sandstone island in the sky where three countries meet.",
+  "intro": "Mount Roraima is the highest of the tepuis, the table-top mountains of the Guiana Highlands in South America. Its summit plateau is ringed by sheer cliffs of up to about 1,000 meters and is shared by Venezuela, Brazil and Guyana. The Venezuelan side lies in Canaima National Park.",
   "stats": [
    {
-    "label": "Hills",
-    "value": "1,260 to about 1,776"
+    "label": "Highest point",
+    "value": "2,810 m (9,220 ft)"
    },
    {
-    "label": "Area",
-    "value": "Over 50 km² (20 sq mi)"
+    "label": "Summit plateau",
+    "value": "About 33-50 km²"
    },
    {
-    "label": "Typical height",
-    "value": "30-50 m (98-164 ft); tallest 120 m"
+    "label": "Cliffs",
+    "value": "Up to about 1,000 m (3,300 ft)"
    },
    {
-    "label": "Geological monument",
-    "value": "Since June 18, 1988"
+    "label": "Rock age",
+    "value": "About 1.7-2 billion years"
    }
   ],
   "facts": [
-   "They are not volcanic: they are cockpit karst, marine limestone full of fossil corals, shells and algae that was lifted above the sea and worn into cones by rain and streams.",
-   "Local legends say they are mud thrown by two fighting giants, or the dried tears of a giant named Arogo mourning a human woman named Aloya.",
-   "The M7.2 Bohol earthquake of October 15, 2013 was centered near Sagbayan, collapsed part of one hill and destroyed the main viewing deck.",
-   "A resort built in among the protected hills caused a national scandal in 2024 and led to the six-month suspension of 68 local officials, including Bohol's governor.",
-   "The Philippines nominated the hills to UNESCO's World Heritage list in 2006, and they became a national park under a 2018 law."
+   "The borders of Brazil, Guyana and Venezuela meet on top of the plateau, at a tripoint marker 2,734 m up.",
+   "Its sandstone formed about 1.7 to 2 billion years ago, making it some of the oldest exposed rock on Earth.",
+   "Many plants and animals live only up here, including the tiny black Roraima toad and the carnivorous Roraima marsh pitcher plant.",
+   "The first recorded ascent was in 1884 by Everard im Thurn and Harry Inniss Perkins, helped by local people.",
+   "The name comes from the Pemon language: 'roroi' means blue-green and 'ma' means great."
   ],
-  "bestTime": "The dry months, roughly February to May, when the grass browns and the hills look most like chocolate; it is green the rest of the year.",
-  "gettingThere": "Fly from New York to Manila (Philippine Airlines flies nonstop from JFK), connect to Bohol-Panglao airport, then drive about 1.5 to 2 hours inland to the viewing complex in Carmen.",
-  "tip": "Go to the Carmen viewing deck early in the morning or near sunset for softer light and fewer crowds, and add Sagbayan Peak, 18 km away, for a second angle."
+  "bestTime": "The dry season, roughly December to April, when stream crossings on the trail are easier.",
+  "gettingThere": "Fly from New York to Boa Vista, Brazil (usually with connections in Brazil), then drive to Santa Elena de Uairén in Venezuela, where guided treks start. Check the State Department advisory for Venezuela first.",
+  "tip": "The trek takes about 3-5 days with no climbing gear needed, but you must go with a licensed guide and pack for cold, wet nights on the summit."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -612,43 +647,19 @@
   ],
   "lines": [
    {
-    "game": "Chicago Bears @ Buffalo Bills",
-    "kick": "2026-12-20T01:20:00Z",
-    "spread": "BUF −3",
-    "total": "55.5",
-    "ml": "not posted",
+    "game": "Buffalo Bills @ Denver Broncos",
+    "kick": "2026-12-25T21:30:00Z",
+    "spread": "BUF −2.5",
+    "total": "47.5",
+    "ml": "BUF −154 / DEN +129",
     "bills": true
-   },
-   {
-    "game": "Iowa @ Tennessee",
-    "kick": "2026-12-19T17:00:00Z",
-    "spread": "TENN −4",
-    "total": "36.5",
-    "ml": "not posted"
-   },
-   {
-    "game": "Texas Tech @ Miami",
-    "kick": "2026-12-20T00:30:00Z",
-    "spread": "MIA −7.5",
-    "total": "63.5",
-    "ml": "not posted"
    }
   ],
   "probs": [
    {
-    "game": "Seahawks @ Eagles",
-    "fav": "Seahawks",
-    "p": 88
-   },
-   {
     "game": "Dolphins @ Packers",
     "fav": "Packers",
     "p": 87
-   },
-   {
-    "game": "Boise State @ Texas",
-    "fav": "Texas",
-    "p": 86
    },
    {
     "game": "Patriots @ Chiefs",
@@ -661,6 +672,6 @@
     "p": 83
    }
   ],
-  "sources": "AP via La Nación (Dec 18 close), CNBC movers (intraday Dec 18); lines DraftKings via ESPN; probabilities ESPN FPI/matchup predictor (Dec 19)"
+  "sources": "AP via La Nación (Dec 18 close), CNBC movers (intraday Dec 18); Bills line bet365 (Dec 19); probabilities ESPN FPI/matchup predictor (Dec 19)"
  }
 }
