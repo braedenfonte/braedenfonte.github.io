@@ -197,4 +197,4 @@
 2026-12-19T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today; daily-presentation OK at 03:49, list.json first entry is today |
 2026-12-19T17:52-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-20), Christmas break; phone files rebuilt |
 2026-12-19T18:34-05:00 | health-check | OK | nightly-prep checked: OK at 17:52 |
-2026-12-20T03:56-05:00 | daily-presentation | OK | When to leave for the airport (11 slides, voice ok, tool: Leave By) |
+2026-12-20T03:56-05:00 | daily-presentation | OK | When to leave for the airport (11 slides, voice ok, tool: Leave By) | live 200 check skipped: braedenfonte.com not allowed (403) from the routine; Pages deploy succeeded. fix: set Routines environment network access to Full
