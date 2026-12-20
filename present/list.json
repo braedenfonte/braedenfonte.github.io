@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-20",
+  "title": "When to leave for the airport",
+  "topic": "The math of leaving for the airport: real traffic data, a million simulated trips, the leave time that wastes the least, and why never missing a flight means you leave too early",
+  "blurb": "Normal flight, 30-minute drive: leave 2 hours before takeoff. The 'arrive 2 hours early' rule costs half an hour at the gate every trip.",
+  "tool": "Leave By",
+  "toolBlurb": "Put in your flight, drive, traffic and what a miss would cost: it runs 20,000 trips and gives the minute to walk out the door, with your odds.",
+  "toolUrl": "/present/tools/leave-by/",
+  "minutes": 4,
+  "url": "/present/2026-12-20/"
+ },
+ {
   "date": "2026-12-19",
   "title": "The Secret Santa hat",
   "topic": "Secret Santa math: why most hat draws fail, why the put-it-back fix jams and plays favourites, couples, and loops",

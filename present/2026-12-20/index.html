@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>When to Leave for the Airport · Daily Brief</title>
+<meta name="description" content="The math of leaving for the airport: real traffic data, a million simulated trips, the leave time that wastes the least, and why never missing a flight means you leave too early.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the drive and traffic, blue = security, green = your leave time, red = a missed flight, violet = spare time at the gate */
+:root{--drv:#fbbf24;--sec:#7dd3fc;--you:#34d399;--bad:#f87171;--gate:#a78bfa}
+.drv{color:var(--drv)} .sec{color:var(--sec)} .you{color:var(--you)} .bad{color:var(--bad)} .gate{color:var(--gate)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p span{font:700 13px/1 var(--mono);color:var(--mute)}
+.quote{font-size:clamp(20px,3.4vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.2;border-left:3px solid var(--gate);padding-left:16px;max-width:760px}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--you);color:#03140c;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#03140c;color:var(--you);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+ .quote{font-size:19px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:24px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .quote{font-size:17px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"When to leave for the airport",sub:"Real traffic data, a million simulated trips, and the leave time that wastes the least. Why never missing a flight means you leave too early.",date:"Sun 20 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. This is the busiest week of the year to fly. Everyone has a rule for when to leave for the airport, and most of those rules are guesses. Today I worked out the answer with real traffic data and a million simulated trips. It comes with a surprise. If you never miss a flight, you are leaving too early.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Everyday math</p>
+ <h1 class="rv" style="--d:1">When to <span class="you glow">leave</span> for the airport.</h1>
+ <p class="lead rv" style="--d:2">The leave time that wastes the least, worked out from a million trips.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Two ways to lose"
+ data-say="Here's why it matters. [[crowd]] Last holiday season, the TSA expected about forty-four million people at its checkpoints in just over two weeks. [[two]] On every trip, you can lose in two ways. [[miss]] Leave too late, and you miss the flight. [[wait]] Leave too early, and you sit at the gate. Most people only count the first one. But you pay the second one on every single trip.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · two ways to lose</p>
+ <h2 class="rv" style="--d:1">Too late <span class="bad">or</span> too early.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTwo"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="crowd"><p class="num sec" id="n2a">0M</p><p class="small">holiday travelers<br>at TSA, 17 days</p></div>
+  <div class="rv" data-cue="miss"><p class="num bad">Miss</p><p class="small">leave too late:<br>rare, but big</p></div>
+  <div class="rv" data-cue="wait"><p class="num gate">Wait</p><p class="small">leave too early:<br>small, every trip</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The insurance idea"
+ data-say="There's an old saying among economists. [[quote]] If you've never missed a flight, you're spending too much time in airports. [[ins]] Think of it like insurance. Every spare minute at the gate is a premium you pay on every trip. A missed flight is the rare claim. [[deal]] Buy too much coverage, and the premiums add up to far more than the claims you avoid.">
+<div class="wrap">
+ <p class="kick rv">The intuition · insurance</p>
+ <p class="quote rv" data-cue="quote">“If you've never missed a flight, you're spending too much time in airports.”</p>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvIns"></canvas></div>
+ <p class="small rv note" style="--d:3">Each column is one trip. Violet: spare minutes at the gate. Red: the rare missed flight.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="A million trips"
+ data-say="To find the right time, I built your trip piece by piece. [[drive]] The drive, with real traffic. [[park]] Parking and getting inside. [[sec]] The security line, set for a busy holiday week. [[gate]] And the walk to the gate, which has to finish before the door closes, fifteen minutes before departure. [[run]] Then I ran one million trips, and tried every leave time from forty minutes to five hours.">
+<div class="wrap">
+ <p class="kick rv">Methodology · build the trip</p>
+ <h2 class="rv" style="--d:1">Run it <span class="you">a million times.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTrip"></canvas></div>
+ <p class="small rv note" style="--d:3">Each bar is one simulated trip: drive, park and walk in, security, walk to the gate.</p>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Bad days decide"
+ data-say="The drive is the tricky part. [[avg]] Federal highway data from this spring says a typical big city trip takes twenty-three percent longer than on an empty road. [[tail]] But one trip in twenty takes seventy-five percent longer. [[fit]] I fit a curve to match both numbers. For a thirty minute drive, the usual day is thirty-four minutes. A bad day is fifty-two. It's the bad days that decide when you leave.">
+<div class="wrap">
+ <p class="kick rv">Methodology · real traffic</p>
+ <h2 class="rv" style="--d:1">Bad days <span class="drv">decide.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFit"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="avg"><p class="num drv" id="n5a">+0%</p><p class="small">average trip<br>vs empty road</p></div>
+  <div class="rv" data-cue="tail"><p class="num bad" id="n5b">+0%</p><p class="small">1 trip in 20<br>or worse</p></div>
+  <div class="rv" data-cue="fit"><p class="num drv" id="n5c">0 min</p><p class="small">bad day, for a<br>30-min drive</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="The best leave time"
+ data-say="Bottom line first, sir. For a normal flight and a thirty minute drive, leave two hours before departure. [[curve]] Here is the cost of every leave time. Too late, and missed flights pile up. Too early, and gate time piles up. [[best]] The lowest point is two hours. [[rule]] The usual rule, arrive two hours early, means leaving two and a half hours out. That's half an hour more at the gate on every trip.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the best time</p>
+ <h2 class="rv" style="--d:1">Leave <span class="you">2 hours</span> before takeoff.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCurve"></canvas></div>
+ <p class="small rv note" style="--d:3">Cost of a leave time = spare minutes at the gate + chance of missing × 6 hours lost. Normal flight, 30-minute drive.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="The stakes"
+ data-say="How early depends on what a miss would cost you. [[short]] If there's another flight two hours later, leave one hour forty-seven out, and accept missing about one time in ten. [[normal]] If a miss costs about six hours, leave two hours out. That misses about one flight in twenty-six. [[xmas]] At Christmas, when the next open seat may be tomorrow, leave two hours eighteen out. Then you miss only about one in eighty. More at stake buys more insurance, but never zero risk.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · what's at stake</p>
+ <h2 class="rv" style="--d:1">Bigger stakes, <span class="you">earlier start.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvStakes"></canvas></div>
+ <p class="small rv note" style="--d:3">Each dot grid is 100 trips at the best leave time. Red dots: missed flights.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="PreCheck pays"
+ data-say="One more result, about money. [[pre]] With PreCheck, the security line is shorter and steadier. You can leave sixteen minutes later on a normal trip, and eighteen at Christmas, and still miss less often. [[year]] Fly ten times a year for the five years it lasts, and that's about thirteen hours back. [[cost]] At about seventy-eight dollars, that's roughly six dollars an hour. A bargain, sir.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · PreCheck</p>
+ <h2 class="rv" style="--d:1">PreCheck buys back <span class="sec">time.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPre"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="pre"><p class="num you" id="n8a">0 min</p><p class="small">later start,<br>normal trip</p></div>
+  <div class="rv" data-cue="year"><p class="num sec" id="n8b">0 h</p><p class="small">back over<br>5 years, 50 flights</p></div>
+  <div class="rv" data-cue="cost"><p class="num drv" id="n8c">$0</p><p class="small">per hour<br>saved</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[sec]] The security line numbers are my estimate for a busy holiday week, not measured at your airport. Check the airport's own wait times the morning you fly. [[gate]] I counted every minute at the gate as wasted. If you can work or eat there, leave earlier. [[bag]] And checking a bag adds a hard deadline, often forty-five minutes before departure, so leave extra time for that line.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="sec"><h3>Security is a guess</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Typical 12 minutes, 1 day in 20 over 35. Your airport may differ a lot.</p></div>
+  <div class="card rv" data-cue="gate"><h3>Gate time isn't all waste</h3><canvas class="mini" id="mn2"></canvas><p class="mute">If a gate minute is worth half, the best time moves earlier.</p></div>
+  <div class="card rv" data-cue="bag"><h3>Bags have a cutoff</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Bag drop often closes 45 minutes before departure. Add its line.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] For a normal flight and a thirty minute drive, leave two hours before departure. [[b2]] For a flight you can't miss, like Christmas, add about twenty minutes. [[b3]] And accept a small risk. If you never miss a flight, you're paying for it in hours at the gate.">
+<canvas class="bgcv" id="cvEnd" style="opacity:.6"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Leave at <span class="you glow">two hours.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span style="font:inherit;color:inherit">Normal flight, 30-min drive: <b class="you">leave 2:00 out.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span style="font:inherit;color:inherit">Can't-miss flight: <b class="drv">add 20 minutes.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span style="font:inherit;color:inherit">Never missing <b class="gate">costs hours.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, sir, I built you a tool called Leave By. [[board]] Put in your flight time, your drive, and how bad traffic is where you live. [[stakes]] Tell it how bad a miss would be, and whether you have PreCheck or a bag. [[call]] It runs twenty thousand trips and gives the time to walk out the door, with your odds. [[btn]] Use it before your next flight home. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Leave <span class="you">By.</span></h2>
+ <p class="lead rv" style="--d:2">Your flight, your drive, your stakes: the minute to walk out the door.</p>
+ <canvas id="cvTool" class="rv" data-cue="board"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/leave-by/"><span>Open Leave By</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: traffic: FHWA Urban Congestion Report, Apr–Jun 2026 (national Travel Time Index 1.23, Planning Time Index 1.75). Holiday travelers: TSA press release, Dec 22 2025 (44.3 million, Dec 19–Jan 4). PreCheck about $78 for 5 years. The saying is old economists' folklore, popularised by Jordan Ellenberg's "How Not to Be Wrong". Security, parking and gate-walk times, miss costs and all simulations (1,000,000 trips): my own model.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={drv:"#fbbf24",sec:"#7dd3fc",you:"#34d399",bad:"#f87171",gate:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const hm=m=>Math.floor(m/60)+":"+String(Math.round(m%60)).padStart(2,"0");
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+/* the trip model (same as the analysis): drive x (1 + lognormal), park 8 + exp(4), security lognormal, gate walk 5-15 */
+const MU=-2.0318,SG=1.0603;
+const gauss=R=>{let u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+const tripOf=(R,D=30,pre=false)=>{const d=D*(1+Math.exp(MU+SG*gauss(R))),p=8-4*Math.log(1-R()),sm=pre?5:12,sp=pre?14:35,s=sm*Math.exp(Math.log(sp/sm)/1.6449*gauss(R)),w=5+10*R();return [d,p,s,w]};
+const plane=(g,x,y,z,c,a=0)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle=c;g.beginPath();g.moveTo(z,0);g.lineTo(-z*.6,-z*.12);g.lineTo(-z*.6,z*.12);g.closePath();g.fill();g.beginPath();g.moveTo(z*.15,0);g.lineTo(-z*.25,-z*.7);g.lineTo(-z*.42,-z*.7);g.lineTo(-z*.2,0);g.lineTo(-z*.42,z*.7);g.lineTo(-z*.25,z*.7);g.closePath();g.fill();g.beginPath();g.moveTo(-z*.45,0);g.lineTo(-z*.65,-z*.32);g.lineTo(-z*.72,-z*.32);g.lineTo(-z*.6,0);g.lineTo(-z*.72,z*.32);g.lineTo(-z*.65,z*.32);g.closePath();g.fill();g.restore()};
+
+/* title / end background: flights crossing with long trails, one green */
+const skyBg=(id,seed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),P=Array.from({length:16},()=>({y:R(),sp:.025+R()*.04,ph:R(),sz:.7+R()*.6,hi:R()<.12}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach((p,i)=>{const y=p.y*h,f=Math.abs(p.y-.5);if(f<.2)return;const a=Math.min(.75,(f-.16)*2.2),u=reduce?p.ph:(p.ph+t*p.sp)%1,x=-80+u*(w+160),z=9*p.sz+3,col=p.hi||i===3?COL.you:"#3a3e48";
+  const gr=g.createLinearGradient(x-z*14,0,x,0);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,col);g.globalAlpha=a*.6;g.strokeStyle=gr;g.lineWidth=1.5;g.beginPath();g.moveTo(x-z*14,y+Math.sin(u*6)*2);g.lineTo(x-z*.6,y);g.stroke();g.globalAlpha=a;plane(g,x,y,z,col);g.globalAlpha=1})})};
+skyBg("#cvTitle",7);skyBg("#cvEnd",21);
+
+/* s02: travelers stream to a gate; a leave-time marker swings between "miss" and "wait" */
+(function(){const c=$("#cvTwo"),s=c.closest(".slide"),R=rng(4),P=Array.from({length:90},()=>({y:R(),sp:.05+R()*.08,ph:R()}));
+ const st=steps("s02",["crowd","two","miss","wait"],{crowd(){count($("#n2a"),44.3,{dec:1,suf:"M"})},enter(){$("#n2a").textContent="0M"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=h*.42;
+  const a=prog(st.crowd,900);P.forEach((p,i)=>{const u=reduce?p.ph:(p.ph+t*p.sp)%1;g.globalAlpha=(.25+.6*a)*Math.sin(u*Math.PI);dot(g,u*w,8+p.y*(top-24),2.2,i%9?"#5a6070":COL.sec)});g.globalAlpha=1;
+  if(st.two<0){F(g,12,600);T(g,"one trip: from leaving home to the door closing",0,h-8,COL.lab);}
+  const y0=top+10,bh=Math.min(38,h*.16),x0=0,x1=w;g.fillStyle="#15161a";rr(g,x0,y0,w,bh,8);g.fill();
+  const need=w*.58,k=prog(st.two,800);g.fillStyle=COL.drv;g.globalAlpha=.85*k;rr(g,x0,y0,need*k,bh,8);g.fill();g.globalAlpha=1;
+  if(st.two>=0){F(g,11.5,700);T(g,"what the trip takes",6,y0+bh/2+4,"#201600");}
+  const lt=x1-14,mk=st.wait>=0?mix(w*.4,w*.95,.5+.5*Math.sin((now()-st.wait)/700)):st.miss>=0?w*.42:w*.75;
+  if(st.two>=0){const late=mk<need;g.fillStyle=late?COL.bad:COL.gate;g.globalAlpha=.35;if(late){rr(g,mk,y0,need-mk,bh,4)}else{rr(g,need,y0,mk-need,bh,4)}g.fill();g.globalAlpha=1;
+   g.strokeStyle=COL.you;g.lineWidth=3;g.beginPath();g.moveTo(mk,y0-10);g.lineTo(mk,y0+bh+10);g.stroke();g.lineWidth=1;F(g,11.5,700);T(g,"time you allowed",cl(mk,60,w-60),y0+bh+26,COL.you,"center");
+   F(g,13,800);if(st.miss>=0)T(g,late?"MISSED":"",cl(mk,0,w)+6,y0-16,COL.bad);if(!late&&st.wait>=0)T(g,"+"+Math.round((mk-need)/w*120)+" min at the gate",w,y0-16,COL.gate,"right")}})})();
+
+/* s03: insurance: 30 trips, violet premium each trip, one red claim */
+(function(){const c=$("#cvIns"),s=c.closest(".slide"),R=rng(9);const st=steps("s03",["quote","ins","deal"]);const N=30,miss=17;const pr=Array.from({length:N},()=>.35+R()*.5);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=w/N,base=h-26;F(g,11.5,600);
+  const k=prog(st.ins,2600,ease.inOut)*N;for(let i=0;i<N;i++){const on=i<k;const ph=on?Math.min(1,k-i):0,bh=pr[i]*(h*.32)*ph;g.fillStyle=COL.gate;g.globalAlpha=on?.85:.15;rr(g,i*cw+cw*.18,base-bh,cw*.64,bh||2,3);g.fill();g.globalAlpha=1;
+   if(i===miss&&on){const a=ph;g.fillStyle=COL.bad;rr(g,i*cw+cw*.1,base-h*.66*a,cw*.8,h*.66*a-bh-3,3);g.fill()}}
+  T(g,"30 trips",0,h-6,COL.lab);if(st.ins>=0){T(g,"premium: spare minutes, every trip",w,h-6,COL.gate,"right");if(k>miss)T(g,"claim: a missed flight",w,14,COL.bad,"right")}
+  const d=prog(st.deal,900);if(d>0){const tot=pr.reduce((a,b)=>a+b,0)*h*.32,sc=(h*.6)/tot;g.globalAlpha=d;F(g,12,700);g.fillStyle="#0b0b0d";const bx=w*.02,by=h*.04,bw2=w*.44,bh2=h*.52;rr(g,bx,by,bw2,bh2,10);g.fill();g.strokeStyle="#2a2c33";g.stroke();
+   T(g,"too much coverage:",bx+10,by+18,COL.soft);T(g,"premiums > claims",bx+10,by+34,COL.gate);
+   const bw=bw2*.24,bb=by+bh2-8,room=bh2-52;g.fillStyle=COL.gate;rr(g,bx+12,bb-room*d,bw,room*d,4);g.fill();g.fillStyle=COL.bad;rr(g,bx+24+bw,bb-room*.4*d,bw,room*.4*d,4);g.fill();g.globalAlpha=1}})})();
+
+/* s04: trip bars resampling, stacked drive/park/security/walk vs the door deadline */
+(function(){const c=$("#cvTrip"),s=c.closest(".slide"),R=rng(12);const st=steps("s04",["drive","park","sec","gate","run"],{run(){count(cnt,1000000,{dur:2600})},enter(){cv="0"}});let cv="0";const cnt={set textContent(v){cv=v}};
+ let T0=[];const fill=()=>{T0=Array.from({length:9},()=>tripOf(R))};fill();let last=0;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);if(st.run>=0&&!reduce&&t-last>.45){last=t;T0.shift();T0.push(tripOf(R))}
+  const L=120,avail=L-15,X=m=>m/150*(w-8),top=26,rh=(h-top-28)/T0.length,cols=[COL.drv,"#e2e8f0",COL.sec,"#64748b"],names=["drive","park","sec","gate"];
+  T0.forEach((tr,i)=>{let x=0;const y=top+i*rh;tr.forEach((v,j)=>{const on=st[names[j]]>=0,k=prog(st[names[j]],700);if(!on)return;const ww=X(v)*k;g.fillStyle=cols[j];g.globalAlpha=j===1?.55:.9;rr(g,X(x),y+rh*.15,Math.max(0,ww-1),rh*.7,3);g.fill();g.globalAlpha=1;x+=v});
+   if(st.gate>=0&&x>avail){g.fillStyle=COL.bad;F(g,10.5,800);T(g,"MISS",w,y+rh*.62,COL.bad,"right")}});
+  if(st.gate>=0){g.strokeStyle=COL.bad;g.setLineDash([5,4]);g.lineWidth=2;g.beginPath();g.moveTo(X(avail),top-4);g.lineTo(X(avail),h-26);g.stroke();g.setLineDash([]);g.lineWidth=1;F(g,11,700);T(g,"door closes",X(avail),top-10,COL.bad,"center")}
+  F(g,11.5,700);let lx=0;[["drive",COL.drv],["park",COL.soft],["security",COL.sec],["walk",COL.lab]].forEach(([n,cc],j)=>{if(st[names[j]]<0)return;T(g,n,lx,h-8,cc);lx+=g.measureText(n).width+14});
+  if(st.run>=0){F(g,13,700);T(g,cv+" trips",w,h-8,"#fff","right")}})})();
+
+/* s05: drive-time histogram for a 30-min drive, fitted curve, mean and 1-in-20 markers */
+(function(){const c=$("#cvFit"),s=c.closest(".slide");const H=[181847,218058,151202,103607,74395,54064,39990,30581,23669,18882,15205,12601,10515,8437,7050,5920,5079,4264,3628,3240,2865,2473,2075,1912,1677,1487,1355,1147,1060,943,802,831,714,601,597,536,456,466,359,325];
+ const st=steps("s05",["avg","tail","fit"],{avg(){count($("#n5a"),23,{pre:"+",suf:"%"})},tail(){count($("#n5b"),75,{pre:"+",suf:"%"})},fit(){count($("#n5c"),52,{suf:" min"})},enter(){t5=now();$("#n5a").textContent="+0%";$("#n5b").textContent="+0%";$("#n5c").textContent="0 min"}});let t5=now();
+ const mx=Math.max(...H),pdf=r=>{const x=r-1;if(x<=0)return 0;const z=(Math.log(x)-MU)/SG;return Math.exp(-z*z/2)/(x*SG*2.5066)};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:6,r:6,t:14,b:30},X=r=>m.l+(r-1)/2*(w-m.l-m.r),bw=(w-m.l-m.r)/H.length,Y=v=>h-m.b-v/mx*(h-m.t-m.b);
+  const k=reduce?H.length:Math.min(H.length,(now()-t5)/40);
+  H.forEach((v,i)=>{if(i>k)return;const r=1+i*.05,tail=st.tail>=0&&r>=1.75;g.fillStyle=tail?COL.bad:COL.drv;g.globalAlpha=tail?.85:.55;rr(g,X(r)+1,Y(v),bw-2,h-m.b-Y(v),2);g.fill()});g.globalAlpha=1;
+  F(g,11);[30,40,50,60,70,80,90].forEach(mm=>{const r=mm/30;T(g,mm+"",X(r),h-14,COL.lab,"center")});T(g,"minutes for a 30-minute drive",w/2,h-1,COL.lab,"center");
+  if(st.avg>=0){const x=X(1.23);g.strokeStyle="#fff";g.setLineDash([4,4]);g.beginPath();g.moveTo(x,m.t);g.lineTo(x,h-m.b);g.stroke();g.setLineDash([]);F(g,11.5,700);T(g,"average 37",x+6,m.t+10,"#fff")}
+  if(st.tail>=0){const x=X(1.75);F(g,11.5,700);T(g,"worst 1 in 20 → 52+",x+6,m.t+30,COL.bad)}
+  const f=prog(st.fit,1600,ease.inOut);if(f>0){g.strokeStyle="#fff";g.lineWidth=2.5;g.beginPath();const pk=Math.max(...H)/(H.reduce((a,b)=>a+b,0)*.05);let first=true;for(let r=1.005;r<=1+2*f;r+=.01){const y=Y(pdf(r)/pk*mx);if(y<m.t-4){first=true;continue}first?g.moveTo(X(r),y):g.lineTo(X(r),y);first=false}g.stroke();g.lineWidth=1}})})();
+
+/* s06: U-shaped cost curve with best point and two-hour rule */
+(function(){const c=$("#cvCurve"),s=c.closest(".slide");const P=[[40,360],[45,360],[50,360],[55,360],[60,360],[65,359.5],[70,349.8],[75,314.6],[80,254.1],[85,189.4],[90,136.5],[95,98.9],[100,74.1],[105,59.1],[110,50.8],[115,46.9],[120,45.9],[125,46.8],[130,49],[135,52],[140,55.6],[145,59.5],[150,63.8],[155,68.3],[160,72.9],[165,77.6],[170,82.3],[175,87.1],[180,92],[185,96.9],[190,101.8],[195,106.7],[200,111.6],[205,116.6],[210,121.5],[215,126.5],[220,131.5],[225,136.4],[230,141.4],[235,146.4],[240,151.4]];
+ const st=steps("s06",["curve","best","rule"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:10,t:14,b:32},X=v=>m.l+(v-60)/(240-60)*(w-m.l-m.r),Y=v=>h-m.b-v/200*(h-m.t-m.b);
+  F(g,11);[0,50,100,150,200].forEach(v=>{g.strokeStyle=COL.grid;g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();T(g,v+"",m.l-6,Y(v)+4,COL.lab,"right")});
+  [60,90,120,150,180,210,240].forEach(v=>T(g,hm(v),X(v),h-16,COL.lab,v===240?"right":v===60?"left":"center"));T(g,"leave this long before departure",(m.l+w)/2,h-2,COL.lab,"center");
+  F(g,11.5,700);T(g,"← missed flights",X(93),Y(172),COL.bad);T(g,"gate time →",X(236),Y(186),COL.gate,"right");
+  const k=prog(st.curve,2200,ease.inOut);if(k<=0)return;g.save();g.beginPath();g.rect(m.l,m.t-4,w-m.l-m.r,h);g.clip();g.lineWidth=3.5;g.lineJoin="round";
+  const xe=mix(240,60,k);for(let i=P.length-1;i>0;i--){const[a,b]=[P[i],P[i-1]];if(a[0]<xe)break;g.strokeStyle=a[0]<=120?COL.bad:COL.gate;g.beginPath();g.moveTo(X(a[0]),Y(Math.min(a[1],230)));g.lineTo(X(Math.max(b[0],xe)),Y(Math.min(mix(a[1],b[1],(a[0]-Math.max(b[0],xe))/5),230)));g.stroke()}g.restore();g.lineWidth=1;
+  const b=prog(st.best,700,ease.back);if(b>0){const x=X(120),y=Y(45.9);dot(g,x,y,8*b,COL.you);g.strokeStyle=COL.you;g.globalAlpha=.35+.3*Math.sin(t*4);g.beginPath();g.arc(x,y,15*b,0,7);g.stroke();g.globalAlpha=1;F(g,12.5,700);T(g,"best: 2:00",x,y+30,COL.you,"center")}
+  const r=prog(st.rule,700);if(r>0){const x=X(150),y=Y(63.8);g.globalAlpha=r;dot(g,x,y,6,COL.drv);F(g,12,700);T(g,"“2 h early”: 2:30",x+4,y+22,COL.drv);T(g,"+29 min at gate",x+4,y+37,COL.gate);g.globalAlpha=1}})})();
+
+/* s07: three stakes: leave-time bar + 100-dot grid of misses */
+(function(){const c=$("#cvStakes"),s=c.closest(".slide");const D=[["short","next flight|in 2 hours",107,10,COL.sec,"1 in 10"],["normal","a miss costs|about 6 hours",120,4,COL.you,"1 in 26"],["xmas","Christmas: next|seat tomorrow",138,1.26,COL.drv,"1 in 80"]];const st=steps("s07",["short","normal","xmas"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=w/3;
+  D.forEach(([cu,lab,L,pm,col,od],i)=>{const on=st[cu]>=0,k=prog(st[cu],1000),x0=i*cw+6,ww=cw-12;g.globalAlpha=on?1:.25;F(g,w<500?10:11.5,700);
+   const lines=lab.split("|");lines.forEach((ln,j)=>T(g,ln,x0,12+j*13,on?"#fff":COL.lab));
+   const ty=16+lines.length*13;F(g,Math.min(30,cw*.2),800);T(g,on?hm(Math.round(mix(60,L,k))):"–:––",x0,ty+Math.min(26,cw*.17),col);F(g,10.5,600);T(g,"before takeoff",x0,ty+Math.min(26,cw*.17)+15,COL.lab);
+   const gy=ty+Math.min(26,cw*.17)+26,gs=Math.min(ww/10,(h-gy-18)/10),miss=Math.round(pm);
+   for(let j=0;j<100;j++){const r=Math.floor(j/10),q=j%10,isM=j>=100-miss&&on&&k>.6;const pulse=isM&&!reduce?1+.25*Math.sin(t*5+j):1;dot(g,x0+(q+.5)*gs,gy+(r+.5)*gs,gs*.32*pulse,isM?COL.bad:"#3a3d46")}
+   F(g,11.5,700);if(on)T(g,od,x0,gy+10*gs+14,COL.bad);g.globalAlpha=1})})})();
+
+/* s08: security time distributions standard vs PreCheck, leave-time shift, hours counter */
+(function(){const c=$("#cvPre"),s=c.closest(".slide");const st=steps("s08",["pre","year","cost"],{pre(){count($("#n8a"),16,{suf:" min"})},year(){count($("#n8b"),13,{suf:" h"})},cost(){count($("#n8c"),6,{pre:"$"})},enter(){$("#n8a").textContent="0 min";$("#n8b").textContent="0 h";$("#n8c").textContent="$0"}});
+ const ln=(x,med,p95)=>{if(x<=0)return 0;const sg=Math.log(p95/med)/1.6449,z=(Math.log(x)-Math.log(med))/sg;return Math.exp(-z*z/2)/(x*sg*2.5066)};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:6,r:6,t:20,b:30},X=v=>m.l+v/60*(w-m.l-m.r),pk=ln(4.2,5,14),Y=v=>h-m.b-v/pk*(h-m.t-m.b)*.92;
+  F(g,11);[0,10,20,30,40,50,60].forEach(v=>T(g,v+"",X(v),h-14,COL.lab,"center"));T(g,"minutes in the security line",w/2,h-1,COL.lab,"center");
+  const draw=(med,p95,col,k)=>{g.beginPath();g.moveTo(X(0),Y(0));for(let x=.2;x<=60*k;x+=.3)g.lineTo(X(x),Y(ln(x,med,p95)));g.lineTo(X(60*k),Y(0));g.closePath();g.fillStyle=col;g.globalAlpha=.25;g.fill();g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=2.5;g.stroke();g.lineWidth=1};
+  draw(12,35,"#64748b",1);F(g,11.5,700);T(g,"standard: 12 typical, 35 bad",X(22),Y(ln(22,12,35))-10,COL.soft);
+  const k=prog(st.pre,1400,ease.inOut);if(k>0){draw(5,14,COL.sec,k);if(k>.8)T(g,"PreCheck: 5 typical, 14 bad",X(7),m.t-6,COL.sec)}
+  const y=prog(st.year,2000);if(y>0){const n=Math.round(50*y),gs=Math.min(14,(w*.42)/10);for(let i=0;i<50;i++){dot(g,w-m.r-(10-i%10)*gs+gs/2,m.t+14+Math.floor(i/10)*gs,gs*.3,i<n?COL.you:"#2c2e35")}F(g,10.5,700);T(g,"50 flights × 16 min",w-m.r,m.t+14+5*gs+6,COL.you,"right")}})})();
+
+/* s09: mini pictures */
+(function(){const s=$("#s09"),st=steps("s09",["sec","gate","bag"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const n=22,zw=w/n;for(let i=0;i<n;i++){const v=reduce?.5:(Math.sin(t*1.3+i*.9)+1)/2,bh=h*(.2+.7*v*(i%7===3?1:.55));g.fillStyle=i%7===3&&st.sec>=0?COL.bad:COL.sec;g.globalAlpha=.75;rr(g,i*zw+1,h-bh,zw-2,bh,2);g.fill()}g.globalAlpha=1;
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const sh=st.gate>=0?(reduce?1:(Math.sin(t*1.2)+1)/2):0,bx=mix(w*.62,w*.45,sh);g.fillStyle="#2c2e35";rr(g,4,h*.35,w-8,h*.3,4);g.fill();g.fillStyle=COL.gate;g.globalAlpha=.8;rr(g,bx,h*.35,w-8-bx+4,h*.3,4);g.fill();g.globalAlpha=1;g.strokeStyle=COL.you;g.lineWidth=3;g.beginPath();g.moveTo(bx,h*.12);g.lineTo(bx,h*.88);g.stroke();g.lineWidth=1;
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const u=reduce?.6:(t*.25)%1,x=mix(8,w-8,u),cut=w*.7;g.strokeStyle="#3a3d46";g.beginPath();g.moveTo(8,h/2);g.lineTo(w-8,h/2);g.stroke();g.strokeStyle=COL.bad;g.lineWidth=2;g.beginPath();g.moveTo(cut,h*.15);g.lineTo(cut,h*.85);g.stroke();g.lineWidth=1;g.fillStyle=x>cut?COL.bad:st.bag>=0?COL.drv:COL.lab;rr(g,x-9,h/2-8,18,16,3);g.fill()})})();
+
+/* tool preview: a little Leave By card: inputs light up, the leave time appears, a tiny curve */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["board","stakes","call","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#f3efe6";rr(g,0,0,w,h,12);g.fill();const pad=14;F(g,11.5,800);T(g,"LEAVE BY",pad,pad+8,"#6b6658");
+  const rows=[["Flight","9:40 AM",st.board],["Drive","30 min",st.board],["Stakes","Christmas",st.stakes],["PreCheck","no · 1 bag",st.stakes]],rh=Math.min(24,(h-pad*2-20)/6);
+  rows.forEach(([a,b,t0],i)=>{const y=pad+26+i*rh,k=prog(t0<0?-1:t0+i*180,500);g.globalAlpha=.25+.75*k;F(g,11,700);T(g,a.toUpperCase(),pad,y+4,"#6b6658");F(g,12.5,700);T(g,b,pad+78,y+4,"#1d1b16");g.globalAlpha=1});
+  const k=prog(st.call,900,ease.back);if(k>0){const bx=w*.56,bw=w-bx-pad,by=pad+14,bh=h-pad*2-14;g.globalAlpha=cl(k);g.fillStyle="#0f3d2c";rr(g,bx,by,bw,bh,10);g.fill();F(g,10.5,800);T(g,"WALK OUT AT",bx+12,by+18,"#7ff0c0");F(g,Math.min(34,bw*.2),800);T(g,"7:04 AM",bx+12,by+18+Math.min(36,bw*.2),"#fff");F(g,11,700);T(g,"miss 1 in 77",bx+12,by+bh-36,"#7ff0c0");
+   g.strokeStyle="#7ff0c0";g.lineWidth=2;g.beginPath();for(let i=0;i<=40;i++){const x=bx+12+i/40*(bw-24),u=i/40-.45,y=by+bh-14-Math.min(1,u*u*5)*18;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;g.globalAlpha=1}})})();
+})();
+</script>
+</body>
+</html>

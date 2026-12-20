@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe9dc">
+<title>Leave By · when to leave for the airport</title>
+<meta name="description" content="Put in your flight, your drive, your traffic and what a miss would cost. It runs 20,000 trips and gives the minute to walk out the door, with your odds.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:light;--paper:#efe9dc;--card:#fbf8f1;--ink:#191714;--soft:#3d3a32;--mute:#6f695b;--line:#d5cdbb;--go:#0d5c3f;--go2:#d4ebdf;--drv:#a86a12;--sec:#235f86;--bad:#a8271d;--gate:#5b45a8}
+html{scroll-snap-type:none;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);padding:max(20px,3svh) max(14px,4vw) 70px;margin:0}
+.in{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top a{color:var(--mute);text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(40px,9vw,84px);letter-spacing:-.045em;margin:0 0 8px;color:var(--ink)}
+h1 span{color:var(--go)}
+.lead{color:var(--soft);max-width:640px;margin:0 0 18px;font-size:16px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;min-height:40px;padding:6px 13px;font:700 13.5px/1.1 var(--mono);cursor:pointer;letter-spacing:-.01em}
+.chip.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;gap:22px}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.pass{position:sticky;top:16px}}
+.f{border-top:1.5px solid var(--ink);padding:14px 0 16px}
+.f label,.f .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.f output{font:800 20px/1 var(--mono);color:var(--ink);letter-spacing:-.02em;text-transform:none}
+.f small{display:block;color:var(--mute);font-size:13px;margin:-2px 0 10px;line-height:1.35}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+input[type=time]{font:800 26px/1 var(--mono);color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:8px 10px;min-height:48px}
+/* the boarding pass */
+.pass{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--ink);color:var(--paper);font:700 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.pm{padding:18px 18px 8px}
+.k{font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.big{font:800 clamp(52px,13vw,96px)/1 var(--mono);letter-spacing:-.06em;color:var(--go);margin:8px 0 4px}
+.sub{font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px;border-top:1.5px dashed var(--line);padding-top:14px}
+.cols b{display:block;font:800 clamp(18px,4.6vw,26px)/1.1 var(--mono);letter-spacing:-.03em;margin-top:6px}
+.perf{height:0;border-top:2px dashed var(--ink);margin:10px 0 0;position:relative}
+.perf:before,.perf:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.perf:before{left:-11px}.perf:after{right:-11px}
+.stub{padding:16px 18px 18px}
+#cv{display:block;width:100%;height:200px}
+#trips{display:block;width:100%;height:58px;margin-top:8px}
+.cap{font-size:12.5px;color:var(--mute);margin:6px 0 0;line-height:1.35}
+.cmp{margin-top:12px;font-size:14px;color:var(--soft);line-height:1.45}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;min-height:44px;padding:0 16px;font:800 13.5px/1 var(--mono);cursor:pointer}
+.btn.l{background:transparent;color:var(--ink)}
+.toast{font:700 12px/1 var(--mono);color:var(--go);opacity:0;transition:opacity .3s}.toast.on{opacity:1}
+.stk{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:10px;padding:12px 16px;font:800 15px/1.1 var(--mono);transform:translateY(160%);transition:transform .3s;z-index:5}
+.stk.on{transform:none}.stk a{color:#9fe3c3;font-size:12.5px;text-decoration:none;white-space:nowrap}
+@media (min-width:900px){.stk{display:none}}
+.how{color:var(--soft);font-size:14px;line-height:1.55;margin-top:30px;max-width:780px}
+.how b{color:var(--ink)}
+.how a{color:var(--go)}
+</style>
+</head>
+<body>
+<div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-20/">Watch the brief</a></div>
+ <h1>Leave <span>By</span></h1>
+ <p class="lead">Your flight, your drive, your traffic and what a miss would cost. It runs 20,000 trips to the gate and gives you the minute to walk out the door.</p>
+ <div class="pre" id="pre">
+  <button type="button" class="chip" data-p="xmas">Christmas home</button>
+  <button type="button" class="chip" data-p="work">Work trip</button>
+  <button type="button" class="chip" data-p="shuttle">Shuttle, hourly flights</button>
+  <button type="button" class="chip" data-p="la">Big-city airport</button>
+ </div>
+ <div class="grid">
+  <div>
+   <div class="f"><label for="dep">Departure time</label><input type="time" id="dep" value="09:40"></div>
+   <div class="f"><label for="dr">Drive on an empty road <output id="drO"></output></label><small>What a map app says at 3 AM. Traffic is added on top.</small><input type="range" id="dr" min="5" max="120" step="5"></div>
+   <div class="f"><span class="lb">Traffic where you live</span><small>Matched to federal highway data, spring 2026: how bad the worst 1 day in 20 gets.</small>
+    <div class="seg" id="trf"><button type="button" class="chip" data-v="calm">Calm (St. Louis)</button><button type="button" class="chip" data-v="typ">Typical city</button><button type="button" class="chip" data-v="la">Heavy (Los Angeles)</button></div></div>
+   <div class="f"><span class="lb">Security line</span>
+    <div class="seg" id="sec"><button type="button" class="chip" data-v="pre">PreCheck</button><button type="button" class="chip" data-v="std">Standard</button><button type="button" class="chip" data-v="rush">Holiday rush</button></div></div>
+   <div class="f"><span class="lb">Bags</span><small>Bag drop often closes 45 minutes before departure, and has its own line.</small>
+    <div class="seg" id="bag"><button type="button" class="chip" data-v="0">Carry-on only</button><button type="button" class="chip" data-v="1">Checking a bag</button></div></div>
+   <div class="f"><label for="st">If you miss it, you lose <output id="stO"></output></label><small>Hours until you'd get where you're going anyway, plus fees and hassle. A full Christmas flight can mean a day.</small><input type="range" id="st" min="1" max="30" step="1"></div>
+   <div class="f"><label for="gv">A minute at the gate is worth <output id="gvO"></output></label><small>100% if it's dead time. Lower if you can work, eat or relax there.</small><input type="range" id="gv" min="10" max="100" step="5"></div>
+   <div class="f"><label for="dc">Be at the gate before departure <output id="dcO"></output></label><small>Most airlines close the boarding door 10 to 15 minutes before departure.</small><input type="range" id="dc" min="10" max="30" step="5"></div>
+  </div>
+  <div>
+   <div class="pass" aria-live="polite">
+    <div class="ph"><span>Leave By · Boarding pass</span><span id="flt">Dep 9:40</span></div>
+    <div class="pm">
+     <p class="k">Walk out the door at</p>
+     <p class="big" id="big">7:40</p>
+     <p class="sub" id="subT"></p>
+     <div class="cols">
+      <div><span class="k">Miss chance</span><b id="cMiss" style="color:var(--bad)">–</b></div>
+      <div><span class="k">Avg spare</span><b id="cSpare" style="color:var(--gate)">–</b></div>
+      <div><span class="k">Door to gate</span><b id="cTyp">–</b></div>
+     </div>
+    </div>
+    <div class="perf"></div>
+    <div class="stub">
+     <canvas id="cv" role="img" aria-label="Cost of each leave time"></canvas>
+     <p class="cap">Cost of each leave time: spare gate minutes plus the chance of missing times what a miss costs. Lowest point is your time.</p>
+     <canvas id="trips" role="img" aria-label="100 sample trips at your leave time"></canvas>
+     <p class="cap">100 of the 20,000 trips at your time. Red: missed.</p>
+     <p class="cmp" id="cmp"></p>
+     <div class="acts"><button type="button" class="btn" id="replay">Replay 100 trips</button><button type="button" class="btn l" id="share">Share this</button><span class="toast" id="toast"></span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="stk" id="stk"><span id="stkT"></span><a href="#big">See it ↓</a></div>
+<p class="how"><b>How it works.</b> Each trip adds up four parts. The drive is your empty-road time plus traffic, drawn from a curve fitted to the Federal Highway Administration's Urban Congestion Report for April to June 2026: the average big-city trip ran 23% over an empty road and the worst 1 in 20 ran 75% over (St. Louis 19%, Los Angeles 119%). Then parking and getting inside (about 12 minutes, sometimes much longer), security (standard: 12 minutes typical, 35 on a bad day; PreCheck: 5 and 14; holiday rush: 20 and 55; these are estimates, so check your airport's live wait times), the bag-drop line if you check a bag (8 typical, 25 bad, and it must finish 45 minutes before departure), and a 5 to 15 minute walk to the gate. It tries every leave time from 30 minutes to 6 hours on the same 20,000 trips and picks the one with the lowest cost: spare minutes at the gate (times what a gate minute is worth to you) plus the chance of missing times what a miss costs. The best answer is almost never zero risk: if you never miss a flight, you are paying for it in gate time. <a href="/present/2026-12-20/">The brief</a> explains the math.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N=20000,MU=-2.0318,SG=1.0603,Z=1.6449;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=rng(20261220),gs=()=>{let u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+/* common random numbers: every setting is scored on the same 20,000 trips */
+const zD=new Float64Array(N),uP=new Float64Array(N),zS=new Float64Array(N),uW=new Float64Array(N),zB=new Float64Array(N);
+for(let i=0;i<N;i++){zD[i]=gs();uP[i]=R();zS[i]=gs();uW[i]=R();zB[i]=gs()}
+const TRF={calm:.2533,typ:1,la:1.5867},SEC={pre:[5,14],std:[12,35],rush:[20,55]};
+const PRE={xmas:{dr:30,trf:"typ",sec:"std",bag:"1",st:24,gv:100,dc:15},work:{dr:30,trf:"typ",sec:"pre",bag:"0",st:5,gv:60,dc:15},shuttle:{dr:25,trf:"typ",sec:"std",bag:"0",st:2,gv:100,dc:15},la:{dr:40,trf:"la",sec:"std",bag:"0",st:6,gv:100,dc:15}};
+const DEF={dep:"09:40",dr:30,trf:"typ",sec:"std",bag:"0",st:6,gv:100,dc:15,p:""};
+let S=Object.assign({},DEF);
+try{const q=new URLSearchParams(location.search);if(q.has("dr")){["dep","trf","sec","bag","p"].forEach(k=>q.has(k)&&(S[k]=q.get(k)));["dr","st","gv","dc"].forEach(k=>q.has(k)&&(S[k]=+q.get(k)))}else{const j=JSON.parse(localStorage.getItem("leaveby")||"null");if(j)Object.assign(S,j)}}catch(e){}
+const save=()=>{try{localStorage.setItem("leaveby",JSON.stringify(S))}catch(e){}};
+const hm=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+const clock=mins=>{mins=((Math.round(mins)%1440)+1440)%1440;let h=Math.floor(mins/60),m=mins%60,ap=h<12?"AM":"PM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap};
+const odds=p=>p<=0.0005?"under 1 in 2,000":p>=.5?Math.round(p*100)+" in 100":"1 in "+Math.round(1/p).toLocaleString();
+let LAST=null;
+function solve(){
+ const sc=TRF[S.trf],[sm,sp]=SEC[S.sec],ss=Math.log(sp/sm)/Z,bs=Math.log(25/8)/Z,bag=S.bag==="1",dc=S.dc;
+ const need=new Float64Array(N),tot=new Float64Array(N);
+ for(let i=0;i<N;i++){const d=S.dr*(1+sc*Math.exp(MU+SG*zD[i])),p=8-4*Math.log(1-uP[i]),b=bag?8*Math.exp(bs*zB[i]):0,s=sm*Math.exp(ss*zS[i]),w=5+10*uW[i];
+  const t=d+p+b+s+w;tot[i]=t;need[i]=Math.max(t+dc,bag?d+p+b+45:0)}
+ const idx=Array.from({length:N},(_,i)=>i).sort((a,b)=>need[a]-need[b]);const ns=idx.map(i=>need[i]),pre=new Float64Array(N+1);idx.forEach((i,k)=>pre[k+1]=pre[k]+tot[i]);
+ const M=S.st*60,gv=S.gv/100,cur=[];let best=null,j=0;
+ for(let L=30;L<=360;L++){while(j<N&&ns[j]<=L)j++;const pm=1-j/N,spare=(j*(L-dc)-pre[j])/N,c=gv*spare+M*pm;cur.push([L,c,pm,spare]);if(!best||c<best[1]-1e-9)best=[L,c,pm,spare]}
+ const at=L=>cur[Math.max(0,Math.min(cur.length-1,Math.round(L)-30))];
+ const sorted=Array.from(tot).sort((a,b)=>a-b);
+ return {cur,best,at,typ:sorted[N>>1],need,tot};
+}
+function render(){
+ $("#drO").textContent=S.dr+" min";$("#stO").textContent=S.st+(S.st===1?" hour":" hours");$("#gvO").textContent=S.gv+"%";$("#dcO").textContent=S.dc+" min";
+ $("#dr").value=S.dr;$("#st").value=S.st;$("#gv").value=S.gv;$("#dc").value=S.dc;$("#dep").value=S.dep;
+ [["#trf","trf"],["#sec","sec"],["#bag","bag"]].forEach(([q,k])=>$$(q+" .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===S[k])));
+ $$("#pre .chip").forEach(b=>b.classList.toggle("on",b.dataset.p===S.p));
+ const r=solve();LAST=r;const[L,c,pm,spare]=r.best,[hh,mm]=S.dep.split(":").map(Number),depM=hh*60+mm;
+ $("#flt").textContent="Dep "+clock(depM);$("#big").textContent=clock(depM-L).replace(" ","\u2009");
+ $("#subT").textContent="That's "+hm(L)+" before departure.";
+ $("#cMiss").textContent=odds(pm);$("#cSpare").textContent=Math.round(spare)+" min";$("#cTyp").textContent=Math.round(r.typ)+" min";
+ const rule=120+S.dr,ru=r.at(rule);
+ const diff=rule-L;$("#cmp").innerHTML="<b>Versus “be there 2 hours early”</b> (leave "+hm(rule)+" out): miss "+odds(ru[2])+", "+Math.round(ru[3])+" spare minutes. "+(Math.abs(diff)<4?"About the same as your best time.":diff>0?"That's "+Math.round(diff)+" minutes earlier than you need, on every trip.":"That's "+Math.round(-diff)+" minutes later than your best time: riskier than it's worth.");
+ $("#stkT").textContent="Leave "+clock(depM-L)+" · miss "+odds(pm);draw();trips(true);save();
+}
+const cvs=c=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w,h}};
+function draw(){const{g,w,h}=cvs($("#cv"));g.clearRect(0,0,w,h);const r=LAST,[L]=r.best;const lo=Math.max(30,L-90),hi=Math.min(360,L+110),pts=r.cur.filter(p=>p[0]>=lo&&p[0]<=hi);const ymax=Math.max(r.best[1]*3.2,10);
+ const m={l:8,r:8,t:16,b:24},X=v=>m.l+(v-lo)/(hi-lo)*(w-m.l-m.r),Y=v=>h-m.b-Math.min(v,ymax)/ymax*(h-m.t-m.b);
+ g.font="600 11px JetBrains Mono";g.fillStyle="#6f695b";for(let v=Math.ceil(lo/30)*30;v<=hi;v+=30){const x=X(v);g.textAlign=x<20?"left":x>w-20?"right":"center";g.fillText(hm(v),x,h-6)}
+ g.strokeStyle="#d5cdbb";g.beginPath();g.moveTo(m.l,h-m.b);g.lineTo(w-m.r,h-m.b);g.stroke();
+ g.lineWidth=3;g.lineJoin="round";for(let i=1;i<pts.length;i++){g.strokeStyle=pts[i][0]<L?"#a8271d":"#5b45a8";g.beginPath();g.moveTo(X(pts[i-1][0]),Y(pts[i-1][1]));g.lineTo(X(pts[i][0]),Y(pts[i][1]));g.stroke()}g.lineWidth=1;
+ g.textAlign="left";g.fillStyle="#a8271d";g.font="700 11px JetBrains Mono";g.fillText("← misses",m.l,h-m.b-8);g.textAlign="right";g.fillStyle="#5b45a8";g.fillText("gate time →",w-m.r,h-m.b-8);
+ const x=X(L),y=Y(r.best[1]);g.fillStyle="#0d5c3f";g.beginPath();g.arc(x,y,6,0,7);g.fill();g.textAlign="center";g.font="800 12px JetBrains Mono";g.fillText(hm(L),x,y-12);
+ const rule=120+S.dr;if(rule>=lo&&rule<=hi){const rx=X(rule),ry=Y(r.at(rule)[1]);g.strokeStyle="#191714";g.beginPath();g.arc(rx,ry,5,0,7);g.stroke();g.fillStyle="#191714";g.font="700 10.5px JetBrains Mono";g.fillText("2-hour rule",rx,ry-10)}g.textAlign="left"}
+let anim=0;
+function trips(fresh){const c=$("#trips"),r=LAST,[L]=r.best,t0=performance.now(),off=fresh?0:Math.floor(Math.random()*(N-100));cancelAnimationFrame(anim);
+ const f=()=>{const{g,w,h}=cvs(c);g.clearRect(0,0,w,h);const k=Math.min(1,(performance.now()-t0)/1600),n=Math.round(100*k),cw=w/50,rh=h/2;
+  for(let i=0;i<100;i++){const j=off+i,miss=r.need[j]>L,x=(i%50)*cw,y=Math.floor(i/50)*rh;g.fillStyle=i>=n?"#e3dccb":miss?"#a8271d":"#0d5c3f";g.globalAlpha=i>=n?1:miss?1:.75;const sp=Math.max(0,(L-r.need[j]))/(L+1);g.beginPath();g.roundRect(x+1,y+3+(miss?0:sp*rh*.6),cw-2,rh-6-(miss?0:sp*rh*.6),2);g.fill()}g.globalAlpha=1;if(k<1)anim=requestAnimationFrame(f)};f()}
+/* inputs */
+const set=(k,v)=>{S[k]=v;S.p="";render()};
+$("#dr").oninput=e=>set("dr",+e.target.value);$("#st").oninput=e=>set("st",+e.target.value);$("#gv").oninput=e=>set("gv",+e.target.value);$("#dc").oninput=e=>set("dc",+e.target.value);
+$("#dep").onchange=e=>{if(e.target.value){S.dep=e.target.value;render()}};
+[["#trf","trf"],["#sec","sec"],["#bag","bag"]].forEach(([q,k])=>$$(q+" .chip").forEach(b=>b.onclick=()=>set(k,b.dataset.v)));
+$$("#pre .chip").forEach(b=>b.onclick=()=>{Object.assign(S,PRE[b.dataset.p]);S.p=b.dataset.p;render()});
+$("#replay").onclick=()=>trips(false);
+$("#share").onclick=async()=>{const q=new URLSearchParams({dep:S.dep,dr:S.dr,trf:S.trf,sec:S.sec,bag:S.bag,st:S.st,gv:S.gv,dc:S.dc}),url=location.origin+location.pathname+"?"+q,txt="Leave By says walk out at "+$("#big").textContent+" for my "+clock(+S.dep.split(":")[0]*60+ +S.dep.split(":")[1])+" flight.";
+ try{if(navigator.share){await navigator.share({title:"Leave By",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);const t=$("#toast");t.textContent="Link copied";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}catch(e){}};
+addEventListener("resize",()=>{draw();trips(true)});
+document.fonts&&document.fonts.ready.then(()=>draw());
+render();
+try{new IntersectionObserver(es=>es.forEach(e=>$("#stk").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top>0))).observe($(".pass"))}catch(e){}
+})();
+</script>
+</body>
+</html>
