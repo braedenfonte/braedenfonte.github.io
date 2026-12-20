@@ -1,4 +1,3 @@
-2026-11-15T17:49-05:00 | nightly-prep | OK | Day 1: MA376 L32, EM481 L27, SS388 skipped (not on schedule) |
 2026-11-15T18:44-05:00 | health-check | OK | nightly-prep OK at 17:49 |
 2026-11-16T06:40-05:00 | morning-update | OK | Bills 8-1 (W 31-12 at NYJ), place Table Mountain, S&P 500 Nov 13 close (−0.40%), football Week 12 recap + Nov 19-21 slate (Nov 8 AP poll; new poll delayed to Nov 16 2 PM), lines/probs, brief; study decks MA376 L32, SS388 L25, EM481 L27, MA481X L32, MA486 L32 (some notes not posted, built from nearest material) | flights and trip tracker skipped (Chrome not available; trip.enc kept, Nov 15 Google Flights email not merged)
 2026-11-16T07:06-05:00 | morning-text | OK | sent (5 due, 0 alerts) |
@@ -198,3 +197,4 @@
 2026-12-20T07:08-05:00 | morning-update | OK | football (CFP R1), Bills 12-2, place Mount Roraima, lines/probs, brief+alarm; study skipped (Christmas break, no class in 7 days); flights skipped (winter leave + laptop off); San Juan: no new Google alert email, prices skipped (laptop off) |
 2026-12-20T06:44-05:00 | morning-text | OK | sent (0 due, 0 alerts), Christmas break |
 2026-12-20T07:47-05:00 | health-check | OK | morning-update checked: OK at 07:08, daily.json updated today; daily-presentation OK at 03:56, list.json first entry is today |
+2026-12-20T17:46-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-21), Christmas break; phone files rebuilt |
