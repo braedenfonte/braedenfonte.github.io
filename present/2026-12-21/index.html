@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>The Darkest Evening Is Behind You · Daily Brief</title>
+<meta name="description" content="Today is the shortest day, but sunsets have been getting later since December 8. Why the sun's day isn't 24 hours, and the exact days your light comes back.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: orange = sunset, blue = sunrise, yellow = the sun and daylight, violet = Earth's tilt, green = Earth's orbit */
+:root{--set:#fb923c;--rise:#7dd3fc;--sun:#fde047;--tilt:#a78bfa;--orb:#34d399}
+.set{color:var(--set)} .rise{color:var(--rise)} .sun{color:var(--sun)} .tilt{color:var(--tilt)} .orb{color:var(--orb)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--set);color:#1d0d02;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,146,60,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#1d0d02;color:var(--set);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,146,60,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"The darkest evening is behind you",sub:"Today is the shortest day, but not the earliest sunset. Why the sun runs late in December, and the exact days your light comes back.",date:"Mon 21 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today is the winter solstice, the shortest day of the year. Most people think it also has the earliest sunset. It doesn't. The darkest evening is already behind you. The darkest morning is still ahead. Today I'll show you why, and the exact days your light comes back.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Winter solstice</p>
+ <h1 class="rv" style="--d:1">The darkest evening is <span class="set glow">behind you.</span></h1>
+ <p class="lead rv" style="--d:2">Today is the shortest day. It isn't the earliest sunset.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Three dark dates"
+ data-say="Here's why it matters. [[today]] Today at West Point you get nine hours and eleven minutes of sun. That's the least all year. [[eve]] But the earliest sunset was on December eighth, thirteen days ago. [[morn]] And the latest sunrise isn't until January fourth. Three dark dates, almost a month apart. Most people only know one of them.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · West Point</p>
+ <h2 class="rv" style="--d:1">Not one dark day. <span class="sun">Three.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvThree"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="eve"><p class="num set">Dec 8</p><p class="small">earliest<br>sunset</p></div>
+  <div class="rv" data-cue="today"><p class="num sun" id="n2a">9h 11m</p><p class="small">of sun today,<br>the least all year</p></div>
+  <div class="rv" data-cue="morn"><p class="num rise">Jan 4</p><p class="small">latest<br>sunrise</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The sliding window"
+ data-say="Picture daylight as a window between sunrise and sunset. [[shrink]] Until today, that window has been shrinking from both sides. That's the part everyone knows. [[slide]] But the whole window is also sliding later, by about half a minute a day. [[both]] In mid December it shrinks so slowly that the slide wins. So sunsets turn around early, and sunrises turn around late.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a window that moves</p>
+ <h2 class="rv" style="--d:1">It shrinks <span class="sun">and</span> it slides.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvWin"></canvas></div>
+ <p class="small rv note" style="--d:3">Changes are stretched so you can see them. The last stage uses the real West Point times.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="The sun runs late"
+ data-say="Why does it slide? [[spin]] A clock day is exactly twenty-four hours. But the sun's day, from one noon to the next, is not. [[move]] While the Earth spins, it also moves along its orbit. So it has to turn a little extra to face the sun again. [[extra]] Our clocks already include the average extra turn. But in late December the extra is bigger, so the sun's day runs thirty seconds long.">
+<div class="wrap">
+ <p class="kick rv">Why it slides · noon to noon</p>
+ <h2 class="rv" style="--d:1">The sun's day <span class="sun">isn't 24 hours.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvOrb"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="spin"><p class="num">24:00:00</p><p class="small">the clock's day</p></div>
+  <div class="rv" data-cue="extra"><p class="num sun" id="n4a">24:00:00</p><p class="small">the sun's day, right now</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Two waves"
+ data-say="To get exact dates, I built the whole year in code, one day at a time. [[tilt]] The noon drift is two waves added together. One comes from the tilt of the Earth. [[orbit]] The other comes from its orbit, which is slightly oval. [[sum]] Together, those two waves explain more than ninety-nine percent of the drift. [[check]] Then I checked my times against sixty-two published ones for New York City. The biggest miss was about one second, sir.">
+<div class="wrap">
+ <p class="kick rv">Methodology · fit the year</p>
+ <h2 class="rv" style="--d:1"><span class="tilt">Tilt</span> plus <span class="orb">orbit.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvWave"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="sum"><p class="num sun" id="n5a">0%</p><p class="small">of the drift, explained<br>by two waves</p></div>
+  <div class="rv" data-cue="check"><p class="num" id="n5b">0 of 62</p><p class="small">published times matched,<br>within about 1 second</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="The turnarounds"
+ data-say="Bottom line first. The shortest day is not the darkest evening. [[set]] This is sunset at West Point. It bottoms out on December eighth, at four twenty-six. [[rise]] This is sunrise. It keeps getting later until January fourth, at seven twenty-two. [[gap]] Today sits almost exactly in the middle. Sunset tonight is four twenty-nine, so you have already won back three minutes of evening.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · West Point</p>
+ <h2 class="rv" style="--d:1">Evenings turned <span class="set">13 days ago.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTurn"></canvas></div>
+ <p class="small rv note" style="--d:3">Higher on either chart means later in the day.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Evenings first"
+ data-say="The second result is the surprising one. The light doesn't come back evenly. [[eve]] One month from today, the sun will set twenty-nine minutes later. [[morn]] But it will rise only two minutes earlier. [[why]] The window is growing on both sides, but it is still sliding later. That steals from your mornings and gives to your evenings. So the first month is nearly all evening.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · the next month</p>
+ <h2 class="rv" style="--d:1">Evenings get <span class="set">almost all of it.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGain"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="eve"><p class="num set" id="n7a">+0 min</p><p class="small">evening light<br>by January 21</p></div>
+  <div class="rv" data-cue="morn"><p class="num rise" id="n7b">+0 min</p><p class="small">morning light<br>by January 21</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Mornings, twice"
+ data-say="And mornings play one more trick. [[alarm]] Say your alarm goes off at six thirty. [[first]] The sun finally beats your alarm on March second. [[dst]] Then, twelve days later, the clocks jump forward, and you're back in the dark. [[again]] You don't get sunrise before the alarm again until April seventh. So you earn your bright mornings twice, sir.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · a 6:30 alarm</p>
+ <h2 class="rv" style="--d:1">You earn bright mornings <span class="rise">twice.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMorn"></canvas></div>
+ <p class="small rv note" style="--d:3">Blue line: sunrise at West Point. The jump on March 14 is daylight saving time.</p>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[place]] These dates change with where you live. In Miami, the earliest sunset was back on November twenty-ninth. In Fairbanks, Alaska, it was just three days ago. [[hill]] I assumed a flat horizon. Behind hills, like the ones around West Point, the sun disappears sooner. [[dusk]] And sunset isn't darkness. You can usually still see outside for about half an hour after it.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="place"><h3>It depends where you are</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Earliest sunset: Miami Nov 29, West Point Dec 8, Fairbanks Dec 18.</p></div>
+  <div class="card rv" data-cue="hill"><h3>Hills hide the sun</h3><canvas class="mini" id="mn2"></canvas><p class="mute">These times assume a flat horizon. A ridge ends the day sooner.</p></div>
+  <div class="card rv" data-cue="dusk"><h3>Sunset isn't dark yet</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Tonight: sunset 4:29, but enough light to see until about 5:00.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Your darkest evening was December eighth, and sunsets are already getting later. [[b2]] Your darkest morning is January fourth, so waking up gets a little harder before it gets easier. [[b3]] And if you want sun after work, you don't have long to wait. From January twenty-third, the sun is still up at five o'clock.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">The light is <span class="set glow">already back.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Darkest evening: <b class="set">Dec 8. Done.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Darkest morning: <b class="rise">Jan 4. Still coming.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Sun still up at 5 PM: <b class="sun">from Jan 23.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, sir, I built you a tool called Light Back. [[pick]] Pick your city, or use your location. [[set]] Set when you wake up and when you finish for the day. [[dates]] It gives the exact days your mornings and evenings turn light again, and draws your whole year of daylight. [[btn]] Slide through the year, and send a friend theirs. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Light <span class="set">Back.</span></h2>
+ <p class="lead rv" style="--d:2">Your city, your alarm, your quitting time: the days your light returns.</p>
+ <canvas id="cvTool" class="rv" data-cue="pick"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/light-back/"><span>Open Light Back</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: the sun's position from the standard low-precision formulas NOAA uses (after Jean Meeus); checked against sunrise-sunset.org's December 2026 table for New York City. Solstice today, 3:50 PM Eastern. The two causes: U.S. Naval Observatory, "Sunrise and Sunset Times Near the Solstices". Wave fit, dates and all charts: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={set:"#fb923c",rise:"#7dd3fc",sun:"#fde047",tilt:"#a78bfa",orb:"#34d399",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)",night:"#141a2e"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const arrow=(g,x0,y,x1,c,lw=3)=>{const s=Math.sign(x1-x0)||1;line(g,x0,y,x1-s*4,y,c,lw);g.fillStyle=c;g.beginPath();g.moveTo(x1,y);g.lineTo(x1-s*9,y-6);g.lineTo(x1-s*9,y+6);g.closePath();g.fill()};
+const hm=m=>{m=Math.floor(m);const h=Math.floor(m/60);return((h+11)%12+1)+":"+String(m%60).padStart(2,"0")};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dayName=(y,m,d,add)=>{const x=new Date(Date.UTC(y,m,d+add));return MN[x.getUTCMonth()]+" "+x.getUTCDate()};
+/* West Point sunrise / sunset, minutes after midnight, Nov 10 2026 to Feb 7 2027 (from the analysis) */
+const NEAR=[[398.32,1000.74],[399.53,999.76],[400.74,998.81],[401.95,997.89],[403.15,997.0],[404.35,996.14],[405.55,995.31],[406.74,994.51],[407.93,993.75],[409.11,993.02],[410.28,992.33],[411.45,991.67],[412.61,991.05],[413.76,990.46],[414.9,989.91],[416.02,989.39],[417.14,988.91],[418.25,988.47],[419.34,988.06],[420.41,987.7],[421.47,987.37],[422.52,987.08],[423.54,986.83],[424.55,986.62],[425.54,986.44],[426.51,986.31],[427.46,986.21],[428.39,986.16],[429.29,986.14],[430.17,986.17],[431.03,986.23],[431.85,986.33],[432.66,986.47],[433.43,986.65],[434.18,986.87],[434.89,987.13],[435.58,987.42],[436.24,987.76],[436.86,988.13],[437.46,988.53],[438.02,988.98],[438.54,989.46],[439.04,989.98],[439.49,990.53],[439.92,991.11],[440.3,991.73],[440.65,992.38],[440.97,993.07],[441.24,993.78],[441.48,994.53],[441.68,995.31],[441.85,996.11],[441.97,996.95],[442.06,997.81],[442.11,998.7],[442.12,999.61],[442.09,1000.55],[442.02,1001.51],[441.91,1002.5],[441.77,1003.5],[441.59,1004.53],[441.37,1005.58],[441.11,1006.65],[440.81,1007.73],[440.47,1008.84],[440.1,1009.95],[439.69,1011.09],[439.24,1012.24],[438.76,1013.4],[438.24,1014.57],[437.68,1015.76],[437.09,1016.95],[436.46,1018.16],[435.8,1019.37],[435.11,1020.6],[434.38,1021.83],[433.62,1023.06],[432.82,1024.31],[432.0,1025.55],[431.14,1026.81],[430.25,1028.06],[429.33,1029.32],[428.38,1030.58],[427.4,1031.84],[426.4,1033.11],[425.36,1034.37],[424.3,1035.64],[423.21,1036.9],[422.1,1038.17],[420.95,1039.43]];
+const RI=NEAR.map(x=>x[0]),SE=NEAR.map(x=>x[1]),iD8=28,iT=41,iJ4=55,iJ21=72;
+/* sunrise by the clock, Dec 21 2026 to Apr 26 2027 */
+const MORN=[438.5,439.0,439.5,439.9,440.3,440.7,441.0,441.2,441.5,441.7,441.8,442.0,442.1,442.1,442.1,442.1,442.0,441.9,441.8,441.6,441.4,441.1,440.8,440.5,440.1,439.7,439.2,438.8,438.2,437.7,437.1,436.5,435.8,435.1,434.4,433.6,432.8,432.0,431.1,430.2,429.3,428.4,427.4,426.4,425.4,424.3,423.2,422.1,421.0,419.8,418.6,417.4,416.1,414.9,413.6,412.3,411.0,409.6,408.3,406.9,405.5,404.1,402.6,401.2,399.7,398.2,396.7,395.2,393.7,392.2,390.6,389.0,387.5,385.9,384.3,382.7,381.1,379.4,377.8,376.2,374.5,372.9,371.2,429.6,427.9,426.2,424.5,422.9,421.2,419.5,417.8,416.1,414.4,412.7,411.0,409.3,407.7,406.0,404.3,402.6,400.9,399.3,397.6,395.9,394.3,392.6,391.0,389.3,387.7,386.1,384.4,382.8,381.2,379.6,378.1,376.5,374.9,373.4,371.9,370.3,368.8,367.3,365.9,364.4,363.0,361.5,360.1];
+
+/* title / end: stars, a horizon, and today's low sun arc under the taller arcs of other seasons */
+const skyBg=(id,seed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),P=Array.from({length:70},()=>({x:R(),y:R(),r:.5+R()*1.1,p:R()*6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach(p=>{const y=p.y*h*.86,edge=Math.abs(p.y-.45)<.24?.16:.6;g.globalAlpha=edge*(.6+.4*Math.sin(t*1.3+p.p));dot(g,p.x*w,y,p.r,"#cfd6e6")});g.globalAlpha=1;
+  const hy=h*.9,rx=w*.46,cx=w/2,A=k=>[cx,hy+h*.02,rx*(.8+.2*k),h*(.075+.07*k)];
+  [1,.6].forEach((k,i)=>{const[a,b,x,y]=A(k);g.strokeStyle="#ffffff";g.globalAlpha=.07;g.setLineDash([3,6]);g.beginPath();g.ellipse(a,b,x,y,0,Math.PI,2*Math.PI);g.stroke();g.setLineDash([])});g.globalAlpha=1;
+  const[a,b,x,y]=A(0);const u=reduce?.72:(t*.055+.35)%1,th=Math.PI*(1+u),sx=a+x*Math.cos(th),sy=b+y*Math.sin(th);
+  g.strokeStyle=COL.set;g.globalAlpha=.5;g.lineWidth=1.5;g.beginPath();g.ellipse(a,b,x,y,0,Math.PI,th);g.stroke();g.lineWidth=1;g.globalAlpha=1;
+  const warm=Math.sin(Math.PI*u),gl=h*.3,gr=g.createRadialGradient(sx,sy,0,sx,sy,gl);gr.addColorStop(0,"rgba(251,146,60,.42)");gr.addColorStop(1,"rgba(251,146,60,0)");g.fillStyle=gr;g.fillRect(sx-gl,sy-gl,gl*2,hy-sy+gl);
+  g.save();g.beginPath();g.rect(0,0,w,hy);g.clip();dot(g,sx,sy,11,warm>.45?COL.sun:COL.set);g.restore();
+  g.fillStyle="#08090d";g.beginPath();g.moveTo(0,h);g.lineTo(0,hy);for(let i=0;i<=40;i++){const q=i/40;g.lineTo(q*w,hy-6*Math.sin(q*9+1)-4*Math.sin(q*23))}g.lineTo(w,h);g.closePath();g.fill()})};
+skyBg("#cvTitle",7);skyBg("#cvEnd",21);
+
+/* s02: a day bar on top, then the calendar Dec 1 to Jan 10 with three pins dropping in */
+(function(){const c=$("#cvThree"),s=c.closest(".slide");const st=steps("s02",["today","eve","morn"]);
+ const pins=[["eve",7,COL.set,"earliest sunset"],["today",20,COL.sun,"shortest day"],["morn",34,COL.rise,"latest sunrise"]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const n=41,cw=w/n;
+  const bh=Math.min(30,h*.14),by=18,X=m=>m/1440*w,k=prog(st.today,1100,ease.inOut),mid=714;
+  F(g,11);T(g,"today, midnight to midnight",0,11,COL.lab);g.fillStyle=COL.night;rr(g,0,by,w,bh,7);g.fill();
+  const a=mix(mid,438.5,k),b=mix(mid,989.5,k);g.fillStyle=COL.sun;g.globalAlpha=.9;rr(g,X(a),by,X(b)-X(a),bh,3);g.fill();g.globalAlpha=1;
+  if(k>.8){F(g,11.5,700);T(g,"9h 11m of sun",X(714),by+bh/2+4,"#2a2300","center");F(g,10.5);T(g,"7:18",X(438.5)-5,by+bh/2+4,COL.soft,"right");T(g,"4:29",X(989.5)+5,by+bh/2+4,COL.soft)}
+  const y0=h-30,wave=reduce?99:t*30;
+  for(let i=0;i<n;i++){const on=i<wave;g.fillStyle=on?"#30343f":"#17181c";rr(g,i*cw+cw*.14,y0-7,cw*.72,14,2);g.fill()}
+  F(g,11);T(g,"Dec 1",0,h-5,COL.lab);T(g,"Jan 1",31*cw,h-5,COL.lab,"center");T(g,"Jan 10",w,h-5,COL.lab,"right");
+  const top=by+bh+30;
+  pins.forEach(([cu,i,col,lab],j)=>{const p=prog(st[cu],800,ease.back);if(p<=0)return;const x=(i+.5)*cw,py=mix(top-30,top+(j===1?0:(y0-top)*.36),cl(p,0,1.1));
+   g.globalAlpha=cl(p);line(g,x,py,x,y0,col,2);g.fillStyle=col;rr(g,i*cw+cw*.08,y0-9,cw*.84,18,3);g.fill();dot(g,x,py,6+1.5*Math.sin(t*3+j),col);
+   F(g,12,700);const sm=w<500,al=j===1?"center":j===2?(sm?"right":"left"):sm?"center":"left",lx=j===1?x:j===2?(sm?Math.min(w,x+cw*5):x+12):sm?Math.max(55,x-6):x+12;T(g,lab,lx,j===1||sm?py-12:py+4,col,al);g.globalAlpha=1});
+  if(st.morn>=0){const q=prog(st.morn>0?st.morn+900:-1,900);if(now()>st.morn+900||reduce){const xa=7.5*cw,xb=34.5*cw,yy=y0-18;g.globalAlpha=.8;line(g,xa,yy,mix(xa,xb,reduce?1:cl(q)),yy,"#fff",1.5,[4,4]);g.globalAlpha=1}}
+ })})();
+
+/* s03: a window of daylight that shrinks, slides, then replays the real winter (stretched) */
+(function(){const c=$("#cvWin"),s=c.closest(".slide");const st=steps("s03",["shrink","slide","both"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=28,bot=h-34,H=bot-top;g.fillStyle=COL.night;rr(g,0,top,w,H,12);g.fill();
+  let L=.24,Rr=.76,note="daylight",day=null,mode=st.both>=0?3:st.slide>=0?2:st.shrink>=0?1:0;
+  const saw=(t0,d)=>reduce?.6:((now()-t0)/d)%1;
+  if(mode===1){const u=ease.inOut(cl(saw(st.shrink,3000)*1.25));L=.16+.12*u;Rr=.84-.12*u}
+  if(mode===2){const u=ease.inOut(cl(saw(st.slide,3000)*1.25));L=.22+.12*u;Rr=.66+.12*u}
+  if(mode===3){const u=reduce?.33:cl(((now()-st.both)/8500)%1*1.12),f=u*82,i=Math.floor(f),q=f-i,r=mix(RI[i],RI[i+1],q),e=mix(SE[i],SE[i+1],q);
+   L=.12+(r-398)/45*.2;Rr=.66+(e-985)/50*.26;day=i}
+  const xl=L*w,xr=Rr*w;g.fillStyle=COL.sun;g.globalAlpha=.88;g.fillRect(xl,top,xr-xl,H);g.globalAlpha=1;
+  const sx=(xl+xr)/2,sy=top+H*.42;g.save();g.translate(sx,sy);g.strokeStyle="#b45309";g.lineWidth=2.5;for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.beginPath();g.moveTo(0,-Math.min(24,H*.17)-Math.sin(t*2+i)*1.5);g.lineTo(0,-Math.min(33,H*.24));g.stroke()}g.restore();dot(g,sx,sy,Math.min(17,H*.12),"#b45309");
+  line(g,xl,top-4,xl,bot+4,COL.rise,4);line(g,xr,top-4,xr,bot+4,COL.set,4);F(g,12,700);T(g,"sunrise",xl,top-11,COL.rise,"center");T(g,"sunset",xr,top-11,COL.set,"center");
+  const ay=bot-H*.2;
+  if(mode===1){arrow(g,xl-34,ay,xl-5,"#fff");arrow(g,xr+34,ay,xr+5,"#fff");F(g,12.5,700);T(g,"shrinking from both sides",w/2,h-8,COL.soft,"center")}
+  if(mode===2){arrow(g,xl+8,ay,xl+46,"#7c2d12");arrow(g,xr+6,ay,xr+44,"#fff");F(g,12.5,700);T(g,"sliding later: about 30 seconds a day",w/2,h-8,COL.soft,"center")}
+  if(mode===3){const xe=(.66+(986.14-985)/50*.26)*w,xm=(.12+(442.12-398)/45*.2)*w;if(day>=iD8){line(g,xe,top,xe,bot,"#7c2d12",2,[4,4])}if(day>=iJ4)line(g,xm,top,xm,bot,"#0c4a6e",2,[4,4]);
+   F(g,15,800);T(g,dayName(2026,10,10,day),sx,top+H*.8,"#2a2300","center");F(g,12,700);
+   T(g,day<iD8?"both edges moving in":day<iT?"sunset has turned around":day<iJ4?"sunrise is still getting later":"now both edges move out",w/2,h-8,day<iD8?COL.soft:day<iJ4?COL.set:COL.sun,"center")}
+  if(mode===0){F(g,12.5,700);T(g,"dark",xl/2,sy+4,COL.lab,"center");T(g,"dark",(xr+w)/2,sy+4,COL.lab,"center");T(g,"one day, as a window of light",w/2,h-8,COL.soft,"center")}
+ })})();
+
+/* s04: Earth from above: spin + move = a little extra turn before noon comes back */
+(function(){const c=$("#cvOrb"),s=c.closest(".slide");const el=$("#n4a");const st=steps("s04",["spin","move","extra"],{extra(){count(ctr,30,{dur:2200})},enter(){el.textContent="24:00:00"}});
+ const ctr={set textContent(v){el.textContent="24:00:"+String(v).padStart(2,"0")}};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const sx=w*.5,sy=h-48,RX=Math.min(w*.4,330),RY=h*.5;
+  const P=a=>[sx+RX*Math.cos(a),sy+RY*Math.sin(a)];
+  g.strokeStyle="#33363f";g.setLineDash([3,6]);g.beginPath();g.ellipse(sx,sy,RX,RY,0,Math.PI,2*Math.PI);g.stroke();g.setLineDash([]);
+  const gr=g.createRadialGradient(sx,sy,0,sx,sy,48);gr.addColorStop(0,"rgba(253,224,71,.45)");gr.addColorStop(1,"rgba(253,224,71,0)");g.fillStyle=gr;g.fillRect(sx-48,sy-48,96,96);dot(g,sx,sy,15+Math.sin(t*2)*.8,COL.sun);
+  const er=Math.min(30,h*.13),A=-Math.PI*.76,B=-Math.PI*.3;
+  const toSun=a=>{const[x,y]=P(a);return Math.atan2(sy-y,sx-x)};
+  const earth=(a,ang,al)=>{const[x,y]=P(a);g.globalAlpha=al;dot(g,x,y,er,"#1f4b7a");const f=toSun(a);g.fillStyle="#7dd3fc";g.globalAlpha=al*.55;g.beginPath();g.arc(x,y,er,f-Math.PI/2,f+Math.PI/2);g.fill();g.globalAlpha=al;const px=x+Math.cos(ang)*er,py=y+Math.sin(ang)*er;line(g,x,y,x+Math.cos(ang)*er*1.5,y+Math.sin(ang)*er*1.5,"#fff",3);dot(g,px,py,4,"#fff");g.globalAlpha=1;return[x,y]};
+  const fA=toSun(A),fB=toSun(B);let d=fB-fA;while(d<0)d+=6.28318;while(d>6.28318)d-=6.28318;
+  if(st.move<0){const u=st.spin<0?0:reduce?0:(t*.35)%1;const[x,y]=earth(A,fA+u*6.28318,1);F(g,12,700);T(g,"you, at noon",x+er*2,y-er*.9,"#fff");if(st.spin>=0){g.strokeStyle=COL.soft;g.lineWidth=2;g.beginPath();g.arc(x,y,er*1.7,fA,fA+u*6.28318);g.stroke();g.lineWidth=1}return}
+  const cyc=reduce?1:cl(((now()-st.move)/7000)%1*1.3),k1=ease.inOut(cl(cyc/.62)),k2=ease.inOut(cl((cyc-.68)/.22));
+  const a=mix(A,B,k1);const[ax,ay]=P(A);g.globalAlpha=.35;line(g,ax,ay,sx,sy,COL.sun,1.5,[4,4]);g.globalAlpha=1;earth(A,fA,.35);
+  const ang=fA+k1*6.28318+k2*d;const[x,y]=earth(a,ang,1);
+  if(k1>=1){line(g,x,y,sx,sy,COL.sun,1.5,[4,4]);g.fillStyle=COL.sun;g.globalAlpha=.5;g.beginPath();g.moveTo(x,y);g.arc(x,y,er*1.5,fA,fA+k2*d);g.closePath();g.fill();g.globalAlpha=1;F(g,12.5,800);T(g,"extra turn",Math.min(w-2,x+er*1.2),y-er*1.75,COL.sun,"right")}
+  F(g,11.5,700);T(g,k1<1?"one full spin…":k2<1?"not facing the sun yet":"noon again",0,12,k2>=1?COL.sun:COL.soft);
+  if(w>520){F(g,11);T(g,"not to scale",w,h-4,COL.lab,"right")}
+ })})();
+
+/* s05: two waves fitted to the noon drift */
+(function(){const c=$("#cvWave"),s=c.closest(".slide");const K=[-.0097,.4353,-7.3464,-3.7335,-9.1928];
+ const Tl=d=>{const x=d*2*Math.PI/365.2422;return K[3]*Math.cos(2*x)+K[4]*Math.sin(2*x)},Ob=d=>{const x=d*2*Math.PI/365.2422;return K[1]*Math.cos(x)+K[2]*Math.sin(x)};
+ const E=[-3.58,-5.85,-7.93,-9.76,-11.3,-12.53,-13.43,-13.98,-14.2,-14.1,-13.7,-13.03,-12.12,-11.0,-9.73,-8.34,-6.87,-5.36,-3.86,-2.41,-1.05,0.2,1.28,2.19,2.89,3.37,3.61,3.61,3.38,2.93,2.28,1.46,0.51,-0.53,-1.62,-2.7,-3.72,-4.65,-5.43,-6.03,-6.42,-6.57,-6.48,-6.14,-5.54,-4.71,-3.65,-2.38,-0.95,0.63,2.32,4.07,5.86,7.63,9.35,10.97,12.45,13.76,14.84,15.67,16.21,16.43,16.32,15.85,15.04,13.87,12.38,10.59,8.55,6.29,3.9,1.43,-1.05,-3.47];
+ const st=steps("s05",["tilt","orbit","sum","check"],{sum(){count($("#n5a"),99.9,{dec:1,suf:"%"})},check(){count($("#n5b"),62,{suf:" of 62"})},enter(){$("#n5a").textContent="0%";$("#n5b").textContent="0 of 62"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:4,t:18,b:22},X=d=>m.l+d/365*(w-m.l-m.r),Y=v=>(m.t+h-m.b)/2-v/18.5*(h-m.t-m.b)/2;
+  F(g,10.5);[-15,0,15].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v?COL.grid:"rgba(255,255,255,.2)");T(g,(v>0?"+":"")+v,m.l-6,Y(v)+4,COL.lab,"right")});T(g,w<500?"minutes the sun is ahead or behind":"minutes the sun runs ahead (+) or behind (−) the clock",m.l,10,COL.lab);
+  MN.forEach((n,i)=>{if(w>520||i%2===0)T(g,n,X(i*30.44+15),h-5,COL.lab,"center")});
+  const cur=(f,col,k,lw,al)=>{if(k<=0)return;g.globalAlpha=al;g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let d=0;d<=365*k;d+=2)d?g.lineTo(X(d),Y(f(d))):g.moveTo(X(d),Y(f(d)));g.stroke();g.lineWidth=1;g.globalAlpha=1};
+  const ks=prog(st.sum,1900,ease.inOut),fade=mix(1,.45,ks);cur(Tl,COL.tilt,prog(st.tilt,1500,ease.inOut),3,fade);cur(Ob,COL.orb,prog(st.orbit,1500,ease.inOut),3,fade);cur(d=>K[0]+Tl(d)+Ob(d),COL.sun,ks,4,1);
+  F(g,12,700);if(st.tilt>=0)T(g,"tilt",X(128),Y(Tl(128))-8,COL.tilt,"center");if(st.orbit>=0)T(g,"orbit",X(226),Y(Ob(226))-10,COL.orb,"center");
+  const kc=prog(st.check,1600);if(kc>0)E.forEach((v,i)=>{const d=i*5;if(d<=365*kc)dot(g,X(d),Y(v),2.6,"#fff")});
+  if(ks>=1){const d=reduce?354:(t*40)%365,v=K[0]+Tl(d)+Ob(d);dot(g,X(d),Y(v),6,COL.sun);line(g,X(d),Y(0),X(d),Y(v),COL.sun,1,[3,3])}
+  if(st.tilt<0){const n=reduce?73:Math.floor(t*30)%90;E.forEach((v,i)=>{if(i<n)dot(g,X(i*5),Y(v),2.2,"#5a6070")})}
+ })})();
+
+/* s06: sunset and sunrise around the solstice, Nov 25 to Jan 20 */
+(function(){const c=$("#cvTurn"),s=c.closest(".slide");const st=steps("s06",["set","rise","gap"]);const i0=15,i1=71;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const l=42,r=8,X=i=>l+(i-i0)/(i1-i0)*(w-l-r),gap=16,ph=(h-20-gap)/2;
+  const pan=(A,lo,hi,y0,col,cu,ix,lab,ticks,up)=>{const Y=v=>y0+ph-(v-lo)/(hi-lo)*ph;g.fillStyle="rgba(255,255,255,.025)";g.fillRect(l,y0,w-l-r,ph);F(g,10.5);ticks.forEach(v=>{line(g,l,Y(v),w-r,Y(v),COL.grid);T(g,hm(v),l-6,Y(v)+4,COL.lab,"right")});
+   const k=prog(st[cu],2000,ease.inOut),ie=i0+(i1-i0)*k;F(g,12.5,700);T(g,lab,l+8,y0+15,col);if(k<=0)return;
+   g.strokeStyle=col;g.lineWidth=3.5;g.lineJoin="round";g.beginPath();for(let i=i0;i<=Math.floor(ie);i++)i===i0?g.moveTo(X(i),Y(A[i])):g.lineTo(X(i),Y(A[i]));g.stroke();g.lineWidth=1;
+   if(ie>=ix){dot(g,X(ix),Y(A[ix]),6,col);g.strokeStyle=col;g.globalAlpha=.4+.3*Math.sin(t*4);g.beginPath();g.arc(X(ix),Y(A[ix]),12,0,7);g.stroke();g.globalAlpha=1;F(g,12,700);T(g,(w<500?(up?"Jan 4, ":"Dec 8, "):(up?"latest: Jan 4, ":"earliest: Dec 8, "))+hm(A[ix]),X(ix),up?Y(A[ix])+26:Y(A[ix])-18,"#fff","center")}
+   if(st.gap>=0){dot(g,X(iT),Y(A[iT]),5,COL.sun);if(!up){F(g,12,800);T(g,"tonight "+hm(A[iT]),X(iT)+9,Y(A[iT])+19,COL.sun)}}};
+  pan(SE,980,1020,0,COL.set,"set",iD8,"SUNSET",[990,1005],false);pan(RI,402,446,ph+gap,COL.rise,"rise",iJ4,"SUNRISE",[420,435],true);
+  const kg=prog(st.gap,800);if(kg>0){line(g,X(iT),0,X(iT),(h-20)*kg,COL.sun,1.5,[4,4])}
+  F(g,11);[[21,"Dec 1"],[iT,"Dec 21"],[52,"Jan 1"]].forEach(([i,n])=>T(g,n,X(i),h-4,i===iT&&kg>0?COL.sun:COL.lab,"center"));if(w>520)T(g,"Jan 15",X(66),h-4,COL.lab,"center")
+ })})();
+
+/* s07: minutes of light gained since today, evening vs morning */
+(function(){const c=$("#cvGain"),s=c.closest(".slide");const st=steps("s07",["eve","morn","why"],{eve(){count($("#n7a"),29,{pre:"+",suf:" min"})},morn(){count($("#n7b"),2,{pre:"+",suf:" min",dur:1800})},enter(){$("#n7a").textContent="+0 min";$("#n7b").textContent="+0 min"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:10,t:18,b:22},X=d=>m.l+d/31*(w-m.l-m.r),Y=v=>h-m.b-(v+6)/37*(h-m.t-m.b);
+  F(g,10.5);[0,10,20,30].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v?COL.grid:"rgba(255,255,255,.28)");T(g,(v?"+":"")+v,m.l-6,Y(v)+4,COL.lab,"right")});T(g,"minutes of light gained since today",m.l,9,COL.lab);
+  [[0,"today"],[11,"Jan 1"],[31,"Jan 21"]].forEach(([d,n])=>T(g,n,X(d),h-5,COL.lab,d===0?"left":d===31?"right":"center"));
+  const ar=(f,col,k)=>{if(k<=0)return;const D=31*k;g.beginPath();g.moveTo(X(0),Y(0));for(let d=0;d<=D;d+=.5){const i=Math.floor(d),q=d-i;g.lineTo(X(d),Y(mix(f(i),f(Math.min(31,i+1)),q)))}const de=Math.floor(D*2)/2;g.lineTo(X(de),Y(0));g.closePath();g.fillStyle=col;g.globalAlpha=.28;g.fill();g.globalAlpha=1;
+   g.strokeStyle=col;g.lineWidth=3.5;g.beginPath();for(let d=0;d<=D;d+=.5){const i=Math.floor(d),q=d-i,v=mix(f(i),f(Math.min(31,i+1)),q);d?g.lineTo(X(d),Y(v)):g.moveTo(X(d),Y(v))}g.stroke();g.lineWidth=1;const v=f(Math.min(31,Math.round(D)));dot(g,X(D),Y(v),5.5,col)};
+  const ev=i=>SE[iT+i]-SE[iT],mo=i=>RI[iT]-RI[iT+i];
+  ar(ev,COL.set,prog(st.eve,2200,ease.inOut));ar(mo,COL.rise,prog(st.morn,2200,ease.inOut));F(g,12.5,700);if(st.eve>=0)T(g,"evening",X(17),Y(ev(17))-14,COL.set,"right");if(st.morn>=0)T(g,"morning",X(31)-4,Y(2.1)-12,COL.rise,"right");
+  const k=prog(st.why,900);if(k>0){g.globalAlpha=k;F(g,11.5,700);T(g,w<500?"mornings lose first":"mornings still losing until January 4",X(14),Y(-5.3)+2,COL.rise,"center");for(let i=0;i<14;i++){const u=reduce?i/14:((t*.35+i/14)%1),x=X(12+(i%5)*2.6),y=mix(Y(-2),Y(Math.min(26,ev(Math.round(12+(i%5)*2.6))-1)),u);g.globalAlpha=k*.7*Math.sin(u*Math.PI);dot(g,x,y,2.4,COL.sun)}g.globalAlpha=1}
+ })})();
+
+/* s08: sunrise against a 6:30 alarm, with the clock change */
+(function(){const c=$("#cvMorn"),s=c.closest(".slide");const st=steps("s08",["alarm","first","dst","again"]);const N=MORN.length-1;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:8,t:12,b:24},X=i=>m.l+i/N*(w-m.l-m.r),Y=v=>h-m.b-(v-345)/(462-345)*(h-m.t-m.b),A=390;
+  const lim=st.again>=0?mix(83,N,prog(st.again,1700,ease.inOut)):st.dst>=0?mix(71,96,prog(st.dst,1200,ease.inOut)):st.first>=0?mix(0,82,prog(st.first,1800,ease.inOut)):0;
+  F(g,10.5);[360,390,420,450].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,hm(v),m.l-6,Y(v)+4,v===A?"#fff":COL.lab,"right")});[[0,"today"],[42,"Feb 1"],[70,"Mar 1"],[101,"Apr 1"]].forEach(([i,n])=>T(g,n,X(i),h-6,COL.lab,i?"center":"left"));
+  const bw=(w-m.l-m.r)/N+.6;for(let i=0;i<=lim;i++){const lit=MORN[i]<=A;g.fillStyle=lit?COL.sun:"#5b6b9a";g.globalAlpha=lit?.32:.28;const a=Y(MORN[i]),b=Y(A);g.fillRect(X(i)-bw/2,Math.min(a,b),bw,Math.abs(a-b))}g.globalAlpha=1;
+  const ka=prog(st.alarm,900);if(ka>0){line(g,m.l,Y(A),mix(m.l,w-m.r,ka),Y(A),"#fff",2,[6,5]);const wob=reduce?0:Math.sin(t*22)*(Math.sin(t*1.4)>.55?2:0);F(g,12,700);T(g,"alarm 6:30",m.l+8+wob,Y(A)+17,"#fff")}
+  if(lim>0){g.strokeStyle=COL.rise;g.lineWidth=3.5;g.lineJoin="round";g.beginPath();for(let i=0;i<=lim;i++)i&&i!==83?g.lineTo(X(i),Y(MORN[i])):g.moveTo(X(i),Y(MORN[i]));g.stroke();g.lineWidth=1;if(lim>=83)line(g,X(82.5),Y(MORN[82]),X(82.5),Y(MORN[83]),COL.rise,2,[3,3]);F(g,11.5,700);if(lim>20&&w>0)T(g,w<500?"still dark":"dark at the alarm",X(6),Y(411),"#a9b6dc")}
+  const mk=(i,lab,cu,del,dy,al,dx=0)=>{if(st[cu]<0||(!reduce&&now()<st[cu]+del))return;dot(g,X(i),Y(MORN[i]),6,COL.sun);g.strokeStyle=COL.sun;g.globalAlpha=.5+.3*Math.sin(t*4);g.beginPath();g.arc(X(i),Y(MORN[i]),11,0,7);g.stroke();g.globalAlpha=1;F(g,12.5,800);T(g,lab,X(i)+dx,Y(MORN[i])+dy,COL.sun,al)};
+  mk(71,"Mar 2",  "first",1300,30,"right",-2);mk(107,"Apr 7","again",900,30,"right",-2);
+  if(st.dst>=0){F(g,12,800);const k=prog(st.dst,700);g.globalAlpha=k;T(g,"clocks +1 hour",X(83),Y(MORN[83])-12,COL.set,"center");g.globalAlpha=1}
+ })})();
+
+/* s09: mini pictures */
+(function(){const s=$("#s09"),st=steps("s09",["place","hill","dusk"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const y=h*.68,x0=8,x1=w-8,X=d=>x0+d/26*(x1-x0);line(g,x0,y,x1,y,"#3a3d46",2);const k=prog(st.place,1200);[[4,"MIA"],[13,"WP"],[23,"FAI"]].forEach(([d,n])=>{dot(g,mix(X(26),X(d),k),y,4.5,COL.set);F(g,10,700);if(k>.7)T(g,n,d===23?X(d)+3:X(d),y-9,COL.soft,d===23?"right":"center")});dot(g,X(26),y,5+Math.sin(t*3),COL.sun);if(k>.7){F(g,10,700);T(g,"today",x1,y-9,COL.sun,"right")}
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const u=reduce?.55:(t*.16)%1,sx=mix(w*.35,w*.8,u),sy=mix(h*.05,h*1.15,u);dot(g,sx,sy,7,COL.set);g.fillStyle="#2a2e3a";g.beginPath();g.moveTo(w*.3,h);g.quadraticCurveTo(w*.5,h*.55,w*.62,h*.5);g.quadraticCurveTo(w*.72,h*.2,w*.86,h*.42);g.lineTo(w,h*.6);g.lineTo(w,h);g.closePath();g.fill();line(g,0,h-1,w,h-1,"#3a3d46",2);
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const n=30,cw=w/n,f=reduce?20:(t*7)%(n+6);for(let i=0;i<n;i++){const v=i/(n-1);const q=v<.3?1:v<.75?1-(v-.3)/.45*.8:.12;g.fillStyle=v<.3?COL.sun:v<.75?COL.set:"#3b4263";g.globalAlpha=q*(i<=f?1:.3);rr(g,i*cw+1,h*.2,cw-2,h*.6,2);g.fill()}g.globalAlpha=1})})();
+
+const st10=steps("s10",["b1","b2","b3"]);
+
+/* tool preview: the year of daylight as a poster, with the two lines and two dates */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["pick","set","dates","btn"]);
+ const DR=d=>{const x=2*Math.PI*(d-172)/365;let r=363-83*Math.cos(x)+7*Math.sin(2*x),e=1069+100*Math.cos(x)-9*Math.sin(2*x);const dst=d>=73&&d<305;return dst?[r+30,e+30]:[r-10,e-24]};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#13213d";rr(g,0,0,w,h,10);g.fill();const pad=12,cw=w*.56,x0=pad,y0=pad+20,H=h-y0-pad,Y=m=>y0+(m-240)/(1320-240)*H,k=prog(st.pick,1800,ease.inOut),n=73;
+  F(g,11.5,800);T(g,"WEST POINT",x0,pad+9,"#f6e7c1");for(let i=0;i<n*k;i++){const[r,e]=DR(i*5),bw=cw/n;g.fillStyle="#f2b632";g.fillRect(x0+i*bw,Y(r),bw+.4,Y(e)-Y(r))}
+  const kl=prog(st.set,900);if(kl>0){line(g,x0,Y(390),x0+cw*kl,Y(390),"#e8502f",2.5);line(g,x0,Y(1020),x0+cw*kl,Y(1020),"#e8502f",2.5)}
+  const bx=x0+cw+14,bw=w-bx-pad,kd=prog(st.dates,900,ease.back);const card=(y0c,a,b,kk)=>{const ch=(h-pad*2-8)/2;let y=y0c;g.globalAlpha=cl(kk);g.fillStyle="#f6e7c1";rr(g,bx,y,bw,ch,5);g.fill();y+=Math.max(0,(ch-Math.min(34,h*.2)-26)/2);F(g,Math.min(10.5,bw*.075),800);T(g,a,bx+10,y+17,"#8a3a1e");F(g,Math.min(30,bw*.2,h*.17),800);T(g,b,bx+10,y+17+Math.min(34,h*.2),"#13213d");g.globalAlpha=1};
+  if(st.dates<0){g.globalAlpha=.18;g.fillStyle="#f6e7c1";rr(g,bx,pad,bw,(h-pad*2-8)/2,5);g.fill();rr(g,bx,pad+(h-pad*2-8)/2+8,bw,(h-pad*2-8)/2,5);g.fill();g.globalAlpha=1}else{card(pad,"LIGHT AT 5:00 PM","JAN 23",kd);card(pad+(h-pad*2-8)/2+8,"LIGHT AT 6:30 AM","MAR 2",prog(st.dates+(reduce?0:400),900,ease.back))}
+  const sc=reduce?.4:(t*.08)%1;if(k>=1){line(g,x0+cw*sc,y0,x0+cw*sc,y0+H,"#fff",1.5)}
+ })})();
+})();
+</script>
+</body>
+</html>

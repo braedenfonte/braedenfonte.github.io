@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13213d">
+<title>Light Back · when your mornings and evenings get light again</title>
+<meta name="description" content="Pick your city, your alarm and your quitting time. Get the exact days your mornings and evenings turn light again, and see your whole year of daylight.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:dark;--navy:#13213d;--deep:#0c1730;--cream:#f6e7c1;--sun:#f2b632;--red:#e8502f;--dim:#a9b4cc;--rule:#33446b}
+html{scroll-snap-type:none;background:var(--navy)}
+body{background:var(--navy);color:var(--cream);padding:max(20px,3svh) max(16px,4vw) 70px;margin:0}
+.in{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:24px}
+.top a{color:var(--dim);text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;border-bottom:3px solid var(--cream)}
+h1{font-size:clamp(50px,13vw,132px);font-weight:900;letter-spacing:-.065em;line-height:.82;padding-bottom:16px;text-transform:uppercase}
+.head svg{width:clamp(76px,17vw,170px);flex:none;display:block}
+.lead{color:var(--cream);max-width:640px;margin:16px 0 20px;font-size:16.5px}
+.set{display:grid;gap:0;border-bottom:1.5px solid var(--rule)}
+.f{padding:13px 0;border-top:1.5px solid var(--rule);display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.f:first-child{border-top:0}
+.f .lb{font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{border:1.5px solid var(--cream);background:none;color:var(--cream);border-radius:3px;min-height:42px;padding:6px 12px;font:700 13.5px/1.1 Inter,sans-serif}
+.chip.on{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+select,input[type=time]{font:800 17px/1 Inter,sans-serif;color:var(--navy);background:var(--cream);border:0;border-radius:3px;min-height:42px;padding:6px 10px;color-scheme:light;max-width:100%}
+.step{width:42px;height:42px;border:1.5px solid var(--cream);border-radius:3px;font:800 20px/1 Inter,sans-serif}
+/* two answers, printed like calendar leaves */
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.leaf{background:var(--cream);color:var(--navy);border-radius:4px;overflow:hidden}
+.leaf .hd{background:var(--red);color:#fff;padding:10px 12px;font:800 12px/1.2 Inter,sans-serif}
+.leaf .pane{display:block;width:100%;height:92px}
+.leaf .bd{padding:12px 12px 14px}
+.leaf .k{font:700 12.5px/1.25 Inter,sans-serif;color:#5b4a2a}
+.leaf .d{font:900 clamp(34px,9.6vw,74px)/.95 Inter,sans-serif;letter-spacing:-.06em;margin:5px 0 7px;white-space:nowrap}
+.leaf .d.sm{font-size:clamp(24px,6.6vw,48px)}
+.leaf .n{font-size:13.5px;line-height:1.35;color:#3a3a45}
+/* the year */
+.yr{margin-top:6px}
+.yh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.yh h2{font-size:clamp(22px,4vw,34px);font-weight:850;letter-spacing:-.04em}
+.btn{border:0;background:var(--sun);color:var(--navy);border-radius:3px;min-height:44px;padding:0 16px;font:800 14px/1 Inter,sans-serif;white-space:nowrap;flex:none}
+.btn.l{background:none;color:var(--cream);border:1.5px solid var(--cream)}
+#yr{display:block;width:100%;height:300px;touch-action:pan-y;cursor:ew-resize;border-radius:4px}
+#sl{accent-color:var(--sun);margin-top:6px}
+#sl::-webkit-slider-runnable-track{background:var(--rule)}#sl::-webkit-slider-thumb{background:var(--sun)}
+.read{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px;padding:10px 0 14px;border-bottom:1.5px solid var(--rule)}
+.read span,.dark span{display:block;font:600 12px/1.3 Inter,sans-serif;color:var(--dim)}
+.read b,.dark b{display:block;font:850 clamp(17px,4.6vw,28px)/1.15 Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dark{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0;border-bottom:1.5px solid var(--rule)}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.msg{font:700 13px/1.3 Inter,sans-serif;color:var(--sun)}
+.how{color:var(--dim);font-size:14px;line-height:1.55;margin-top:28px;max-width:780px}.how b,.how a{color:var(--cream)}
+@media (max-width:460px){.f{grid-template-columns:70px minmax(0,1fr);gap:10px}.f .lb{letter-spacing:.02em}.chip{padding:6px 10px;font-size:13px}.seg{gap:6px}input[type=time]{font-size:16px;padding:6px 8px}select{font-size:16px}}
+@media (min-width:900px){
+ .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start;margin-top:6px}
+ .ans{margin:14px 0 0}.leaf .pane{height:130px}
+ #yr{height:360px}.yr{margin-top:34px}
+}
+</style>
+</head>
+<body>
+<div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-21/">Watch the brief</a></div>
+ <div class="head"><h1>Light<br>Back</h1>
+  <svg viewBox="0 0 170 92" aria-hidden="true"><path d="M35 92a50 50 0 0 1 100 0z" fill="#f2b632"/><g stroke="#e8502f" stroke-width="7"><path d="M85 30V6M54 38L42 17M116 38l12-21M31 61L10 49M139 61l21-12M22 88H0M148 88h22"/></g></svg></div>
+ <p class="lead">The exact days your mornings and evenings turn light again.</p>
+ <div class="main">
+ <div>
+  <div class="set">
+   <div class="f"><label class="lb" for="city">Where</label><div class="seg"><select id="city"></select><button type="button" class="chip" id="geo">Use my location</button><span class="msg" id="geoM"></span></div></div>
+   <div class="f"><span class="lb">My day</span><div class="seg" id="pre"><button type="button" class="chip" data-w="05:30" data-e="16:00">Early start</button><button type="button" class="chip" data-w="06:30" data-e="17:00">Standard</button><button type="button" class="chip" data-w="07:30" data-e="18:00">Later</button></div></div>
+   <div class="f"><label class="lb" for="wk">I wake at</label><div class="seg"><button type="button" class="step" data-t="wk" data-s="-15" aria-label="Wake 15 minutes earlier">−</button><input type="time" id="wk"><button type="button" class="step" data-t="wk" data-s="15" aria-label="Wake 15 minutes later">+</button></div></div>
+   <div class="f"><label class="lb" for="fn">I finish at</label><div class="seg"><button type="button" class="step" data-t="fn" data-s="-15" aria-label="Finish 15 minutes earlier">−</button><input type="time" id="fn"><button type="button" class="step" data-t="fn" data-s="15" aria-label="Finish 15 minutes later">+</button></div></div>
+   <div class="f"><span class="lb">Light means</span><div class="seg" id="md"><button type="button" class="chip" data-m="sun">Sun is up</button><button type="button" class="chip" data-m="see">Bright enough to see</button></div></div>
+  </div>
+ </div>
+ <div class="ans" aria-live="polite">
+  <div class="leaf"><p class="hd" id="mH"></p><canvas class="pane" id="mP"></canvas><div class="bd"><p class="k" id="mK"></p><p class="d" id="mD"></p><p class="n" id="mN"></p></div></div>
+  <div class="leaf"><p class="hd" id="eH"></p><canvas class="pane" id="eP"></canvas><div class="bd"><p class="k" id="eK"></p><p class="d" id="eD"></p><p class="n" id="eN"></p></div></div>
+ </div>
+ </div>
+ <div class="yr">
+  <div class="yh"><h2 id="yT">Your next year of daylight</h2><button type="button" class="btn" id="play">Play the year</button></div>
+  <canvas id="yr" role="img" aria-label="Sunrise and sunset for the next year with your wake and finish times"></canvas>
+  <input type="range" id="sl" min="0" max="364" step="1" value="0" aria-label="Pick a day">
+  <div class="read"><div><span id="rL">Today</span><b id="rD"></b></div><div><span>Sunrise</span><b id="rR"></b></div><div><span>Sunset</span><b id="rS"></b></div><div><span>Daylight</span><b id="rH"></b></div></div>
+  <div class="dark"><div><span>Earliest sunset</span><b id="d1"></b></div><div><span>Shortest day</span><b id="d2"></b></div><div><span>Latest sunrise</span><b id="d3"></b></div></div>
+  <div class="acts"><button type="button" class="btn l" id="share">Share this</button><span class="msg" id="toast"></span></div>
+ </div>
+ <p class="how"><b>How it works.</b> For every day of the next year it works out where the sun is, using the same standard formulas NOAA's calculator uses, then finds sunrise and sunset for your spot and your time zone, clock changes included. Checked against 62 published New York times for December 2026, the biggest miss was about one second. "Bright enough to see" means civil twilight: the sun is less than 6 degrees below the horizon, about half an hour either side of the day at most U.S. latitudes. It assumes a flat horizon, so hills and tall buildings will cost you some minutes, and it knows nothing about clouds. Your location never leaves your phone unless you share the link. <a href="/present/2026-12-21/">The brief</a> explains why the earliest sunset comes before the shortest day.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CITY=[["West Point, NY",41.3915,-73.956,"America/New_York"],["New York City",40.7128,-74.006,"America/New_York"],["Buffalo, NY",42.8864,-78.8784,"America/New_York"],["Boston",42.3601,-71.0589,"America/New_York"],["Washington, DC",38.9072,-77.0369,"America/New_York"],["Atlanta",33.749,-84.388,"America/New_York"],["Miami",25.7617,-80.1918,"America/New_York"],["Chicago",41.8781,-87.6298,"America/Chicago"],["Dallas",32.7767,-96.797,"America/Chicago"],["Denver",39.7392,-104.9903,"America/Denver"],["Phoenix",33.4484,-112.074,"America/Phoenix"],["Los Angeles",34.0522,-118.2437,"America/Los_Angeles"],["Seattle",47.6062,-122.3321,"America/Los_Angeles"],["Anchorage",61.2181,-149.9003,"America/Anchorage"],["Honolulu",21.3069,-157.8583,"Pacific/Honolulu"],["San Juan, PR",18.4655,-66.1057,"America/Puerto_Rico"],["London",51.5074,-.1278,"Europe/London"],["Stockholm",59.3293,18.0686,"Europe/Stockholm"],["Seoul",37.5665,126.978,"Asia/Seoul"],["Sydney",-33.8688,151.2093,"Australia/Sydney"]];
+let S={c:0,w:390,e:1020,m:"sun",la:null,lo:null,tz:null};
+const bt=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/New_York"}catch(e){return "America/New_York"}};
+const okTz=z=>{try{new Intl.DateTimeFormat("en-US",{timeZone:z});return true}catch(e){return false}};
+const num=(v,a,b)=>v!==null&&v!==""&&isFinite(+v)&&+v>=a&&+v<=b?+v:null;
+const take=o=>{const n=(k,a,b)=>{const v=num(o[k]===undefined?null:o[k],a,b);if(v!==null)S[k]=Math.round(v)};n("c",-1,CITY.length-1);n("w",0,1439);n("e",0,1439);if(o.m==="see"||o.m==="sun")S.m=o.m;
+ if(S.c===-1){const la=num(o.la,-89,89),lo=num(o.lo,-180,180);if(la===null||lo===null||!o.tz||!okTz(o.tz))S.c=0;else{S.la=la;S.lo=lo;S.tz=o.tz}}};
+try{const q=new URLSearchParams(location.search);if(q.has("w"))take(Object.fromEntries(q));else{const j=JSON.parse(localStorage.getItem("lightback")||"null");if(j)take(j)}}catch(e){}
+const save=()=>{try{localStorage.setItem("lightback",JSON.stringify(S))}catch(e){}};
+/* the sun */
+const rd=Math.PI/180,DAY=864e5;
+function sol(ms){const T=(ms/DAY+2440587.5-2451545)/36525,L=280.46646+T*(36000.76983+.0003032*T),M=(357.52911+T*(35999.05029-.0001537*T))*rd,C=Math.sin(M)*(1.914602-T*.004817)+Math.sin(2*M)*.019993+Math.sin(3*M)*.000289,om=(125.04-1934.136*T)*rd,lam=(L+C-.00569-.00478*Math.sin(om))*rd,ep=(23+(26+21.448/60)/60-T*.0130042+.00256*Math.cos(om))*rd;
+ const ra=Math.atan2(Math.cos(ep)*Math.sin(lam),Math.cos(lam))/rd;let E=(L-.0057183-ra)%360;if(E>180)E-=360;if(E<-180)E+=360;return[Math.asin(Math.sin(ep)*Math.sin(lam)),E*4]}
+function altitude(ms,la,lo){const[dec,E]=sol(ms),m=(ms%DAY)/6e4,H=((m+E+4*lo)/4-180)*rd;return Math.asin(Math.sin(la*rd)*Math.sin(dec)+Math.cos(la*rd)*Math.cos(dec)*Math.cos(H))/rd}
+/* rise / set in minutes after midnight UTC of that civil date; "up" or "down" when the sun never crosses */
+function rs(d0,la,lo,alt){const out=[];for(const sg of[-1,1]){let t=720-4*lo+sg*300;for(let i=0;i<5;i++){const[dec,E]=sol(d0+t*6e4),c=(Math.sin(alt*rd)-Math.sin(la*rd)*Math.sin(dec))/(Math.cos(la*rd)*Math.cos(dec));if(c>1)return "down";if(c<-1)return "up";t=720-4*lo-E+sg*Math.acos(c)/rd*4}out.push(t)}return out}
+let P,D=[],sel=0,facts;
+const place=()=>S.c===-1?["your spot",S.la,S.lo,S.tz]:CITY[S.c];
+const offs={};
+function tzOff(ms,tz){const f=offs[tz]||(offs[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}));const p={};f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=+x.value);return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Math.floor(ms/6e4)*6e4)/6e4)}
+const THR=()=>S.m==="see"?-6:-.833;
+function build(){P=place();const tz=P[3],n=Date.now(),t0=Math.floor((n+tzOff(n,tz)*6e4)/DAY)*DAY;D=[];
+ for(let i=0;i<400;i++){const d0=t0+i*DAY,of=tzOff(d0+DAY/2-tzOff(d0+DAY/2,tz)*6e4,tz),x=rs(d0,P[1],P[2],-.833),q=typeof x==="string"?x:null;
+  D.push({d0,of,st:q,r:q?null:x[0]+of,s:q?null:x[1]+of,wa:altitude(d0+(S.w-of)*6e4,P[1],P[2]),ea:altitude(d0+(S.e-of)*6e4,P[1],P[2])})}
+ /* the three dark dates, in solar minutes so clock changes can't matter */
+ const L=[];for(let i=-60;i<=330;i++){const d0=t0+i*DAY,x=rs(d0,P[1],P[2],-.833);L.push([d0,x])}
+ facts=null;if(L.every(q=>typeof q[1]!=="string")){let b=0;L.slice(0,-75).forEach((q,i)=>{if(q[1][1]-q[1][0]<L[b][1][1]-L[b][1][0])b=i});const a=Array.from({length:151},(_,k)=>{const d0=L[b][0]+(k-75)*DAY;return[d0,rs(d0,P[1],P[2],-.833)]});let e=a[0],r=a[0];a.forEach(q=>{if(q[1][1]<e[1][1])e=q;if(q[1][0]>r[1][0])r=q});facts=[e[0],L[b][0],r[0]]}}
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=ms=>{const x=new Date(ms);return MO[x.getUTCMonth()]+" "+x.getUTCDate()};
+const ck=(m,ap=true)=>{if(m==null)return "–";m=((Math.floor(m)%1440)+1440)%1440;const h=Math.floor(m/60);return((h+11)%12+1)+":"+String(m%60).padStart(2,"0")+(ap?(h<12?" AM":" PM"):"")};
+const T5=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function answer(key,pre){const th=THR(),lit=D.map(d=>d[key]>=th),K=$("#"+pre+"K"),B=$("#"+pre+"D"),N=$("#"+pre+"N"),ch=[];for(let i=1;i<lit.length;i++)if(lit[i]!==lit[i-1])ch.push(i);
+ const days=i=>i===1?"Tomorrow.":i+" days from now.",word=S.m==="see"?"bright enough":"sun up";let big,k,n,sm=false;
+ if(!ch.length){k=lit[0]?"Light all year":"Dark all year";big=lit[0]?"Always":"Never";n="At "+ck(S[pre==="m"?"w":"e"])+" the answer never changes here.";sm=true}
+ else if(!lit[0]){const i=ch[0];k="Light again from";big=fd(D[i].d0);n=days(i);if(ch[1]&&ch[2]&&ch[2]-ch[1]<70){const j=ch[1],dst=D[j].of!==D[j-1].of;n+=" Dark again "+fd(D[j].d0)+" to "+fd(D[ch[2]-1].d0)+(dst?", when the clocks change.":".")}else if(ch[1])n+=" Lasts until "+fd(D[ch[1]-1].d0)+"."}
+ else{const i=ch[0];k="Light now, until";big=fd(D[i-1].d0);n=(i-1)+" more days.";if(ch[1])n+=" Then dark until "+fd(D[ch[1]].d0)+"."}
+ K.textContent=k;B.textContent=big;B.classList.toggle("sm",sm);N.textContent=n;return{big,k}}
+let A;
+function render(){build();const g=$("#city");if(S.c===-1&&!g.querySelector('option[value="-1"]')){const o=new Option("My location","-1");g.prepend(o)}g.value=String(S.c);
+ $("#wk").value=T5(S.w);$("#fn").value=T5(S.e);$$("#md .chip").forEach(b=>b.classList.toggle("on",b.dataset.m===S.m));$$("#pre .chip").forEach(b=>b.classList.toggle("on",b.dataset.w===T5(S.w)&&b.dataset.e===T5(S.e)));
+ $("#mH").textContent="Waking up, "+ck(S.w);$("#eH").textContent="Finishing, "+ck(S.e);A=[answer("wa","m"),answer("ea","e")];
+ const f=facts||[];["d1","d2","d3"].forEach((id,i)=>$("#"+id).textContent=f[i]?fd(f[i]):"–");pick(sel);save()}
+function pick(i){sel=Math.max(0,Math.min(364,i));$("#sl").value=sel;$("#sl").style.setProperty("--p",sel/3.64+"%");const d=D[sel];$("#rL").textContent=sel===0?"Today":sel===1?"Tomorrow":"In "+sel+" days";$("#rD").textContent=fd(d.d0);$("#rR").textContent=d.st?"none":ck(d.r,false);$("#rS").textContent=d.st?"none":ck(d.s,false);
+ const l=d.st?(d.st==="up"?1440:0):Math.round(d.s-d.r);$("#rH").textContent=Math.floor(l/60)+"h "+String(l%60).padStart(2,"0")+"m";drawYear();pane($("#mP"),d.wa,true);pane($("#eP"),d.ea,false)}
+const cv=c=>{const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);return{g,w,h}};
+/* the view out of the window at that time: flat colours, the sun at its true height */
+function pane(c,alt,am){const{g,w,h}=cv(c),sk=alt>8?["#8cc6d8","#a9d6df","#cfe6dc"]:alt>-.833?["#e9a23b","#f2b632","#f8d77a"]:alt>-6?["#3a4a86","#8a5a86","#e07a4a"]:alt>-12?["#16244a","#24346a","#4a4a7c"]:["#0c1730","#101d3c","#16264c"];
+ sk.forEach((q,i)=>{g.fillStyle=q;g.fillRect(0,h*[0,.36,.6][i],w,h)});const hy=h*.78;
+ if(alt<-6){g.fillStyle="#f6e7c1";[[.12,.2],[.27,.44],[.42,.14],[.58,.34],[.72,.16],[.88,.4]].forEach(([x,y],i)=>{g.beginPath();g.arc(x*w,y*h,i%2?1.2:1.8,0,7);g.fill()});g.beginPath();g.arc(w*(am?.24:.78),h*.3,9,0,7);g.fill();g.fillStyle=sk[0];g.beginPath();g.arc(w*(am?.24:.78)+4,h*.3-2,8,0,7);g.fill()}
+ const sy=hy-alt/40*h*.72,x=w*(am?.66:.36);if(alt>-3){g.fillStyle=alt>8?"#f2b632":"#e8502f";g.beginPath();g.arc(x,Math.max(16,sy),14,0,7);g.fill()}
+ g.fillStyle=alt>-.833?"#2f5d50":"#0a1226";g.beginPath();g.moveTo(0,hy+4);g.quadraticCurveTo(w*.25,hy-10,w*.5,hy+3);g.quadraticCurveTo(w*.75,hy+12,w,hy-4);g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();
+ const bx=w*(am?.2:.74),by=hy+2;g.fillStyle=alt>-.833?"#13213d":"#050a18";g.fillRect(bx-13,by-15,26,17);g.beginPath();g.moveTo(bx-17,by-14);g.lineTo(bx,by-27);g.lineTo(bx+17,by-14);g.closePath();g.fill();if(alt<0){g.fillStyle="#f2b632";g.fillRect(bx-4,by-10,8,7)}
+ g.fillStyle=alt>-.833?"#13213d":"#f6e7c1";g.font="700 11px Inter,sans-serif";g.textAlign=am?"right":"left";g.fillText(fd(D[sel].d0),am?w-8:8,15);g.textAlign="left"}
+function drawYear(){const{g,w,h}=cv($("#yr")),l=44,b=24,W=w-l,H=h-b,X=i=>l+i/365*W,Y=m=>m/1440*H,bw=W/365+.6;g.fillStyle="#0c1730";g.fillRect(l,0,W,H);g.clearRect(0,0,l,h);g.clearRect(0,H,w,b);
+ for(let i=0;i<365;i++){const d=D[i];let a=d.r,z=d.s;if(d.st==="down")continue;if(d.st==="up"){a=0;z=1440}g.fillStyle="#f2b632";const f=(p,q)=>{p=Math.max(0,p);q=Math.min(1440,q);if(q>p)g.fillRect(X(i),Y(p),bw,Y(q)-Y(p))};f(a,z);if(a<0)f(a+1440,1440);if(z>1440)f(0,z-1440)}
+ g.font="700 11px Inter,sans-serif";g.fillStyle="#a9b4cc";g.textAlign="right";[[0,"12 AM"],[360,"6 AM"],[720,"Noon"],[1080,"6 PM"]].forEach(([m,t])=>{g.fillText(t,l-6,m?Y(m)+4:10);g.fillStyle="rgba(246,231,193,.14)";g.fillRect(l,Y(m),W,1);g.fillStyle="#a9b4cc"});
+ g.textAlign="center";let lx=-99;for(let i=0;i<365;i++){const x=new Date(D[i].d0);if(x.getUTCDate()===1){const xx=X(i);g.fillStyle="rgba(12,23,48,.35)";g.fillRect(xx,0,1,H);if(xx-lx>(w<600?44:30)&&xx<w-12&&xx>l+10){g.fillStyle="#a9b4cc";g.fillText(MO[x.getUTCMonth()],xx,h-7);lx=xx}}}
+ [[S.w,"wake"],[S.e,"finish"]].forEach(([m,t])=>{g.fillStyle="#e8502f";g.fillRect(l,Y(m)-1.5,W,3);g.font="800 11.5px Inter,sans-serif";const tw=g.measureText(t).width+12;g.fillRect(l+W/2-tw/2,Y(m)-9,tw,18);g.fillStyle="#fff";g.textAlign="center";g.fillText(t,l+W/2,Y(m)+4)});
+ const x=X(sel+.5);g.fillStyle="#fff";g.fillRect(Math.min(w-2,x-1),0,2,H);const d=D[sel];if(!d.st)[d.r,d.s].forEach(m=>{g.fillStyle="#fff";g.beginPath();g.arc(Math.max(l+5,Math.min(w-5,x)),Y(((m%1440)+1440)%1440),5,0,7);g.fill()});g.textAlign="left"}
+/* inputs */
+CITY.forEach((c,i)=>$("#city").add(new Option(c[0],i)));
+$("#city").onchange=e=>{S.c=+e.target.value;$("#geoM").textContent="";render()};
+$("#geo").onclick=()=>{const m=$("#geoM");if(!navigator.geolocation){m.textContent="Location isn't available here. Pick the nearest city.";return}m.textContent="Finding you…";navigator.geolocation.getCurrentPosition(p=>{S.c=-1;S.la=Math.round(p.coords.latitude*10)/10;S.lo=Math.round(p.coords.longitude*10)/10;S.tz=bt();m.textContent="Using your location.";render()},()=>{m.textContent="Couldn't get your location. Pick the nearest city."},{timeout:8000,maximumAge:6e5})};
+const pt=v=>{const[a,b]=v.split(":").map(Number);return a*60+b};
+$("#wk").onchange=e=>{if(e.target.value){S.w=pt(e.target.value);render()}};$("#fn").onchange=e=>{if(e.target.value){S.e=pt(e.target.value);render()}};
+$$(".step").forEach(b=>b.onclick=()=>{const k=b.dataset.t==="wk"?"w":"e";S[k]=(S[k]+ +b.dataset.s+1440)%1440;render()});
+$$("#pre .chip").forEach(b=>b.onclick=()=>{S.w=pt(b.dataset.w);S.e=pt(b.dataset.e);render()});$$("#md .chip").forEach(b=>b.onclick=()=>{S.m=b.dataset.m;render()});
+let playT=0;const stop=()=>{cancelAnimationFrame(playT);playT=0;$("#play").textContent="Play the year"};
+$("#sl").oninput=e=>{stop();pick(+e.target.value)};
+const yc=$("#yr"),at=e=>{const r=yc.getBoundingClientRect();stop();pick(Math.round((e.clientX-r.left-44)/(r.width-44)*365))};
+yc.onpointerdown=e=>{try{yc.setPointerCapture(e.pointerId)}catch(x){}at(e)};yc.onpointermove=e=>{if(e.buttons)at(e)};
+$("#play").onclick=()=>{if(playT){stop();return}const t0=performance.now(),s0=sel>=360?0:sel;$("#play").textContent="Pause";const f=n=>{const i=s0+Math.floor((n-t0)/33);pick(i);if(i>=364){stop();return}playT=requestAnimationFrame(f)};playT=requestAnimationFrame(f)};
+$("#share").onclick=async()=>{const o={c:S.c,w:S.w,e:S.e,m:S.m};if(S.c===-1){o.la=S.la;o.lo=S.lo;o.tz=S.tz}const url=location.origin+location.pathname+"?"+new URLSearchParams(o),txt="My light at "+ck(S.e)+": "+A[1].k.toLowerCase()+" "+A[1].big+". At "+ck(S.w)+": "+A[0].k.toLowerCase()+" "+A[0].big+".";
+ try{if(navigator.share){await navigator.share({title:"Light Back",text:txt,url});return}await navigator.clipboard.writeText(txt+" "+url);$("#toast").textContent="Link copied";setTimeout(()=>$("#toast").textContent="",1800)}catch(e){}};
+addEventListener("resize",()=>pick(sel));document.fonts&&document.fonts.ready.then(()=>pick(sel));
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-21",
+  "title": "The darkest evening is behind you",
+  "topic": "Winter solstice math: why the earliest sunset comes before the shortest day, why the sun's day isn't 24 hours, and the exact days light comes back",
+  "blurb": "Sunsets have been getting later since December 8, but mornings keep darkening until January 4. The next month adds 29 minutes of evening and only 2 of morning.",
+  "tool": "Light Back",
+  "toolBlurb": "Pick your city, alarm and quitting time: it gives the exact days your mornings and evenings turn light again, and plays your whole year of daylight.",
+  "toolUrl": "/present/tools/light-back/",
+  "minutes": 4,
+  "url": "/present/2026-12-21/"
+ },
+ {
   "date": "2026-12-20",
   "title": "When to leave for the airport",
   "topic": "The math of leaving for the airport: real traffic data, a million simulated trips, the leave time that wastes the least, and why never missing a flight means you leave too early",
