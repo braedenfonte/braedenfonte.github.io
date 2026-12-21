@@ -1,4 +1,3 @@
-2026-11-16T07:47-05:00 | health-check | OK | morning-update OK at 06:40 |
 2026-11-16T09:05-05:00 | nightly-prep | OK | manual fix: SS388 L25 (Nov 16) archived; last night's run wrongly skipped it | schedule dates live under "lessons" in ss388-schedule.json; common.md clarified
 2026-11-16T17:50-05:00 | nightly-prep | OK | Day 2 (2-32) Nov 17: MA486 L32 Genetic Algorithms 3, MA481X L33 Piecewise Approximation II (MS300 no skill) | MA486 L32 notes not posted yet (built from Lesson Guide + L30 notes)
 2026-11-16T18:43-05:00 | health-check | OK | nightly-prep OK at 17:50 |
@@ -198,3 +197,4 @@
 2026-12-20T18:33-05:00 | health-check | OK | nightly-prep checked: OK at 17:46 |
 2026-12-20T19:11-05:00 | text-inbox | OK | 0 texts handled, CIS ping |
 2026-12-21T03:48-05:00 | daily-presentation | OK | The darkest evening is behind you (11 slides, voice ok, tool: Light Back) | live 200 check skipped: braedenfonte.com not allowed from the routine. fix: set Routines environment network access to Full
+2026-12-21T06:55-05:00 | morning-update | OK | Bills AFC East updated, place Bay of Kotor, football/markets unchanged (no new games or trading day), study decks skipped (Christmas break), San Juan email none | flights and San Juan prices skipped (laptop off)

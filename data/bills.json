@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T07:05:00-05:00",
+ "updated": "2026-12-21T06:50:00-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 12,
@@ -146,13 +146,13 @@
   },
   {
    "team": "New York Jets",
-   "w": 4,
+   "w": 5,
    "l": 9
   },
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 12
+   "l": 13
   }
  ],
  "lastGame": {
@@ -179,8 +179,8 @@
    "b": "DL Landon Jackson was ruled out in the first quarter with a concussion. Greg Rousseau (knee) missed his second straight game and TE Keleki Latu (thumb) also sat."
   },
   {
-   "h": "Onside recovery sealed it",
-   "b": "After Chicago cut it to 31-28, Buffalo recovered Ben Johnson's onside kick, ran down the Bears' timeouts and got Bass's late field goal."
+   "h": "Red helmets on Christmas",
+   "b": "Buffalo wears its red helmets with white jerseys Friday in Denver, the first Christmas Day game in franchise history (4:30 PM, Netflix)."
   }
  ],
  "schedule": [
@@ -206,5 +206,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "AP via ABC News and ESPN recap, Fox Sports box score (Dec 19-20)"
+ "source": "AP, ESPN, Fox Sports (Dec 19-20); NFL.com Week 16 scores and buffalobills.com (Dec 21)"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T07:05:00-05:00",
+ "updated": "2026-12-21T06:50:00-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -565,42 +565,42 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Mount Roraima",
-  "wiki": "Mount_Roraima",
-  "country": "Venezuela, Brazil and Guyana",
-  "region": "Canaima National Park, Gran Sabana (Pakaraima Mountains)",
-  "lat": 5.143,
-  "lon": -60.763,
-  "tagline": "A flat-topped sandstone island in the sky where three countries meet.",
-  "intro": "Mount Roraima is the highest of the tepuis, the table-top mountains of the Guiana Highlands in South America. Its summit plateau is ringed by sheer cliffs of up to about 1,000 meters and is shared by Venezuela, Brazil and Guyana. The Venezuelan side lies in Canaima National Park.",
+  "name": "Bay of Kotor",
+  "wiki": "Bay_of_Kotor",
+  "country": "Montenegro",
+  "region": "Boka Kotorska, Adriatic coast",
+  "lat": 42.45,
+  "lon": 18.667,
+  "tagline": "A winding Adriatic bay ringed by mountains and medieval stone towns.",
+  "intro": "The Bay of Kotor, or Boka Kotorska, is a winding inlet of the Adriatic Sea on the coast of Montenegro. It looks like a fjord, but it is really a ria, a river valley drowned by the sea. Its shores hold Kotor, Perast, Tivat and Herceg Novi, and the region is a UNESCO World Heritage Site.",
   "stats": [
    {
-    "label": "Highest point",
-    "value": "2,810 m (9,220 ft)"
+    "label": "Length",
+    "value": "About 28 km (17 mi)"
    },
    {
-    "label": "Summit plateau",
-    "value": "About 33-50 km²"
+    "label": "Shoreline",
+    "value": "107.3 km (66.7 mi)"
    },
    {
-    "label": "Cliffs",
-    "value": "Up to about 1,000 m (3,300 ft)"
+    "label": "Max depth",
+    "value": "60 m (197 ft)"
    },
    {
-    "label": "Rock age",
-    "value": "About 1.7-2 billion years"
+    "label": "UNESCO listed",
+    "value": "1979"
    }
   ],
   "facts": [
-   "The borders of Brazil, Guyana and Venezuela meet on top of the plateau, at a tripoint marker 2,734 m up.",
-   "Its sandstone formed about 1.7 to 2 billion years ago, making it some of the oldest exposed rock on Earth.",
-   "Many plants and animals live only up here, including the tiny black Roraima toad and the carnivorous Roraima marsh pitcher plant.",
-   "The first recorded ascent was in 1884 by Everard im Thurn and Harry Inniss Perkins, helped by local people.",
-   "The name comes from the Pemon language: 'roroi' means blue-green and 'ma' means great."
+   "It is not a true fjord: it is a ria, the drowned valley of a vanished river called the Bokelj.",
+   "At the Verige Strait the bay narrows to only 340 m (1,120 ft) wide.",
+   "The islet of Our Lady of the Rocks off Perast is man-made: sailors added a rock after each safe voyage, starting after an icon was found there in 1452.",
+   "Every July 22 at sunset, locals still row out and throw rocks into the sea to widen that island, a custom called the fasinada.",
+   "Kotor's old walls stretch 4.5 km (3 mi) up the mountain above the town, and its Cathedral of Saint Tryphon was built in 1166."
   ],
-  "bestTime": "The dry season, roughly December to April, when stream crossings on the trail are easier.",
-  "gettingThere": "Fly from New York to Boa Vista, Brazil (usually with connections in Brazil), then drive to Santa Elena de Uairén in Venezuela, where guided treks start. Check the State Department advisory for Venezuela first.",
-  "tip": "The trek takes about 3-5 days with no climbing gear needed, but you must go with a licensed guide and pack for cold, wet nights on the summit."
+  "bestTime": "May-June or September-October, warm enough to swim with fewer cruise-ship crowds than July and August.",
+  "gettingThere": "Fly from New York to Tivat (usually with a connection in Europe), which is just 5 km from Kotor, or fly into Dubrovnik, Croatia, and drive about 2 hours down the coast.",
+  "tip": "Take a small boat from Perast to Our Lady of the Rocks, and climb Kotor's walls early in the morning before the heat and the crowds."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
