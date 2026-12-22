@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:50:00-05:00",
+ "updated": "2026-12-22T06:34:38-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 12,
@@ -141,7 +141,7 @@
   },
   {
    "team": "New England Patriots",
-   "w": 7,
+   "w": 8,
    "l": 6
   },
   {
@@ -167,20 +167,20 @@
  },
  "news": [
   {
-   "h": "AFC East champs again",
-   "b": "The comeback win over Chicago clinched Buffalo's sixth division title in seven years and a team-record eighth straight playoff berth."
+   "h": "Top seed within reach",
+   "b": "Beat Denver (11-3) on Christmas and the Bills need just one more win, or one Jacksonville loss, to lock up the AFC's No. 1 seed. Lose, and Denver holds the tiebreaker."
   },
   {
-   "h": "Best start since 1991",
-   "b": "At 12-2 the Bills are the AFC's top team, and the No. 1 seed is on the line Friday at Denver."
+   "h": "Rousseau could be back",
+   "b": "Greg Rousseau (knee, 12 sacks) has missed two straight games. Coach Joe Brady says he is hopeful the pass rusher plays Friday."
   },
   {
-   "h": "Landon Jackson concussion",
-   "b": "DL Landon Jackson was ruled out in the first quarter with a concussion. Greg Rousseau (knee) missed his second straight game and TE Keleki Latu (thumb) also sat."
+   "h": "Short-week injuries",
+   "b": "DL Landon Jackson is in the concussion protocol and TE Keleki Latu (thumb) sat out Week 15. CB Dee Alford is on injured reserve with a fractured forearm and wrist."
   },
   {
-   "h": "Red helmets on Christmas",
-   "b": "Buffalo wears its red helmets with white jerseys Friday in Denver, the first Christmas Day game in franchise history (4:30 PM, Netflix)."
+   "h": "Broncos banged up too",
+   "b": "LB Alex Singleton, the NFL's leading tackler, and RT Mike McGlinchey both left Sunday's 31-30 win over the Raiders with ankle injuries."
   }
  ],
  "schedule": [
@@ -206,5 +206,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "AP, ESPN, Fox Sports (Dec 19-20); NFL.com Week 16 scores and buffalobills.com (Dec 21)"
+ "source": "Fox Sports standings, SI, Yahoo Sports (Dec 20-22)"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:50:00-05:00",
+ "updated": "2026-12-22T06:34:38-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,7 +453,7 @@
   }
  ],
  "football": {
-  "label": "CFP first round recap (Dec 18-19)",
+  "label": "CFP first round and bowl recap (Dec 18-21)",
   "results": [
    {
     "away": "Texas Tech",
@@ -506,6 +506,29 @@
      "Bear Bachmeier: 15/20, 169 yds, 3 TD, 1 INT",
      "Josh Hoover: 16/24, 224 yds, 2 TD, 2 INT",
      "Charlie Becker: 6 rec, 116 yds, TD"
+    ]
+   },
+   {
+    "away": "Western Michigan",
+    "home": "Texas State",
+    "as": 17,
+    "hs": 65,
+    "blurb": "Texas State ran away with the Famous Idaho Potato Bowl in Boise, the most lopsided game of bowl season so far.",
+    "stats": [
+     "Torrance Burgess Jr.: 21 car, 174 yds, 4 TD",
+     "Brad Jackson: 16/23, 190 yds, TD",
+     "Total yards: 482 to 244"
+    ]
+   },
+   {
+    "away": "Middle Tennessee",
+    "home": "Appalachian State",
+    "as": 10,
+    "hs": 45,
+    "blurb": "App State rolled in the Myrtle Beach Bowl and didn't punt until the final five minutes.",
+    "stats": [
+     "Malachi Singleton: 18/22, 243 yds, TD",
+     "Jaquari Lewis: 19 car, 94 yds, 3 TD"
     ]
    },
    {
@@ -565,113 +588,120 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Bay of Kotor",
-  "wiki": "Bay_of_Kotor",
-  "country": "Montenegro",
-  "region": "Boka Kotorska, Adriatic coast",
-  "lat": 42.45,
-  "lon": 18.667,
-  "tagline": "A winding Adriatic bay ringed by mountains and medieval stone towns.",
-  "intro": "The Bay of Kotor, or Boka Kotorska, is a winding inlet of the Adriatic Sea on the coast of Montenegro. It looks like a fjord, but it is really a ria, a river valley drowned by the sea. Its shores hold Kotor, Perast, Tivat and Herceg Novi, and the region is a UNESCO World Heritage Site.",
+  "name": "White Sands National Park",
+  "wiki": "White_Sands_National_Park",
+  "country": "United States",
+  "region": "Tularosa Basin, New Mexico",
+  "lat": 32.779,
+  "lon": -106.172,
+  "tagline": "Snow-white dunes in the desert, made of gypsum instead of ordinary sand.",
+  "intro": "White Sands sits in New Mexico's Tularosa Basin and protects part of the largest gypsum dunefield on Earth. The bright white dunes look like snow, and an eight-mile scenic drive runs right into the middle of them. The missile range next door still shuts the park down for a few hours during tests.",
   "stats": [
    {
-    "label": "Length",
-    "value": "About 28 km (17 mi)"
+    "label": "Whole dunefield",
+    "value": "275 sq mi"
    },
    {
-    "label": "Shoreline",
-    "value": "107.3 km (66.7 mi)"
+    "label": "Tallest dunes",
+    "value": "About 60 ft (18 m)"
    },
    {
-    "label": "Max depth",
-    "value": "60 m (197 ft)"
+    "label": "Gypsum sand",
+    "value": "About 4.5 billion tons"
    },
    {
-    "label": "UNESCO listed",
-    "value": "1979"
+    "label": "National park since",
+    "value": "Dec 20, 2019"
    }
   ],
   "facts": [
-   "It is not a true fjord: it is a ria, the drowned valley of a vanished river called the Bokelj.",
-   "At the Verige Strait the bay narrows to only 340 m (1,120 ft) wide.",
-   "The islet of Our Lady of the Rocks off Perast is man-made: sailors added a rock after each safe voyage, starting after an icon was found there in 1452.",
-   "Every July 22 at sunset, locals still row out and throw rocks into the sea to widen that island, a custom called the fasinada.",
-   "Kotor's old walls stretch 4.5 km (3 mi) up the mountain above the town, and its Cathedral of Saint Tryphon was built in 1166."
+   "Fossilized human footprints found here have been dated to roughly 21,000 to 23,000 years ago.",
+   "Tracks of ground sloths, Columbian mammoths, camels and even a dire wolf have been found here too.",
+   "At least 45 species live only here, and 40 of them are moths.",
+   "The park and U.S. Route 70 close when missiles are tested at the neighboring White Sands Missile Range.",
+   "Parts of Independence Day, Transformers and The Book of Eli were filmed here."
   ],
-  "bestTime": "May-June or September-October, warm enough to swim with fewer cruise-ship crowds than July and August.",
-  "gettingThere": "Fly from New York to Tivat (usually with a connection in Europe), which is just 5 km from Kotor, or fly into Dubrovnik, Croatia, and drive about 2 hours down the coast.",
-  "tip": "Take a small boat from Perast to Our Lady of the Rocks, and climb Kotor's walls early in the morning before the heat and the crowds."
+  "bestTime": "The cooler months. Winter highs average about 60°F, while summer averages about 97°F, and most rain falls from early July to mid-October.",
+  "gettingThere": "Fly from New York to El Paso, Texas (usually with a connection), rent a car and drive about 90 minutes north.",
+  "tip": "Check the park's closure page for missile tests before you go, and fill up in Alamogordo, the nearest gas."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Fri Dec 18 close",
-  "story": "Stocks rallied a third straight day on a record quadruple-witching expiration, with cybersecurity, cruise and restaurant stocks leading after strong earnings, while memory-chip stocks fell after Micron's guidance.",
+  "asOf": "Mon Dec 21 close",
+  "story": "Stocks rose a fourth straight day, the longest winning streak since early October, as strength in some AI-related stocks outweighed higher Treasury yields and oil prices.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,301",
-    "chg": 1.46
+    "value": "7,349",
+    "chg": 0.66
    }
   ],
   "movers": [
    {
-    "sym": "FTNT",
-    "move": "+9%",
+    "sym": "CARS",
+    "move": "+32%",
     "dir": 1,
-    "why": "Led a cybersecurity rally amid AI-driven hacking worries (late morning)"
+    "why": "Capital One is buying Cars.com for $17 a share in cash"
    },
    {
-    "sym": "CCL",
-    "move": "+7%",
+    "sym": "GM",
+    "move": "+7.4%",
     "dir": 1,
-    "why": "Earnings beat and a 33% dividend increase"
+    "why": "Joined the Nasdaq 100; top gainer in the S&P 500"
    },
    {
-    "sym": "DRI",
-    "move": "+7%",
+    "sym": "VST",
+    "move": "+6.5%",
     "dir": 1,
-    "why": "Strong Olive Garden same-store sales and an Uber Eats deal"
+    "why": "Studying new nuclear power at its Shippingport, Pa., plant"
    },
    {
-    "sym": "MU",
-    "move": "−8%",
+    "sym": "AVGO",
+    "move": "+2.4%",
+    "dir": 1,
+    "why": "Gained as tech extended its rebound"
+   },
+   {
+    "sym": "AMD",
+    "move": "−1.5%",
     "dir": -1,
-    "why": "Revenue guidance only narrowly beat expectations"
-   },
-   {
-    "sym": "NKE",
-    "move": "−3%",
-    "dir": -1,
-    "why": "Quarterly revenue and earnings missed"
+    "why": "Slipped even as other AI stocks rose"
    }
   ],
   "lines": [
    {
     "game": "Buffalo Bills @ Denver Broncos",
     "kick": "2026-12-25T21:30:00Z",
-    "spread": "BUF −2.5",
-    "total": "47.5",
-    "ml": "BUF −154 / DEN +129",
+    "spread": "BUF −3.5",
+    "total": "49.5",
+    "ml": "BUF −191 / DEN +160",
     "bills": true
+   },
+   {
+    "game": "Washington @ Arizona State",
+    "kick": "2026-12-23T01:30:00Z",
+    "spread": "WASH −6",
+    "total": "50.5",
+    "ml": "WASH −230 / ASU +190"
    }
   ],
   "probs": [
    {
-    "game": "Dolphins @ Packers",
-    "fav": "Packers",
-    "p": 87
+    "game": "Washington @ Arizona State",
+    "fav": "Washington",
+    "p": 75
    },
    {
-    "game": "Patriots @ Chiefs",
-    "fav": "Chiefs",
-    "p": 86
+    "game": "Army @ Virginia Tech",
+    "fav": "Virginia Tech",
+    "p": 60
    },
    {
-    "game": "Broncos @ Raiders",
-    "fav": "Broncos",
-    "p": 83
+    "game": "Bills @ Broncos",
+    "fav": "Bills",
+    "p": 59
    }
   ],
-  "sources": "AP via La Nación (Dec 18 close), CNBC movers (intraday Dec 18); Bills line bet365 (Dec 19); probabilities ESPN FPI/matchup predictor (Dec 19)"
+  "sources": "AP and CNBC (Dec 21 close); lines DraftKings via SI; probabilities Dimers (Washington) and ESPN predictor (Army, Bills)"
  }
 }
