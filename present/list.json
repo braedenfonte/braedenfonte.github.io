@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-22",
+  "title": "Shuffle it seven times",
+  "topic": "The math of shuffling cards: why three or four riffles leave a deck nowhere near mixed, why seven is the magic number, and why the overhand shuffle barely works",
+  "blurb": "Four riffles leave a 52-card deck at a randomness score of zero; seven gets it to 67%. Seven overhand shuffles still leave 13 neighbour pairs together.",
+  "tool": "Deck Check",
+  "toolBlurb": "Pick your game, how you shuffle and how many times: it scores how mixed the deck really is, says how many more you need, and lets you watch it mix.",
+  "toolUrl": "/present/tools/deck-check/",
+  "minutes": 4,
+  "url": "/present/2026-12-22/"
+ },
+ {
   "date": "2026-12-21",
   "title": "The darkest evening is behind you",
   "topic": "Winter solstice math: why the earliest sunset comes before the shortest day, why the sun's day isn't 24 hours, and the exact days light comes back",

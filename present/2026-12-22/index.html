@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Shuffle It Seven Times · Daily Brief</title>
+<meta name="description" content="Three or four riffles leave a deck nowhere near mixed. Why seven is the magic number, why the overhand shuffle barely works, and how a casino machine got caught.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = riffle shuffle, red = overhand shuffle, green = truly random, violet = the guesser. The rainbow is the deck's starting order. */
+:root{--rif:#fbbf24;--ovh:#f87171;--rnd:#34d399;--gss:#a78bfa}
+.rif{color:var(--rif)} .ovh{color:var(--ovh)} .rnd{color:var(--rnd)} .gss{color:var(--gss)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--rif);color:#1d1402;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#1d1402;color:var(--rif);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Shuffle it seven times",sub:"Three or four riffles leave a deck nowhere near mixed. Why seven is the magic number, and why the overhand shuffle barely works.",date:"Tue 22 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Over the holidays, a lot of decks get shuffled. Most people give the cards three or four quick riffles and deal. Today I'll show you why that deck is nowhere near mixed, why the magic number is seven, and why the other common shuffle barely works at all.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Card shuffling</p>
+ <h1 class="rv" style="--d:1">Shuffle it <span class="rif glow">seven times.</span></h1>
+ <p class="lead rv" style="--d:2">Four riffles barely touch a deck. Here's the math of when it's really mixed.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[orders]] A deck of fifty-two cards can be put in order in about eight times ten to the sixty-seventh power ways. That's an eight followed by sixty-seven zeros. [[never]] So a truly shuffled deck is almost surely in an order no one has ever held before. [[but]] A badly shuffled deck is different. It still remembers where it came from, and anyone who knows that can use it.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · 52 cards</p>
+ <h2 class="rv" style="--d:1">Mixed is <span class="rnd">brand new.</span> Half-mixed <span class="rif">isn't.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvOrders"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="orders"><p class="num rnd">8×10<sup style="font-size:.5em">67</sup></p><p class="small">ways to order<br>one deck</p></div>
+  <div class="rv" data-cue="orders"><p class="num" id="n2a">0</p><p class="small">digits in<br>that number</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="Rising runs"
+ data-say="Picture a new deck as a rainbow, every card in order. [[cut]] A riffle cuts it in two and lets the halves fall together. [[runs]] Each half keeps its own order, so you get two rainbows woven into each other. [[double]] Every riffle can double the number of these runs. Two, four, eight, sixteen. The deck can't hide where it came from until there are enough runs to cover fifty-two cards.">
+<div class="wrap">
+ <p class="kick rv">The intuition · rainbows woven together</p>
+ <h2 class="rv" style="--d:1">Every riffle <span class="rif">doubles the runs.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRuns"></canvas></div>
+ <p class="small rv note" style="--d:3">Each stripe is one card, coloured by where it started.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I measured it"
+ data-say="How did I measure it? [[model]] I used the standard model of a riffle. You cut near the middle, and each card drops from a pile with a chance set by how big that pile is. Real shuffles fit this model well. [[exact]] Then an exact formula gives a randomness score, where one hundred percent means perfectly random. [[sim]] I checked it with four thousand simulated decks for every number of shuffles.">
+<div class="wrap">
+ <p class="kick rv">Methodology · a model of a real riffle</p>
+ <h2 class="rv" style="--d:1">Bigger pile, <span class="rif">bigger chance.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvDrop"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="exact"><p class="num rnd">0–100%</p><p class="small">randomness score,<br>exact for every count</p></div>
+  <div class="rv" data-cue="sim"><p class="num" id="n4a">0</p><p class="small">simulated decks<br>per shuffle count</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Seven riffles"
+ data-say="Bottom line first. Seven riffles is where a deck gets close to random. [[flat]] Look at the first four shuffles. The score stays at zero. The deck is still obviously in order. [[cliff]] Then it jumps. Five shuffles gets eight percent. Six gets thirty-nine. [[seven]] Seven gets you to sixty-seven percent. [[ten]] By ten, you're at ninety-six. After seven, each extra shuffle helps less and less.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · randomness by riffles</p>
+ <h2 class="rv" style="--d:1">Nothing, nothing, nothing, <span class="rif">then seven.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvScore"></canvas></div>
+ <p class="small rv note" style="--d:3">Score = 100% minus the exact distance from a perfectly random deck. 52 cards.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="The guessing test"
+ data-say="Does that matter in a real game? [[game]] Here's a test. Shuffle a new deck, turn the cards over one at a time, and guess each one first. [[luck]] With a perfect shuffle, you'd get about four and a half right by luck. [[three]] After three riffles, my simple guessing rule gets nine. That's double. [[seven]] After seven, it's under five. [[casino]] In twenty thirteen, mathematicians caught a casino shuffling machine at about nine and a half, sir.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · guess the next card</p>
+ <h2 class="rv" style="--d:1">Three riffles <span class="gss">doubles a guesser's hits.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGuess"></canvas></div>
+ <p class="small rv note" style="--d:3">Cards guessed right out of 52. 4,000 simulated decks per bar. Machine: Diaconis, Fulman and Holmes.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="The overhand shuffle"
+ data-say="Now the shuffle most people actually use. [[over]] The overhand shuffle, where you slide small packets from one hand to the other. [[pairs]] It keeps cards that started next to each other together. After seven overhand shuffles, thirteen pairs of neighbors are still touching. A random deck has about two. [[forty]] It takes about forty overhand shuffles just to pass this simple test. By the strict test, mathematicians put it near ten thousand.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · overhand vs riffle</p>
+ <h2 class="rv" style="--d:1">The overhand shuffle <span class="ovh">barely mixes.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvOver"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="pairs"><p class="num ovh" id="n7a">0</p><p class="small">neighbour pairs left<br>after 7 overhands</p></div>
+  <div class="rv" data-cue="pairs"><p class="num rnd">2</p><p class="small">in a truly<br>random deck</p></div>
+  <div class="rv" data-cue="forty"><p class="num ovh" id="n7b">0</p><p class="small">overhands to pass<br>this easy test</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats. [[perfect]] Too neat is a problem too. Eight perfect riffles, with the cards alternating exactly, put a deck right back in its starting order. Magicians use this. [[big]] Bigger decks need more. A six deck blackjack shoe needs about eleven riffles to reach the same score. A euchre deck needs six. [[smoosh]] And if you can't riffle, spread the cards face down and smoosh them around. Tests suggest one minute is enough.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="perfect"><h3>Too perfect undoes it</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Eight flawless riffles return a 52-card deck to its exact start.</p></div>
+  <div class="card rv" data-cue="big"><h3>Big decks need more</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Riffles for a 67% score: euchre 6, one deck 7, two decks 9, six decks 11.</p></div>
+  <div class="card rv" data-cue="smoosh"><h3>Smooshing works</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Face down, spread and stirred: 15 seconds failed tests, 30 passed, 60 is safe.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Riffle seven times. Fewer than five barely does anything. [[b2]] Overhand shuffling alone doesn't mix a deck, even if you keep at it for a while. Use it between riffles, not instead of them. [[b3]] If there's money on the table, or a big shoe, do more. Ten riffles, or a full minute of smooshing, sir.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Seven riffles. <span class="rif glow">Not four.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Riffle <b class="rif">seven times.</b> Under five does almost nothing.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Overhand alone <b class="ovh">doesn't mix.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Money or a shoe: <b class="rnd">ten riffles, or a minute of smooshing.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Deck Check. [[pick]] Pick your game, from poker night to a blackjack shoe. [[style]] Choose how you shuffle and how many times. [[meter]] It scores your deck, tells you how many more shuffles you need, and lets you watch a real deck mix, one shuffle at a time. [[btn]] Send it to whoever deals at your table. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Deck <span class="rif">Check.</span></h2>
+ <p class="lead rv" style="--d:2">Your game, your shuffle, your count: how mixed the deck really is.</p>
+ <canvas id="cvTool" class="rv" data-cue="pick"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/deck-check/"><span>Open Deck Check</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Bayer and Diaconis, "Trailing the dovetail shuffle to its lair" (1992), for the riffle model and exact formula; Diaconis, Fulman and Holmes, "Analysis of casino shelf shuffling machines" (2013); Pemantle (1989) on overhand shuffles; Diaconis's 2019 smooshing tests and ten-thousand overhand estimate as reported by Quanta and Gigazine. Scores, guessing and neighbour tests: my own calculation and simulation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={rif:"#fbbf24",ovh:"#f87171",rnd:"#34d399",gss:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const N=52,hue=c=>`hsl(${Math.round(c/N*300)},78%,60%)`,HUE=Array.from({length:N},(_,i)=>hue(i));
+const fresh=()=>Array.from({length:N},(_,i)=>i);
+/* Gilbert-Shannon-Reeds riffle: cut binomial, drop from each pile in proportion to its size */
+const riffle=(d,R)=>{let m=0;for(let i=0;i<d.length;i++)if(R()<.5)m++;const L=d.slice(0,m),Rt=d.slice(m),o=[];let a=0,b=0;while(a<L.length||b<Rt.length){const l=L.length-a,r=Rt.length-b;if(R()<l/(l+r))o.push(L[a++]);else o.push(Rt[b++])}return o};
+const overhand=(d,R)=>{const ps=[];let cur=[d[0]];for(let i=1;i<d.length;i++){if(R()<.2){ps.push(cur);cur=[]}cur.push(d[i])}ps.push(cur);return ps.reverse().flat()};
+const runs=d=>{const pos=[];d.forEach((c,i)=>pos[c]=i);let r=1;for(let c=1;c<N;c++)if(pos[c]<pos[c-1])r++;return r};
+/* stripes of a deck, with optional tween from an older order */
+const stripes=(g,d,x,y,w,h,prev,k)=>{const cw=w/d.length;let po=null;if(prev&&k<1){po=[];prev.forEach((c,i)=>po[c]=i)}
+ d.forEach((c,i)=>{let xi=i;if(po){const kk=ease.inOut(cl(k));xi=mix(po[c],i,kk)}const lift=po?Math.sin(Math.PI*cl(k))*h*.12*((c%2)?1:-1):0;g.fillStyle=HUE[c];g.fillRect(x+xi*cw,y+lift,Math.max(1,cw-.6),h)})};
+/* numbers from the analysis */
+const SCORE=[0,0,0,0,0,7.6,38.6,66.6,83.3,91.5,95.7];
+const OVN=[51,41.21,33.47,27.35,22.53,18.63,15.53,13.06,11,9.33,8.01,6.91,6.06,5.37,4.78,4.27,3.9,3.61,3.35,3.13,2.96,2.78,2.64,2.54,2.45,2.39,2.32,2.26,2.21,2.17,2.16,2.14,2.13,2.11,2.09,2.09,2.06,2.05,2.02,2.02,2.02,2.02,2.01,2.01,2.02,2.01,2.02,2,1.97,1.96,1.97,1.96,1.95,1.94,1.96,1.95,1.96,1.98,1.99,1.99,1.97];
+const RFN=[51,25.47,12.77,6.4,3.48,2.38,2.07,1.98,1.96,1.9,1.97];
+
+/* title + end: a deck riffling over and over at the bottom of the screen */
+const bgDeck=(id,seed,mixed)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);let d=fresh(),prev=null,t0=now(),k=0;if(mixed)for(let i=0;i<9;i++)d=riffle(d,R);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const dt=now()-t0;
+  if(!reduce&&dt>1500){prev=d;if(mixed||k<7){d=riffle(d,R);k++}else{d=fresh();k=0}t0=now()}
+  const y=h*.07,bh=h*.09;g.globalAlpha=.55;stripes(g,d,w*.04,y,w*.92,bh,prev,reduce?1:dt/700);g.globalAlpha=1;
+  F(g,11,700);T(g,mixed?"mixed":(k?k+" riffle"+(k>1?"s":""):"new deck"),w*.04,y+bh+16,COL.lab)})};
+bgDeck("#cvTitle",3,false);bgDeck("#cvEnd",9,true);
+
+/* s02: a 13x4 grid of cards; on "never" it reshuffles fully each beat; on "but" it shows 3-riffle decks */
+(function(){const c=$("#cvOrders"),s=c.closest(".slide"),R=rng(22);let d=fresh(),last=0;const st=steps("s02",["orders","never","but"],{orders(){count($("#n2a"),68,{dur:1600})},enter(){$("#n2a").textContent="0";d=fresh()}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=13,rows=4,gap=4,cw=Math.min((w-gap*(cols-1))/cols,((h-34)-gap*3)/rows/1.4),ch=cw*1.4,x0=(w-(cw*cols+gap*(cols-1)))/2,y0=6;
+  if(now()-last>(st.but>=0?1300:420)&&st.never>=0&&!reduce){last=now();if(st.but>=0){d=fresh();for(let i=0;i<3;i++)d=riffle(d,R)}else{d=fresh();for(let i=N-1;i>0;i--){const j=Math.floor(R()*(i+1));[d[i],d[j]]=[d[j],d[i]]}}}
+  d.forEach((v,i)=>{const x=x0+(i%cols)*(cw+gap),y=y0+Math.floor(i/cols)*(ch+gap);g.fillStyle=HUE[v];rr(g,x,y,cw,ch,Math.min(5,cw*.15));g.fill();g.fillStyle="rgba(0,0,0,.35)";F(g,Math.max(8,cw*.32),700);T(g,String(v+1),x+cw/2,y+ch/2+cw*.12,"rgba(0,0,0,.55)","center")});
+  F(g,12,700);const msg=st.but>=0?"three riffles: the rainbow still shows through":st.never>=0?"truly shuffled: a new order every time":"a new deck, in order";T(g,msg,w/2,h-8,st.but>=0?COL.rif:st.never>=0?COL.rnd:COL.soft,"center")})})();
+
+/* s03: one deck cut and riffled, step by step, with its run count */
+(function(){const c=$("#cvRuns"),s=c.closest(".slide");let R=rng(5),d=fresh(),prev=null,t0=0,k=0;
+ const st=steps("s03",["cut","runs","double"],{enter(){d=fresh();prev=null;k=0;R=rng(5)},runs(){prev=d;d=riffle(fresh(),R);k=1;t0=now()},double(){t0=now()}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const bh=Math.min(70,h*.3),y=h*.18+bh*.3,cw=w/N;
+  if(st.cut>=0&&st.runs<0){const kk=prog(st.cut,1100,ease.inOut),half=26;for(let i=0;i<N;i++){const up=i<half;g.fillStyle=HUE[i];g.fillRect(i*cw+(up?1:-1)*kk*cw*6,y+(up?-1:1)*kk*bh*.45,Math.max(1,cw-.6),bh)}F(g,12.5,700);T(g,"cut in two halves",w/2,h-8,COL.soft,"center");return}
+  if(st.double>=0&&!reduce&&now()-t0>1700){prev=d;if(k>=5){d=fresh();k=0;prev=null}else{d=riffle(d,R);k++}t0=now()}
+  stripes(g,d,0,y,w,bh,prev,reduce?1:prog(t0,700,ease.inOut));
+  const pos=[];d.forEach((c2,i)=>pos[c2]=i);let rid=0;const rof=[];for(let cc=0;cc<N;cc++){if(cc&&pos[cc]<pos[cc-1])rid++;rof[cc]=rid}
+  const by=y+bh+12;d.forEach((c2,i)=>{g.fillStyle=rof[c2]%2?"#5a5f6b":"#c8cbd2";g.globalAlpha=.85;g.fillRect(i*cw,by,Math.max(1,cw-.6),8)});g.globalAlpha=1;
+  F(g,11);T(g,"grey bars: one shade per run",0,by+24,COL.lab);
+  const r=rid+1;F(g,12.5,800);T(g,k===0?"one run: the starting order":k+" riffle"+(k>1?"s":"")+": "+r+" rising run"+(r>1?"s":""),w/2,h-8,k?COL.rif:COL.soft,"center")})})();
+
+/* s04: two piles dropping cards, chance bar, then a score meter and a counter */
+(function(){const c=$("#cvDrop"),s=c.closest(".slide"),R=rng(4);let L=[],Rt=[],out=[],last=0;
+ const reset=()=>{L=Array.from({length:26},(_,i)=>i);Rt=Array.from({length:26},(_,i)=>i+26);out=[]};reset();
+ const st=steps("s04",["model","exact","sim"],{sim(){count($("#n4a"),4000,{dur:1800})},enter(){$("#n4a").textContent="0";reset()}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=Math.min(16,w/60),ch=cw*1.4;
+  if(st.model>=0&&!reduce&&now()-last>(L.length+Rt.length?130:1800)){last=now();if(!L.length&&!Rt.length){reset()}else{const l=L.length,r=Rt.length;if(R()<l/(l+r))out.unshift(L.pop());else out.unshift(Rt.pop())}}
+  if(reduce&&st.model>=0&&L.length){while(L.length||Rt.length){const l=L.length,r=Rt.length;if(R()<l/(l+r))out.unshift(L.pop());else out.unshift(Rt.pop())}}
+  const pile=(arr,x,lab,col)=>{arr.forEach((v,i)=>{g.fillStyle=HUE[v];rr(g,x,h*.55-i*2.2,cw*2.4,ch,3);g.fill()});F(g,11.5,700);T(g,lab+" "+arr.length,x+cw*1.2,h*.55+ch+16,col,"center")};
+  pile(L,w*.06,"left",COL.soft);pile(Rt,w*.94-cw*2.4,"right",COL.soft);
+  const ow=w*.5,ox=w*.25,sw=ow/N;out.forEach((v,i)=>{g.fillStyle=HUE[v];g.fillRect(ox+(N-out.length+i)*sw,h*.55,Math.max(1,sw-.5),ch*1.6)});
+  F(g,11.5,700);T(g,"the new deck",w/2,h*.55+ch*1.6+16,COL.lab,"center");
+  const l=L.length,r=Rt.length;if(l+r){const pl=l/(l+r),bw=w*.5,bx=w*.25,by=14;g.fillStyle="#2b2e36";rr(g,bx,by,bw,12,6);g.fill();g.fillStyle=COL.rif;rr(g,bx,by,bw*pl,12,6);g.fill();F(g,11,700);T(g,"chance next card is from the left: "+Math.round(pl*100)+"%",w/2,by+30,COL.rif,"center")}
+  const ke=prog(st.exact,1400);if(ke>0){const mx=w*.25,my=h-14,mw=w*.5;g.fillStyle="#2b2e36";rr(g,mx,my-6,mw,8,4);g.fill();const v=.666*ke;g.fillStyle=COL.rnd;rr(g,mx,my-6,mw*v,8,4);g.fill();F(g,11,700);T(g,"score after 7 riffles: "+Math.round(v*100)+"%",w/2,my-12,COL.rnd,"center")}
+ })})();
+
+/* s05: score bars for 0..10 riffles */
+(function(){const c=$("#cvScore"),s=c.closest(".slide");const st=steps("s05",["flat","cliff","seven","ten"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:38,r:6,t:14,b:24},n=11,bw=(w-m.l-m.r)/n,Y=v=>h-m.b-v/100*(h-m.t-m.b);
+  F(g,10.5);[0,25,50,75,100].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v?COL.grid:"rgba(255,255,255,.25)");T(g,v+"%",m.l-6,Y(v)+4,COL.lab,"right")});
+  const shown=i=>i<=4?st.flat:i<=6?st.cliff:i===7?st.seven:st.ten;
+  for(let i=0;i<n;i++){const t0=shown(i);F(g,11,i===7?800:600);T(g,String(i),m.l+bw*(i+.5),h-6,i===7&&st.seven>=0?COL.rif:COL.lab,"center");if(t0<0)continue;
+   const k=prog(t0+(i%5)*120,900,ease.back),v=SCORE[i]*cl(k,0,1.05),x=m.l+bw*i+bw*.16;
+   g.fillStyle=i===7?COL.rif:i>7?"rgba(52,211,153,.75)":"rgba(251,191,36,.45)";rr(g,x,Y(v),bw*.68,Math.max(2,Y(0)-Y(v)),4);g.fill();
+   if(i<=4&&k>0){F(g,10.5,700);T(g,"0",x+bw*.34,Y(0)-6,COL.lab,"center")}
+   else if(k>.6){F(g,w<500?10.5:12,800);T(g,Math.round(SCORE[i])+"%",x+bw*.34,Y(v)-7,i===7?COL.rif:COL.soft,"center")}}
+  if(st.flat>=0){F(g,11.5,700);T(g,"still in order",m.l+bw*2.5,Y(30),COL.lab,"center")}
+  if(st.seven>=0){const x=m.l+bw*7.5,p=.5+.5*Math.sin(t*4);g.strokeStyle=COL.rif;g.globalAlpha=.3+.4*p;rr(g,m.l+bw*7+2,m.t,bw-4,h-m.t-m.b+2,6);g.stroke();g.globalAlpha=1}
+  })})();
+
+/* s06: a row of cards flipping while a guesser guesses; then bars */
+(function(){const c=$("#cvGuess"),s=c.closest(".slide");const st=steps("s06",["game","luck","three","seven","casino"]);
+ const B=[["luck","perfect shuffle",4.54,COL.rnd],["three","3 riffles",9.1,COL.gss],["seven","7 riffles",4.71,COL.rif],["casino","casino machine",9.5,COL.ovh]];
+ const R=rng(6);let d=fresh();for(let i=0;i<3;i++)d=riffle(d,R);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  /* top: flip row */
+  const n=13,cw=Math.min(30,(w-12*3)/n),ch=cw*1.35,x0=(w-(cw*n+3*(n-1)))/2,y0=4,flip=reduce?n:Math.min(n,Math.floor((now()-(st.game<0?now():st.game))/450)+1);
+  for(let i=0;i<n;i++){const x=x0+i*(cw+3),up=st.game>=0&&i<flip;g.fillStyle=up?HUE[d[i]]:"#23252c";rr(g,x,y0,cw,ch,4);g.fill();if(up){const seen=new Set(d.slice(0,i));let gs=i&&!seen.has(d[i-1]+1)&&d[i-1]+1<N?d[i-1]+1:0;while(seen.has(gs))gs++;if(gs===d[i]){g.strokeStyle=COL.gss;g.lineWidth=2.5;rr(g,x-1,y0-1,cw+2,ch+2,5);g.stroke();g.lineWidth=1}}}
+  F(g,10.5,700);T(g,"violet edge = guessed right",w/2,y0+ch+14,COL.gss,"center");
+  const top=y0+ch+30,bh=Math.min(22,(h-top-6)/4-8),X=v=>v/12*(w-150)+120;
+  B.forEach(([cu,lab,v,col],i)=>{const y=top+i*(bh+8);F(g,w<500?10.5:12,700);T(g,lab,0,y+bh*.7,COL.soft);const k=prog(st[cu],1100,ease.out);g.fillStyle="#20222a";rr(g,120,y,w-150-0,bh,5);g.fill();if(k<=0)return;g.fillStyle=col;rr(g,120,y,X(v*k)-120,bh,5);g.fill();F(g,12,800);T(g,(v*k).toFixed(1),X(v*k)+6,y+bh*.72,col)});
+ })})();
+
+/* s07: overhand packets moving, then the neighbour curve vs riffle */
+(function(){const c=$("#cvOver"),s=c.closest(".slide"),R=rng(8);let d=fresh(),prev=null,t0=now();
+ const st=steps("s07",["over","pairs","forty"],{pairs(){count($("#n7a"),13,{dur:1400})},forty(){count($("#n7b"),40,{dur:1400})},enter(){$("#n7a").textContent="0";$("#n7b").textContent="0";d=fresh();prev=null}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.pairs<0){const bh=Math.min(60,h*.28),y=h*.35;if(st.over>=0&&!reduce&&now()-t0>1300){prev=d;d=overhand(d,R);t0=now()}stripes(g,d,0,y,w,bh,prev,reduce?1:(now()-t0)/800);F(g,12,700);T(g,st.over>=0?"overhand: packets move, but stay in one piece":"a new deck",w/2,h-8,COL.ovh,"center");return}
+  const m={l:34,r:8,t:14,b:24},Xm=60,X=k=>m.l+k/Xm*(w-m.l-m.r),Y=v=>h-m.b-v/52*(h-m.t-m.b);
+  F(g,10.5);[0,13,26,39,52].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v,m.l-6,Y(v)+4,COL.lab,"right")});[0,7,40,60].forEach(k=>T(g,k,X(k),h-6,COL.lab,"center"));T(g,"neighbour pairs still touching, by shuffles",m.l+4,m.t-2,COL.lab);
+  line(g,m.l,Y(1.96),w-m.r,Y(1.96),COL.rnd,1.5,[5,4]);F(g,11,700);T(g,"random",w-m.r-2,Y(1.96)-6,COL.rnd,"right");
+  const k1=prog(st.pairs,1800,ease.inOut),ke=Math.round(60*k1);g.strokeStyle=COL.ovh;g.lineWidth=3.5;g.beginPath();for(let k=0;k<=ke;k++)k?g.lineTo(X(k),Y(OVN[k])):g.moveTo(X(k),Y(OVN[k]));g.stroke();
+  g.strokeStyle=COL.rif;g.beginPath();for(let k=0;k<=Math.min(10,ke);k++)k?g.lineTo(X(k),Y(RFN[k])):g.moveTo(X(k),Y(RFN[k]));g.stroke();g.lineWidth=1;
+  if(ke>=7){dot(g,X(7),Y(OVN[7]),6,COL.ovh);F(g,12,800);T(g,"7 overhands: 13",X(7)+10,Y(OVN[7])-6,COL.ovh);dot(g,X(7),Y(RFN[7]),5,COL.rif);T(g,"7 riffles: 2",X(7)+10,Y(RFN[7])+16,COL.rif)}
+  if(st.forty>=0){const p=.5+.5*Math.sin(t*4);dot(g,X(40),Y(OVN[40]),6,COL.ovh);g.strokeStyle=COL.ovh;g.globalAlpha=.3+.5*p;g.beginPath();g.arc(X(40),Y(OVN[40]),12,0,7);g.stroke();g.globalAlpha=1;F(g,12,800);T(g,"about 40",X(40),Y(OVN[40])-18,COL.ovh,"center")}
+ })})();
+
+/* s08 minis: a perfect shuffle cycling home, deck sizes, smooshing */
+(function(){const s=$("#s08"),st=steps("s08",["perfect","big","smoosh"]);let fd=fresh(),fk=0,ft=now();const R=rng(31);
+ const P=Array.from({length:40},()=>({x:R(),y:R(),a:R()*6,v:R()}));
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);if(st.perfect>=0&&!reduce&&now()-ft>750){ft=now();const o=[];for(let i=0;i<26;i++){o.push(fd[i],fd[26+i])}fd=o;fk=(fk+1)%8}
+  stripes(g,fd,0,4,w-36,h-8,null,1);F(g,11,800);T(g,fk===0?"start":fk+"/8",w,h/2+4,fk===0?COL.rnd:COL.rif,"right");
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const k=prog(st.big,1100);[[24,6],[52,7],[108,9],[312,11]].forEach(([n,r],i)=>{const bw=(w-12)/4,x=i*bw,bh=(h-14)*r/11*k;g.fillStyle=i===1?COL.rif:"rgba(251,191,36,.45)";rr(g,x+bw*.2,h-12-bh,bw*.6,bh,3);g.fill();F(g,9.5,700);T(g,String(n),x+bw/2,h-1,COL.lab,"center");if(k>.8&&h>40)T(g,String(r),x+bw/2,h-14-bh-2,COL.soft,"center")});
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);P.forEach((p,i)=>{const a=reduce?p.a:p.a+t*(.6+p.v),x=w*.5+Math.cos(a)*w*.38*p.x+Math.sin(t*1.3+i)*4,y=h*.5+Math.sin(a*1.3)*h*.38*p.y;g.save();g.translate(x,y);g.rotate(a);g.fillStyle=i%3?"#3b3f4c":COL.rnd;g.fillRect(-6,-4,12,8);g.restore()});
+ })})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: a cream inspection card with a meter, the deck and a stepper */
+(function(){const c=$("#cvTool"),s=c.closest(".slide"),R=rng(77);let d=fresh(),prev=null,t0=now(),k=0;const st=steps("tool",["pick","style","meter","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#efe9dc";rr(g,0,0,w,h,6);g.fill();const p=12;
+  g.fillStyle="#141414";F(g,Math.min(22,w*.05),800);T(g,"DECK CHECK",p,p+18,"#141414");F(g,10.5,700);T(g,st.style>=0?"POKER NIGHT · RIFFLE":"POKER NIGHT",w-p,p+14,"#b3122c","right");
+  line(g,p,p+28,w-p,p+28,"#141414",2);
+  if(st.meter>=0&&!reduce&&now()-t0>1200){prev=d;if(k>=8){d=fresh();k=0;prev=null}else{d=riffle(d,R);k++}t0=now()}
+  const dy=p+38,dh=Math.min(50,h*.2);stripes(g,d,p,dy,w-p*2,dh,prev,reduce?1:(now()-t0)/700);
+  const sc=[0,0,0,0,0,7.6,38.6,66.6,83.3][k]||0,my=dy+dh+18,mw=w-p*2-90;g.fillStyle="#d8d0bf";g.fillRect(p,my,mw,12);g.fillStyle=k>=7?"#1c7a4b":"#b3122c";g.fillRect(p,my,mw*sc/100,12);
+  F(g,Math.min(28,h*.13),800);T(g,Math.round(sc)+"%",w-p,my+12,"#141414","right");
+  F(g,11,700);T(g,k+" riffle"+(k===1?"":"s")+" · "+(k>=7?"close to random":"not mixed yet"),p,my+32,"#141414");
+ })})();
+})();
+</script>
+</body>
+</html>
