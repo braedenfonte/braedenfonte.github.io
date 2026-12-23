@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T06:34:38-05:00",
+ "updated": "2026-12-23T06:35:12-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,7 +453,7 @@
   }
  ],
  "football": {
-  "label": "CFP first round and bowl recap (Dec 18-21)",
+  "label": "CFP first round and bowl recap (Dec 18-22)",
   "results": [
    {
     "away": "Texas Tech",
@@ -509,26 +509,28 @@
     ]
    },
    {
-    "away": "Western Michigan",
-    "home": "Texas State",
-    "as": 17,
-    "hs": 65,
-    "blurb": "Texas State ran away with the Famous Idaho Potato Bowl in Boise, the most lopsided game of bowl season so far.",
+    "away": "Washington",
+    "home": "Arizona State",
+    "as": 41,
+    "hs": 23,
+    "awayRank": 19,
+    "blurb": "Washington scored 24 straight points around halftime to win the Independence Bowl and finish 9-4.",
     "stats": [
-     "Torrance Burgess Jr.: 21 car, 174 yds, 4 TD",
-     "Brad Jackson: 16/23, 190 yds, TD",
-     "Total yards: 482 to 244"
+     "Demond Williams Jr.: 24/34, 275 yds, TD; 1 rush TD",
+     "Dezmen Roebuck: 8 rec, 76 yds",
+     "Cardae Mack (ASU): 11 car, 66 yds, TD"
     ]
    },
    {
-    "away": "Middle Tennessee",
-    "home": "Appalachian State",
-    "as": 10,
-    "hs": 45,
-    "blurb": "App State rolled in the Myrtle Beach Bowl and didn't punt until the final five minutes.",
+    "away": "Toledo",
+    "home": "Georgia Southern",
+    "as": 13,
+    "hs": 21,
+    "blurb": "Georgia Southern won a penalty-filled Cure Bowl in Orlando.",
     "stats": [
-     "Malachi Singleton: 18/22, 243 yds, TD",
-     "Jaquari Lewis: 19 car, 94 yds, 3 TD"
+     "Max Johnson: 21/31, 184 yds, TD",
+     "Alex Taylor: 4 rec, 79 yds",
+     "Brandon Tyson: 13 tackles"
     ]
    },
    {
@@ -558,13 +560,6 @@
   ],
   "upcoming": [
    {
-    "away": "Washington",
-    "home": "Arizona State",
-    "kick": "2026-12-23T01:30:00Z",
-    "note": "Independence Bowl · ESPN · Tue Dec 22",
-    "awayRank": 19
-   },
-   {
     "away": "Air Force",
     "home": "UTSA",
     "kick": "2026-12-23T22:30:00Z",
@@ -588,120 +583,137 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "White Sands National Park",
-  "wiki": "White_Sands_National_Park",
-  "country": "United States",
-  "region": "Tularosa Basin, New Mexico",
-  "lat": 32.779,
-  "lon": -106.172,
-  "tagline": "Snow-white dunes in the desert, made of gypsum instead of ordinary sand.",
-  "intro": "White Sands sits in New Mexico's Tularosa Basin and protects part of the largest gypsum dunefield on Earth. The bright white dunes look like snow, and an eight-mile scenic drive runs right into the middle of them. The missile range next door still shuts the park down for a few hours during tests.",
+  "name": "Deception Island",
+  "wiki": "Deception_Island",
+  "country": "Antarctica",
+  "region": "South Shetland Islands",
+  "lat": -62.958,
+  "lon": -60.642,
+  "tagline": "Sail into the flooded crater of an active Antarctic volcano.",
+  "intro": "Deception Island is the ring-shaped top of an active volcano off the Antarctic Peninsula. Ships slip through a gap in the cliffs called Neptune's Bellows and end up inside the flooded crater. On shore are black sand beaches that steam in places and the rusting remains of an old whaling station.",
   "stats": [
    {
-    "label": "Whole dunefield",
-    "value": "275 sq mi"
+    "label": "Island width",
+    "value": "About 7.5 mi (12 km)"
    },
    {
-    "label": "Tallest dunes",
-    "value": "About 60 ft (18 m)"
+    "label": "Flooded crater",
+    "value": "About 6 by 4 mi (10 by 7 km)"
    },
    {
-    "label": "Gypsum sand",
-    "value": "About 4.5 billion tons"
+    "label": "Highest point",
+    "value": "Mount Pond, about 1,770 ft (540 m)"
    },
    {
-    "label": "National park since",
-    "value": "Dec 20, 2019"
+    "label": "Last eruption",
+    "value": "1970"
    }
   ],
   "facts": [
-   "Fossilized human footprints found here have been dated to roughly 21,000 to 23,000 years ago.",
-   "Tracks of ground sloths, Columbian mammoths, camels and even a dire wolf have been found here too.",
-   "At least 45 species live only here, and 40 of them are moths.",
-   "The park and U.S. Route 70 close when missiles are tested at the neighboring White Sands Missile Range.",
-   "Parts of Independence Day, Transformers and The Book of Eli were filmed here."
+   "Eruptions in the late 1960s forced the research stations here to evacuate.",
+   "Hubert Wilkins took off from a beach airstrip here on November 16, 1928, in the first successful airplane flight in Antarctica.",
+   "A 2011 census counted nearly 80,000 breeding pairs of chinstrap penguins on the island.",
+   "The Hektor whaling station ran from 1912 until 1931, and its ruins still stand at Whalers Bay.",
+   "Volcanic heat can warm patches of beach to about 158°F (70°C)."
   ],
-  "bestTime": "The cooler months. Winter highs average about 60°F, while summer averages about 97°F, and most rain falls from early July to mid-October.",
-  "gettingThere": "Fly from New York to El Paso, Texas (usually with a connection), rent a car and drive about 90 minutes north.",
-  "tip": "Check the park's closure page for missile tests before you go, and fill up in Alamogordo, the nearest gas."
+  "bestTime": "November to March, the Antarctic summer. December to February is best for seeing penguin chicks.",
+  "gettingThere": "Fly from New York to Ushuaia, Argentina (with connections), then join an expedition cruise. Crossing the Drake Passage takes about two days.",
+  "tip": "Wear a swimsuit under your layers if you want to do the polar plunge. Landings depend on the weather, so none is guaranteed."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Mon Dec 21 close",
-  "story": "Stocks rose a fourth straight day, the longest winning streak since early October, as strength in some AI-related stocks outweighed higher Treasury yields and oil prices.",
+  "asOf": "Tue Dec 22 close",
+  "story": "Stocks fell for the first time in five days. Chip stocks dropped after Congress passed limits on selling advanced U.S. chips to China, and S&P Global cut Nvidia's credit rating.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,349",
-    "chg": 0.66
+    "value": "7,318",
+    "chg": -0.42
    }
   ],
   "movers": [
    {
-    "sym": "CARS",
-    "move": "+32%",
-    "dir": 1,
-    "why": "Capital One is buying Cars.com for $17 a share in cash"
-   },
-   {
-    "sym": "GM",
-    "move": "+7.4%",
-    "dir": 1,
-    "why": "Joined the Nasdaq 100; top gainer in the S&P 500"
-   },
-   {
-    "sym": "VST",
-    "move": "+6.5%",
-    "dir": 1,
-    "why": "Studying new nuclear power at its Shippingport, Pa., plant"
-   },
-   {
-    "sym": "AVGO",
-    "move": "+2.4%",
-    "dir": 1,
-    "why": "Gained as tech extended its rebound"
+    "sym": "CDNS",
+    "move": "−13.9%",
+    "dir": -1,
+    "why": "Chip-design software was hit hard in the chip selloff"
    },
    {
     "sym": "AMD",
-    "move": "−1.5%",
+    "move": "−5.8%",
     "dir": -1,
-    "why": "Slipped even as other AI stocks rose"
+    "why": "Fell with other chip stocks on the China export bill"
+   },
+   {
+    "sym": "LRCX",
+    "move": "−5.8%",
+    "dir": -1,
+    "why": "Chip-equipment maker fell on the China export bill"
+   },
+   {
+    "sym": "NVDA",
+    "move": "−4.6%",
+    "dir": -1,
+    "why": "Export bill, plus S&P Global cut its credit rating to AA- from AA"
+   },
+   {
+    "sym": "CVX",
+    "move": "+2.0%",
+    "dir": 1,
+    "why": "Rose on a day when oil prices jumped"
    }
   ],
   "lines": [
    {
     "game": "Buffalo Bills @ Denver Broncos",
     "kick": "2026-12-25T21:30:00Z",
-    "spread": "BUF −3.5",
-    "total": "49.5",
-    "ml": "BUF −191 / DEN +160",
+    "spread": "BUF −3",
+    "total": "52.5",
+    "ml": "BUF −175 / DEN +147",
     "bills": true
    },
    {
-    "game": "Washington @ Arizona State",
-    "kick": "2026-12-23T01:30:00Z",
-    "spread": "WASH −6",
-    "total": "50.5",
-    "ml": "WASH −230 / ASU +190"
+    "game": "Miami @ Utah",
+    "kick": "2026-12-31T00:30:00Z",
+    "spread": "MIA −1.5",
+    "total": "59.5",
+    "ml": "MIA −120 / UTAH +100"
+   },
+   {
+    "game": "Army @ Virginia Tech",
+    "kick": "2026-12-28T19:00:00Z",
+    "spread": "VT −1.5",
+    "total": "49.5",
+    "ml": "VT −130 / ARMY +110"
    }
   ],
   "probs": [
    {
-    "game": "Washington @ Arizona State",
-    "fav": "Washington",
-    "p": 75
+    "game": "Stanford @ Oregon State",
+    "fav": "Oregon State",
+    "p": 70
    },
    {
-    "game": "Army @ Virginia Tech",
-    "fav": "Virginia Tech",
-    "p": 60
+    "game": "Duke @ Arizona",
+    "fav": "Arizona",
+    "p": 63
+   },
+   {
+    "game": "Virginia @ Northwestern",
+    "fav": "Northwestern",
+    "p": 62
    },
    {
     "game": "Bills @ Broncos",
     "fav": "Bills",
     "p": 59
+   },
+   {
+    "game": "Army @ Virginia Tech",
+    "fav": "Virginia Tech",
+    "p": 59
    }
   ],
-  "sources": "AP and CNBC (Dec 21 close); lines DraftKings via SI; probabilities Dimers (Washington) and ESPN predictor (Army, Bills)"
+  "sources": "AP, CNBC, Motley Fool and CEO Economy (Dec 22 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 23)"
  }
 }

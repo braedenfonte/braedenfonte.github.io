@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T06:34:38-05:00",
+ "updated": "2026-12-23T06:35:12-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 12,
@@ -167,20 +167,20 @@
  },
  "news": [
   {
-   "h": "Top seed within reach",
-   "b": "Beat Denver (11-3) on Christmas and the Bills need just one more win, or one Jacksonville loss, to lock up the AFC's No. 1 seed. Lose, and Denver holds the tiebreaker."
+   "h": "Top seed on the line Friday",
+   "b": "The Bills clinch the AFC's No. 1 seed by beating Denver on Christmas if Jacksonville also loses or ties at Dallas. If both win, Buffalo needs one more win in its last two games."
   },
   {
-   "h": "Rousseau could be back",
-   "b": "Greg Rousseau (knee, 12 sacks) has missed two straight games. Coach Joe Brady says he is hopeful the pass rusher plays Friday."
+   "h": "Rousseau back at practice",
+   "b": "Greg Rousseau (knee, 12 sacks) was limited Tuesday after missing two straight games. Zane Durant (neck) and T.J. Sanders (shoulder) were full participants."
   },
   {
-   "h": "Short-week injuries",
-   "b": "DL Landon Jackson is in the concussion protocol and TE Keleki Latu (thumb) sat out Week 15. CB Dee Alford is on injured reserve with a fractured forearm and wrist."
+   "h": "Three sat out Tuesday",
+   "b": "DL Greg Gaines (ankle), DL Landon Jackson (concussion) and TE Keleki Latu (thumb) did not practice. For Denver, LB Alex Singleton and OLB Jonathon Cooper (ankles) also sat out."
   },
   {
-   "h": "Broncos banged up too",
-   "b": "LB Alex Singleton, the NFL's leading tackler, and RT Mike McGlinchey both left Sunday's 31-30 win over the Raiders with ankle injuries."
+   "h": "Cook's TD streak ends at 12",
+   "b": "James Cook had a rushing TD in 12 straight games, tying the single-season NFL record, before the Bears kept him out of the end zone. Coach Joe Brady said Cook was as upset as he was about the failed goal-line series."
   }
  ],
  "schedule": [
@@ -206,5 +206,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "Fox Sports standings, SI, Yahoo Sports (Dec 20-22)"
+ "source": "Fox Sports standings, buffalobills.com, Yahoo Sports, ClutchPoints (Dec 20-23)"
 }
