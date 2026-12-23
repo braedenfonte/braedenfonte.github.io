@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e4d3b4">
+<title>Roast Clock · when it goes in, when it comes out</title>
+<meta name="description" content="Pick your roast, its weight, your oven and dinner time. Roast Clock runs a heat model of the meat and tells you when it goes in, the temperature to pull it at, and how long to rest it.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:light;--paper:#e4d3b4;--paper2:#d8c4a0;--ink:#1b120a;--red:#a3260f;--grn:#2f6b3a;--dim:#6b5a44;--rule:#c2ab84}
+html{scroll-snap-type:none;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);padding:max(20px,3svh) max(16px,4vw) 70px;margin:0}
+.in{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top a{color:var(--dim);text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.head{border-bottom:4px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+h1{font-size:clamp(52px,13vw,128px);font-weight:900;letter-spacing:-.06em;line-height:.82;text-transform:uppercase}
+h1 span{color:var(--red)}
+.tag{font:800 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;flex:none;transform:rotate(8deg)}
+.lead{color:var(--ink);max-width:640px;margin:14px 0 18px;font-size:16.5px}
+.form{border-top:1.5px solid var(--ink)}
+.f{padding:12px 0;border-bottom:1.5px solid var(--rule);display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.f .lb{font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:2px;min-height:42px;padding:6px 12px;font:700 13.5px/1.1 Inter,sans-serif}
+.chip small{display:block;font:600 10.5px/1.2 var(--mono);color:var(--dim);margin-top:2px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip.on small{color:#cbb894}
+.cnt{display:flex;align-items:center;gap:10px;width:100%}
+.cnt input[type=range]{flex:1;min-width:0}
+.cnt output{font:900 28px/1 Inter,sans-serif;letter-spacing:-.04em;min-width:3.6ch;text-align:right;font-variant-numeric:tabular-nums}
+.cnt .u{font:700 12px/1.2 var(--mono);color:var(--dim)}
+input[type=range]{accent-color:var(--ink)}
+input[type=time]{font:800 20px/1 Inter,sans-serif;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:2px;padding:8px 10px;min-height:44px}
+.plan{margin:22px 0 4px;border:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.plan div{padding:14px 14px 12px}
+.plan div:nth-child(odd){border-right:1.5px solid var(--ink)}
+.plan div:nth-child(n+3){border-top:1.5px solid var(--ink)}
+.plan span{display:block;font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.plan b{display:block;font:900 clamp(28px,7vw,50px)/1 Inter,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:6px}
+.plan em{display:block;font-style:normal;font:600 12px/1.35 Inter,sans-serif;color:var(--dim);margin-top:5px}
+.plan .r{color:var(--red)}
+.note{font-size:15px;margin:12px 0 0;line-height:1.45}
+.note b{font-weight:800}
+.watch{margin-top:26px}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.wh h2{font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.04em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#sl{display:block;width:100%;height:240px;background:var(--paper2);border:1.5px solid var(--ink)}
+#ch{display:block;width:100%;height:200px}
+#scrub{width:100%}
+.dl{font:600 12px/1.4 var(--mono);color:var(--dim);margin-top:4px}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;min-height:44px;padding:0 16px;font:800 14px/1 Inter,sans-serif;white-space:nowrap}
+.btn.l{background:none;color:var(--ink)}
+.btn.r{background:var(--red);border-color:var(--red)}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.msg{font:700 13px/1.3 var(--mono);color:var(--grn)}
+.how{color:var(--dim);font-size:14px;line-height:1.55;margin-top:28px;max-width:800px}.how b,.how a{color:var(--ink)}
+.key{display:flex;gap:0;margin-top:8px;height:12px;border:1px solid var(--ink)}
+.key i{flex:1}
+.keyl{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);color:var(--dim);margin-top:4px}
+@media (max-width:460px){.f{grid-template-columns:72px minmax(0,1fr);gap:10px}.f .lb{letter-spacing:.02em}.chip{padding:6px 9px;font-size:13px}.seg{gap:6px}.tag{display:none}.plan div{padding:11px 10px 10px}}
+@media (min-width:900px){
+ .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start;margin-top:6px}
+ .plan{margin-top:0}.stage{grid-template-columns:300px minmax(0,1fr)}#sl{height:300px}#ch{height:300px}
+}
+</style>
+</head>
+<body>
+<div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-23/">Watch the brief</a></div>
+ <div class="head"><h1>Roast<br><span>Clock</span></h1><p class="tag">Heat<br>model</p></div>
+ <p class="lead">Your roast, your oven, your dinner time. When it goes in, the number to pull it at, and how long it rests.</p>
+ <div class="main">
+ <div>
+  <div class="form">
+   <div class="f"><span class="lb">Roast</span><div class="seg" id="cut"></div></div>
+   <div class="f"><label class="lb" for="wt">Weight</label><div class="cnt"><input type="range" id="wt" step="0.5"><output id="wtO">8</output><span class="u">lb</span></div></div>
+   <div class="f"><span class="lb">Done</span><div class="seg" id="don"></div></div>
+   <div class="f"><span class="lb">Oven</span><div class="seg" id="ov"></div></div>
+   <div class="f"><span class="lb">Starts</span><div class="seg" id="st"><button type="button" class="chip" data-s="40">Fridge<small>40°F</small></button><button type="button" class="chip" data-s="55">Out 1 hour<small>about 55°F</small></button></div></div>
+   <div class="f"><label class="lb" for="eat">Eat at</label><div class="seg"><input type="time" id="eat" value="17:30"></div></div>
+  </div>
+ </div>
+ <div>
+  <div class="plan">
+   <div><span>In the oven</span><b id="pIn">–</b><em id="pInE"></em></div>
+   <div><span>Pull it at</span><b class="r" id="pPull">–</b><em id="pPullE"></em></div>
+   <div><span>Out of the oven</span><b id="pOut">–</b><em id="pOutE"></em></div>
+   <div><span>Rest, then carve</span><b id="pRest">–</b><em id="pRestE"></em></div>
+  </div>
+  <p class="note" id="nt"></p>
+ </div>
+ </div>
+
+ <div class="watch">
+  <div class="wh"><h2>Watch the heat move in</h2><div class="seg"><button type="button" class="btn r" id="play">Play the cook</button></div></div>
+  <div class="stage">
+   <div><canvas id="sl"></canvas><div class="key" id="key"></div><div class="keyl"><span>raw</span><span>rare</span><span>med-rare</span><span>medium</span><span>well</span></div></div>
+   <div><canvas id="ch"></canvas><input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Time in the cook"><p class="dl" id="dl"></p></div>
+  </div>
+ </div>
+
+ <div class="acts"><button type="button" class="btn" id="share">Share this plan</button><button type="button" class="btn l" id="reset">Start over</button><span class="msg" id="msg"></span></div>
+
+ <p class="how"><b>How it works.</b> The roast is modelled as nested layers, like an onion (a ball for round roasts and birds, a log for loins and tenderloins). Every few seconds each layer passes heat to its neighbour; the oven heats the outside while evaporating juices hold the surface near 180°F. The model was tuned to the USDA turkey roasting chart (it lands within 12 minutes of every row), to twelve carryover measurements published by ThermoWorks, and to the USDA times for each cut. The "pull at" number is the temperature that, after resting, lands on your target. For turkey, chicken and pork it never goes below the USDA safe minimum (165°F poultry, 145°F pork, 140°F to reheat a cooked ham); the rise after that is a bonus. Ovens are often 25°F off and shapes vary, so start checking with a thermometer about 30 minutes before the "out" time. Settings are saved on this device. From the <a href="/present/2026-12-23/">23 December brief</a>.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k;
+/* cut: name, note, S (size factor fitted to USDA times), long (log shape), weight range, default weight, doneness list, safe minimum, default oven, rest */
+const CUTS={
+ turkey:{n:"Turkey",s:"whole",S:.58,long:0,w:[6,26,14],don:[[165,"Safe","165°F"]],safe:165,ov:325,rest:30},
+ chicken:{n:"Chicken",s:"whole",S:.53,long:0,w:[2,8,4.5],don:[[165,"Safe","165°F"]],safe:165,ov:375,rest:15},
+ rib:{n:"Rib roast",s:"beef",S:.79,long:0,w:[3,18,8],don:[[120,"Rare","120°F"],[130,"Med-rare","130°F"],[140,"Medium","140°F"],[150,"Med-well","150°F"]],safe:0,ov:325,rest:30},
+ tender:{n:"Tenderloin",s:"beef",S:.52,long:1,w:[1.5,7,4],don:[[120,"Rare","120°F"],[130,"Med-rare","130°F"],[140,"Medium","140°F"]],safe:0,ov:425,rest:15},
+ loin:{n:"Pork loin",s:"boneless",S:.70,long:1,w:[2,8,3.5],don:[[145,"Juicy","145°F"],[150,"Firmer","150°F"]],safe:145,ov:325,rest:15},
+ ham:{n:"Ham",s:"cooked, reheat",S:.73,long:0,w:[3,18,10],don:[[140,"Hot","140°F"]],safe:140,ov:325,rest:20}};
+const OVENS=[225,250,300,325,350,375,425,450];
+const DEF={cut:"rib",w:8,don:130,ov:325,st:40,eat:"17:30"};
+let S={...DEF};
+try{const q=new URLSearchParams(location.search);if(q.has("c")){S.cut=q.get("c");S.w=+q.get("w");S.don=+q.get("d");S.ov=+q.get("o");S.st=+q.get("s")||40;S.eat=q.get("e")||"17:30"}else{const v=JSON.parse(localStorage.getItem("roast-clock")||"null");if(v)S=Object.assign(S,v)}}catch(e){}
+const fix=()=>{if(!CUTS[S.cut])S.cut="rib";const C=CUTS[S.cut];S.w=cl(+S.w||C.w[2],C.w[0],C.w[1]);if(!C.don.some(d=>d[0]===S.don))S.don=C.don[Math.min(1,C.don.length-1)][0];if(!OVENS.includes(S.ov))S.ov=C.ov;if(![40,55].includes(S.st))S.st=40;if(!/^\d\d:\d\d$/.test(S.eat))S.eat="17:30"};fix();
+const save=()=>{try{localStorage.setItem("roast-clock",JSON.stringify(S))}catch(e){}};
+
+/* ---- heat model (same as the brief) ---- */
+const RM={H:6.07,CAP:82.1,HR:22.5,A:1.3e-7,K:0.47,RHO:1050};
+const f2c=f=>(f-32)*5/9,c2f=c=>c*9/5+32;
+function roast(o){const N=o.N||40,m=o.long?1:2,V=o.kg/RM.RHO,R0=o.long?Math.cbrt(V/(6*Math.PI)):Math.cbrt(3*V/(4*Math.PI)),R=o.S*R0,dr=R/N,dt=0.2*dr*dr/RM.A,rc=RM.K/RM.A;
+ const w=new Float64Array(N),wf=new Float64Array(N);for(let i=0;i<N;i++){w[i]=Math.pow((i+.5)*dr,m);wf[i]=Math.pow((i+1)*dr,m)}
+ const Tm=new Float64Array(N).fill(f2c(o.start)),To=f2c(o.oven),pull=f2c(o.pull),rest=o.rest*60,every=60;
+ let t=0,ph=0,tc=0,tr0=0,next=0,peak=-99;const hist=[],fl=new Float64Array(N+1);
+ while(true){for(let i=1;i<N;i++)fl[i]=-RM.A*(Tm[i]-Tm[i-1])/dr*wf[i-1];const Ts=Tm[N-1];fl[N]=-((ph?RM.HR*(21-Ts):RM.H*(To-Ts))/rc)*wf[N-1];
+  for(let i=0;i<N;i++)Tm[i]-=(fl[i+1]-fl[i])/(w[i]*dr)*dt;if(!ph&&Tm[N-1]>RM.CAP)Tm[N-1]=RM.CAP;t+=dt;
+  if(o.record&&t>=next){hist.push({t:t/60,ph,T:Array.from(Tm,c2f)});next+=every}
+  if(!ph&&Tm[0]>=pull){ph=1;tc=t;tr0=t}else if(ph){if(Tm[0]>peak)peak=Tm[0];if(t-tr0>=rest)break}if(t>20*3600)return null}
+ if(o.record)hist.push({t:t/60,ph,T:Array.from(Tm,c2f)});
+ return{hours:tc/3600,peak:c2f(peak),hist,rest:o.rest}}
+function plan(){const C=CUTS[S.cut],base={kg:S.w*.4536,oven:S.ov,start:S.st,S:C.S,long:C.long,rest:C.rest,N:30};
+ let lo=S.don-55,hi=S.don;for(let k=0;k<14;k++){const mid=(lo+hi)/2,r=roast({...base,pull:mid});if(!r||r.peak>S.don)hi=mid;else lo=mid}
+ let pull=(lo+hi)/2;const model=pull;if(C.safe)pull=Math.max(pull,C.safe);pull=Math.round(pull);
+ const r=roast({...base,pull,N:36,record:true});return{pull,model,r,C}}
+
+/* ---- meat colours ---- */
+const MS=[[40,[122,24,48]],[110,[170,30,52]],[125,[214,52,86]],[135,[236,112,140]],[145,[214,150,150]],[155,[176,140,120]],[170,[132,108,88]],[200,[96,72,54]]];
+const MH=[[40,[226,200,186]],[150,[236,222,206]],[165,[214,190,160]],[200,[176,140,100]]];
+const grad=(L,f)=>{if(f<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(f<=L[i][0]){const[a,ca]=L[i-1],[b,cb]=L[i],k=(f-a)/(b-a);return ca.map((v,j)=>Math.round(mix(v,cb[j],k)))}return L[L.length-1][1]};
+const isWhite=()=>["turkey","chicken","loin","ham"].includes(S.cut);
+const col=f=>{const c=S.cut==="ham"?grad(MH,f).map((v,j)=>[236,170,160][j]*.6+v*.4):isWhite()?grad(MH,f):grad(MS,f);return`rgb(${c.map(Math.round).join(",")})`};
+
+/* ---- UI ---- */
+const fmtT=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return(h%12||12)+":"+String(mm).padStart(2,"0")+" "+(h<12?"AM":"PM")};
+const dur=h=>{const m=Math.round(h*60);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")};
+let P=null,tShow=1,playing=0,t0=0;
+function chips(){const C=CUTS[S.cut];
+ $("#cut").innerHTML=Object.entries(CUTS).map(([k,c])=>`<button type="button" class="chip${k===S.cut?" on":""}" data-c="${k}">${c.n}<small>${c.s}</small></button>`).join("");
+ $("#don").innerHTML=C.don.map(([v,n,l])=>`<button type="button" class="chip${v===S.don?" on":""}" data-d="${v}">${n}<small>${l}</small></button>`).join("");
+ $("#ov").innerHTML=OVENS.map(v=>`<button type="button" class="chip${v===S.ov?" on":""}" data-o="${v}">${v}°</button>`).join("");
+ $$("#st .chip").forEach(b=>b.classList.toggle("on",+b.dataset.s===S.st));
+ const wt=$("#wt");wt.min=C.w[0];wt.max=C.w[1];wt.value=S.w;$("#wtO").textContent=S.w;$("#eat").value=S.eat}
+function render(){fix();chips();P=plan();const{r,pull,model,C}=P;const[eh,em]=S.eat.split(":").map(Number),eat=eh*60+em,out=eat-C.rest,inn=out-r.hours*60;
+ $("#pIn").textContent=fmtT(inn);$("#pInE").textContent="cooks for "+dur(r.hours)+" at "+S.ov+"°F";
+ $("#pPull").textContent=pull+"°F";$("#pPullE").textContent=C.safe&&pull>model+.5?"USDA safe minimum":"centre, thickest part";
+ $("#pOut").textContent=fmtT(out);$("#pOutE").textContent="start checking at "+fmtT(out-30);
+ $("#pRest").textContent=C.rest+" min";$("#pRestE").textContent="centre peaks near "+Math.round(r.peak)+"°F";
+ const rise=Math.round(r.peak-pull);
+ $("#nt").innerHTML=C.safe?`<b>Take it out at ${pull}°F.</b> It will keep rising about ${rise}° while it rests. ${S.cut==="turkey"&&S.w>=18?"A big bird: check the thigh and the breast.":""}${S.ov>=425&&S.cut!=="chicken"?" A hot oven browns faster but dries the outside more.":""}`
+  :`<b>Pull it ${S.don-pull}° early.</b> The heat stored in the outside will carry the centre up to ${S.don}°F while it rests. ${S.ov>=400?"Hot oven: more of the outside goes grey. Try 250° for edge-to-edge pink.":S.ov<=250?"Low and slow: pinker edge to edge. Sear it in a hot pan or a 500° oven at the end for crust.":""}`;
+ tShow=1;$("#scrub").value=1000;drawAll();save()}
+$("#cut").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.cut=b.dataset.c;const C=CUTS[S.cut];S.w=C.w[2];S.don=C.don[Math.min(1,C.don.length-1)][0];S.ov=C.ov;render()});
+$("#don").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.don=+b.dataset.d;render()});
+$("#ov").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.ov=+b.dataset.o;render()});
+$("#st").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.st=+b.dataset.s;render()});
+let wtT=0;$("#wt").addEventListener("input",e=>{S.w=+e.target.value;$("#wtO").textContent=S.w;clearTimeout(wtT);wtT=setTimeout(render,120)});
+$("#eat").addEventListener("change",e=>{S.eat=e.target.value||"17:30";render()});
+$("#scrub").addEventListener("input",e=>{playing=0;tShow=+e.target.value/1000;drawAll()});
+$("#play").onclick=()=>{playing=1;t0=performance.now();tick()};
+$("#reset").onclick=()=>{S={...DEF};try{localStorage.removeItem("roast-clock")}catch(e){}render();$("#msg").textContent=""};
+$("#share").onclick=async()=>{const u=location.origin+location.pathname+`?c=${S.cut}&w=${S.w}&d=${S.don}&o=${S.ov}&s=${S.st}&e=${S.eat}`;const C=CUTS[S.cut];
+ const t=`Roast Clock: ${S.w} lb ${C.n.toLowerCase()} at ${S.ov}°F, dinner ${fmtT(+S.eat.slice(0,2)*60+ +S.eat.slice(3))}. In the oven ${$("#pIn").textContent}, pull at ${$("#pPull").textContent}.`;
+ try{if(navigator.share){await navigator.share({title:"Roast Clock",text:t,url:u});return}await navigator.clipboard.writeText(t+" "+u);$("#msg").textContent="Plan copied"}catch(e){$("#msg").textContent="Copy this: "+u}};
+function tick(){if(!playing)return;const k=cl((performance.now()-t0)/9000);tShow=k;$("#scrub").value=Math.round(k*1000);drawAll();if(k<1)requestAnimationFrame(tick);else playing=0}
+
+/* ---- drawing ---- */
+const cv=c=>{const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return{g,w:r.width,h:r.height}};
+function frame(){const H=P.r.hist;return H[Math.min(H.length-1,Math.round(tShow*(H.length-1)))]}
+function drawSlice(){const{g,w,h}=cv($("#sl"));g.clearRect(0,0,w,h);const f=frame(),n=f.T.length,C=P.C;
+ if(C.long){const L=Math.min(w*.84,h*1.6),rad=Math.min(h*.3,L*.2),x0=(w-L)/2,cy=h*.46;
+  for(let i=n-1;i>=0;i--){const rr=rad*(i+1)/n;g.fillStyle=col(f.T[i]);g.beginPath();g.roundRect(x0+rad-rr,cy-rr,L-2*(rad-rr),rr*2,rr);g.fill()}
+  g.strokeStyle="#1b120a";g.lineWidth=2;g.beginPath();g.roundRect(x0,cy-rad,L,rad*2,rad);g.stroke()}
+ else{const rad=Math.min(w,h)*.38,cx=w/2,cy=h*.46;for(let i=n-1;i>=0;i--){g.fillStyle=col(f.T[i]);g.beginPath();g.arc(cx,cy,rad*(i+1)/n,0,7);g.fill()}g.strokeStyle="#1b120a";g.lineWidth=2;g.beginPath();g.arc(cx,cy,rad,0,7);g.stroke()}
+ g.lineWidth=1;g.font="800 13px Inter";g.fillStyle="#1b120a";g.textAlign="center";g.fillText(f.ph?"resting · "+Math.max(0,Math.round(f.t-P.r.hours*60))+" min out":"in the oven · "+dur(f.t/60),w/2,h-30);
+ g.font="700 12px JetBrains Mono";g.fillStyle="#a3260f";g.fillText("centre "+Math.round(f.T[0])+"°F · surface "+Math.round(f.T[n-1])+"°F",w/2,h-12);g.textAlign="left"}
+function drawChart(){const{g,w,h}=cv($("#ch"));g.clearRect(0,0,w,h);const H=P.r.hist,tot=H[H.length-1].t,m={l:40,r:10,t:16,b:24};
+ const lo=Math.min(S.st,40)-5,hi=Math.max(190,S.don+20),X=t=>m.l+t/tot*(w-m.l-m.r),Y=v=>h-m.b-(v-lo)/(hi-lo)*(h-m.t-m.b);
+ g.font="600 10.5px JetBrains Mono";[50,100,150].forEach(v=>{g.strokeStyle="#c2ab84";g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillStyle="#6b5a44";g.textAlign="right";g.fillText(v+"°",m.l-5,Y(v)+4)});
+ g.textAlign="left";g.fillText("°F over time · centre, halfway in, surface",m.l,10);
+ const tc=P.r.hours*60;g.fillStyle="rgba(27,18,10,.07)";g.fillRect(X(tc),m.t,w-m.r-X(tc),h-m.t-m.b);g.fillStyle="#6b5a44";g.textAlign="center";
+ const step=tot>300?60:tot>120?30:15;for(let t=0;t<=tot;t+=step)g.fillText(t>=60?(t/60)+"h":t+"m",X(t),h-6);g.textAlign="left";
+ const ln=(j,c,lw)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();H.forEach((q,i)=>{const y=Y(q.T[j]);i?g.lineTo(X(q.t),y):g.moveTo(X(q.t),y)});g.stroke();g.lineWidth=1};
+ const n=H[0].T.length;ln(n-1,"#c2ab84",2);ln(Math.floor(n/2),"#6b5a44",2);ln(0,"#a3260f",3);
+ g.setLineDash([5,4]);g.strokeStyle="#2f6b3a";g.beginPath();g.moveTo(m.l,Y(S.don));g.lineTo(w-m.r,Y(S.don));g.stroke();g.setLineDash([]);g.fillStyle="#2f6b3a";g.font="800 11px Inter";g.fillText("target "+S.don+"°",m.l+4,Y(S.don)-5);
+ g.fillStyle="#1b120a";g.font="800 11px Inter";g.textAlign="right";g.fillText("pull "+P.pull+"°",X(tc)-4,Math.max(m.t+10,Y(P.pull)-8));g.textAlign="left";
+ const f=frame();g.strokeStyle="#1b120a";g.beginPath();g.moveTo(X(f.t),m.t);g.lineTo(X(f.t),h-m.b);g.stroke();g.fillStyle="#a3260f";g.beginPath();g.arc(X(f.t),Y(f.T[0]),5,0,7);g.fill();
+ $("#dl").textContent=`Red: centre. Shaded: resting after it comes out at ${dur(P.r.hours)}.`}
+function drawAll(){drawSlice();drawChart()}
+$("#key").innerHTML=[60,115,128,138,150,165].map(v=>`<i style="background:${(()=>{const c=grad(MS,v);return`rgb(${c})`})()}"></i>`).join("");
+addEventListener("resize",drawAll);
+render();
+})();
+</script>
+</body>
+</html>

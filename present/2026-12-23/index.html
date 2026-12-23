@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Twice the Turkey · Daily Brief</title>
+<meta name="description" content="A turkey twice as heavy needs only about one and a half times as long. The heat math behind roasting times, carryover cooking, and why a low oven keeps more of the roast pink.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: orange = oven heat, red = the per-pound rule, green = the real chart, yellow = carryover after you pull it, pink = perfectly done meat */
+:root{--hot:#fb923c;--rule:#f87171;--real:#34d399;--carry:#fbbf24;--pink:#f472b6}
+.hot{color:var(--hot)} .rule{color:var(--rule)} .real{color:var(--real)} .carry{color:var(--carry)} .pink{color:var(--pink)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--hot);color:#2a1203;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,146,60,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#2a1203;color:var(--hot);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,146,60,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Twice the turkey",sub:"A turkey twice as heavy needs only about one and a half times as long. The heat math behind roasting times, and why the meat keeps cooking after you pull it.",date:"Wed 23 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. In two days, a lot of people will put a roast or a turkey in the oven and do the math on a recipe card: so many minutes per pound. Today I'll show you why that rule is wrong, what the real rule is, and why the meat keeps cooking after it comes out.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Holiday roasting</p>
+ <h1 class="rv" style="--d:1">Twice the turkey, <span class="hot glow">not twice the time.</span></h1>
+ <p class="lead rv" style="--d:2">The heat math behind roasting times, and why the meat keeps cooking after you pull it.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[rule]] The most common rule is fifteen minutes a pound. [[big]] For a twenty-four pound bird, that's six hours. The government's own chart says five at the most. [[small]] For an eight pound bird, the rule says two hours, and the chart says at least two and three quarters. [[both]] So the rule dries out big birds and leaves small ones underdone, by forty-five minutes or more.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · minutes per pound</p>
+ <h2 class="rv" style="--d:1">The rule is wrong <span class="rule">at both ends.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRule"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="big"><p class="num rule" id="n2a">0</p><p class="small">minutes too long,<br>24-pound bird</p></div>
+  <div class="rv" data-cue="small"><p class="num rule" id="n2b">0</p><p class="small">minutes too short,<br>8-pound bird</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="The reason is simple. [[edge]] Heat gets in from the outside and creeps toward the middle. [[square]] Twice as far to the middle takes four times as long, not twice. [[cube]] But a bird twice as heavy is not twice as thick. It is only about a quarter thicker, because weight grows in three directions at once. [[both]] Put those together, and twice the weight needs about one and a half times the time.">
+<div class="wrap">
+ <p class="kick rv">The intuition · heat creeps inward</p>
+ <h2 class="rv" style="--d:1">Heavier is <span class="hot">only a little thicker.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCreep"></canvas></div>
+ <p class="small rv note" style="--d:3">Both roasts start at fridge temperature in the same 325°F oven. Colour shows how done each layer is.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I modelled it"
+ data-say="How did I check it? [[shells]] I built a heat model of a roast as eighty nested layers, like an onion. Every few seconds, each layer passes heat to its neighbor. [[skin]] The oven heats the outside, and evaporating juices cool it. [[tune]] Then I tuned it to two sets of real numbers: the government turkey chart, and twelve roasts that a thermometer company pulled at a set temperature and kept measuring.">
+<div class="wrap">
+ <p class="kick rv">Methodology · a roast as an onion</p>
+ <h2 class="rv" style="--d:1">Eighty layers, <span class="hot">passing heat inward.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvShells"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="shells"><p class="num hot" id="n4a">0</p><p class="small">layers in<br>the model</p></div>
+  <div class="rv" data-cue="tune"><p class="num real">5</p><p class="small">rows of the<br>USDA chart</p></div>
+  <div class="rv" data-cue="tune"><p class="num carry" id="n4b">0</p><p class="small">measured<br>roasts</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Weight vs time"
+ data-say="Bottom line first. Doubling the weight adds only about fifty-seven percent to the time. [[pts]] These are the government's turkey times at three twenty-five. [[fit]] They fall on a curve where time grows with weight to the power of about two thirds. The fit is almost perfect, ninety-nine point five percent. [[rule]] The per-pound rule is a straight line, and it misses at both ends. [[model]] My heat model lands within twelve minutes of every row.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · weight vs roasting time</p>
+ <h2 class="rv" style="--d:1">Double the bird, <span class="real">about 1.5× the time.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFit"></canvas></div>
+ <p class="small rv note" style="--d:3">USDA unstuffed turkey at 325°F, middle of each weight range. Curve: time = 0.65 × pounds<sup>0.65</sup> hours.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Carryover"
+ data-say="What happens after it comes out? [[pull]] The outside is hotter than the middle, so heat keeps flowing in and the center keeps rising. [[low]] In those twelve measured roasts, pieces from a three hundred degree oven rose about six and a half degrees. [[high]] The same cuts from a four twenty-five oven rose about fourteen. [[test]] Every pair rose more from the hot oven. A paired test puts the odds of that by chance at one in a thousand.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · it keeps cooking</p>
+ <h2 class="rv" style="--d:1">A hotter oven <span class="carry">doubles the carryover.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCarry"></canvas></div>
+ <p class="small rv note" style="--d:3">Rise after pulling, °F. Six cuts, each cooked at 300°F and at 425°F. Data: ThermoWorks.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Low and slow"
+ data-say="Which oven setting is best? [[set]] I ran an eight pound rib roast to a perfect medium rare, one thirty, at three settings. [[hot]] At four fifty, it takes under two hours, but you must pull it at about one hundred, and two thirds of the roast ends up past medium. [[mid]] At three twenty-five, it is still close to two thirds. [[low]] At two twenty-five, it takes two hours longer, and only about a quarter goes past medium, sir.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · oven setting vs doneness</p>
+ <h2 class="rv" style="--d:1">Two hours longer buys <span class="pink">a much pinker roast.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSlices"></canvas></div>
+ <p class="small rv note" style="--d:3">Model: 8 lb boneless rib roast, from the fridge, rested 40 minutes. Past medium = above 150°F at any point. Model numbers: real crusts and ovens vary.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats. [[shape]] Shape matters as much as weight. A flat or long cut cooks much faster than a round one of the same weight. [[oven]] Home ovens are often off by twenty-five degrees, so the clock is only a guide. [[safe]] And with poultry, don't pull early to save carryover. Take it to one sixty-five, and treat the rise as a bonus. Stuffing slows everything down. A thermometer is the only real answer.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="shape"><h3>Shape beats weight</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Heat cares about the distance to the middle. A flat or long cut finishes far sooner.</p></div>
+  <div class="card rv" data-cue="oven"><h3>Ovens lie</h3><canvas class="mini" id="mn2"></canvas><p class="mute">The dial is often 25°F off. Treat any clock as a starting guess.</p></div>
+  <div class="card rv" data-cue="safe"><h3>Poultry: 165, no early pull</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Turkey and chicken must reach 165°F. Stuffing adds time and must hit 165 too.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] Don't use minutes per pound. Twice the weight is about one and a half times the time. [[b2]] For beef, pull it out early. The bigger the roast and the hotter the oven, the earlier. [[b3]] If you want it pink all the way through, go low and slow, then sear the outside at the end. And trust a thermometer over any clock, sir.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Weight to the <span class="hot glow">two-thirds.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>2× the weight is <b class="real">about 1.5× the time.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Beef: <b class="carry">pull early.</b> Big + hot = earlier.</span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Pink edge to edge: <b class="pink">low and slow, sear last.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Roast Clock. [[pick]] Pick the roast, its weight and how you like it. [[oven]] Set the oven and when you want to eat. [[plan]] It runs the same heat model and tells you when it goes in, the temperature to pull it at, and how long to rest it. You can watch the heat move through the meat. [[btn]] Send it to whoever's cooking Christmas dinner. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Roast <span class="hot">Clock.</span></h2>
+ <p class="lead rv" style="--d:2">Your roast, your oven, your dinner time: when it goes in and when it comes out.</p>
+ <canvas id="cvTool" class="rv" data-cue="pick"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/roast-clock/"><span>Open Roast Clock</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: USDA FSIS turkey roasting timetable and safe temperatures (via University of Illinois Extension); ThermoWorks, "Carryover cooking: the hot science behind your food's finish" (12 measured pulls at 300°F and 425°F). Power-law fit, paired t-test (t = 6.9, p = 0.001), and the 80-layer heat model tuned to both: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={hot:"#fb923c",rule:"#f87171",real:"#34d399",carry:"#fbbf24",pink:"#f472b6",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+
+/* ---- the heat model (same as the tool): nested shells, tuned to the USDA chart + 12 ThermoWorks pulls ---- */
+const RM={S:0.58,H:6.07,CAP:82.1,HR:22.5,A:1.3e-7,K:0.47,RHO:1050};
+const f2c=f=>(f-32)*5/9,c2f=c=>c*9/5+32;
+function roast(o){const N=o.N||40,m=2,V=o.kg/RM.RHO,R=(o.S||RM.S)*Math.cbrt(3*V/(4*Math.PI)),dr=R/N,dt=0.2*dr*dr/RM.A,rc=RM.K/RM.A;
+ const w=new Float64Array(N),wf=new Float64Array(N);for(let i=0;i<N;i++){w[i]=Math.pow((i+.5)*dr,m);wf[i]=Math.pow((i+1)*dr,m)}
+ const Tm=new Float64Array(N).fill(f2c(o.start??40)),To=f2c(o.oven),pull=f2c(o.pull),rest=(o.rest??30)*60,every=(o.every||60)*60;
+ let t=0,ph=0,tc=0,tr0=0,next=0;const hist=[],fl=new Float64Array(N+1),mx=new Float64Array(N).fill(-99);
+ while(true){for(let i=1;i<N;i++)fl[i]=-RM.A*(Tm[i]-Tm[i-1])/dr*wf[i-1];const Ts=Tm[N-1];fl[N]=-((ph?RM.HR*(21-Ts):RM.H*(To-Ts))/rc)*wf[N-1];
+  for(let i=0;i<N;i++)Tm[i]-=(fl[i+1]-fl[i])/(w[i]*dr)*dt;if(!ph&&Tm[N-1]>RM.CAP)Tm[N-1]=RM.CAP;t+=dt;for(let i=0;i<N;i++)if(Tm[i]>mx[i])mx[i]=Tm[i];
+  if(t>=next){hist.push({t:t/60,ph,T:Array.from(Tm,c2f)});next+=every}
+  if(!ph&&Tm[0]>=pull){ph=1;tc=t;tr0=t}else if(ph&&t-tr0>=rest)break;if(t>30*3600)break}
+ return{R,hours:tc/3600,hist,mx:Array.from(mx,c2f)}}
+/* meat colour by temperature in °F: raw purple-red, rare red, medium-rare pink, medium rose, well grey-brown */
+const MS=[[40,[122,24,48]],[110,[170,30,52]],[125,[214,52,86]],[135,[236,112,140]],[145,[214,150,150]],[155,[176,140,120]],[170,[132,108,88]],[200,[96,72,54]]];
+const meat=f=>{if(f<=MS[0][0])return`rgb(${MS[0][1]})`;for(let i=1;i<MS.length;i++)if(f<=MS[i][0]){const[a,ca]=MS[i-1],[b,cb]=MS[i],k=(f-a)/(b-a);return`rgb(${ca.map((v,j)=>Math.round(mix(v,cb[j],k))).join(",")})`}return`rgb(${MS[MS.length-1][1]})`};
+/* draws a round slice from a temperature profile (centre -> surface) */
+const BAND=[[115,"rgb(150,28,52)"],[125,"rgb(196,40,70)"],[135,"rgb(236,104,134)"],[145,"rgb(226,150,160)"],[155,"rgb(186,150,128)"],[999,"rgb(128,104,86)"]];
+const band=f=>f<100?meat(f):BAND.find(b=>f<b[0])[1];
+const slice=(g,cx,cy,r,prof)=>{const n=prof.length;for(let i=n-1;i>=0;i--){g.fillStyle=band(prof[i]);g.beginPath();g.arc(cx,cy,r*(i+1)/n,0,7);g.fill()}g.strokeStyle="rgba(40,20,10,.7)";g.lineWidth=Math.max(2,r*.05);g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();g.lineWidth=1};
+const lb=.4536;
+/* precomputed runs (all from the model above) */
+const RUN={};const get=(k,o)=>RUN[k]||(RUN[k]=roast(o));
+
+/* title + end: a slow slice cooking through, with heat shimmer */
+const bg=(id,seed,done)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),P=Array.from({length:46},()=>({x:R(),y:R(),v:.2+R()*.6,a:R()*6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const r=get("bg",{kg:8*lb,oven:325,pull:105.5,rest:40,every:2,S:0.79});const H=r.hist,k=done?H.length-1:Math.floor(((reduce?0.6:(now()/1000*.06)%1))*(H.length-1));
+  const rad=Math.min(w,h)*.2,cx=w*.86,cy=h*.82;g.globalAlpha=.5;slice(g,cx,cy,rad,H[k].T);g.globalAlpha=1;
+  P.forEach(p=>{const y=((p.y-(reduce?0:t*.04*p.v))%1+1)%1;g.fillStyle=`rgba(251,146,60,${.08+.18*Math.sin(y*3.14)})`;g.beginPath();g.arc(p.x*w+Math.sin(t+p.a)*8,y*h,2+p.v*3,0,7);g.fill()});
+  F(g,11,700);T(g,done?"rested · 130°F":Math.round(H[k].t)+" min · centre "+Math.round(H[k].T[0])+"°F",cx,cy+rad+16,COL.lab,"center")})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: per-pound line vs USDA curve, 8-24 lb */
+const usda=w=>0.647*Math.pow(w,0.649),rule=w=>w*.25;
+(function(){const c=$("#cvRule"),s=c.closest(".slide");const st=steps("s02",["rule","big","small","both"],{big(){count($("#n2a"),60,{dur:1300})},small(){count($("#n2b"),45,{dur:1300})},enter(){$("#n2a").textContent="0";$("#n2b").textContent="0"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:12,t:12,b:24},X=v=>m.l+(v-6)/20*(w-m.l-m.r),Y=v=>h-m.b-v/6.5*(h-m.t-m.b);
+  F(g,10.5);[0,2,4,6].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v+"h",m.l-6,Y(v)+4,COL.lab,"right")});[8,12,16,20,24].forEach(v=>T(g,v+" lb",X(v),h-6,COL.lab,"center"));
+  const k1=prog(st.rule,1400,ease.inOut);if(k1>0){g.strokeStyle=COL.rule;g.lineWidth=3;g.beginPath();g.moveTo(X(8),Y(rule(8)));g.lineTo(X(mix(8,24,k1)),Y(rule(mix(8,24,k1))));g.stroke();g.lineWidth=1;F(g,11.5,700);T(g,"15 min a pound",X(15),Y(rule(15))-14,COL.rule,"right")}
+  const ROWS=[[8,12,2.75,3],[12,14,3,3.75],[14,18,3.75,4.25],[18,20,4.25,4.5],[20,24,4.5,5]];
+  ROWS.forEach(([w0,w1,a,b],i)=>{const k=prog(st.rule+400+i*160,700);if(st.rule<0||k<=0)return;g.fillStyle="rgba(52,211,153,.28)";g.strokeStyle=COL.real;rr(g,X(w0)+1,Y(b),(X(w1)-X(w0)-2)*k,Y(a)-Y(b),3);g.fill();g.stroke()});
+  if(st.rule>=0&&prog(st.rule+1200,500)>0){F(g,11.5,700);T(g,"USDA chart",X(16),Y(3)+16,COL.real,"center")}
+  const gap=(cu,v,lab)=>{if(st[cu]<0)return;const k=prog(st[cu],900);const a=Y(rule(v)),b=Y(v>16?5:2.75);g.fillStyle="rgba(248,113,113,.18)";g.fillRect(X(v)-9,Math.min(a,b),18,Math.abs(a-b)*k);line(g,X(v),a,X(v),mix(a,b,k),COL.rule,2);
+   F(g,12,800);T(g,lab,X(v)+(v>16?-12:12),(a+b)/2+4,COL.rule,v>16?"right":"left")};
+  gap("big",24,"+60 min");gap("small",8,"−45 min");
+  if(st.both>=0){const p=.5+.5*Math.sin(t*4);[8,24].forEach(v=>{g.strokeStyle=COL.rule;g.globalAlpha=.25+.5*p;g.beginPath();g.arc(X(v),Y(rule(v)),10,0,7);g.stroke();g.globalAlpha=1})}
+ })})();
+
+/* s03: a small and a big roast cooking side by side (8 lb vs 16 lb), heat creeping in */
+(function(){const c=$("#cvCreep"),s=c.closest(".slide");const st=steps("s03",["edge","square","cube","both"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const a=get("c8",{kg:8*lb,oven:325,pull:130,every:1}),b=get("c16",{kg:16*lb,oven:325,pull:130,every:1});
+  const end=b.hours*60,dur=7000,mins=st.edge<0?0:reduce?end:Math.min(end,(now()-st.edge)/dur*end);
+  const pick=(r,mm)=>{const H=r.hist;let i=Math.min(H.length-1,Math.max(0,Math.round(mm)));while(i>0&&H[i].ph)i--;return H[i]};
+  const R1=Math.min(h*.19,w*.15),R2=R1*Math.cbrt(2),cy=h*.47;
+  const draw=(r,cx,rad,lab)=>{const f=pick(r,mins);slice(g,cx,cy,rad,f.T);const done=mins>=r.hours*60-.5;F(g,12,800);T(g,lab,cx,cy+R2+18,COL.soft,"center");F(g,11.5,700);T(g,done?"done "+(r.hours).toFixed(1)+" h":"centre "+Math.round(f.T[0])+"°F",cx,cy+R2+34,done?COL.real:COL.hot,"center");return done};
+  draw(a,w*.28,R1,"8 lb");draw(b,w*.68,R2,"16 lb");
+  if(st.square>=0){const k=prog(st.square,800);g.globalAlpha=k;line(g,w*.68,cy,w*.68+R2,cy,COL.hot,2,[4,3]);F(g,11,700);T(g,"to the middle",w*.68+R2/2,cy-8,"#fff","center");g.globalAlpha=1}
+  if(st.cube>=0){const k=prog(st.cube,800);g.globalAlpha=k;F(g,w<500?11.5:13,800);T(g,"2× weight → 1.26× thicker",w/2,14,COL.soft,"center");g.globalAlpha=1}
+  if(st.both>=0){const k=prog(st.both,800);g.globalAlpha=k;F(g,w<500?12:14,800);T(g,"1.26² ≈ 1.6× the time",w/2,32,COL.hot,"center");g.globalAlpha=1}
+ })})();
+
+/* s04: nested shells with heat dots hopping inward; surface steam */
+(function(){const c=$("#cvShells"),s=c.closest(".slide"),R=rng(4);let P=[];const st=steps("s04",["shells","skin","tune"],{shells(){count($("#n4a"),80,{dur:1500})},tune(){count($("#n4b"),12,{dur:1200})},enter(){$("#n4a").textContent="0";$("#n4b").textContent="0";P=[]}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cx=w/2,cy=h*.52,Rr=Math.min(w*.4,h*.44);const k=prog(st.shells,1500),n=Math.round(16*k);
+  for(let i=n;i>=1;i--){g.strokeStyle=`rgba(251,146,60,${.15+.5*(i/16)})`;g.lineWidth=1.2;g.beginPath();g.arc(cx,cy,Rr*i/16,0,7);g.stroke()}
+  if(st.shells>=0&&!reduce&&P.length<60&&R()<.3){const a=R()*6.28;P.push({a,r:1,v:.004+R()*.004})}
+  P.forEach(p=>{p.r-=p.v*(reduce?0:1);if(p.r<.05)p.r=1;const rr=Math.round(p.r*16)/16;dot(g,cx+Math.cos(p.a)*rr*Rr,cy+Math.sin(p.a)*rr*Rr,3,COL.hot)});
+  if(st.skin>=0){const kk=prog(st.skin,900);for(let i=0;i<14;i++){const a=i/14*6.28,y=((t*.6+i*.37)%1);g.strokeStyle=`rgba(200,203,210,${.5*kk*(1-y)})`;g.lineWidth=2;g.beginPath();const x0=cx+Math.cos(a)*Rr*(1+y*.25),y0=cy+Math.sin(a)*Rr*(1+y*.25);g.moveTo(x0,y0);g.quadraticCurveTo(x0+5,y0-6,x0,y0-12);g.stroke()}g.lineWidth=1;F(g,11,700);T(g,"oven heats · juices cool",cx,cy-Rr-8,COL.soft,"center")}
+  if(st.tune>=0){const kk=prog(st.tune,900);g.globalAlpha=kk;g.fillStyle="rgba(5,5,6,.85)";rr(g,cx-86,cy-12,172,24,12);g.fill();F(g,11.5,800);T(g,"tuned to real roasts",cx,cy+4,COL.carry,"center");g.globalAlpha=1}
+ })})();
+
+/* s05: USDA points, power-law fit, per-pound line, model dots */
+(function(){const c=$("#cvFit"),s=c.closest(".slide");const st=steps("s05",["pts","fit","rule","model"]);
+ const D=[[10,2.875,2.75,3],[13,3.375,3,3.75],[16,4,3.75,4.25],[19,4.375,4.25,4.5],[22,4.75,4.5,5]],MD=[[10,3.08],[13,3.5],[16,3.92],[19,4.3],[22,4.65]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:12,t:12,b:24},X=v=>m.l+(v-6)/20*(w-m.l-m.r),Y=v=>h-m.b-(v-1.5)/4.75*(h-m.t-m.b);
+  F(g,10.5);[2,3,4,5,6].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v+"h",m.l-6,Y(v)+4,COL.lab,"right")});[8,12,16,20,24].forEach(v=>T(g,v+" lb",X(v),h-6,COL.lab,"center"));
+  D.forEach(([x,y,lo,hi],i)=>{const k=prog(st.pts+i*150,600,ease.back);if(k<=0)return;line(g,X(x),Y(lo),X(x),Y(hi),"rgba(52,211,153,.5)",6);dot(g,X(x),Y(y),5*cl(k,0,1.2),COL.real)});
+  const kf=prog(st.fit,1500,ease.inOut);if(kf>0){g.strokeStyle=COL.real;g.lineWidth=2.5;g.beginPath();for(let v=7;v<=mix(7,25,kf);v+=.25)v===7?g.moveTo(X(v),Y(usda(v))):g.lineTo(X(v),Y(usda(v)));g.stroke();g.lineWidth=1;if(kf>.9){F(g,12,800);T(g,"weight^0.65 · R² 0.995",X(7.5),Y(5.6),COL.real)}}
+  const kr=prog(st.rule,1200,ease.inOut);if(kr>0){g.strokeStyle=COL.rule;g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();g.moveTo(X(7),Y(rule(7)));g.lineTo(X(mix(7,25,kr)),Y(Math.min(6.25,rule(mix(7,25,kr)))));g.stroke();g.setLineDash([]);g.lineWidth=1;F(g,11.5,700);T(g,"per pound",X(23.5),Y(6.1),COL.rule,"right")}
+  MD.forEach(([x,y],i)=>{const k=prog(st.model+i*200,500);if(k<=0)return;g.strokeStyle=COL.hot;g.lineWidth=2;g.beginPath();g.arc(X(x),Y(y),8*k,0,7);g.stroke();g.lineWidth=1});
+  if(st.model>=0){F(g,11.5,700);T(g,"○ heat model",X(16)+12,Y(2.3),COL.hot)}
+ })})();
+
+/* s06: six paired bars, 300 vs 425 */
+(function(){const c=$("#cvCarry"),s=c.closest(".slide");const st=steps("s06",["pull","low","high","test"]);
+ const P=[["chop",4.9,11.5],["beef",8.4,13.2],["pork",3.9,11],["loin",6.5,15.5],["salmon",7.3,19],["chicken",7.9,12.9]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.low<0){/* a thermometer climbing after the pull */const k=st.pull<0?0:reduce?1:cl((now()-st.pull)/4000);const cx=w/2,top=h*.1,bot=h*.86,tw=18;rr(g,cx-tw/2,top,tw,bot-top,9);g.fillStyle="#1c1d22";g.fill();
+   const v=140+14*ease.out(k),Yv=f=>bot-(f-100)/70*(bot-top);g.fillStyle=COL.carry;rr(g,cx-tw/2+4,Yv(v),tw-8,bot-Yv(v),5);g.fill();dot(g,cx,bot+8,16,COL.carry);
+   line(g,cx-30,Yv(140),cx+30,Yv(140),COL.soft,1.5,[4,3]);F(g,11.5,700);T(g,"pulled at 140°F",cx+36,Yv(140)+4,COL.soft);F(g,14,800);T(g,Math.round(v*10)/10+"°F",cx-28,Yv(v)+5,COL.carry,"right");return}
+  const m={l:4,r:4,t:44,b:22},n=P.length,gw=(w-m.l-m.r)/n,Y=v=>h-m.b-v/20*(h-m.t-m.b);
+  line(g,m.l,Y(0),w-m.r,Y(0),"rgba(255,255,255,.25)");
+  P.forEach(([nm,a,b],i)=>{const x=m.l+gw*i,bw=gw*.32,ka=prog(st.low+i*90,800,ease.back),kb=prog(st.high+i*90,800,ease.back);
+   g.fillStyle="rgba(251,191,36,.45)";rr(g,x+gw*.14,Y(a*cl(ka,0,1.05)),bw,Y(0)-Y(a*cl(ka,0,1.05)),3);g.fill();
+   if(kb>0){g.fillStyle=COL.carry;rr(g,x+gw*.14+bw+2,Y(b*cl(kb,0,1.05)),bw,Y(0)-Y(b*cl(kb,0,1.05)),3);g.fill()}
+   F(g,w<500?9.5:11,600);T(g,nm,x+gw/2,h-m.b+14,COL.lab,"center");if(ka>.8){F(g,w<500?9.5:11,800);T(g,a.toFixed(0),x+gw*.14+bw/2,Y(a)-4,COL.soft,"center")}if(kb>.8)T(g,b.toFixed(0),x+gw*.14+bw*1.5+2,Y(b)-4,COL.carry,"center")});
+  F(g,11.5,800);T(g,"300°F oven",8,14,"rgba(251,191,36,.7)");if(st.high>=0)T(g,"425°F oven",110,14,COL.carry);
+  if(st.test>=0){const k=prog(st.test,900);g.globalAlpha=k;F(g,12.5,800);T(g,"avg 6.5 → 13.9°F · 6 of 6 · p = 0.001",8,32,COL.carry);g.globalAlpha=1}
+ })})();
+
+/* s07: three slices of an 8 lb rib roast, at 450 / 325 / 225 */
+(function(){const c=$("#cvSlices"),s=c.closest(".slide");const st=steps("s07",["set","hot","mid","low"]);
+ const S=[["hot",450,99.2,"1 h 51",66],["mid",325,105.5,"2 h 24",63],["low",225,118.3,"3 h 50",27]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const rad=Math.min(w/7.2,h*.27),cy=h*.4;
+  S.forEach(([cu,ov,p,tm,sh],i)=>{const cx=w*(.18+.32*i);const r=get("r"+ov,{kg:8*lb,oven:ov,pull:p,rest:40,N:60,every:1,S:0.79});
+   const k=prog(st[cu],2600,ease.inOut);if(st.set<0||k<=0){g.strokeStyle="rgba(255,255,255,.15)";g.beginPath();g.arc(cx,cy,rad,0,7);g.stroke();F(g,13,800);T(g,ov+"°F",cx,cy+rad+20,COL.lab,"center");return}
+   /* animate through the cook to the max temperature each layer ever reached */
+   const H=r.hist,idx=Math.floor(k*(H.length-1));const prof=k>=1?r.mx:H[idx].T.map((v,j)=>Math.max(v,...H.slice(0,idx+1).map(q=>q.T[j])));
+   slice(g,cx,cy,rad,prof);
+   F(g,13,800);T(g,ov+"°F",cx,cy+rad+20,COL.hot,"center");F(g,11.5,700);T(g,k>=1?tm:"cooking…",cx,cy+rad+37,COL.soft,"center");
+   if(k>=1){F(g,w<500?13:16,800);T(g,sh+"%",cx,cy+rad+57,sh>40?COL.rule:COL.pink,"center");F(g,10,600);T(g,"past medium",cx,cy+rad+71,COL.lab,"center")}});
+ })})();
+
+/* s08 minis: round vs flat, a wobbling dial, a 165 line */
+(function(){const s=$("#s08"),st=steps("s08",["shape","oven","safe"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k=prog(st.shape,1000);g.fillStyle=meat(mix(40,135,k));g.beginPath();g.arc(h/2,h/2,h/2-2,0,7);g.fill();g.fillStyle=meat(mix(40,160,k));rr(g,h+16,h*.32,w-h-20,h*.36,4);g.fill();F(g,10,700);T(g,"round",h/2,h-1,"rgba(0,0,0,.0)","center");
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const cx=w/2,cy=h-4,r=h-8;g.strokeStyle="#3b3f4c";g.lineWidth=5;g.beginPath();g.arc(cx,cy,r,Math.PI,0);g.stroke();const a=Math.PI*(1.5+(st.oven>=0&&!reduce?.12*Math.sin(t*2.2):0));g.strokeStyle=COL.hot;g.lineWidth=3;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9);g.stroke();g.lineWidth=1;F(g,10,700);T(g,"±25°",cx+r+6,cy,COL.lab);
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const kk=prog(st.safe,1400);g.fillStyle="#23252c";rr(g,0,h*.35,w,h*.3,4);g.fill();g.fillStyle=COL.real;rr(g,0,h*.35,w*.82*kk,h*.3,4);g.fill();line(g,w*.82,2,w*.82,h-2,COL.soft,2);F(g,10,700);T(g,"165",w*.82-4,h*.25,COL.soft,"right");
+ })})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: kraft-paper card with a plan and a live slice */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["pick","oven","plan","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#e4d3b4";rr(g,0,0,w,h,6);g.fill();const p=12;
+  F(g,Math.min(22,w*.05),800);T(g,"ROAST CLOCK",p,p+18,"#1b120a");F(g,10.5,700);T(g,st.oven>=0?"RIB ROAST · 8 LB · 250°F":"RIB ROAST · 8 LB",w-p,p+14,"#a3260f","right");line(g,p,p+28,w-p,p+28,"#1b120a",2);
+  const rad0=0;const r=get("tool",{kg:8*lb,oven:250,pull:115,rest:40,N:40,every:2,S:0.79}),H=r.hist,k=reduce?H.length-1:Math.floor(((now()/1000*.08)%1)*(H.length-1)),rad=Math.min(h*.27,w*.15);
+  slice(g,p+rad+4,p+40+rad,rad,H[k].T);
+  const x=p+rad*2+26;F(g,11,700);T(g,"IN THE OVEN",x,p+52,"#6b5a44");F(g,Math.min(26,h*.13),800);T(g,st.plan>=0?"1:30 PM":"—",x,p+52+Math.min(26,h*.13)+2,"#1b120a");
+  F(g,11,700);T(g,"PULL AT",x,p+52+Math.min(26,h*.13)+24,"#6b5a44");F(g,Math.min(26,h*.13),800);T(g,st.plan>=0?"115°F":"—",x,p+52+Math.min(26,h*.13)*2+26,"#a3260f");
+ })})();
+})();
+</script>
+</body>
+</html>

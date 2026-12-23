@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-23",
+  "title": "Twice the turkey",
+  "topic": "The heat math of roasting: why cooking time grows with weight to the two-thirds, not per pound, why meat keeps cooking after you pull it, and why a low oven keeps more of a roast pink",
+  "blurb": "A turkey twice as heavy needs about 1.5 times as long (USDA chart: weight^0.65, R² 0.995). A 425°F oven doubles carryover versus 300°F: 13.9°F vs 6.5°F in six of six paired cuts.",
+  "tool": "Roast Clock",
+  "toolBlurb": "Pick your roast, weight, doneness, oven and dinner time: it runs a heat model and tells you when it goes in, the temperature to pull it at, and lets you watch the heat move in.",
+  "toolUrl": "/present/tools/roast-clock/",
+  "minutes": 5,
+  "url": "/present/2026-12-23/"
+ },
+ {
   "date": "2026-12-22",
   "title": "Shuffle it seven times",
   "topic": "The math of shuffling cards: why three or four riffles leave a deck nowhere near mixed, why seven is the magic number, and why the overhand shuffle barely works",
