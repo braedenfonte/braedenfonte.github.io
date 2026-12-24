@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:35:12-05:00",
+ "updated": "2026-12-24T06:34:53-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,45 @@
   }
  ],
  "football": {
-  "label": "CFP first round and bowl recap (Dec 18-22)",
+  "label": "Bowl and CFP first round recap (Dec 18-23)",
   "results": [
+   {
+    "away": "UTSA",
+    "home": "Air Force",
+    "as": 7,
+    "hs": 31,
+    "blurb": "Air Force led 31-0 at halftime and won the Armed Forces Bowl, its sixth straight bowl win, to finish 10-3.",
+    "stats": [
+     "Evan Medders: 13 car, 88 yds, 2 TD (bowl MVP)",
+     "Air Force: 306 rush yds as a team",
+     "Owen McCown (UTSA): 17/29, 189 yds, TD, INT"
+    ]
+   },
+   {
+    "away": "Liberty",
+    "home": "New Mexico",
+    "as": 20,
+    "hs": 34,
+    "homeRank": 25,
+    "blurb": "New Mexico ran past Liberty in the Frisco Bowl for a school-record 12th win.",
+    "stats": [
+     "Kiefer Sibley: 15 car, 162 yds, TD",
+     "Luke Moga: 18/29, 187 yds, TD",
+     "Makai Jackson (LIB): 9 rec, 95 yds, TD"
+    ]
+   },
+   {
+    "away": "Stanford",
+    "home": "Oregon State",
+    "as": 50,
+    "hs": 35,
+    "blurb": "Stanford outscored Oregon State in a wild Poinsettia Bowl in San Diego.",
+    "stats": [
+     "Davis Warren: 21/32, 349 yds, 2 TD, INT",
+     "Micah Ford: 23 car, 89 yds, 2 TD",
+     "Maalik Murphy (ORST): 29/39, 285 yds, 3 TD, 3 INT"
+    ]
+   },
    {
     "away": "Texas Tech",
     "home": "Miami",
@@ -509,44 +546,6 @@
     ]
    },
    {
-    "away": "Washington",
-    "home": "Arizona State",
-    "as": 41,
-    "hs": 23,
-    "awayRank": 19,
-    "blurb": "Washington scored 24 straight points around halftime to win the Independence Bowl and finish 9-4.",
-    "stats": [
-     "Demond Williams Jr.: 24/34, 275 yds, TD; 1 rush TD",
-     "Dezmen Roebuck: 8 rec, 76 yds",
-     "Cardae Mack (ASU): 11 car, 66 yds, TD"
-    ]
-   },
-   {
-    "away": "Toledo",
-    "home": "Georgia Southern",
-    "as": 13,
-    "hs": 21,
-    "blurb": "Georgia Southern won a penalty-filled Cure Bowl in Orlando.",
-    "stats": [
-     "Max Johnson: 21/31, 184 yds, TD",
-     "Alex Taylor: 4 rec, 79 yds",
-     "Brandon Tyson: 13 tackles"
-    ]
-   },
-   {
-    "away": "Cincinnati",
-    "home": "Alabama",
-    "as": 27,
-    "hs": 37,
-    "homeRank": 13,
-    "blurb": "Alabama beat Cincinnati in the Gasparilla Bowl in Tampa to finish 10-3.",
-    "stats": [
-     "Keelon Russell: 23/33, 263 yds, 4 TD",
-     "Rico Scott: 8 rec, 142 yds",
-     "Cole Tabb: 20 car, 146 yds, TD"
-    ]
-   },
-   {
     "away": "Navy",
     "home": "Army",
     "as": 24,
@@ -560,19 +559,6 @@
   ],
   "upcoming": [
    {
-    "away": "Air Force",
-    "home": "UTSA",
-    "kick": "2026-12-23T22:30:00Z",
-    "note": "Armed Forces Bowl · ESPN · Wed Dec 23"
-   },
-   {
-    "away": "Liberty",
-    "home": "New Mexico",
-    "kick": "2026-12-24T02:00:00Z",
-    "note": "Frisco Bowl · ESPN · Wed Dec 23",
-    "homeRank": 25
-   },
-   {
     "away": "Army",
     "home": "Virginia Tech",
     "kick": "2026-12-28T19:00:00Z",
@@ -583,84 +569,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Deception Island",
-  "wiki": "Deception_Island",
-  "country": "Antarctica",
-  "region": "South Shetland Islands",
-  "lat": -62.958,
-  "lon": -60.642,
-  "tagline": "Sail into the flooded crater of an active Antarctic volcano.",
-  "intro": "Deception Island is the ring-shaped top of an active volcano off the Antarctic Peninsula. Ships slip through a gap in the cliffs called Neptune's Bellows and end up inside the flooded crater. On shore are black sand beaches that steam in places and the rusting remains of an old whaling station.",
+  "name": "Skellig Michael",
+  "wiki": "Skellig_Michael",
+  "country": "Ireland",
+  "region": "County Kerry",
+  "lat": 51.7714,
+  "lon": -10.5389,
+  "tagline": "Climb 618 ancient stone steps to a monastery in the Atlantic.",
+  "intro": "Skellig Michael is a jagged rock that shoots up out of the ocean off Ireland's southwest coast. Early Christian monks built a monastery high on its cliffs and lived there for centuries. Today it is a UNESCO World Heritage Site, and you may know it as Luke Skywalker's hideout.",
   "stats": [
    {
-    "label": "Island width",
-    "value": "About 7.5 mi (12 km)"
-   },
-   {
-    "label": "Flooded crater",
-    "value": "About 6 by 4 mi (10 by 7 km)"
-   },
-   {
     "label": "Highest point",
-    "value": "Mount Pond, about 1,770 ft (540 m)"
+    "value": "About 715 ft (218 m)"
    },
    {
-    "label": "Last eruption",
-    "value": "1970"
+    "label": "Island size",
+    "value": "About 54 acres (22 ha)"
+   },
+   {
+    "label": "Steps to the monastery",
+    "value": "618"
+   },
+   {
+    "label": "World Heritage Site",
+    "value": "Since 1996"
    }
   ],
   "facts": [
-   "Eruptions in the late 1960s forced the research stations here to evacuate.",
-   "Hubert Wilkins took off from a beach airstrip here on November 16, 1928, in the first successful airplane flight in Antarctica.",
-   "A 2011 census counted nearly 80,000 breeding pairs of chinstrap penguins on the island.",
-   "The Hektor whaling station ran from 1912 until 1931, and its ruins still stand at Whalers Bay.",
-   "Volcanic heat can warm patches of beach to about 158°F (70°C)."
+   "The monastery was founded sometime between the 6th and 8th centuries.",
+   "Monks lived here until the late 12th or early 13th century, then likely moved to Ballinskelligs on the mainland.",
+   "It played the planet Ahch-To in Star Wars: The Force Awakens (2015) and The Last Jedi (2017).",
+   "Landings are capped at 180 visitors a day.",
+   "Atlantic puffins are among the seabirds that live on the island."
   ],
-  "bestTime": "November to March, the Antarctic summer. December to February is best for seeing penguin chicks.",
-  "gettingThere": "Fly from New York to Ushuaia, Argentina (with connections), then join an expedition cruise. Crossing the Drake Passage takes about two days.",
-  "tip": "Wear a swimsuit under your layers if you want to do the polar plunge. Landings depend on the weather, so none is guaranteed."
+  "bestTime": "Mid-May to September, the only time landings are allowed. It is closed now and reopens in 2027.",
+  "gettingThere": "Fly from New York to Shannon or Dublin, drive to Portmagee in County Kerry, then take a licensed boat about 7 miles (11.5 km) out.",
+  "tip": "Wear shoes with good grip, because the steps are steep, uneven and slick when wet. Rough weather can cancel boats, so leave a spare day."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Tue Dec 22 close",
-  "story": "Stocks fell for the first time in five days. Chip stocks dropped after Congress passed limits on selling advanced U.S. chips to China, and S&P Global cut Nvidia's credit rating.",
+  "asOf": "Wed Dec 23 close",
+  "story": "Stocks bounced back as chip makers recovered from Tuesday's selloff and oil prices fell. Late in the day, the U.S. and China agreed to extend their trade truce by six months.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,318",
-    "chg": -0.42
+    "value": "7,378",
+    "chg": 0.82
    }
   ],
   "movers": [
    {
-    "sym": "CDNS",
-    "move": "−13.9%",
-    "dir": -1,
-    "why": "Chip-design software was hit hard in the chip selloff"
+    "sym": "SMCI",
+    "move": "+5.5%",
+    "dir": 1,
+    "why": "AI hardware stocks rallied"
    },
    {
-    "sym": "AMD",
-    "move": "−5.8%",
-    "dir": -1,
-    "why": "Fell with other chip stocks on the China export bill"
-   },
-   {
-    "sym": "LRCX",
-    "move": "−5.8%",
-    "dir": -1,
-    "why": "Chip-equipment maker fell on the China export bill"
+    "sym": "COHR",
+    "move": "+5.3%",
+    "dir": 1,
+    "why": "Rose with other AI hardware names"
    },
    {
     "sym": "NVDA",
-    "move": "−4.6%",
-    "dir": -1,
-    "why": "Export bill, plus S&P Global cut its credit rating to AA- from AA"
+    "move": "+4.4%",
+    "dir": 1,
+    "why": "Report that SpaceX plans to buy about $250 billion of its chips in 2027"
    },
    {
-    "sym": "CVX",
-    "move": "+2.0%",
+    "sym": "AVGO",
+    "move": "+2.8%",
     "dir": 1,
-    "why": "Rose on a day when oil prices jumped"
+    "why": "Chip stocks rebounded"
+   },
+   {
+    "sym": "MP",
+    "move": "−1.8%",
+    "dir": -1,
+    "why": "Gave back a big early gain after the U.S.-China truce news"
    }
   ],
   "lines": [
@@ -669,7 +655,7 @@
     "kick": "2026-12-25T21:30:00Z",
     "spread": "BUF −3",
     "total": "52.5",
-    "ml": "BUF −175 / DEN +147",
+    "ml": "BUF −176 / DEN +148",
     "bills": true
    },
    {
@@ -689,31 +675,31 @@
   ],
   "probs": [
    {
-    "game": "Stanford @ Oregon State",
-    "fav": "Oregon State",
-    "p": 70
+    "game": "East Carolina @ South Carolina",
+    "fav": "South Carolina",
+    "p": 82
    },
    {
-    "game": "Duke @ Arizona",
-    "fav": "Arizona",
-    "p": 63
+    "game": "Cardinals @ Saints",
+    "fav": "Saints",
+    "p": 76
    },
    {
-    "game": "Virginia @ Northwestern",
-    "fav": "Northwestern",
-    "p": 62
+    "game": "Buccaneers @ Falcons",
+    "fav": "Buccaneers",
+    "p": 75
    },
    {
-    "game": "Bills @ Broncos",
-    "fav": "Bills",
-    "p": 59
+    "game": "Texans @ Eagles",
+    "fav": "Texans",
+    "p": 74
    },
    {
-    "game": "Army @ Virginia Tech",
-    "fav": "Virginia Tech",
-    "p": 59
+    "game": "Giants @ Lions",
+    "fav": "Lions",
+    "p": 74
    }
   ],
-  "sources": "AP, CNBC, Motley Fool and CEO Economy (Dec 22 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 23)"
+  "sources": "AP and TheStreet (Dec 23 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 24)"
  }
 }
