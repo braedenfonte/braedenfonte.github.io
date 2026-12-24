@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-24",
+  "title": "Always pick second",
+  "topic": "Penney's game: why, in a race between coin-flip patterns, whoever picks second wins two to seven times in eight, why there is no best pattern, and why the card version wins nine games in ten",
+  "blurb": "Every 3-flip pattern is 1 in 8, but in a race the second picker wins 2/3 to 7/8 (74% on average): exact odds for all 56 pairs, checked by 8 million games. With cards: about 90%.",
+  "tool": "Coin Duel",
+  "toolBlurb": "Tap in your friend's pattern (three flips, four flips or cards): it gives your counter-pick, its exact odds, the odds of every reply, and keeps score as you flip.",
+  "toolUrl": "/present/tools/coin-duel/",
+  "minutes": 4,
+  "url": "/present/2026-12-24/"
+ },
+ {
   "date": "2026-12-23",
   "title": "Twice the turkey",
   "topic": "The heat math of roasting: why cooking time grows with weight to the two-thirds, not per pound, why meat keeps cooking after you pull it, and why a low oven keeps more of a roast pink",

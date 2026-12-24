@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Always Pick Second · Daily Brief</title>
+<meta name="description" content="Penney's game: your friend picks a pattern of three coin flips, you pick yours, and you flip until one shows up. It looks fair. The second player wins two to seven times in eight.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: gold = heads, blue = tails, green = you (the second pick), red = your friend (the first pick), violet = the card version */
+:root{--h:#fbbf24;--t:#7dd3fc;--you:#34d399;--them:#f87171;--card:#a78bfa}
+.hh{color:var(--h)} .tt{color:var(--t)} .you{color:var(--you)} .them{color:var(--them)} .crd{color:var(--card)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--you);color:#04281b;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#04281b;color:var(--you);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+.seq{font-family:var(--mono);font-weight:800;letter-spacing:.04em}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Always pick second",sub:"A coin game that looks fair and isn't: whoever picks their pattern second wins two to seven times in eight.",date:"Thu 24 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir, and happy Christmas Eve. Here's a coin game you can play at the table tonight. Your friend picks a pattern of three flips, like heads, heads, heads. Then you pick yours, and you flip a coin until one of the two shows up. It sounds like a fair coin toss. It isn't. Whoever picks second wins most of the time.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Penney's game</p>
+ <h1 class="rv" style="--d:1">The coin toss <span class="you glow">you win by going second.</span></h1>
+ <p class="lead rv" style="--d:2">Pick a pattern of three flips, race it against your friend's, and watch a fair coin play favourites.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's the trap. [[eight]] There are eight patterns of three flips, and every one has the same one in eight chance in any three flips. [[race]] So most people think a race between two patterns is a coin toss. [[wait]] But on average, heads, heads, heads takes fourteen flips to show up, and heads, heads, tails takes only eight. [[gap]] Same odds on each try, a very different race.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · same odds, different race</p>
+ <h2 class="rv" style="--d:1">Every pattern is equal. <span class="them">Until they race.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvWait"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="wait"><p class="num hh" id="n2a">0</p><p class="small">flips to see<br>H H H, on average</p></div>
+  <div class="rv" data-cue="wait"><p class="num you" id="n2b">0</p><p class="small">flips to see<br>H H T, on average</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="The reason is overlap. [[stream]] Say your friend picks heads, heads, heads, and you pick tails, heads, heads. [[tail]] The moment a single tails shows up, you're the favourite. [[doom]] Any run of three heads after that has a tails just before it, and that tails finishes your pattern first. [[seven]] So your friend only wins if the very first three flips are heads. That's one in eight. You win seven in eight.">
+<div class="wrap">
+ <p class="kick rv">The intuition · patterns overlap</p>
+ <h2 class="rv" style="--d:1">One tails, and <span class="them" style="white-space:nowrap">H H H</span> <span class="you">is doomed.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvStream"></canvas></div>
+ <p class="small rv note" style="--d:3">Friend: <span class="seq them">H H H</span> · You: <span class="seq you">T H H</span>. Gold coins are heads, blue are tails.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I checked it"
+ data-say="How did I check it? [[chain]] I wrote the game as a set of states, the last two flips, and solved for the exact odds of all fifty-six pairs of patterns. [[conway]] A short formula from the mathematician John Conway gives the same fifty-six answers. [[sim]] Then I simulated eight million games. They matched the exact odds closely, and a test of fit found nothing off.">
+<div class="wrap">
+ <p class="kick rv">Methodology · exact odds, then a check</p>
+ <h2 class="rv" style="--d:1">Exact odds, <span class="you">then 8 million games.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvChain"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="chain"><p class="num hh" id="n4a">0</p><p class="small">pairs solved<br>exactly</p></div>
+  <div class="rv" data-cue="sim"><p class="num you" id="n4b">0</p><p class="small">simulated<br>games</p></div>
+  <div class="rv" data-cue="sim"><p class="num tt" id="n4c">0</p><p class="small">fit test<br>p-value</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="The counter-pick"
+ data-say="Bottom line first. There is always a counter-pick that wins at least two times in three. [[rule]] The rule is easy. Take your friend's middle flip, switch it, and put it in front of their first two. [[bars]] Against heads, heads, heads, that wins seven in eight. Against the toughest picks, two in three. [[avg]] If your friend picks at random, you win about seventy-four percent of games.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the counter-pick</p>
+ <h2 class="rv" style="--d:1">Switch their middle, <span class="you">put it in front.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvBars"></canvas></div>
+ <p class="small rv note" style="--d:3">Exact odds that the counter-pick shows up first, for each of the eight first picks. Checked against 1 million simulated games each.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="No best pattern"
+ data-say="Here's the strange part. [[loop]] There is no best pattern. Tails, heads, heads beats heads, heads, tails. Tails, tails, heads beats tails, heads, heads. Heads, tails, tails beats that, and heads, heads, tails beats heads, tails, tails. [[round]] It goes round in a circle, like rock, paper, scissors. [[second]] So whatever your friend picks, something beats it. The only winning move is to choose second.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · rock, paper, scissors</p>
+ <h2 class="rv" style="--d:1">Every pattern <span class="them">has a pattern that beats it.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLoop"></canvas></div>
+ <p class="small rv note" style="--d:3">Each arrow points from the winner to the pattern it beats, with the exact odds.</p>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="What it's worth"
+ data-say="What's it worth, sir? [[bet]] Say you play for a dollar a game, even money. [[lines]] Against random picks, you make about forty-eight cents a game on average. Over ten games, you finish ahead about nine times in ten. [[spot]] A friend would need about twenty-eight games to have a good chance of proving it's rigged. And even if they always pick the toughest patterns, you still win two in three.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · a dollar a game</p>
+ <h2 class="rv" style="--d:1">Ten games, <span class="you">ahead nine times in ten.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMoney"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="lines"><p class="num you" id="n7a">0</p><p class="small">cents won<br>per game</p></div>
+  <div class="rv" data-cue="lines"><p class="num you" id="n7b">0</p><p class="small">of 10-game<br>nights ahead</p></div>
+  <div class="rv" data-cue="spot"><p class="num them" id="n7c">0</p><p class="small">games to<br>catch on</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="With cards"
+ data-say="It gets better with cards. [[deal]] Shuffle a deck: red is heads, black is tails. Deal the cards face up. Each time a pattern shows up, that player takes the pile, and whoever has more piles at the end wins. [[sim]] I dealt a hundred thousand decks for every pick. [[win]] The second player wins about ninety percent of games, and against three of the same colour, more than ninety-nine.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · the card version</p>
+ <h2 class="rv" style="--d:1">With a deck, <span class="crd">nine games in ten.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCards"></canvas></div>
+ <p class="small rv note" style="--d:3">52 cards, 26 red and 26 black. Ties count as not winning. 800,000 simulated deals.</p>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[fair]] This assumes a fair coin and honest flips. A coin that favours one side shifts every number here. [[four]] Longer patterns help your friend, but not much. With four flips, you still win at least nine times in fourteen. [[know]] And once someone knows the trick, they'll insist on going second. So enjoy it once, and keep the stakes friendly.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="fair"><h3>A fair coin</h3><canvas class="mini" id="mn1"></canvas><p class="mute">The odds assume 50/50 flips. A lopsided coin moves every number.</p></div>
+  <div class="card rv" data-cue="four"><h3>Four flips: still 64%+</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Longer patterns narrow the edge, but going second still wins at least 9 in 14.</p></div>
+  <div class="card rv" data-cue="know"><h3>It only works once</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Once they know, they'll want to pick second. Play for chocolate, not rent.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] In a race between patterns, the order is not fair, even when every flip is. [[b2]] Always pick second. Take their middle flip, switch it, and put it in front. [[b3]] You'll win between two in three and seven in eight with a coin, and about nine in ten with a deck of cards.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Always pick <span class="you glow">second.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Fair flips, <b class="them">unfair race.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Their middle, <b class="you">switched, in front.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Coin: <b class="you">2/3 to 7/8.</b> Cards: <b class="crd">about 90%.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Coin Duel. [[pick]] Enter your friend's pick: three flips, four flips, or the card version. [[odds]] It gives you the counter-pick, its exact odds, and the odds of every other choice. [[play]] Then flip a real coin and tap in each result, or let it flip for you, and it keeps score. [[btn]] Try it on the family tonight, sir. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Coin <span class="you">Duel.</span></h2>
+ <p class="lead rv" style="--d:2">Their pick in, your counter-pick out. Then flip and keep score.</p>
+ <canvas id="cvTool" class="rv" data-cue="pick"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/coin-duel/"><span>Open Coin Duel</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: W. Penney, "Problem 95: Penney-ante", Journal of Recreational Mathematics (1969); J. H. Conway's leading-number formula, as in M. Gardner, "Mathematical Games", Scientific American (Oct 1974); S. Humble &amp; Y. Nishiyama, "Humble-Nishiyama Randomness Game", Mathematics Today (2010). Exact odds (Markov chain, all 56 pairs), 8 million simulated games (χ² = 6.3, p = 0.62), 800,000 simulated card deals and the binomial money and test-power figures: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={h:"#fbbf24",t:"#7dd3fc",you:"#34d399",them:"#f87171",card:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+/* a coin: gold H or blue T, squashed by "flip" (1 = flat face, 0 = edge-on) */
+const coin=(g,x,y,r,f,flip=1,alpha=1)=>{g.globalAlpha=alpha;const sy=Math.max(.08,Math.abs(flip));g.save();g.translate(x,y);g.scale(1,sy);
+ g.fillStyle=f==="H"?COL.h:COL.t;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=Math.max(1.5,r*.1);g.beginPath();g.arc(0,0,r*.78,0,7);g.stroke();
+ if(sy>.35){g.fillStyle="#141416";g.font="800 "+Math.round(r*1.05)+"px JetBrains Mono";g.textAlign="center";g.textBaseline="middle";g.fillText(f,0,r*.06);g.textBaseline="alphabetic";g.textAlign="left"}g.restore();g.globalAlpha=1;g.lineWidth=1};
+
+/* ---- the maths (same as the tool): Conway's leading numbers ---- */
+const corr=(a,b)=>{let s=0;const n=a.length;for(let k=1;k<=n;k++)if(a.slice(n-k)===b.slice(0,k))s+=2**(k-1);return s};
+const pB=(a,b)=>{const x=corr(a,a)-corr(a,b),y=corr(b,b)-corr(b,a);return x/(x+y)};  /* chance b shows up before a */
+const best=a=>({H:"T",T:"H"})[a[1]]+a.slice(0,2);
+const SEQ=["HHH","HHT","HTH","HTT","THH","THT","TTH","TTT"];
+const sp=s=>s.split("").join(" ");
+
+/* title + end: coins tumbling down */
+const bg=(id,seed,still)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed),P=Array.from({length:34},()=>({x:R(),y:R(),v:.25+R()*.7,a:R()*6,r:6+R()*12,f:R()<.5?"H":"T"}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  P.forEach(p=>{const y=((p.y+(reduce||still?0:t*.05*p.v))%1)*(h+60)-30;coin(g,p.x*w,y,p.r,p.f,reduce?1:Math.cos(t*p.v*2.4+p.a),.22)})})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,false);
+
+/* s02: eight equal 1-in-8 bars, then the average wait for each */
+(function(){const c=$("#cvWait"),s=c.closest(".slide");const W={HHH:14,HHT:8,HTH:10,HTT:8,THH:8,THT:10,TTH:8,TTT:14};
+ const st=steps("s02",["eight","race","wait","gap"],{wait(){count($("#n2a"),14,{dur:1300});count($("#n2b"),8,{dur:1300})},enter(){$("#n2a").textContent="0";$("#n2b").textContent="0"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:30,r:8,t:24,b:40},n=8,gw=(w-m.l-m.r)/n,base=h-m.b;
+  const kw=prog(st.wait,1600,ease.inOut),Ymax=mix(1/8*1.6,16,kw),Y=v=>base-v/Ymax*(base-m.t);
+  F(g,10.5);if(kw<.5){[0,.125].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v?"1/8":"0",m.l-5,Y(v)+4,COL.lab,"right")})}else{[0,4,8,12,16].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v,m.l-5,Y(v)+4,COL.lab,"right")})}
+  SEQ.forEach((q,i)=>{const x=m.l+gw*i+gw*.16,bw=gw*.68,k=prog(st.eight+i*110,700,ease.back);if(st.eight<0)return;
+   const v=mix(1/8,W[q],kw)*cl(k,0,1.05),col=kw>.5?(W[q]===14?COL.h:W[q]===10?COL.soft:COL.you):"rgba(200,203,210,.55)";
+   g.fillStyle=col;rr(g,x,Y(v),bw,base-Y(v),3);g.fill();
+   const r=Math.min(bw/2.2,7.5);for(let j=0;j<3;j++)coin(g,x+bw/2,base+10+j*(r*2+1.5)-(j?0:0),r,q[j]);
+   if(kw>.9){F(g,11,800);T(g,W[q],x+bw/2,Y(W[q])-5,col,"center")}});
+  F(g,11.5,700);T(g,kw>.5?"average flips until it shows up":"chance in any three flips",m.l,12,COL.soft);
+  if(st.race>=0&&kw<.1){const k=prog(st.race,600);g.globalAlpha=k;F(g,13,800);T(g,"so a race is 50/50 … right?",w/2,Y(.125)-14,COL.them,"center");g.globalAlpha=1}
+  if(st.gap>=0){const p=.5+.5*Math.sin(t*4);[0,7].forEach(i=>{g.strokeStyle=COL.h;g.globalAlpha=.3+.5*p;rr(g,m.l+gw*i+gw*.08,Y(14)-18,gw*.84,base-Y(14)+18,6);g.stroke()});g.globalAlpha=1}
+ })})();
+
+/* s03: a scripted flip stream: H T H H — T H H completes before any H H H can */
+(function(){const c=$("#cvStream"),s=c.closest(".slide");const st=steps("s03",["stream","tail","doom","seven"]);
+ const FL="HHTHH".split("");
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.seven>=0){/* 8 possible starts; only H H H wins for the friend */const k=prog(st.seven,900);const cols=w<500?2:4,rows=8/cols,cw=w/cols,ch=Math.min(h/rows,64),r=Math.min(ch*.26,cw/9);
+   SEQ.forEach((q,i)=>{const cx=(i%cols)*cw+cw/2,cy=Math.floor(i/cols)*ch+ch/2+(h-ch*rows)/2,ki=cl(k*8-i*.6);g.globalAlpha=ki;const win=q!=="HHH";
+    g.strokeStyle=win?COL.you:COL.them;g.lineWidth=2;rr(g,cx-cw*.44,cy-ch*.42,cw*.88,ch*.84,8);g.stroke();g.lineWidth=1;
+    for(let j=0;j<3;j++)coin(g,cx-cw*.3+j*(r*2.3),cy,r,q[j],1,ki);F(g,11,800);T(g,win?"you":"friend",cx+cw*.4,cy+4,win?COL.you:COL.them,"right")});g.globalAlpha=1;return}
+  const n=FL.length,r=Math.min(w/(n*2.6),h*.13),gap=r*2.5,x0=w/2-(n-1)*gap/2,cy=h*.42;
+  const shown=st.stream<0?0:reduce?n:Math.min(n,Math.floor((now()-st.stream)/700)+1);
+  for(let i=0;i<n;i++){if(i>=shown){g.strokeStyle="rgba(255,255,255,.12)";g.beginPath();g.arc(x0+i*gap,cy,r,0,7);g.stroke();continue}
+   const kf=reduce?1:cl((now()-st.stream-i*700)/400);coin(g,x0+i*gap,cy,r,FL[i],Math.cos((1-kf)*Math.PI*3))}
+  F(g,11.5,700);T(g,"flips so far",x0-r,cy-r-14,COL.lab);
+  if(st.tail>=0){const k=prog(st.tail,700);g.globalAlpha=k;g.strokeStyle=COL.you;g.lineWidth=3;g.beginPath();g.arc(x0+2*gap,cy,r+6,0,7);g.stroke();g.lineWidth=1;F(g,12,800);T(g,"one tails",x0+2*gap,cy+r+24,COL.you,"center");g.globalAlpha=1}
+  if(st.doom>=0){const k=prog(st.doom,900);g.globalAlpha=k;g.fillStyle="rgba(52,211,153,.16)";rr(g,x0+2*gap-r-8,cy-r-8,gap*2+2*r+16,2*r+16,r);g.fill();
+   F(g,w<500?12:14,800);T(g,"T H H done first",x0+3*gap,cy+r+46,COL.you,"center");
+   F(g,w<500?11:12.5,700);T(g,"any H H H from here needs a T before it",w/2,h-10,COL.soft,"center");g.globalAlpha=1}
+ })})();
+
+/* s04: a 4-state chain (last two flips) with a token hopping, plus win exits */
+(function(){const c=$("#cvChain"),s=c.closest(".slide");let tok={st:"HH",t:0},trail=[];const R=rng(11);
+ const st=steps("s04",["chain","conway","sim"],{chain(){count($("#n4a"),56,{dur:1300})},sim(){count($("#n4b"),8,{dur:1300,suf:"M"});count($("#n4c"),0.62,{dur:1300,dec:2})},enter(){$("#n4a").textContent="0";$("#n4b").textContent="0";$("#n4c").textContent="0"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const k=prog(st.chain,1200);
+  const P={HH:[.22,.28],HT:[.78,.28],TH:[.22,.74],TT:[.78,.74]},X=p=>[p[0]*w,p[1]*h],r=Math.min(w,h)*.1;
+  const ed=[["HH","HT"],["HT","TH"],["HT","TT"],["TH","HH"],["TH","HT"],["TT","TH"]];
+  g.globalAlpha=k;ed.forEach(([a,b])=>{const[x0,y0]=X(P[a]),[x1,y1]=X(P[b]);line(g,x0,y0,x1,y1,"rgba(200,203,210,.25)",1.5)});
+  Object.entries(P).forEach(([n,p])=>{const[x,y]=X(p);g.fillStyle="#17181c";g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=n===tok.st?COL.you:"rgba(255,255,255,.25)";g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.lineWidth=1;
+   coin(g,x-r*.38,y,r*.34,n[0]);coin(g,x+r*.38,y,r*.34,n[1])});
+  g.globalAlpha=1;F(g,11,700);if(k>0)T(g,"state = the last two flips",w/2,12,COL.soft,"center");
+  if(k>.6&&!reduce&&now()-tok.t>650){const nx=tok.st[1]+(R()<.5?"H":"T");trail.push({a:tok.st,b:nx,t:now()});tok={st:nx,t:now()};if(trail.length>6)trail.shift()}
+  trail.forEach(q=>{const a=cl((now()-q.t)/650),[x0,y0]=X(P[q.a]),[x1,y1]=X(P[q.b]);if(a<1)dot(g,mix(x0,x1,ease.inOut(a)),mix(y0,y1,ease.inOut(a)),5,COL.you)});
+  if(st.conway>=0){const kk=prog(st.conway,900);g.globalAlpha=kk;g.fillStyle="rgba(5,5,6,.88)";rr(g,w/2-112,h/2-15,224,30,15);g.fill();F(g,w<500?11:12,800);T(g,"Conway: same 56 answers",w/2,h/2+4,COL.h,"center");g.globalAlpha=1}
+ })})();
+
+/* s05: rule demo on top, then 8 bars of exact win odds */
+(function(){const c=$("#cvBars"),s=c.closest(".slide");const st=steps("s05",["rule","bars","avg"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=Math.min(64,h*.3);
+  /* rule demo: friend H T H -> switch the middle (T->H), put it in front of their first two: H H T */
+  const kr=prog(st.rule,2600,ease.inOut),r=Math.min(13,top*.22,w/34),gp=r*2.35,demo="HTH",y=top*.62;
+  const gL=w/2-gp*4.3,gR=w/2+gp*1.3;F(g,10.5,700);T(g,"friend",gL+gp,y-r-7,COL.them,"center");for(let j=0;j<3;j++)coin(g,gL+j*gp,y,r,demo[j],1,st.rule>=0&&j===1&&kr<1?.35:1);
+  if(st.rule>=0){const sw="H",a=cl(kr*1.8),b=cl(kr*2.2-1.2);T(g,"you",gR+gp,y-r-7,COL.you,"center");
+   line(g,gL+gp*2+r+8,y,gR-r-10,y,"rgba(200,203,210,.35)",1.5,[4,4]);
+   const mx=mix(gL+gp,gR,ease.inOut(a)),my=y-Math.sin(a*Math.PI)*r*1.6;coin(g,mx,my,r,a>.5?sw:"T",Math.cos(a*Math.PI*2));
+   g.globalAlpha=b;coin(g,gR+gp,y,r,demo[0]);coin(g,gR+gp*2,y,r,demo[1]);g.globalAlpha=1;
+   if(b>.5){F(g,10.5,800);g.globalAlpha=(b-.5)*2;T(g,"wins 2 in 3",Math.min(w-4,gR+gp*2+r+8),y+4,COL.you,gR+gp*2+r+80>w?"right":"left");g.globalAlpha=1}}
+  /* bars */
+  const m={l:30,r:8,t:top+14,b:36},gw=(w-m.l-m.r)/8,base=h-m.b,Y=v=>base-v*(base-m.t);
+  if(st.bars>=0){F(g,10);[.5,.75,1].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid,1,v===.5?[3,3]:null);T(g,Math.round(v*100)+"%",m.l-4,Y(v)+4,COL.lab,"right")});
+   SEQ.forEach((q,i)=>{const p=pB(q,best(q)),k=prog(st.bars+i*140,900,ease.back),x=m.l+gw*i+gw*.14,bw=gw*.72,v=p*cl(k,0,1.04);
+    g.fillStyle=COL.you;g.globalAlpha=.35+.65*((p-.6)/.3);rr(g,x,Y(v),bw,base-Y(v),3);g.fill();g.globalAlpha=1;
+    const fr={0.875:"7/8",0.75:"3/4"}[p]||"2/3";if(k>.8){F(g,w<500?10:11.5,800);T(g,fr,x+bw/2,Y(p)-5,COL.you,"center")}
+    const rc=Math.min(bw/2.4,6.5);for(let j=0;j<3;j++)coin(g,x+bw/2,base+9+j*(rc*2+1),rc,q[j])});
+   if(st.avg>=0){const ka=prog(st.avg,900),ya=Y(71/96);g.globalAlpha=ka;line(g,m.l,ya,mix(m.l,w-m.r,ka),ya,COL.soft,2,[6,4]);g.fillStyle="rgba(5,5,6,.85)";rr(g,w/2-50,ya+5,100,18,9);g.fill();F(g,11,800);T(g,"average 74%",w/2,ya+18,"#fff","center");g.globalAlpha=1}}
+ })})();
+
+/* s06: the four-way loop, arrows from winner to loser, a glow running round it */
+(function(){const c=$("#cvLoop"),s=c.closest(".slide");const st=steps("s06",["loop","round","second"]);
+ const L=[["THH","HHT","3 to 1"],["TTH","THH","2 to 1"],["HTT","TTH","3 to 1"],["HHT","HTT","2 to 1"]];
+ const node=["HHT","THH","TTH","HTT"];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cx=w/2,cy=h/2,ax=Math.min(w*.33,h*.75),ay=h*.34,r=Math.min(12,w/30,h/14);
+  const P=[[cx-ax,cy-ay],[cx+ax,cy-ay],[cx+ax,cy+ay],[cx-ax,cy+ay]],pos=q=>P[node.indexOf(q)];
+  const run=st.round>=0&&!reduce?((now()-st.round)/1000*.35)%1:-1;
+  L.forEach(([win,lose,od],i)=>{const k=prog(st.loop+i*900,800);if(k<=0)return;const a=pos(win),b=pos(lose);
+   const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,pad=dy===0?r*4.4:r*2.2,s0=pad,e0=d-pad,ex=a[0]+ux*mix(s0,e0,k),ey=a[1]+uy*mix(s0,e0,k);
+   line(g,a[0]+ux*s0,a[1]+uy*s0,ex,ey,COL.you,2.5);g.fillStyle=COL.you;g.beginPath();g.moveTo(ex,ey);g.lineTo(ex-ux*10-uy*6,ey-uy*10+ux*6);g.lineTo(ex-ux*10+uy*6,ey-uy*10-ux*6);g.fill();
+   if(run>=0){const seg=run*4,j=Math.floor(seg);if(j===i){const f=seg-j;dot(g,mix(a[0]+ux*s0,a[0]+ux*e0,f),mix(a[1]+uy*s0,a[1]+uy*e0,f),6,"#fff")}}
+   if(k>.7){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;g.fillStyle="rgba(5,5,6,.92)";rr(g,mx-31,my-10,62,20,10);g.fill();F(g,10.5,800);T(g,od,mx,my+4,COL.soft,"center")}});
+  if(st.loop>=0)node.forEach(q=>{const[x,y]=pos(q);g.fillStyle="#121316";rr(g,x-r*3.6,y-r*1.5,r*7.2,r*3,r*1.5);g.fill();g.strokeStyle="rgba(255,255,255,.2)";g.stroke();for(let j=0;j<3;j++)coin(g,x-r*2.2+j*r*2.2,y,r,q[j])});
+  if(st.second>=0){const k=prog(st.second,900);g.globalAlpha=k;F(g,w<500?11.5:14,800);T(g,"no pattern is safe",cx,cy+5,COL.them,"center");g.globalAlpha=1}
+ })})();
+
+/* s07: 40 ten-game nights at a dollar a game, win chance 71/96 */
+(function(){const c=$("#cvMoney"),s=c.closest(".slide");const R=rng(24),p=71/96,NI=40;const runs=Array.from({length:NI},()=>{let b=0;const a=[0];for(let i=0;i<10;i++){b+=R()<p?1:-1;a.push(b)}return a});
+ const st=steps("s07",["bet","lines","spot"],{lines(){count($("#n7a"),48,{dur:1300});count($("#n7b"),91,{dur:1300,suf:"%"})},spot(){count($("#n7c"),28,{dur:1100})},enter(){["#n7a","#n7b","#n7c"].forEach(q=>$(q).textContent="0")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:34,r:10,t:14,b:22},X=i=>m.l+i/10*(w-m.l-m.r),Y=v=>m.t+(10-v)/16*(h-m.t-m.b);
+  F(g,10.5);[-5,0,5,10].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v?COL.grid:"rgba(255,255,255,.3)");T(g,(v>0?"+$":v<0?"−$":"$")+Math.abs(v),m.l-5,Y(v)+4,COL.lab,"right")});
+  [0,5,10].forEach(i=>T(g,i?"game "+i:"start",X(i),h-6,COL.lab,i===10?"right":i?"center":"left"));
+  if(st.bet>=0){const k=prog(st.bet,900);g.globalAlpha=k;coin(g,X(0)+16,Y(-3.6),11,"H",Math.cos(t*5));coin(g,X(0)+42,Y(-3.6),11,"T",Math.cos(t*5+1));F(g,11.5,700);T(g,"$1 a game, even money",X(0)+60,Y(-3.6)+4,COL.soft);g.globalAlpha=1}
+  if(st.lines<0)return;const k=reduce?10:cl((now()-st.lines)/5000)*10;
+  runs.forEach((a,j)=>{const end=a[10];g.strokeStyle=end>0?"rgba(52,211,153,.55)":"rgba(248,113,113,.7)";g.lineWidth=1.4;g.beginPath();
+   for(let i=0;i<=Math.floor(k);i++){const y=Y(a[i]+(j%9-4)*.1);i?g.lineTo(X(i),y):g.moveTo(X(i),y)}if(k<10){const i=Math.floor(k),f=k-i;g.lineTo(X(k),Y(mix(a[i],a[i+1],f)+(j%9-4)*.1))}g.stroke()});g.lineWidth=1;
+  if(k>=10){const up=runs.filter(a=>a[10]>0).length;g.fillStyle="rgba(5,5,6,.85)";rr(g,X(0)+2,Y(9.6)-13,w<500?190:230,20,10);g.fill();F(g,11,800);T(g,up+" of "+NI+" nights ahead · exact 91%",X(0)+10,Y(9.6)+1,COL.you)}
+ })})();
+
+/* s08: a real deal: cards flip, piles go to whoever's pattern shows up (friend RRB vs you BRR) */
+(function(){const c=$("#cvCards"),s=c.closest(".slide");const st=steps("s08",["deal","sim","win"]);
+ const R=rng(5);const d=[...Array(26).fill("R"),...Array(26).fill("B")];for(let i=51;i>0;i--){const j=Math.floor(R()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+ const A="RRB",B="BRR";const ev=[];{let q="",me=0,fr=0;d.forEach((x,i)=>{q+=x;if(q.endsWith(B)){me++;ev.push({i,who:"you",me,fr});q=""}else if(q.endsWith(A)){fr++;ev.push({i,who:"them",me,fr});q=""}})}
+ const ODDS=[["RRR",.995],["RRB",.936],["RBR",.804],["RBB",.883],["BRR",.882],["BRB",.802],["BBR",.935],["BBB",.995]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.win>=0){const m={l:30,r:8,t:34,b:34},gw=(w-m.l-m.r)/8,base=h-m.b,Y=v=>base-(v-.5)/.5*(base-m.t);
+   F(g,10);[.5,.75,1].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,Math.round(v*100)+"%",m.l-4,Y(v)+4,COL.lab,"right")});
+   F(g,11.5,700);T(g,"you win, by their pick",m.l,12,COL.soft);
+   ODDS.forEach(([q,p],i)=>{const k=prog(st.win+i*120,800,ease.back),x=m.l+gw*i+gw*.14,bw=gw*.72,v=mix(.5,p,cl(k,0,1.03));g.fillStyle=COL.card;rr(g,x,Y(v),bw,base-Y(v),3);g.fill();
+    if(k>.8){F(g,w<500?9.5:11,800);T(g,Math.round(p*100)+"",x+bw/2,Y(p)-5,COL.card,"center")}
+    const cw=Math.min(bw/3.4,9);for(let j=0;j<3;j++){g.fillStyle=q[j]==="R"?"#e5484d":"#e6e7ea";rr(g,x+bw/2-cw*1.7+j*cw*1.2,base+8,cw,cw*1.4,2);g.fill()}});
+   const ka=prog(st.win+1200,800),ya=Y(.904);g.globalAlpha=ka;line(g,m.l,ya,w-m.r,ya,"#fff",1.5,[6,4]);F(g,11,800);T(g,"avg 90%",w-m.r-4,ya-6,"#fff","right");g.globalAlpha=1;return}
+  const cols=13,cw=Math.min((w-20)/cols*.78,26),chh=cw*1.42,gx=(w-cols*cw/.78)/2,gy=26;const shown=st.deal<0?0:reduce?52:Math.min(52,Math.floor((now()-st.deal)/150));
+  let owner=new Array(52).fill(null),last=-1;ev.forEach(e=>{if(e.i<shown){for(let k=last+1;k<=e.i;k++)owner[k]=e.who;last=e.i}});
+  for(let i=0;i<52;i++){const x=gx+(i%cols)*cw/.78,y=gy+Math.floor(i/cols)*(chh+8);if(i>=shown){g.strokeStyle="rgba(255,255,255,.1)";rr(g,x,y,cw,chh,3);g.stroke();continue}
+   g.fillStyle=d[i]==="R"?"#e5484d":"#e6e7ea";g.globalAlpha=owner[i]?.35:1;rr(g,x,y,cw,chh,3);g.fill();g.globalAlpha=1;
+   if(owner[i]){g.strokeStyle=owner[i]==="you"?COL.you:COL.them;g.lineWidth=2;rr(g,x-1,y-1,cw+2,chh+2,4);g.stroke();g.lineWidth=1}}
+  const e=[...ev].reverse().find(e=>e.i<shown)||{me:0,fr:0};const yb=gy+4*(chh+8)+18;
+  F(g,w<500?12:14,800);T(g,"friend R R B: "+e.fr,w*.27,yb,COL.them,"center");T(g,"you B R R: "+e.me,w*.73,yb,COL.you,"center");
+  if(st.sim>=0){const k=prog(st.sim,800);g.globalAlpha=k;F(g,11.5,700);T(g,"× 100,000 decks for each of 8 picks",w/2,Math.min(h-6,yb+22),COL.card,"center");g.globalAlpha=1}
+ })})();
+
+/* s09 minis: a wobbly coin, 4-flip bar, a lock */
+(function(){const s=$("#s09"),st=steps("s09",["fair","four","know"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k1=prog(st.fair,800);coin(g,h/2,h/2,h/2-4,"H",reduce?1:Math.cos(t*4));g.fillStyle="#23252c";rr(g,h+12,h*.38,w-h-16,h*.24,4);g.fill();const bias=.5+(st.fair>=0&&!reduce?.12*Math.sin(t*1.6):0);g.fillStyle=COL.h;rr(g,h+12,h*.38,(w-h-16)*bias*k1,h*.24,4);g.fill();
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const k2=prog(st.four,1200);[[3,2/3,COL.you],[4,9/14,COL.card]].forEach(([n,v,cc],i)=>{const y=4+i*(h/2);g.fillStyle="#23252c";rr(g,52,y,w-56,h/2-8,4);g.fill();g.fillStyle=cc;rr(g,52,y,(w-56)*v*k2,h/2-8,4);g.fill();F(g,Math.min(10,h/3),700);T(g,n+" flips",0,y+h/4-1,COL.lab)});
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const k3=prog(st.know,1000);coin(g,w*.3,h/2,h*.36,"T",reduce?1:Math.cos(t*3));line(g,w*.42,h/2,w*.58,h/2,COL.soft,2);F(g,h*.5,800);T(g,k3>.5?"2nd":"1st",w*.72,h*.68,k3>.5?COL.them:COL.you,"center");
+ })})();
+
+steps("s10",["b1","b2","b3"]);
+
+/* tool preview: felt table with a pick, a counter-pick and a running flip strip */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["pick","odds","play","btn"]);const R=rng(77);let fl=[],last=0;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#123d2f";rr(g,0,0,w,h,6);g.fill();g.strokeStyle="#c9a227";g.lineWidth=2;rr(g,5,5,w-10,h-10,4);g.stroke();g.lineWidth=1;const p=16;
+  g.font="800 "+Math.min(22,w*.05)+"px Inter";T(g,"COIN DUEL",p,p+18,"#efe6d2");F(g,10.5,700);T(g,"THREE FLIPS",w-p,p+14,"#c9a227","right");
+  const r=Math.min(h*.085,w*.04,16),y1=p+28+r*1.3,y2=y1+r*2.7;F(g,11,700);T(g,"THEY PICK",p,y1+4,"#d8cfb8");T(g,"YOU PICK",p,y2+4,"#d8cfb8");const x0=p+88;
+  for(let j=0;j<3;j++)coin(g,x0+j*r*2.4,y1,r,"HHH"[j]);
+  if(st.odds>=0){for(let j=0;j<3;j++)coin(g,x0+j*r*2.4,y2,r,"THH"[j]);g.font="800 "+Math.min(28,h*.14)+"px Inter";T(g,"7 in 8",x0+r*8,y2+r*.5,"#7ee0a8")}
+  if(st.play>=0&&!reduce&&now()-last>500){fl.push(R()<.5?"H":"T");last=now();if(fl.length>Math.floor((w-2*p)/(r*1.6)))fl=[]}
+  const y3=Math.max(y2+r*2.3,h-p-r*.6);if(y3+r*.7<h-6)fl.forEach((f,i)=>coin(g,p+r*.7+i*r*1.6,y3,r*.7,f));
+ })})();
+})();
+</script>
+</body>
+</html>

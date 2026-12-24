@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123d2f">
+<title>Coin Duel · always pick second</title>
+<meta name="description" content="Penney's game helper. Enter your friend's pattern of coin flips (or card colours) and Coin Duel gives you the counter-pick, its exact odds, and a scoreboard for the duel.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+:root{color-scheme:dark;--felt:#123d2f;--felt2:#0e3226;--felt3:#174a39;--cream:#efe6d2;--dim:#b7b29e;--brass:#c9a227;--red:#e5484d;--win:#7ee0a8;--lose:#f2918a;--h:#e7b93a;--t:#8fc9e8}
+html{scroll-snap-type:none;background:var(--felt)}
+body{background:var(--felt);color:var(--cream);padding:max(20px,3svh) max(16px,4vw) 70px;margin:0}
+.in{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top a{color:var(--dim);text-decoration:none;font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.head{border-bottom:3px double var(--brass);padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+h1{font-size:clamp(52px,13vw,124px);font-weight:900;letter-spacing:-.055em;line-height:.84;text-transform:uppercase;color:var(--cream)}
+h1 span{color:var(--brass)}
+.tag{font:800 10.5px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);border:2px solid var(--brass);border-radius:50%;width:86px;height:86px;display:grid;place-items:center;text-align:center;flex:none;transform:rotate(-9deg)}
+.lead{color:var(--cream);max-width:640px;margin:14px 0 18px;font-size:16.5px}
+.form{border-top:1.5px solid var(--brass)}
+.f{padding:12px 0;border-bottom:1px solid rgba(201,162,39,.35);display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.f .lb{font:700 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{border:1.5px solid var(--cream);background:none;color:var(--cream);border-radius:2px;min-height:42px;padding:6px 12px;font:700 13.5px/1.1 Inter,sans-serif}
+.chip small{display:block;font:600 10.5px/1.2 var(--mono);color:var(--dim);margin-top:2px}
+.chip.on{background:var(--cream);color:var(--felt)}
+.chip.on small{color:#4d5a4f}
+.slots{display:flex;gap:8px}
+.cn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--mono);color:#14130f;border:0;box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.35);flex:none}
+.cn.H{background:var(--h)} .cn.T{background:var(--t)}
+.cn.R{background:var(--red);color:#fff;border-radius:5px;width:38px;height:52px} .cn.B{background:#e9e9e4;color:#141414;border-radius:5px;width:38px;height:52px}
+.cn.sm{width:30px;height:30px;font-size:12.5px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)} .cn.sm.R,.cn.sm.B{width:24px;height:33px}
+.hint{font:600 11.5px/1.3 var(--mono);color:var(--dim);margin-top:6px}
+.ans{border:2px solid var(--brass);padding:16px 16px 14px;background:var(--felt2)}
+.ans .k{font:700 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ans .you{display:flex;gap:9px;margin:10px 0 12px}
+.ans .you .cn{width:58px;height:58px;font-size:23px} .ans .you .cn.R,.ans .you .cn.B{width:44px;height:62px}
+.big{font:900 clamp(40px,9vw,72px)/.95 Inter,sans-serif;letter-spacing:-.05em;color:var(--win);font-variant-numeric:tabular-nums}
+.big small{font:700 15px/1.2 Inter,sans-serif;letter-spacing:0;color:var(--cream);display:block;margin-top:6px}
+.why{font-size:14.5px;line-height:1.45;margin-top:10px;color:var(--cream)}
+.why b{color:var(--brass)}
+.tbl{margin-top:16px}
+.tbl h3{font:700 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr) 54px;gap:10px;align-items:center;padding:4px 0;border-bottom:1px dashed rgba(201,162,39,.2)}
+.tr .cs{display:flex;gap:3px}
+.bar{height:10px;background:rgba(239,230,210,.1);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--dim)}
+.tr.best .bar i{background:var(--win)} .tr.bad .bar i{background:var(--lose)}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--cream);opacity:.5}
+.tr b{font:800 13px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.duel{margin-top:28px;border-top:3px double var(--brass);padding-top:16px}
+.wh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.wh h2{font-size:clamp(24px,4.4vw,36px);font-weight:900;letter-spacing:-.04em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#cv{display:block;width:100%;height:210px;background:var(--felt3);border:1.5px solid rgba(201,162,39,.6)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--cream);background:var(--cream);color:var(--felt);border-radius:2px;min-height:46px;padding:0 16px;font:800 14px/1 Inter,sans-serif;white-space:nowrap}
+.btn.l{background:none;color:var(--cream)}
+.btn.g{background:var(--brass);border-color:var(--brass);color:#1d1606}
+.score{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--cream)}
+.score div{padding:10px 12px}
+.score div+div{border-left:1.5px solid var(--cream)}
+.score span{display:block;font:700 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.score b{display:block;font:900 clamp(26px,6vw,40px)/1 Inter,sans-serif;letter-spacing:-.04em;margin-top:5px;font-variant-numeric:tabular-nums}
+.stake{display:flex;align-items:center;gap:10px;margin-top:10px;font:700 12px/1.2 var(--mono);color:var(--dim)}
+.stake input{flex:1;accent-color:var(--brass)}
+.stake output{font:800 16px/1 Inter,sans-serif;color:var(--cream);min-width:3.4ch;text-align:right}
+.log{font:600 12px/1.45 var(--mono);color:var(--dim);margin-top:8px;min-height:2.9em}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.msg{font:700 13px/1.3 var(--mono);color:var(--win)}
+.how{color:var(--dim);font-size:14px;line-height:1.55;margin-top:28px;max-width:820px}.how b,.how a{color:var(--cream)}
+@media (max-width:460px){.f{grid-template-columns:72px minmax(0,1fr);gap:10px}.f .lb{letter-spacing:.02em}.chip{padding:6px 9px;font-size:13px}.seg{gap:6px}.tag{display:none}.cn{width:42px;height:42px;font-size:17px}.slots{gap:6px}.btn{padding:0 12px;font-size:13.5px}}
+@media (min-width:900px){
+ .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:6px}
+ .stage{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}#cv{height:260px}
+}
+</style>
+</head>
+<body>
+<div class="in">
+ <div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-24/">Watch the brief</a></div>
+ <div class="head"><h1>Coin<br><span>Duel</span></h1><p class="tag">Pick<br>second</p></div>
+ <p class="lead">Let your friend choose a pattern first. Tap it in here, and you get the pattern that beats it, the exact odds, and a scoreboard for the duel.</p>
+ <div class="main">
+ <div>
+  <div class="form">
+   <div class="f"><span class="lb">Game</span><div class="seg" id="mode"><button type="button" class="chip" data-m="c3">Coin<small>3 flips</small></button><button type="button" class="chip" data-m="c4">Coin<small>4 flips</small></button><button type="button" class="chip" data-m="k3">Cards<small>red / black</small></button></div></div>
+   <div class="f"><span class="lb">They pick</span><div><div class="slots" id="slots"></div><p class="hint">Tap a coin to turn it over.</p></div></div>
+   <div class="f"><span class="lb">Quick</span><div class="seg" id="pre"></div></div>
+  </div>
+ </div>
+ <div>
+  <div class="ans">
+   <p class="k">You pick</p>
+   <div class="you" id="you"></div>
+   <p class="big" id="odds">–</p>
+   <p class="why" id="why"></p>
+  </div>
+  <div class="tbl"><h3 id="tblH">Every reply you could make</h3><div id="tbl"></div></div>
+ </div>
+ </div>
+
+ <div class="duel">
+  <div class="wh"><h2>Play the duel</h2><div class="btns" id="flipBtns"></div></div>
+  <div class="stage">
+   <div><canvas id="cv"></canvas><p class="log" id="log"></p></div>
+   <div>
+    <div class="score"><div><span>You</span><b id="sY">0</b></div><div><span>Them</span><b id="sT">0</b></div><div><span>Net</span><b id="sN">$0</b></div></div>
+    <div class="stake"><label for="stk">Stake</label><input type="range" id="stk" min="0" max="10" step="1"><output id="stkO">$1</output></div>
+    <div class="btns" style="margin-top:12px"><button type="button" class="btn l" id="fast">Play 100 fast games</button></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="acts"><button type="button" class="btn" id="share">Share the challenge</button><button type="button" class="btn l" id="reset">Start over</button><span class="msg" id="msg"></span></div>
+
+ <p class="how"><b>How it works.</b> This is Penney's game. Two patterns race; you flip until one of them shows up, and whoever's pattern lands first wins. The odds come from John Conway's formula, which counts how each pattern overlaps itself and the other one, and match an exact solution of the game and 8 million simulated games. For three flips the counter-pick is always the same rule: take their middle flip, switch it, and put it in front of their first two. For four flips it searches all 15 replies. The card version (Humble and Nishiyama) uses a shuffled 52-card deck, red for heads and black for tails: each time a pattern shows up, its player takes the pile, and more piles wins; those odds come from 4,000 simulated deals per reply and ties count as not winning. With a real coin, tap Heads or Tails after each toss. The score and settings are saved on this device. From the <a href="/present/2026-12-24/">24 December brief</a>.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k;
+const KEY="coin-duel";
+const DEF={m:"c3",p:"HHH",y:0,t:0,net:0,stk:1};
+let S={...DEF};
+try{const q=new URLSearchParams(location.search);const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(S,v);if(q.has("p")){S.m=q.get("m")||"c3";S.p=(q.get("p")||"").toUpperCase()}}catch(e){}
+const N=()=>S.m==="c4"?4:3,cards=()=>S.m==="k3";
+const fix=()=>{if(!["c3","c4","k3"].includes(S.m))S.m="c3";S.p=String(S.p).replace(/R/g,"H").replace(/B/g,"T").replace(/[^HT]/g,"");while(S.p.length<N())S.p+="H";S.p=S.p.slice(0,N());S.stk=cl(Math.round(+S.stk||0),0,10);["y","t","net"].forEach(k=>S[k]=+S[k]||0)};fix();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const face=c=>cards()?(c==="H"?"R":"B"):c,lab=c=>cards()?(c==="H"?"red":"black"):(c==="H"?"heads":"tails");
+const cnHTML=(seq,sm)=>seq.split("").map(c=>`<span class="cn ${face(c)}${sm?" sm":""}">${face(c)}</span>`).join("");
+
+/* ---- Conway's leading numbers: exact chance that b shows up before a ---- */
+const corr=(a,b)=>{let s=0;const n=a.length;for(let k=1;k<=n;k++)if(a.slice(n-k)===b.slice(0,k))s+=2**(k-1);return s};
+const pB=(a,b)=>{const x=corr(a,a)-corr(a,b),y=corr(b,b)-corr(b,a);return x/(x+y)};
+const all=n=>Array.from({length:2**n},(_,i)=>i.toString(2).padStart(n,"0").replace(/0/g,"H").replace(/1/g,"T"));
+const frac=p=>{for(let d=2;d<=64;d++){const n=Math.round(p*d);if(Math.abs(n/d-p)<1e-9)return n+" in "+d}return Math.round(p*100)+"%"};
+/* ---- card version: simulated deals (seeded so numbers stay put) ---- */
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=R=>{const d=[];for(let i=0;i<52;i++)d.push(i<26?"H":"T");for(let i=51;i>0;i--){const j=Math.floor(R()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d};
+const cache={};
+function cardOdds(a,b){const k=a+b;if(cache[k])return cache[k];const R=rng(a.length*97+parseInt(a.replace(/H/g,"0").replace(/T/g,"1"),2)*13+parseInt(b.replace(/H/g,"0").replace(/T/g,"1"),2));let W=0,L=0,Tt=0;const n=4000;
+ for(let g=0;g<n;g++){const d=shuffle(R);let q="",ma=0,mb=0;for(const c of d){q+=c;if(q.endsWith(b)){mb++;q=""}else if(q.endsWith(a)){ma++;q=""}}if(mb>ma)W++;else if(mb<ma)L++;else Tt++}
+ return cache[k]={w:W/n,t:Tt/n,l:L/n}}
+function replies(){const a=S.p;return all(N()).filter(b=>b!==a).map(b=>{if(cards()){const o=cardOdds(a,b);return{b,p:o.w,tie:o.t}}return{b,p:pB(a,b)}}).sort((x,y)=>y.p-x.p)}
+
+/* ---- UI ---- */
+let R=[],bestB="";
+function pre(){const P=N()===4?["HHHH","HTHT","HHTT","THHT"]:["HHH","HTH","HHT","TTH"];
+ $("#pre").innerHTML=P.map(q=>`<button type="button" class="chip${q===S.p?" on":""}" data-p="${q}">${q.split("").map(face).join(" ")}</button>`).join("")+`<button type="button" class="chip" data-p="rand">Random</button>`}
+function render(){fix();$$("#mode .chip").forEach(b=>b.classList.toggle("on",b.dataset.m===S.m));
+ $("#slots").innerHTML=S.p.split("").map((c,i)=>`<button type="button" class="cn ${face(c)}" data-i="${i}" aria-label="Flip ${i+1}: ${lab(c)}">${face(c)}</button>`).join("");
+ $(".hint").textContent=cards()?"Tap a card to switch colour.":"Tap a coin to turn it over.";pre();
+ R=replies();bestB=R[0].b;const b=R[0];
+ $("#you").innerHTML=cnHTML(b.b);
+ $("#odds").innerHTML=cards()?`about ${Math.round(b.p*100)}%<small>you win about ${Math.round(b.p*10)} games in 10${b.tie>.004?`, ties ${Math.round(b.tie*100)}%`:""}</small>`:`${frac(b.p)}<small>you win ${(b.p*100).toFixed(1)}% of games · odds ${Math.round(b.p/(1-b.p)*10)/10} to 1</small>`;
+ const a=S.p;const ruleB=({H:"T",T:"H"})[a[1]]+a.slice(0,N()-1);
+ $("#why").innerHTML=N()===3||cards()?`Their middle is <b>${lab(a[1])}</b>. Switch it to <b>${lab(a[1]==="H"?"T":"H")}</b> and put it in front of their first two: <b>${ruleB.split("").map(face).join(" ")}</b>.`
+  :(ruleB===b.b?`Same rule works here: their second ${cards()?"card":"flip"} switched, in front of their first three.`:`For four flips the simple rule gives ${ruleB.split("").map(face).join(" ")} (${(pB(a,ruleB)*100).toFixed(0)}%); the search found a better reply.`);
+ $("#tblH").textContent=`Every reply you could make (${R.length})`;
+ $("#tbl").innerHTML=R.map((r,i)=>`<div class="tr${i===0?" best":r.p<.5?" bad":""}"><span class="cs">${cnHTML(r.b,1)}</span><span class="bar"><i style="width:${(r.p*100).toFixed(1)}%"></i></span><b>${Math.round(r.p*100)}%</b></div>`).join("");
+ flipBtns();newGame();save()}
+function flipBtns(){$("#flipBtns").innerHTML=cards()?`<button type="button" class="btn g" id="fMe">Deal a card</button><button type="button" class="btn l" id="fNew">New deck</button>`
+ :`<button type="button" class="btn g" id="fMe">Flip for me</button><button type="button" class="btn l" id="fH">Real coin: H</button><button type="button" class="btn l" id="fT">Real coin: T</button>`;
+ $("#fMe").onclick=()=>step(Math.random()<.5?"H":"T",true);if($("#fH")){$("#fH").onclick=()=>step("H");$("#fT").onclick=()=>step("T")}if($("#fNew"))$("#fNew").onclick=()=>newGame()}
+
+/* ---- the duel ---- */
+let G=null,anim={t:0,f:"H"};
+function newGame(){G={seq:"",cur:"",done:0,deck:cards()?shuffle(Math.random):null,i:0,my:0,th:0,piles:[]};$("#log").textContent=cards()?"A shuffled deck is ready. Deal cards one at a time.":"Flip until one pattern shows up. Your pattern: "+bestB.split("").join(" ")+".";draw()}
+function score(win){if(win)S.y++;else S.t++;S.net+=win?S.stk:-S.stk;showScore();save()}
+function showScore(){$("#sY").textContent=S.y;$("#sT").textContent=S.t;$("#sN").textContent=(S.net<0?"−$":"$")+Math.abs(S.net);$("#stk").value=S.stk;$("#stkO").textContent="$"+S.stk}
+function step(c,auto){if(G.done)newGame();
+ if(cards()){c=G.deck[G.i++];}
+ G.seq+=c;G.cur+=c;anim={t:performance.now(),f:c};
+ if(cards()){if(G.cur.endsWith(bestB)){G.my++;G.piles.push({who:1,n:G.cur.length});G.cur=""}else if(G.cur.endsWith(S.p)){G.th++;G.piles.push({who:0,n:G.cur.length});G.cur=""}
+  if(G.i>=52){G.done=1;const w=G.my>G.th;if(G.my!==G.th)score(w);$("#log").textContent=G.my===G.th?`Deck done: ${G.my} piles each, a tie. Deal again for a new deck.`:`Deck done: you ${G.my} piles, them ${G.th}. ${w?"You win.":"They win."} Deal again for a new deck.`}
+  else $("#log").textContent=`Card ${G.i} of 52 · piles: you ${G.my}, them ${G.th}`}
+ else{if(G.seq.endsWith(bestB)){G.done=1;score(1);$("#log").textContent=`${bestB.split("").join(" ")} showed up after ${G.seq.length} flips. You win.`}
+  else if(G.seq.endsWith(S.p)){G.done=1;score(0);$("#log").textContent=`${S.p.split("").join(" ")} showed up after ${G.seq.length} flips. They win.`}
+  else $("#log").textContent=`${G.seq.length} flip${G.seq.length>1?"s":""} so far…`}
+ tick()}
+$("#fast").onclick=()=>{let w=0,l=0,ti=0;for(let k=0;k<100;k++){if(cards()){const d=shuffle(Math.random);let q="",a=0,b=0;for(const c of d){q+=c;if(q.endsWith(bestB)){b++;q=""}else if(q.endsWith(S.p)){a++;q=""}}if(b>a){w++;score(1)}else if(b<a){l++;score(0)}else ti++}
+ else{let q="";while(true){q+=Math.random()<.5?"H":"T";if(q.endsWith(bestB)){w++;score(1);break}if(q.endsWith(S.p)){l++;score(0);break}}}}
+ $("#log").textContent=`100 fast games: you won ${w}, they won ${l}${ti?`, ${ti} ties`:""}. Expected about ${Math.round(R[0].p*100)}.`;newGame();$("#log").textContent=`100 fast games: you won ${w}, they won ${l}${ti?`, ${ti} ties`:""}. Expected about ${Math.round(R[0].p*100)}.`};
+
+/* ---- drawing ---- */
+const cv=c=>{const r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return{g,w:r.width,h:r.height}};
+const COLS={H:"#e7b93a",T:"#8fc9e8",R:"#e5484d",B:"#e9e9e4"};
+function piece(g,x,y,r,c,sq=1){const f=face(c),sy=Math.max(.06,Math.abs(sq));g.save();g.translate(x,y);g.scale(1,sy);g.fillStyle=COLS[f];
+ if(cards()){g.beginPath();g.roundRect(-r*.72,-r,r*1.44,r*2,r*.18);g.fill()}else{g.beginPath();g.arc(0,0,r,0,7);g.fill();g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=Math.max(1.5,r*.1);g.beginPath();g.arc(0,0,r*.78,0,7);g.stroke()}
+ if(sy>.35){g.fillStyle=f==="R"?"#fff":"#14130f";g.font="800 "+Math.round(r*(cards()?.8:1))+"px JetBrains Mono";g.textAlign="center";g.textBaseline="middle";g.fillText(f,0,r*.06)}g.restore()}
+function draw(){const{g,w,h}=cv($("#cv"));g.clearRect(0,0,w,h);const now=performance.now(),k=cl((now-anim.t)/550);
+ /* the big coin or card being flipped */
+ const R0=Math.min(h*.26,52),cx=w/2,cy=h*.36;
+ if(G.seq.length){const sq=Math.cos((1-k)*Math.PI*5),lift=Math.sin(k*Math.PI)*h*.12;g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.ellipse(cx,cy+R0+8,R0*(1-.3*Math.sin(k*Math.PI)),6,0,0,7);g.fill();piece(g,cx,cy-lift,R0,anim.f,k<1?sq:1)}
+ else{g.strokeStyle="rgba(239,230,210,.35)";g.setLineDash([6,5]);g.beginPath();cards()?g.roundRect(cx-R0*.72,cy-R0,R0*1.44,R0*2,8):g.arc(cx,cy,R0,0,7);g.stroke();g.setLineDash([]);g.fillStyle="#b7b29e";g.font="700 12px JetBrains Mono";g.textAlign="center";g.fillText(cards()?"deal":"flip",cx,cy+4);g.textAlign="left"}
+ /* the strip of results; the matched pattern glows */
+ const seq=cards()?G.cur:G.seq,r=Math.min(14,w/40),gap=r*2.25,maxN=Math.floor((w-24)/gap),show=seq.slice(-maxN),y=h-r-18,x0=12+r;
+ show.split("").forEach((c,i)=>piece(g,x0+i*gap,y,r*(cards()?.9:1),c));
+ if(G.done&&!cards()){const L=N(),win=G.seq.endsWith(bestB),i0=show.length-L;g.strokeStyle=win?"#7ee0a8":"#f2918a";g.lineWidth=2.5;g.beginPath();g.roundRect(x0+i0*gap-r-5,y-r-5,(L-1)*gap+2*r+10,2*r+10,r+5);g.stroke();g.lineWidth=1}
+ g.font="700 11px JetBrains Mono";g.fillStyle="#b7b29e";g.fillText(cards()?`piles · you ${G.my} · them ${G.th} · ${52-G.i} cards left`:"flips this game",12,16);
+ if(cards()&&G.piles.length){g.textAlign="right";g.fillText("you "+bestB.split("").map(face).join("")+" · them "+S.p.split("").map(face).join(""),w-12,16);g.textAlign="left"}
+ if(k<1)requestAnimationFrame(draw)}
+function tick(){requestAnimationFrame(draw)}
+
+$("#mode").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const m=b.dataset.m;if(m===S.m)return;S.m=m;S.p=N()===4?"HHHH":"HHH";render()});
+$("#slots").addEventListener("click",e=>{const b=e.target.closest(".cn");if(!b)return;const i=+b.dataset.i,a=S.p.split("");a[i]=a[i]==="H"?"T":"H";S.p=a.join("");render()});
+$("#pre").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.p=b.dataset.p==="rand"?Array.from({length:N()},()=>Math.random()<.5?"H":"T").join(""):b.dataset.p;render()});
+$("#stk").addEventListener("input",e=>{S.stk=+e.target.value;$("#stkO").textContent="$"+S.stk;save()});
+$("#reset").onclick=()=>{S={...DEF};try{localStorage.removeItem(KEY)}catch(e){}render();showScore();$("#msg").textContent=""};
+$("#share").onclick=async()=>{const u=location.origin+location.pathname+`?m=${S.m}&p=${S.p}`;const t=`Coin Duel: you pick ${S.p.split("").map(face).join(" ")}, I pick second. Bet I win.`;
+ try{if(navigator.share){await navigator.share({title:"Coin Duel",text:t,url:u});return}await navigator.clipboard.writeText(t+" "+u);$("#msg").textContent="Challenge copied"}catch(e){$("#msg").textContent="Copy this: "+u}};
+addEventListener("resize",draw);
+render();showScore();
+})();
+</script>
+</body>
+</html>
