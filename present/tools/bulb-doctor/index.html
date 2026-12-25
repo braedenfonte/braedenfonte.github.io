@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ead6">
+<title>Bulb Doctor · how fast your mini lights are wearing out</title>
+<meta name="description" content="Tell it your string of mini lights and how many bulbs are out: it shows how much faster the rest are wearing, runs the string forward night by night, prices the season, and walks you to a bad bulb in six checks.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+:root{--paper:#f3ead6;--paper2:#ebe0c7;--ink:#241d14;--ink2:#5b4f3d;--red:#9b1c22;--pine:#1d5a3a;--amber:#c98a00;--rule:#cdbf9f}
+body{background:var(--paper);color:var(--ink);padding:max(22px,4svh) max(16px,5vw) 60px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(80,60,20,.025) 0 1px,transparent 1px 3px);z-index:0}
+.top,.head,#tool,.how{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1120px}
+.top a{color:var(--ink2);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1120px;margin:0 auto 22px}
+.head .kick{color:var(--red)}
+.head h1{font-size:clamp(40px,8.5vw,84px);margin:10px 0;color:var(--ink);letter-spacing:-.04em}
+.head h1 span{color:var(--red)}
+.head .lead{color:var(--ink2);max-width:640px}
+#tool{max-width:1120px;margin:0 auto;display:grid;gap:18px}
+@media (min-width:980px){#tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#pFind{grid-column:1/-1}}
+.panel{background:#fbf6ea;border:1.5px solid var(--ink);border-radius:4px;padding:clamp(16px,3vw,26px);box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:16px;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1.5px dashed var(--rule);padding-bottom:10px}
+.ph h2{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;color:var(--ink)}
+.ph em{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--red);font-style:normal}
+.tq{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:9px}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:40px;font-size:14px;padding:8px 13px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:3px}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:hover{background:var(--paper2)} .chip.on:hover{background:var(--ink)}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vrow output{font:700 20px/1 var(--mono);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--red)}
+.step{display:flex;align-items:center;gap:0;border:1.5px solid var(--ink);border-radius:3px;width:max-content}
+.step button{width:46px;height:44px;font:700 22px/1 var(--mono);color:var(--ink);background:transparent}
+.step output{min-width:64px;text-align:center;font:800 22px/44px var(--mono);border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.g2{grid-template-columns:1fr}}
+.read{background:var(--ink);color:var(--paper);border-radius:3px;padding:18px 18px 14px}
+.read .big{font-size:clamp(26px,4.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.read .big b{color:#ffb347}
+.read .sub{color:#cfc4ab;font-size:14px;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.nums div{border-top:1px solid #4a4134;padding-top:8px}
+.nums p:first-child{font:800 clamp(20px,3.6vw,28px)/1 var(--mono);color:#fff}
+.nums p:last-child{font-size:12px;color:#cfc4ab;margin-top:4px}
+canvas{display:block;width:100%}
+#cvStr{height:64px}
+#cvRun{height:200px;background:#fffaf0;border:1px solid var(--rule);border-radius:3px}
+.legend{display:flex;gap:16px;font:600 12px/1 var(--mono);color:var(--ink2);flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cost div{border:1.5px solid var(--ink);border-radius:3px;padding:12px}
+.cost p:first-child{font:800 clamp(24px,4vw,34px)/1 var(--mono)}
+.cost .old p:first-child{color:var(--red)} .cost .led p:first-child{color:var(--pine)}
+.cost p:last-child{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.ask{font-size:clamp(19px,2.6vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.ask b{color:var(--red)}
+.yn{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 20px;border-radius:3px;background:var(--ink);color:var(--paper);font-weight:800;font-size:15px;border:1.5px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red)}
+#cvFind{height:86px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.how{max-width:1120px;margin:26px auto 0;color:var(--ink2);font-size:14px;line-height:1.55}
+.how b{color:var(--ink)}
+.note{font-size:13px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:3px;font:600 13px/1.2 var(--mono);opacity:0;transition:.3s;z-index:5;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-25/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Fri 25 Dec 2026</p><h1>Bulb <span>Doctor</span></h1><p class="lead">Old-style mini lights stay on when a bulb dies, and every dead bulb makes the rest wear out faster. Tell it your string: it shows the wear, runs it forward night by night, prices the season, and finds a bad bulb for you.</p></div>
+
+<div id="tool">
+ <div class="panel" id="pSet">
+  <div class="ph"><h2>Your string</h2><em>STEP 1</em></div>
+  <div><p class="tq">Which lights?</p><div class="seg" id="tType"></div></div>
+  <div class="g2">
+   <div><p class="tq">Bulbs out on this string</p><div class="step"><button type="button" id="dMinus" aria-label="One fewer">−</button><output id="dOut">0</output><button type="button" id="dPlus" aria-label="One more">+</button></div></div>
+   <div><p class="tq">How picky is the bulb?</p><div class="seg" id="tExp"><button class="chip on" data-x="12" type="button">Power 12</button><button class="chip" data-x="14" type="button">14</button><button class="chip" data-x="16" type="button">16</button></div></div>
+  </div>
+  <div><div class="vrow"><p class="tq" style="margin:0">Seasons it has been up</p><output id="aOut">2</output></div><input type="range" id="aR" min="0" max="10" step="1" value="2"></div>
+  <div class="g2">
+   <div><div class="vrow"><p class="tq" style="margin:0">Hours a night</p><output id="hOut">6</output></div><input type="range" id="hR" min="2" max="24" step="1" value="6"></div>
+   <div><div class="vrow"><p class="tq" style="margin:0">Nights a season</p><output id="nOut">40</output></div><input type="range" id="nR" min="10" max="90" step="5" value="40"></div>
+  </div>
+  <div><div class="vrow"><p class="tq" style="margin:0">Typical bulb life (hours)</p><output id="lOut">3,000</output></div><input type="range" id="lR" min="1000" max="6000" step="250" value="3000"></div>
+  <canvas id="cvStr"></canvas>
+ </div>
+
+ <div class="panel" id="pRead">
+  <div class="ph"><h2>The diagnosis</h2><em>STEP 2</em></div>
+  <div class="read"><p class="big" id="rBig"></p><p class="sub" id="rSub"></p>
+   <div class="nums"><div><p id="rV">0</p><p>volts per lit bulb</p></div><div><p id="rB">0</p><p>brighter than new</p></div><div><p id="rL">0</p><p>of normal bulb life</p></div></div></div>
+  <div><p class="tq">Run it forward · 600 simulated strings like yours</p><canvas id="cvRun"></canvas>
+   <div class="legend" style="margin-top:8px"><span><i style="background:var(--red)"></i>leave them in</span><span><i style="background:var(--pine)"></i>swap dead bulbs each morning</span></div></div>
+  <p class="note" id="rRun"></p>
+  <div class="row"><button class="btn alt" id="bRerun" type="button">Run again</button><button class="btn" id="bShare" type="button">Share my string</button></div>
+ </div>
+
+ <div class="panel" id="pCost">
+  <div class="ph"><h2>What a season costs</h2><em>STEP 3</em></div>
+  <div class="g2">
+   <div><div class="vrow"><p class="tq" style="margin:0">Strings of 100</p><output id="sOut">10</output></div><input type="range" id="sR" min="1" max="60" step="1" value="10"></div>
+   <div><p class="tq">Price per kWh</p><div class="seg" id="tPrice"><button class="chip on" data-p="18.64" type="button">US 18.6¢</button><button class="chip" data-p="28.59" type="button">NY 28.6¢</button><button class="chip" data-p="12" type="button">12¢</button><button class="chip" data-p="35" type="button">35¢</button></div></div>
+  </div>
+  <div class="cost"><div class="old"><p id="cOld">$0</p><p>old mini lights · 40 W per 100</p></div><div class="led"><p id="cLed">$0</p><p>LED minis · about 7 W per 100</p></div></div>
+  <p class="note" id="cNote"></p>
+ </div>
+
+ <div class="panel" id="pFind">
+  <div class="ph"><h2>Find the bad bulb</h2><em>WHEN A STRING GOES DARK</em></div>
+  <p class="note">You need a non-contact voltage tester pen (a few dollars at a hardware store). Plug the string in. The pen beeps along the wire from the plug up to the broken bulb, then goes quiet. Count bulbs from the plug end. If it beeps nowhere, turn the plug around in the outlet and start again.</p>
+  <canvas id="cvFind"></canvas>
+  <p class="ask" id="fAsk"></p>
+  <div class="yn" id="fYN"><button class="btn red" id="fYes" type="button">It beeps</button><button class="btn alt" id="fNo" type="button">It's quiet</button></div>
+  <div class="row"><button class="btn alt" id="fReset" type="button">Start over</button><span class="note" id="fCount"></span></div>
+ </div>
+</div>
+
+<p class="how"><b>How it works.</b> Mini lights are wired in a chain: a 50-light string splits 120 volts about 2.4 volts per bulb. When a bulb dies, a small wire inside it (the shunt) closes, so the rest stay on, but each gets a bigger share of the voltage. Lamp makers' rule of thumb says bulb life falls with the 12th to 16th power of voltage, so with <i>k</i> of <i>n</i> bulbs out each survivor wears (<i>n</i>/(<i>n</i>−<i>k</i>))<sup>12</sup> times as fast, and brightness rises about with the 3.4th power. The forecast gives each bulb a random life (Weibull, shape 2, your typical life as the median), counts the seasons already used, and runs 600 strings forward on your phone. LED strings don't wear out this way, so for them it shows the cost only. Costs: 40 W per 100 old minis, about 7 W per 100 LEDs. Your settings are saved on this device only; Share makes a link with them.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const TYPES=[{id:"m50",name:"50-light mini",n:50,led:false},{id:"m100",name:"100-light mini",n:50,led:false,note:"two chains of 50"},{id:"m35",name:"35-light mini",n:35,led:false},{id:"m20",name:"20-light (12 V-ish)",n:20,led:false},{id:"led",name:"LED minis",n:50,led:true}];
+const DEF={type:"m50",dead:2,exp:12,age:2,hrs:6,nights:40,life:3000,strings:10,price:18.64};
+let S={...DEF};
+try{const q=JSON.parse(localStorage.getItem("bulbDoctor")||"null");if(q)S={...S,...q}}catch(e){}
+try{const u=new URLSearchParams(location.search);if(u.has("t")){const m={t:"type",d:"dead",x:"exp",a:"age",h:"hrs",n:"nights",l:"life",s:"strings",p:"price"};for(const[k,v]of u){if(m[k])S[m[k]]=k==="t"?v:+v}}}catch(e){}
+if(!TYPES.find(t=>t.id===S.type))S.type=DEF.type;
+const save=()=>{try{localStorage.setItem("bulbDoctor",JSON.stringify(S))}catch(e){}};
+const type=()=>TYPES.find(t=>t.id===S.type);
+const fmt=n=>n.toLocaleString("en-US");
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)};
+function cv(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);return{g,w,h}}
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),r)};
+function bulb(g,x,y,r,glow){g.fillStyle="#1d5a3a";g.fillRect(x-r*.45,y-r*.2,r*.9,r*.9);
+ if(glow>0){const gr=g.createRadialGradient(x,y+r*1.6,0,x,y+r*1.6,r*(2+1.8*glow));gr.addColorStop(0,"rgba(255,170,40,.55)");gr.addColorStop(1,"rgba(255,170,40,0)");g.fillStyle=gr;g.beginPath();g.arc(x,y+r*1.6,r*(2+1.8*glow),0,7);g.fill()}
+ g.fillStyle=glow>0?"#f5a623":"#e9dcc0";g.beginPath();g.ellipse(x,y+r*1.6,r*.62,r*1.05,0,0,7);g.fill();if(glow<=0){g.strokeStyle="#9b1c22";g.lineWidth=1.3;g.stroke();g.lineWidth=1}}
+
+/* ---- controls ---- */
+$("#tType").innerHTML=TYPES.map(t=>`<button class="chip" data-t="${t.id}" type="button">${t.name}</button>`).join("");
+$("#tType").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.type=b.dataset.t;S.dead=Math.min(S.dead,type().n-1);upd(true)});
+$("#tExp").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.exp=+b.dataset.x;upd(true)});
+$("#tPrice").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.price=+b.dataset.p;upd(false)});
+$("#dMinus").onclick=()=>{S.dead=Math.max(0,S.dead-1);upd(true)};
+$("#dPlus").onclick=()=>{S.dead=Math.min(type().n-1,S.dead+1);upd(true)};
+[["#aR","age"],["#hR","hrs"],["#nR","nights"],["#lR","life"],["#sR","strings"]].forEach(([id,k])=>{$(id).addEventListener("input",e=>{S[k]=+e.target.value;upd(k!=="strings")})});
+$("#bRerun").onclick=()=>{runSim();drawRun()};
+$("#bShare").onclick=async()=>{const p=new URLSearchParams({t:S.type,d:S.dead,x:S.exp,a:S.age,h:S.hrs,n:S.nights,l:S.life,s:S.strings,p:S.price});const url=location.origin+location.pathname+"?"+p;
+ const text=readText();try{if(navigator.share){await navigator.share({title:"Bulb Doctor",text,url});return}}catch(e){}
+ try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied")}catch(e){toast("Copy this: "+url)}};
+
+/* ---- the model ---- */
+const wear=(k,n,x)=>Math.pow(n/(n-k),x);
+let SIM=null;
+function weib(R,eta,b,used){/* life given it already survived `used` hours */return eta*Math.pow(Math.pow(used/eta,b)-Math.log(1-R()),1/b)}
+function runSim(){const t=type();if(t.led){SIM=null;return}
+ const n=t.n,b=2,eta=S.life/Math.pow(Math.LN2,1/b),ex=S.exp,night=S.hrs,used0=S.age*S.hrs*S.nights,NS=600,maxN=S.nights*8;
+ const R=Math.random;const res={leave:[],swap:[]};
+ for(const pol of ["leave","swap"]){const curves=new Float32Array(maxN+1);const nextT=[],darkT=[];
+  for(let s=0;s<NS;s++){/* surviving bulbs carry the wear already used; dead ones are gone (leave) or new (swap) */
+   const L=new Float64Array(n),u=new Float64Array(n),dead=new Uint8Array(n);let k=S.dead;
+   for(let i=0;i<n;i++){if(i<S.dead&&pol==="leave"){dead[i]=1;continue}const fresh=i<S.dead;L[i]=weib(R,eta,b,fresh?0:used0);u[i]=fresh?0:used0}
+   if(pol==="swap")k=0;
+   let first=-1,dark=-1;curves[0]+=n-k;
+   for(let nt=1;nt<=maxN;nt++){let left=night;
+    while(left>0&&k<n){const r=wear(k,n,ex);let bi=-1,bt=1e18;for(let i=0;i<n;i++)if(!dead[i]){const dt=(L[i]-u[i])/r;if(dt<bt){bt=dt;bi=i}}
+     if(bt>left){for(let i=0;i<n;i++)if(!dead[i])u[i]+=left*r;left=0;break}
+     for(let i=0;i<n;i++)if(!dead[i])u[i]+=bt*r;left-=bt;dead[bi]=1;k++;if(first<0)first=nt}
+    if(k>=n&&dark<0)dark=nt;
+    curves[nt]+=n-k;
+    if(pol==="swap"&&k){for(let i=0;i<n;i++)if(dead[i]){dead[i]=0;L[i]=weib(R,eta,b,0);u[i]=0}k=0}}
+   nextT.push(first<0?Infinity:first);darkT.push(dark<0?Infinity:dark)}
+  for(let i=0;i<=maxN;i++)curves[i]/=NS;
+  const med=a=>{const q=[...a].sort((x,y)=>x-y);return q[Math.floor(q.length/2)]};
+  res[pol]={curve:curves,next:med(nextT),dark:med(darkT),darkBy:darkT.filter(v=>v<=S.nights).length/NS}}
+ res.maxN=maxN;res.n=n;SIM=res}
+
+/* ---- drawing ---- */
+function drawStr(){const{g,w,h}=cv($("#cvStr"));g.clearRect(0,0,w,h);const t=type(),n=t.n,r=Math.min(5.5,(w-20)/n*.32),sag=12;
+ g.strokeStyle="#1d5a3a";g.lineWidth=1.6;g.beginPath();for(let i=0;i<=40;i++){const x=10+i/40*(w-20),y=12+Math.sin(i/40*Math.PI)*sag;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;
+ const deadSet=new Set();for(let j=0;j<S.dead;j++)deadSet.add(Math.floor((j*37+11)%n));let j=S.dead;let q=0;while(deadSet.size<S.dead&&q<500){deadSet.add(q%n);q++}
+ const glow=t.led?.6:Math.min(1.6,.5*Math.pow(n/(n-S.dead),3.4));
+ for(let i=0;i<n;i++){const f=(i+.5)/n,x=10+f*(w-20),y=12+Math.sin(f*Math.PI)*sag;bulb(g,x,y,r,deadSet.has(i)?0:glow)}}
+function drawRun(){const{g,w,h}=cv($("#cvRun"));g.clearRect(0,0,w,h);const m={l:34,r:10,t:16,b:24};
+ g.font="600 10.5px JetBrains Mono";g.fillStyle="#5b4f3d";
+ if(!SIM){g.textAlign="center";g.font="700 14px Inter";g.fillText("LEDs don't wear out by this snowball.",w/2,h/2-6);g.font="500 12.5px Inter";g.fillText("See the season cost below.",w/2,h/2+14);g.textAlign="left";return}
+ const sim=SIM,n=sim.n,M=sim.maxN,X=i=>m.l+i/M*(w-m.l-m.r),Y=v=>m.t+(1-v/n)*(h-m.t-m.b);
+ [0,.5,1].forEach(f=>{g.strokeStyle="rgba(36,29,20,.12)";g.beginPath();g.moveTo(m.l,Y(n*f));g.lineTo(w-m.r,Y(n*f));g.stroke();g.textAlign="right";g.fillText(Math.round(n*f),m.l-5,Y(n*f)+4)});
+ g.textAlign="center";for(let sN=1;sN<=8;sN++){const x=X(sN*S.nights);g.strokeStyle="rgba(36,29,20,.06)";g.beginPath();g.moveTo(x,m.t);g.lineTo(x,h-m.b);g.stroke();g.fillText("+"+sN,X(sN*S.nights),h-8)}g.textAlign="right";g.fillText("seasons from now",w-m.r,11);g.textAlign="left";
+ g.fillText("bulbs lit, average",m.l,11);
+ const t0=performance.now(),draw=()=>{const k=Math.min(1,(performance.now()-t0)/1400);g.clearRect(m.l+1,m.t-2,w-m.l-m.r,h-m.t-m.b+3);
+  [0,.5,1].forEach(f=>{g.strokeStyle="rgba(36,29,20,.12)";g.beginPath();g.moveTo(m.l,Y(n*f));g.lineTo(w-m.r,Y(n*f));g.stroke()});
+  [["swap","#1d5a3a"],["leave","#9b1c22"]].forEach(([p,c])=>{const cu=sim[p].curve;g.strokeStyle=c;g.lineWidth=2.4;g.beginPath();for(let i=0;i<=M*k;i++){const y=Y(cu[i]);i?g.lineTo(X(i),y):g.moveTo(X(i),y)}g.stroke();g.lineWidth=1});
+  if(k<1&&SIM===sim)requestAnimationFrame(draw)};draw()}
+function drawFind(){const{g,w,h}=cv($("#cvFind"));g.clearRect(0,0,w,h);const n=F.n,cols=n>25&&w<560?Math.ceil(n/2):n,rows=Math.ceil(n/cols),gx=(w-20)/Math.max(1,cols-1),r=Math.min(5.5,gx*.3),rh=h/rows;
+ for(let i=0;i<n;i++){const x=10+(i%cols)*gx,y=8+Math.floor(i/cols)*rh;const inR=i>=F.lo&&i<=F.hi;g.globalAlpha=inR?1:.28;bulb(g,x,y,r,0);g.globalAlpha=1;
+  if(F.lo===F.hi&&i===F.lo){g.strokeStyle="#1d5a3a";g.lineWidth=2.5;g.beginPath();g.arc(x,y+r*1.6,r*2.6,0,7);g.stroke();g.lineWidth=1}
+  if(F.lo<F.hi&&i===F.mid){g.fillStyle="#9b1c22";rr(g,x-3,y+r*3.2,6,14,2);g.fill()}
+  if((i+1)%10===0&&rows===1||(i+1)%10===0&&w>380){g.fillStyle="#5b4f3d";g.font="600 9px JetBrains Mono";g.textAlign="center";g.fillText(i+1,x,y+r*3.2+24>h?y-4:y+r*3.2+24);g.textAlign="left"}}}
+
+/* ---- bad-bulb finder (halving) ---- */
+let F={};
+function fReset(){F={n:type().n,lo:0,hi:type().n-1,checks:0};fStep()}
+function fStep(){if(F.lo>=F.hi){$("#fAsk").innerHTML=`It's bulb <b>#${F.lo+1}</b> from the plug, or its socket. Pull it, check the two little wires at its base are straight, and swap in a spare of the same voltage.`;$("#fYN").style.display="none";$("#fCount").textContent=`Found in ${F.checks} check${F.checks===1?"":"s"}. One at a time would average ${((F.n+1)/2).toFixed(1)}.`;drawFind();return}
+ F.mid=Math.floor((F.lo+F.hi)/2);$("#fYN").style.display="";$("#fAsk").innerHTML=`Hold the pen on the wire just past bulb <b>#${F.mid+1}</b>. Does it beep?`;
+ const left=Math.ceil(Math.log2(F.hi-F.lo+1));$("#fCount").textContent=`Check ${F.checks+1} · bad bulb is one of #${F.lo+1}–#${F.hi+1} · at most ${left} more check${left===1?"":"s"}`;drawFind()}
+$("#fYes").onclick=()=>{F.lo=F.mid+1;F.checks++;fStep()};
+$("#fNo").onclick=()=>{F.hi=F.mid;F.checks++;fStep()};
+$("#fReset").onclick=fReset;
+
+/* ---- readout ---- */
+function readText(){const t=type();if(t.led)return`My LED lights: ${costs().led} a season to run.`;const k=S.dead,n=t.n;return`My ${t.name} string has ${k} out: the other ${n-k} are wearing ${wear(k,n,S.exp).toFixed(2)}× as fast as new.`}
+function costs(){const kwh=S.strings*S.hrs*S.nights/1000,p=S.price/100;return{old:"$"+(kwh*40*p).toFixed(2),led:"$"+(kwh*7*p).toFixed(2),kwhO:kwh*40,kwhL:kwh*7}}
+let simT=0;
+function upd(resim){save();const t=type(),n=t.n,k=S.dead;
+ document.querySelectorAll("#tType .chip").forEach(b=>b.classList.toggle("on",b.dataset.t===S.type));
+ document.querySelectorAll("#tExp .chip").forEach(b=>b.classList.toggle("on",+b.dataset.x===S.exp));
+ document.querySelectorAll("#tPrice .chip").forEach(b=>b.classList.toggle("on",+b.dataset.p===S.price));
+ $("#dOut").textContent=k;$("#aOut").textContent=S.age;$("#hOut").textContent=S.hrs;$("#nOut").textContent=S.nights;$("#lOut").textContent=fmt(S.life);$("#sOut").textContent=S.strings;
+ ["#aR","#hR","#nR","#lR","#sR"].forEach((id,i)=>$(id).value=[S.age,S.hrs,S.nights,S.life,S.strings][i]);
+ const vb=(t.led?3:120/n),v=vb*n/(n-k),sp=wear(k,n,S.exp),br=Math.pow(n/(n-k),3.4);
+ if(t.led){$("#rBig").innerHTML="LEDs: <b>no snowball.</b>";$("#rSub").textContent="LEDs run cool, so extra voltage doesn't burn them out the same way. Many LED sets have no shunts: one bad LED darkens its section, and the finder below still works.";$("#rV").textContent="—";$("#rB").textContent="—";$("#rL").textContent="—"}
+ else{$("#rBig").innerHTML=k?`The other ${n-k} are wearing <b>${sp.toFixed(2)}×</b> as fast.`:`All ${n} lit: <b>normal wear.</b>`;
+  $("#rSub").textContent=k?`${k} out of ${n}${t.note?" (one of the "+t.note+")":""}. Each dead bulb hands its share of the voltage to the rest.`:`Keep it that way: swap any bulb that dies the next morning.`;
+  $("#rV").textContent=v.toFixed(2);$("#rB").textContent="+"+Math.round((br-1)*100)+"%";$("#rL").textContent=Math.round(100/sp)+"%"}
+ drawStr();
+ const c=costs();$("#cOld").textContent=c.old;$("#cLed").textContent=c.led;$("#cNote").textContent=`${S.strings} strings × ${S.hrs} h × ${S.nights} nights = ${fmt(Math.round(c.kwhO))} kWh for old minis, ${fmt(Math.round(c.kwhL))} kWh for LEDs, at ${S.price}¢ a kWh.`;
+ if(F.n!==n)fReset();
+ if(resim){clearTimeout(simT);simT=setTimeout(()=>{runSim();drawRun();runText()},120)}}
+function runText(){if(!SIM){$("#rRun").textContent="";return}const L=SIM.leave,W=SIM.swap,nf=v=>v===Infinity?"more than 8 seasons":v<=S.nights?v+" night"+(v===1?"":"s"):(v/S.nights).toFixed(1)+" seasons";
+ $("#rRun").innerHTML=`Leave them in: next bulb out in about <b>${nf(L.next)}</b>, the whole chain dark in about <b>${nf(L.dark)}</b> (${Math.round(L.darkBy*100)}% go dark within one season). Swap the dead ones now and each morning: the chain stays lit, ${Math.round(W.curve[SIM.maxN])} of ${SIM.n} at the end on average.`}
+addEventListener("resize",()=>{drawStr();drawRun();drawFind()});
+fReset();upd(true);
+})();
+</script>
+</body>
+</html>

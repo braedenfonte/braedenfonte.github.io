@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "One dead bulb",
+  "topic": "Why old-style mini lights fall apart in a rush: fifty bulbs share one chain, a dead bulb's shunt hands its voltage to the rest, and bulb life falls with the twelfth power of voltage",
+  "blurb": "One dead mini bulb makes the other 49 wear 27% faster; ten out, 15×. Left alone, half of strings are dark after about 4 seasons; swapped each morning, none ever had ten out in 12 seasons (20,000 simulated strings).",
+  "tool": "Bulb Doctor",
+  "toolBlurb": "Pick your lights and how many bulbs are out: it shows how much faster the rest are wearing, runs 600 strings like yours forward, prices the season (old vs LED), and walks you to a bad bulb in six checks.",
+  "toolUrl": "/present/tools/bulb-doctor/",
+  "minutes": 4,
+  "url": "/present/2026-12-25/"
+ },
+ {
   "date": "2026-12-24",
   "title": "Always pick second",
   "topic": "Penney's game: why, in a race between coin-flip patterns, whoever picks second wins two to seven times in eight, why there is no best pattern, and why the card version wins nine games in ten",

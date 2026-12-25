@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>One Dead Bulb · Daily Brief</title>
+<meta name="description" content="Old-style mini lights stay on when a bulb dies. That feels like good news. It isn't: every dead bulb makes the rest burn out faster, and the string falls apart in a rush.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = a lit bulb, red = a dead bulb, blue = voltage, green = swapping dead bulbs, violet = money */
+:root{--lit:#fbbf24;--dead:#f87171;--volt:#7dd3fc;--fix:#34d399;--cash:#a78bfa}
+.lit{color:var(--lit)} .dead{color:var(--dead)} .volt{color:var(--volt)} .fix{color:var(--fix)} .cash{color:var(--cash)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--lit);color:#2a1a00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#2a1a00;color:var(--lit);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"One dead bulb",sub:"Old mini lights stay on when a bulb dies. That's the problem: every dead bulb makes the rest burn out faster.",date:"Fri 25 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir, and merry Christmas. If your tree has the little old-style lights, here's something worth knowing before you pack them away. When one bulb dies, the string stays lit. That feels like good news. It isn't. Every dead bulb makes all the others burn out faster, and the string falls apart in a rush.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Christmas lights</p>
+ <h1 class="rv" style="--d:1">One dead bulb <span class="dead glow">wears out the rest.</span></h1>
+ <p class="lead rv" style="--d:2">Why a string of mini lights seems fine for years, then dies in a few nights.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="How a string works"
+ data-say="Here's how the string is built. [[chain]] Fifty tiny bulbs sit in one chain on a hundred and twenty volts, so each bulb gets about two and a half volts. [[die]] When a bulb burns out, a little wire inside it closes the gap, so the rest stay on. [[share]] But now forty-nine bulbs share the same voltage, and each one gets a bit more.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · fifty bulbs, one chain</p>
+ <h2 class="rv" style="--d:1">The string stays lit. <span class="volt">The others pay for it.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvChain"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="chain"><p class="num volt" id="n2a">0</p><p class="small">volts per bulb<br>with all 50 lit</p></div>
+  <div class="rv" data-cue="share"><p class="num dead" id="n2b">0</p><p class="small">volts per bulb<br>with one dead</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Think of fifty people carrying a long log. [[drop]] One lets go, and everyone else carries a little more. [[tired]] They tire faster, so the next one lets go sooner. [[fast]] Bulbs are very touchy about this. Two percent more voltage makes a filament wear out about twenty-seven percent faster. [[bright]] You can even see it. With five bulbs out, the survivors glow about forty percent brighter.">
+<div class="wrap">
+ <p class="kick rv">The intuition · fewer hands, heavier log</p>
+ <h2 class="rv" style="--d:1">A little more voltage, <span class="dead">a lot more wear.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLog"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="fast"><p class="num volt" id="n3a">0</p><p class="small">more voltage<br>from one dead bulb</p></div>
+  <div class="rv" data-cue="fast"><p class="num dead" id="n3b">0</p><p class="small">faster wear<br>on every other bulb</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I checked it"
+ data-say="How did I check it? [[rule]] Lamp makers use a rule of thumb: bulb life falls with the twelfth power of voltage, or even steeper. [[bulbs]] I gave each of fifty bulbs a random lifespan, with a typical bulb lasting three thousand hours, and made wear build faster as bulbs died. [[sim]] Then I ran twenty thousand strings, six hours a night, forty nights a year. [[check]] The first failures matched the exact formula.">
+<div class="wrap">
+ <p class="kick rv">Methodology · a rule, then a simulation</p>
+ <h2 class="rv" style="--d:1">Twenty thousand strings, <span class="lit">night after night.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRule"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="rule"><p class="num volt" id="n4a">0</p><p class="small">power of voltage<br>in the life rule</p></div>
+  <div class="rv" data-cue="sim"><p class="num lit" id="n4b">0</p><p class="small">simulated<br>strings</p></div>
+  <div class="rv" data-cue="check"><p class="num fix" id="n4c">0</p><p class="small">hours to first death<br>exact: 424</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="The speed-up"
+ data-say="Bottom line first. Each dead bulb speeds up all the rest. [[one]] One out, and the others wear twenty-seven percent faster. [[five]] Five out, three and a half times faster. [[ten]] Ten out, almost fifteen times faster. [[wall]] It snowballs. That's why a string seems fine for years, then dies within a few nights.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · the snowball</p>
+ <h2 class="rv" style="--d:1">Ten out, <span class="dead">fifteen times the wear.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSpeed"></canvas></div>
+ <p class="small rv note" style="--d:3">How fast each remaining bulb wears, compared with a full string. Fifty bulbs in one chain, life rule to the power 12.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Leave or swap"
+ data-say="So what happens if you leave the dead ones in? [[leave]] Half of the strings are completely dark after about four seasons. [[rush]] And once ten bulbs are out, the rest follow in about four nights. [[swap]] Now swap each dead bulb the morning after. [[fine]] Twelve seasons later, not one string ever had ten bulbs out, and it took about two spare bulbs a year.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · leave them or swap them</p>
+ <h2 class="rv" style="--d:1">Leave them: <span class="dead">four seasons.</span> Swap them: <span class="fix">years.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLife"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="leave"><p class="num dead" id="n6a">0</p><p class="small">seasons until<br>half are dark</p></div>
+  <div class="rv" data-cue="rush"><p class="num dead" id="n6b">0</p><p class="small">nights from ten<br>out to all out</p></div>
+  <div class="rv" data-cue="fine"><p class="num fix" id="n6c">0</p><p class="small">spare bulbs<br>a year</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Finding the bad bulb"
+ data-say="Sometimes that little wire fails, and half the string goes dark. [[swap]] Swapping bulbs one at a time takes about twenty-five tries on average. [[pen]] Instead, use a cheap voltage tester pen. It beeps along the wire up to the broken bulb, then goes quiet. [[split]] Check the middle, then the middle of what's left. [[six]] Fifty bulbs takes at most six checks.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · split it in half</p>
+ <h2 class="rv" style="--d:1">Six checks, <span class="fix">not twenty-five swaps.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFind"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="swap"><p class="num dead" id="n7a">0</p><p class="small">swaps on average,<br>one at a time</p></div>
+  <div class="rv" data-cue="six"><p class="num fix" id="n7b">0</p><p class="small">checks at most,<br>halving each time</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats, sir. [[exp]] The twelfth power rule is a rule of thumb. Some bulbs follow fourteen or sixteen, which makes the snowball worse, not better. [[shunt]] The little wires don't always close, and then the section just goes dark, which at least gets noticed. [[led]] And LED strings are different. They barely heat up, and use about a sixth of the power. Ten old strings cost about eighteen dollars a season to run. LEDs, about three.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="exp"><h3>Power 12 to 16</h3><canvas class="mini" id="mn1"></canvas><p class="mute">A steeper rule makes it worse: all dark at 3.6 seasons instead of 4.0.</p></div>
+  <div class="card rv" data-cue="shunt"><h3>The wire can fail</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Then half the string goes dark. Annoying, but you notice and fix it.</p></div>
+  <div class="card rv" data-cue="led"><h3>LEDs: $3, not $18</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Ten strings, 240 hours, 18.6¢ a kWh. LEDs don't wear out this way.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line. [[b1]] A dead mini bulb is not harmless. It makes every other bulb wear out faster. [[b2]] Swap it the next morning, and the string lasts for years. Leave it, and the string is usually done in about four seasons. [[b3]] And when half a string goes dark, split it in halves with a tester. Six checks, not twenty-five.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Swap it <span class="fix glow">tomorrow.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>One dead bulb <b class="dead">speeds up the rest.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Swap it: <b class="fix">years.</b> Leave it: <b class="dead">about 4 seasons.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Dark half? <b class="volt">Split it: 6 checks.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Bulb Doctor. [[set]] Tell it which lights you have and how many bulbs are out. [[wear]] It shows how much faster the rest are wearing, and runs your string forward, night by night. [[find]] When a string goes dark, it walks you through finding the bad bulb, one check at a time. [[btn]] Give it a try when the lights come down, sir. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Bulb <span class="lit">Doctor.</span></h2>
+ <p class="lead rv" style="--d:2">Your lights in, the wear and the nights left out. Plus a step-by-step bad-bulb finder.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/bulb-doctor/"><span>Open Bulb Doctor</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: lamp life vs voltage, (V/V<sub>rated</sub>)<sup>−12 to −16</sup>, and light output ∝ V<sup>3.4</sup>: "Lamp rerating", Wikipedia; 40 W per 100 incandescent minis, LED about 4.8 W per 70, 3,000-hour incandescent life: ChristmasLightsEtc, "How much power"; U.S. residential electricity 18.64¢/kWh, Oct 2026: EIA Electric Power Monthly, table 5.6.A. Bulb lives (Weibull, median 3,000 h, shape 2) are an assumption. 20,000-string simulation, policy runs and the halving search: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={lit:"#fbbf24",dead:"#f87171",volt:"#7dd3fc",fix:"#34d399",cash:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+/* a mini bulb pointing down from the wire: glow = 0 (dead) .. 1 (normal) .. >1 (overdriven) */
+const bulb=(g,x,y,r,glow,col)=>{const c=col||(glow>0?COL.lit:COL.dead);
+ g.fillStyle="#1d5a3a";rr(g,x-r*.45,y-r*.2,r*.9,r*.9,r*.2);g.fill();
+ if(glow>0){const gr=g.createRadialGradient(x,y+r*1.6,0,x,y+r*1.6,r*(2.2+1.6*glow));gr.addColorStop(0,c+"88");gr.addColorStop(1,c+"00");g.fillStyle=gr;g.beginPath();g.arc(x,y+r*1.6,r*(2.2+1.6*glow),0,7);g.fill()}
+ g.fillStyle=glow>0?c:"#3a2a2c";g.globalAlpha=glow>0?Math.min(1,.55+.4*glow):1;g.beginPath();g.ellipse(x,y+r*1.6,r*.62,r*1.05,0,0,7);g.fill();g.globalAlpha=1;
+ if(glow<=0){g.strokeStyle=COL.dead;g.lineWidth=1.2;g.beginPath();g.ellipse(x,y+r*1.6,r*.62,r*1.05,0,0,7);g.stroke();g.lineWidth=1}};
+
+/* ---- the model (same as the tool): wear rate = (n/(n-k))^12 ---- */
+const N=50,EX=12,speed=(k,n=N,ex=EX)=>Math.pow(n/(n-k),ex);
+const MED=3000,SH=2,ETA=MED/Math.pow(Math.LN2,1/SH);
+const wb=R=>ETA*Math.pow(-Math.log(1-R()),1/SH);
+/* one string, event by event: returns [[hours, lit]] ; swap = replace dead bulbs after each 6-hour night */
+function runString(R,maxH,swap){const L=Array.from({length:N},()=>wb(R)),u=new Array(N).fill(0),dead=new Array(N).fill(false);let t=0,k=0;const out=[[0,N]];
+ let nightEnd=6;
+ while(t<maxH&&k<N){const r=speed(k);let best=-1,bt=1e18;for(let i=0;i<N;i++)if(!dead[i]){const dt=(L[i]-u[i])/r;if(dt<bt){bt=dt;best=i}}
+  if(swap&&t+bt>nightEnd){const dt=nightEnd-t;for(let i=0;i<N;i++)if(!dead[i])u[i]+=dt*r;t=nightEnd;nightEnd+=6;
+   if(k){for(let i=0;i<N;i++)if(dead[i]){dead[i]=false;L[i]=wb(R);u[i]=0}k=0;out.push([t,N])}continue}
+  for(let i=0;i<N;i++)if(!dead[i])u[i]+=bt*r;t+=bt;dead[best]=true;k++;out.push([t,N-k])}
+ return out}
+
+/* title + end: a draped string of bulbs, a few dying and others glowing harder */
+const bg=(id,seed,fixd)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);const rows=[.16,.86];const P=rows.map(()=>Array.from({length:22},()=>({ph:R()*6,die:R()<.12?R()*9:99})));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  rows.forEach((yy,ri)=>{const n=P[ri].length,sag=h*.06;g.strokeStyle="rgba(40,110,70,.6)";g.lineWidth=1.5;g.beginPath();
+   for(let i=0;i<=40;i++){const x=i/40*w,y=yy*h+Math.sin(i/40*Math.PI)*sag;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;
+   P[ri].forEach((p,i)=>{const f=(i+.5)/n,x=f*w,y=yy*h+Math.sin(f*Math.PI)*sag;const tt=reduce?0:t%12;const deadNow=!fixd&&tt>p.die;
+    const glow=deadNow?0:.5+.2*Math.sin(t*1.3+p.ph)+(fixd?0:.08*P[ri].filter(q=>tt>q.die).length);g.globalAlpha=.55;bulb(g,x,y,Math.min(7,w/90),glow,fixd&&i%5===2?COL.fix:null);g.globalAlpha=1})})})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: 50 bulbs in a loop from the plug; one dies, its shunt closes, the rest brighten */
+(function(){const c=$("#cvChain"),s=c.closest(".slide");
+ const st=steps("s02",["chain","die","share"],{chain(){count($("#n2a"),2.4,{dur:1300,dec:1})},share(){count($("#n2b"),2.45,{dur:1300,dec:2})},enter(){$("#n2a").textContent="0";$("#n2b").textContent="0"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const k=prog(st.chain,1800);const cols=w<500?10:25,rows=Math.ceil(N/cols),m=28,gx=(w-2*m)/(cols-1),gy=(h-60)/Math.max(1,rows-1+.6),r=Math.min(6.5,gx*.22,gy*.16);
+  const pos=i=>{const row=Math.floor(i/cols),cI=i%cols,col=row%2?cols-1-cI:cI;return[m+col*gx,26+row*gy]};
+  /* plug */
+  g.fillStyle="#2a2c33";rr(g,4,14,18,24,4);g.fill();F(g,10,800);T(g,"120V",2,52,COL.volt);
+  g.strokeStyle="rgba(52,140,90,.8)";g.lineWidth=1.6;g.beginPath();g.moveTo(22,26);for(let i=0;i<N*k;i++){const[x,y]=pos(i);g.lineTo(x,y)}g.stroke();g.lineWidth=1;
+  const D=17,dieK=prog(st.die,700),shK=prog(st.share,1200);
+  for(let i=0;i<N;i++){if(i>N*k)break;const[x,y]=pos(i);let glow=.55+.05*Math.sin(t*2+i);if(i===D&&st.die>=0)glow=dieK<1?(1-dieK)*1.2:0;else glow+=shK*.25;bulb(g,x,y,r,glow)}
+  if(st.die>=0){const[x,y]=pos(D);const p=.5+.5*Math.sin(t*6);g.strokeStyle=COL.dead;g.globalAlpha=.4+.5*p;g.lineWidth=2;g.beginPath();g.arc(x,y+r*1.6,r*2.6,0,7);g.stroke();g.lineWidth=1;g.globalAlpha=1;
+   F(g,11,800);T(g,"dead: its wire closes",8,h-6,COL.dead)}
+  if(k>.95){F(g,11.5,700);T(g,st.share>=0?"120 V ÷ 49 bulbs":"120 V ÷ 50 bulbs",w-8,h-6,COL.volt,"right")}
+ })})();
+
+/* s03: a big bulb + two meters (voltage, wear speed) stepping 0 → 1 → 3 → 5 dead */
+(function(){const c=$("#cvLog"),s=c.closest(".slide");let kd=0,kd0=0,kt=0;const set=v=>{kd0=cur();kd=v;kt=now()};const cur=()=>mix(kd0,kd,prog(kt,900,ease.inOut));
+ const st=steps("s03",["drop","tired","fast","bright"],{drop(){set(1)},tired(){set(3)},fast(){set(1);count($("#n3a"),2,{dur:1100,suf:"%",pre:"+"});count($("#n3b"),27,{dur:1300,suf:"%",pre:"+"})},bright(){set(5)},enter(){kd=kd0=0;kt=-1;$("#n3a").textContent="0";$("#n3b").textContent="0"}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const k=cur();const v=N/(N-k),sp=Math.pow(v,EX),br=Math.pow(v,3.4);
+  /* the people: 12 dots carrying a bar, a few let go */
+  const bx=w*.06,bw=w*.88,by=h*.2;line(g,bx,by,bx+bw,by,"#8a6a3a",6);
+  for(let i=0;i<12;i++){const x=bx+bw*(i+.5)/12,gone=i%4===1&&i/4<k/1.6;const yy=by+12+(gone?10:0)+(reduce?0:Math.sin(t*3+i)*(1+sp*.3));dot(g,x,yy,5,gone?COL.dead:COL.soft);g.globalAlpha=gone?.25:1;line(g,x,by,x,yy,gone?COL.dead:COL.soft,1.5);g.globalAlpha=1}
+  /* bulb */
+  const r=Math.min(h*.07,w*.045);bulb(g,w*.14,h*.5,r,(.4+.6*br)*.6);
+  /* meters */
+  const mx=w*.3,mw=w*.64,F1=(y,lab,val,max,col,txt)=>{F(g,10.5,700);T(g,lab,mx,y-6,COL.lab);g.fillStyle="#23252c";rr(g,mx,y,mw,14,7);g.fill();g.fillStyle=col;rr(g,mx,y,mw*cl(val/max),14,7);g.fill();F(g,12,800);T(g,txt,mx+mw,y-6,col,"right")};
+  F1(h*.48,"volts per bulb",v,1.4,COL.volt,(2.4*v).toFixed(2)+" V");
+  F1(h*.66,"wear speed",sp,4,COL.dead,sp.toFixed(2)+"×");
+  F1(h*.84,"brightness",br,1.6,COL.lit,"+"+Math.round((br-1)*100)+"%");
+  F(g,11.5,800);T(g,Math.round(k)+" of 50 out",w*.14,h*.96,k>.5?COL.dead:COL.soft,"center");
+ })})();
+
+/* s04: life rule curve, then 50 lifespans, then a counter of strings */
+(function(){const c=$("#cvRule"),s=c.closest(".slide");const R=rng(41);const lives=Array.from({length:N},()=>wb(R)).sort((a,b)=>a-b);
+ const st=steps("s04",["rule","bulbs","sim","check"],{rule(){count($("#n4a"),12,{dur:1100})},sim(){count($("#n4b"),20000,{dur:1600})},check(){count($("#n4c"),426,{dur:1300})},enter(){["#n4a","#n4b","#n4c"].forEach(q=>$(q).textContent="0")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.bulbs<0){/* life vs voltage */const m={l:40,r:10,t:22,b:30},X=v=>m.l+(v-1)/.25*(w-m.l-m.r),Y=f=>m.t+(1-f)*(h-m.t-m.b),k=prog(st.rule,1600);
+   F(g,10);[0,.5,1].forEach(f=>{line(g,m.l,Y(f),w-m.r,Y(f),COL.grid);T(g,Math.round(f*100)+"%",m.l-5,Y(f)+4,COL.lab,"right")});[1,1.1,1.2].forEach(v=>T(g,"+"+Math.round((v-1)*100)+"%",X(v),h-10,COL.lab,"center"));
+   F(g,11.5,700);T(g,"bulb life vs extra voltage",m.l,12,COL.soft);
+   if(st.rule>=0){g.strokeStyle=COL.volt;g.lineWidth=2.5;g.beginPath();for(let i=0;i<=100*k;i++){const v=1+i/100*.25;const y=Y(Math.pow(v,-12));i?g.lineTo(X(v),y):g.moveTo(X(v),y)}g.stroke();g.lineWidth=1;
+    if(k>.9){const v=1.111;dot(g,X(v),Y(Math.pow(v,-12)),5,COL.dead);F(g,11,800);T(g,"5 dead: life ÷ 3.5",X(v)+8,Y(Math.pow(v,-12))-8,COL.dead)}}return}
+  if(st.sim<0){/* 50 lifespans as bars */const k=prog(st.bulbs,1400),m={l:8,r:8,t:24,b:20},bw=(w-m.l-m.r)/N,mx=9000;F(g,11.5,700);T(g,"50 random bulb lives (hours at normal voltage)",m.l,12,COL.soft);
+   lives.forEach((L,i)=>{const hh=(h-m.t-m.b)*cl(L/mx)*cl(k*1.6-i/N*.6);g.fillStyle=COL.lit;g.globalAlpha=.75;rr(g,m.l+i*bw+1,h-m.b-hh,bw-2,hh,2);g.fill();g.globalAlpha=1});
+   const yM=h-m.b-(h-m.t-m.b)*MED/mx;line(g,m.l,yM,w-m.r,yM,"#fff",1,[5,4]);F(g,10.5,800);T(g,"typical 3,000 h",w-m.r,yM-5,"#fff","right");return}
+  /* many strings dimming, counter */const kk=prog(st.sim,1800),cols=w<500?8:16,rows=4,cw=w/cols,ch=(h-30)/rows;let i=0;
+  for(let r0=0;r0<rows;r0++)for(let c0=0;c0<cols;c0++){const x=c0*cw+cw/2,y=10+r0*ch+ch*.3;const ph=(i*0.137)%1;const life=(reduce?.5:((t*.12+ph)%1));const lit=life<.7?1:life<.85?1-(life-.7)/.15*.4:0;g.globalAlpha=cl(kk*rows*cols-i);
+   for(let b=0;b<5;b++)bulb(g,x-cw*.32+b*cw*.16,y,Math.min(3.4,cw*.05),b/5<lit?.5:0);g.globalAlpha=1;i++}
+  if(st.check>=0){const k2=prog(st.check,800);g.globalAlpha=k2;g.fillStyle="rgba(5,5,6,.9)";rr(g,w/2-120,h-30,240,24,12);g.fill();F(g,w<500?10.5:11.5,800);T(g,"first death: 426 h vs exact 424",w/2,h-14,COL.fix,"center");g.globalAlpha=1}
+ })})();
+
+/* s05: speed-up curve on a log scale, 0..14 dead */
+(function(){const c=$("#cvSpeed"),s=c.closest(".slide");const st=steps("s05",["one","five","ten","wall"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:38,r:12,t:20,b:30},KM=14,X=k=>m.l+k/KM*(w-m.l-m.r),LY=v=>Math.log10(v),Y=v=>h-m.b-LY(v)/LY(60)*(h-m.t-m.b);
+  F(g,10);[1,2,5,10,30].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v+"×",m.l-5,Y(v)+4,COL.lab,"right")});[0,5,10].forEach(k=>T(g,k+" out",X(k),h-10,COL.lab,"center"));
+  const show=st.wall>=0?KM:st.ten>=0?10:st.five>=0?5:st.one>=0?1:0;const t0=Math.max(st.one,st.five,st.ten,st.wall);const kk=mix(show===KM?10:show===10?5:show===5?1:0,show,prog(t0,1200,ease.inOut));
+  /* area + curve */
+  g.beginPath();g.moveTo(X(0),Y(1));for(let i=0;i<=kk*20;i++){const k=i/20;g.lineTo(X(k),Y(speed(k)))}g.lineTo(X(kk),h-m.b);g.lineTo(X(0),h-m.b);g.closePath();g.fillStyle="rgba(248,113,113,.12)";g.fill();
+  g.strokeStyle=COL.dead;g.lineWidth=2.6;g.beginPath();for(let i=0;i<=kk*20;i++){const k=i/20;const y=Y(speed(k));i?g.lineTo(X(k),y):g.moveTo(X(k),y)}g.stroke();g.lineWidth=1;
+  [[1,"one",st.one],[5,"five",st.five],[10,"ten",st.ten]].forEach(([k,n,s0])=>{if(s0<0||kk<k-.01)return;const v=speed(k),x=X(k),y=Y(v);const p=prog(s0,600,ease.back);dot(g,x,y,6*p,COL.dead);
+   F(g,w<500?11:13,800);const lab=k===1?"+27%":k===5?"3.5×":"14.6×";g.fillStyle="rgba(5,5,6,.85)";rr(g,x-30,y-30,60,20,10);g.fill();T(g,lab,x,y-15,"#fff","center")});
+  /* bulbs along the bottom go dark as k rises */
+  const r=Math.min(4.5,(w-m.l-m.r)/KM*.15);for(let k=0;k<KM;k++)bulb(g,X(k+.5),m.t-14,r,k<kk?0:.6);
+  if(st.wall>=0){const k=prog(st.wall,900);g.globalAlpha=k;F(g,w<500?11.5:13,800);T(g,"it snowballs",X(5),Y(15),COL.dead,"center");g.globalAlpha=1}
+ })})();
+
+/* s06: live simulation of 24 strings over 6 seasons: lit bulbs vs time, leave (red) then swap (green) */
+(function(){const c=$("#cvLife"),s=c.closest(".slide");const H=6*240,NS=24;const R=rng(1225);const LV=Array.from({length:NS},()=>runString(R,H,false)),SW=Array.from({length:NS},()=>runString(R,H,true));
+ const st=steps("s06",["leave","rush","swap","fine"],{leave(){count($("#n6a"),4,{dur:1200})},rush(){count($("#n6b"),4,{dur:1100})},fine(){count($("#n6c"),2,{dur:1100})},enter(){["#n6a","#n6b","#n6c"].forEach(q=>$(q).textContent="0")}});
+ const litAt=(ev,x)=>{let v=N;for(const e of ev){if(e[0]>x)break;v=e[1]}return v};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:32,r:10,t:20,b:26},X=x=>m.l+x/H*(w-m.l-m.r),Y=v=>m.t+(1-v/N)*(h-m.t-m.b);
+  F(g,10);[0,25,50].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,v,m.l-5,Y(v)+4,COL.lab,"right")});for(let sN=1;sN<=6;sN++){line(g,X(sN*240),m.t,X(sN*240),h-m.b,"rgba(255,255,255,.04)");T(g,w<500?""+sN:"season "+sN,X(sN*240-120),h-8,COL.lab,"center")}
+  F(g,11,700);T(g,"bulbs lit, of 50",m.l,12,COL.soft);
+  const draw=(set,col,t0)=>{const k=reduce?1:cl((now()-t0)/4500);const xm=H*k;set.forEach(ev=>{g.strokeStyle=col;g.lineWidth=1.3;g.beginPath();let first=true,last=N;for(const e of ev){if(e[0]>xm)break;const x=X(e[0]);if(first){g.moveTo(x,Y(e[1]));first=false}else{g.lineTo(x,Y(last));g.lineTo(x,Y(e[1]))}last=e[1]}g.lineTo(X(xm),Y(last));g.stroke()});g.lineWidth=1;return k};
+  if(st.leave>=0){const k=draw(LV,st.swap>=0?"rgba(248,113,113,.28)":"rgba(248,113,113,.6)",st.leave);
+   if(k>=1&&st.swap<0){const dark=LV.filter(ev=>litAt(ev,960)===0).length;g.fillStyle="rgba(5,5,6,.88)";rr(g,X(960)-70,Y(25)-11,140,22,11);g.fill();F(g,10.5,800);T(g,dark+" of "+NS+" dark by 4",X(960),Y(25)+4,COL.dead,"center")}}
+  if(st.rush>=0&&st.swap<0){const k=prog(st.rush,800);g.globalAlpha=k;const ev=LV[3];const i10=ev.findIndex(e=>e[1]<=40),iA=ev.findIndex(e=>e[1]===0);if(i10>0&&iA>0){const x0=X(ev[i10][0]),x1=X(ev[iA][0]);g.strokeStyle=COL.lit;g.lineWidth=2;rr(g,x0-6,Y(42),x1-x0+12,Y(-2)-Y(42),6);g.stroke();g.lineWidth=1;F(g,10.5,800);T(g,"10 out → 0 lit",x1+8,Y(8),COL.lit)}g.globalAlpha=1}
+  if(st.swap>=0){draw(SW,"rgba(52,211,153,.55)",st.swap)}
+  if(st.fine>=0){const k=prog(st.fine,800);g.globalAlpha=k;g.fillStyle="rgba(5,5,6,.88)";rr(g,w-m.r-176,Y(46)-11,172,22,11);g.fill();F(g,10.5,800);T(g,"swapped: never below 40",w-m.r-90,Y(46)+4,COL.fix,"center");g.globalAlpha=1}
+ })})();
+
+/* s07: one-at-a-time swaps vs halving with a tester pen */
+(function(){const c=$("#cvFind"),s=c.closest(".slide");const BAD=37;
+ const st=steps("s07",["swap","pen","split","six"],{swap(){count($("#n7a"),25.5,{dur:1300,dec:1})},six(){count($("#n7b"),6,{dur:900})},enter(){$("#n7a").textContent="0";$("#n7b").textContent="0"}});
+ /* the halving steps for BAD: the tester beeps at bulb i if i <= BAD (live side) */
+ const H=[];{let lo=0,hi=N-1;while(lo<hi){const mid=Math.floor((lo+hi)/2);const beep=mid<BAD;H.push({mid,beep,lo,hi});if(beep)lo=mid+1;else hi=mid}H.push({mid:lo,lo,hi:lo,done:true})}
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=w<500?25:50,rowsN=N/cols,m=14,gx=(w-2*m)/(cols-1),r=Math.min(5.5,gx*.3),rowH=Math.min(48,h*.2);
+  const pos=i=>[m+(i%cols)*gx,h*.18+Math.floor(i/cols)*rowH];
+  /* scenario: bulbs before BAD are dark too (series), whole string dark */
+  let lo=0,hi=N-1,stepNo=0,pen=-1,beep=null;
+  if(st.split>=0){const n=reduce?H.length:Math.min(H.length,Math.floor((now()-st.split)/900)+1);const q=H[n-1];lo=q.done?q.lo:q.lo;hi=q.done?q.hi:q.hi;pen=q.mid;beep=q.beep;stepNo=n;if(q.done){lo=hi=BAD}else{if(q.beep)lo=q.mid+1;else hi=q.mid}}
+  else if(st.pen>=0){pen=Math.floor(((now()-st.pen)/1000*8)%N);beep=pen<BAD}
+  const swapI=st.swap>=0&&st.pen<0?Math.min(BAD,Math.floor((now()-st.swap)/150)):-1;
+  for(let i=0;i<N;i++){const[x,y]=pos(i);const out=i<lo||i>hi;g.globalAlpha=out?.25:1;bulb(g,x,y,r,0,null);g.globalAlpha=1;
+   if(i===BAD&&(stepNo>=H.length)){g.strokeStyle=COL.fix;g.lineWidth=2;g.beginPath();g.arc(x,y+r*1.6,r*2.4,0,7);g.stroke();g.lineWidth=1}
+   if(swapI>=0&&i<=swapI){g.strokeStyle="rgba(248,113,113,.6)";g.beginPath();g.arc(x,y+r*1.6,r*1.6,0,7);g.stroke()}}
+  if(pen>=0){const[x,y]=pos(pen);g.fillStyle=beep?COL.volt:"#555";rr(g,x-3,y-30,6,22,3);g.fill();if(beep&&!reduce&&Math.sin(t*20)>0){g.strokeStyle=COL.volt;g.beginPath();g.arc(x,y-34,7,Math.PI*1.1,Math.PI*1.9);g.stroke();g.beginPath();g.arc(x,y-34,12,Math.PI*1.15,Math.PI*1.85);g.stroke()}}
+  F(g,11.5,800);
+  if(st.split>=0){const q=H[Math.max(0,stepNo-1)];T(g,q.done?"found it: bulb "+(BAD+1)+" in "+(H.length-1)+" checks":"check "+stepNo+": bulb "+(q.mid+1)+(q.beep?" beeps → later":" quiet → here or before"),w/2,h-12,q.done?COL.fix:COL.volt,"center")}
+  else if(st.pen>=0)T(g,"pen beeps up to the break",w/2,h-12,COL.volt,"center");
+  else if(swapI>=0)T(g,"swap 1 … swap "+(swapI+1),w/2,h-12,COL.dead,"center");
+ })})();
+
+/* s08 minis */
+(function(){const s=$("#s08"),st=steps("s08",["exp","shunt","led"]);
+ loop(s,t=>{let{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const k1=prog(st.exp,1200);[[12,4.0,COL.volt],[16,3.6,COL.dead]].forEach(([n,v,cc],i)=>{const y=3+i*(h/2);g.fillStyle="#23252c";rr(g,52,y,w-56,h/2-7,4);g.fill();g.fillStyle=cc;rr(g,52,y,(w-56)*v/4.5*k1,h/2-7,4);g.fill();F(g,Math.min(10,h/3),700);T(g,"pow "+n,0,y+h/4,COL.lab)});
+  ({g,w,h}=canvas($("#mn2")));g.clearRect(0,0,w,h);const k2=prog(st.shunt,900);const n=12,r=Math.min(4,h/8);for(let i=0;i<n;i++)bulb(g,10+i*(w-20)/(n-1),h*.12,r,k2>.5?0:.6+.1*Math.sin(t*3+i));
+  ({g,w,h}=canvas($("#mn3")));g.clearRect(0,0,w,h);const k3=prog(st.led,1200);[["old",17.89,COL.lit],["LED",3.09,COL.cash]].forEach(([n,v,cc],i)=>{const y=3+i*(h/2);g.fillStyle="#23252c";rr(g,40,y,w-80,h/2-7,4);g.fill();g.fillStyle=cc;rr(g,40,y,(w-80)*v/18*k3,h/2-7,4);g.fill();F(g,Math.min(10,h/3),700);T(g,n,0,y+h/4,COL.lab);T(g,"$"+(v*k3).toFixed(0),w,y+h/4,cc,"right")});
+ })})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: a paper-tag style panel with a string, wear dial, finder strip */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["set","wear","find","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#f3ead6";rr(g,0,0,w,h,6);g.fill();g.strokeStyle="#7a1f1f";g.lineWidth=2;rr(g,5,5,w-10,h-10,4);g.stroke();g.lineWidth=1;const p=16;
+  g.font="800 "+Math.min(22,w*.05)+"px Inter";T(g,"BULB DOCTOR",p,p+18,"#7a1f1f");F(g,10.5,700);T(g,"50-LIGHT MINI",w-p,p+14,"#1d5a3a","right");
+  const n=20,r=Math.min(5,w/90),y0=p+42,dead=st.wear>=0?2:0;g.strokeStyle="#1d5a3a";g.beginPath();g.moveTo(p,y0);g.lineTo(w-p,y0);g.stroke();
+  for(let i=0;i<n;i++)bulb(g,p+8+i*(w-2*p-16)/(n-1),y0,r,[4,11].indexOf(i)>=0&&dead?0:.6+(dead?.2:0));
+  const fy=Math.min(h*.18,26);if(st.wear>=0){g.font="800 "+Math.min(28,h*.15)+"px Inter";T(g,"1.63× wear",p,y0+r*3+fy+4,"#b4232b");F(g,10.5,700);T(g,w<420?"2 OUT · 48 WEAR 63% FASTER":"2 OUT · THE OTHER 48 WEAR 63% FASTER",p,y0+r*3+fy+20,"#3b3326")}
+  if(st.find>=0&&h-p-16>y0+r*3+fy+30){const y=h-p-8,cells=25,cw=(w-2*p)/cells,k=reduce?5:Math.floor((now()-st.find)/700)%7;let lo=0,hi=cells-1;const bad=17;for(let j=0;j<k&&lo<hi;j++){const mid=(lo+hi)>>1;if(mid<bad)lo=mid+1;else hi=mid}
+   for(let i=0;i<cells;i++){g.fillStyle=i>=lo&&i<=hi?"#7a1f1f":"#d9ccb0";rr(g,p+i*cw+1,y-8,cw-2,12,2);g.fill()}}
+ })})();
+})();
+</script>
+</body>
+</html>
