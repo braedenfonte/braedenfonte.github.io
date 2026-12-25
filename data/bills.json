@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:34:53-05:00",
+ "updated": "2026-12-25T06:34:24-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 12,
@@ -167,20 +167,20 @@
  },
  "news": [
   {
-   "h": "Top seed on the line Friday",
-   "b": "The Bills (12-2) clinch the AFC's No. 1 seed by beating Denver (11-3) on Christmas if Jacksonville also loses or ties at Dallas. A Broncos win gives Denver the tiebreaker."
+   "h": "Top seed on the line today",
+   "b": "The Bills (12-2) clinch the AFC's No. 1 seed by beating Denver (11-3) today if Jacksonville also loses or ties at Dallas on Sunday night."
   },
   {
-   "h": "Rousseau limited again",
-   "b": "Greg Rousseau (knee, 12 sacks) was limited Wednesday for the second straight day after missing two games. Greg Gaines (ankle), Landon Jackson (concussion) and Keleki Latu (thumb) did not practice."
+   "h": "Rousseau questionable",
+   "b": "Greg Rousseau (knee) is questionable after missing two games. Landon Jackson (concussion) and Keleki Latu (thumb) are out."
   },
   {
-   "h": "Illness hits the Broncos",
-   "b": "Five Denver players have missed practice this week because of illness. Defensive linemen D.J. Jones, Tyler Onyedim and Malcolm Roach were out Wednesday."
+   "h": "Gaines goes to injured reserve",
+   "b": "Defensive tackle Greg Gaines (ankle) is on injured reserve. Zane Durant (neck) is also still on injured reserve, so Buffalo is thin on the defensive line."
   },
   {
-   "h": "Rematch of last year's playoff loss",
-   "b": "Denver beat Buffalo 33-30 in overtime in last season's divisional round. The Broncos are 8-0 in one-score games this season."
+   "h": "Broncos rule out Cooper and Singleton",
+   "b": "Denver ruled out Jonathon Cooper (ankle) and Alex Singleton (ankle). Mike McGlinchey (ankle) is questionable."
   }
  ],
  "schedule": [
@@ -206,5 +206,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, buffalobills.com, titansradio.com, Yahoo Sports (Dec 22-24)"
+ "source": "ESPN, Fox Sports, Buffalo Rumblings (Dec 23-25)"
 }

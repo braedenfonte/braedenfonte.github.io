@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:34:53-05:00",
+ "updated": "2026-12-25T06:34:24-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,31 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP first round recap (Dec 18-23)",
+  "label": "Bowl and CFP first round recap (Dec 18-24)",
   "results": [
+   {
+    "away": "San Diego State",
+    "home": "UNLV",
+    "as": 25,
+    "hs": 47,
+    "blurb": "UNLV shut out San Diego State 21-0 after halftime to win the Hawaii Bowl and finish 9-4.",
+    "stats": [
+     "Jackson Arnold: 18/28, 292 yds, 4 TD; 119 rush yds (MVP)",
+     "Kayden McGee: 4 rec, 140 yds, 2 TD",
+     "Lucky Sutton (SDSU): 11 car, 148 yds, TD"
+    ]
+   },
+   {
+    "away": "Wyoming",
+    "home": "Tulane",
+    "as": 34,
+    "hs": 26,
+    "blurb": "Wyoming won the New Mexico Bowl, helped by Parker Moore's strip-sack and end zone recovery early in the fourth quarter.",
+    "stats": [
+     "Landon Sims: 21/29, 258 yds, 2 TD; 1 rush TD",
+     "Destyn Hill (TULN): 7 rec, 115 yds"
+    ]
+   },
    {
     "away": "UTSA",
     "home": "Air Force",
@@ -465,31 +488,6 @@
      "Evan Medders: 13 car, 88 yds, 2 TD (bowl MVP)",
      "Air Force: 306 rush yds as a team",
      "Owen McCown (UTSA): 17/29, 189 yds, TD, INT"
-    ]
-   },
-   {
-    "away": "Liberty",
-    "home": "New Mexico",
-    "as": 20,
-    "hs": 34,
-    "homeRank": 25,
-    "blurb": "New Mexico ran past Liberty in the Frisco Bowl for a school-record 12th win.",
-    "stats": [
-     "Kiefer Sibley: 15 car, 162 yds, TD",
-     "Luke Moga: 18/29, 187 yds, TD",
-     "Makai Jackson (LIB): 9 rec, 95 yds, TD"
-    ]
-   },
-   {
-    "away": "Stanford",
-    "home": "Oregon State",
-    "as": 50,
-    "hs": 35,
-    "blurb": "Stanford outscored Oregon State in a wild Poinsettia Bowl in San Diego.",
-    "stats": [
-     "Davis Warren: 21/32, 349 yds, 2 TD, INT",
-     "Micah Ford: 23 car, 89 yds, 2 TD",
-     "Maalik Murphy (ORST): 29/39, 285 yds, 3 TD, 3 INT"
     ]
    },
    {
@@ -569,84 +567,78 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Skellig Michael",
-  "wiki": "Skellig_Michael",
-  "country": "Ireland",
-  "region": "County Kerry",
-  "lat": 51.7714,
-  "lon": -10.5389,
-  "tagline": "Climb 618 ancient stone steps to a monastery in the Atlantic.",
-  "intro": "Skellig Michael is a jagged rock that shoots up out of the ocean off Ireland's southwest coast. Early Christian monks built a monastery high on its cliffs and lived there for centuries. Today it is a UNESCO World Heritage Site, and you may know it as Luke Skywalker's hideout.",
+  "name": "Chand Baori",
+  "wiki": "Chand_Baori",
+  "country": "India",
+  "region": "Rajasthan",
+  "lat": 27.0073,
+  "lon": 76.6065,
+  "tagline": "3,500 steps zigzag 13 stories down to a pool of water.",
+  "intro": "Chand Baori is a giant stepwell in the small village of Abhaneri. Its walls are covered in a perfect zigzag of stone steps that narrow toward the water at the bottom. It was built over 1,000 years ago to store water in one of India's driest regions.",
   "stats": [
    {
-    "label": "Highest point",
-    "value": "About 715 ft (218 m)"
+    "label": "Steps",
+    "value": "About 3,500"
    },
    {
-    "label": "Island size",
-    "value": "About 54 acres (22 ha)"
+    "label": "Depth",
+    "value": "About 100 ft (30 m)"
    },
    {
-    "label": "Steps to the monastery",
-    "value": "618"
+    "label": "Stories",
+    "value": "13"
    },
    {
-    "label": "World Heritage Site",
-    "value": "Since 1996"
+    "label": "Built",
+    "value": "8th-9th centuries"
    }
   ],
   "facts": [
-   "The monastery was founded sometime between the 6th and 8th centuries.",
-   "Monks lived here until the late 12th or early 13th century, then likely moved to Ballinskelligs on the mainland.",
-   "It played the planet Ahch-To in Star Wars: The Force Awakens (2015) and The Last Jedi (2017).",
-   "Landings are capped at 180 visitors a day.",
-   "Atlantic puffins are among the seabirds that live on the island."
+   "It is one of the deepest and largest stepwells in India.",
+   "It is named after Raja Chanda, a local ruler, but no inscription proves he built it.",
+   "It inspired a set in The Dark Knight Rises (2012), though the movie wasn't filmed there.",
+   "The Fall and the Bollywood films Paheli and Bhool Bhulaiyaa were shot here.",
+   "The Harshat Mata Temple next door dates to the 7th or 8th century, and many of its pillars and statues now lie scattered around it."
   ],
-  "bestTime": "Mid-May to September, the only time landings are allowed. It is closed now and reopens in 2027.",
-  "gettingThere": "Fly from New York to Shannon or Dublin, drive to Portmagee in County Kerry, then take a licensed boat about 7 miles (11.5 km) out.",
-  "tip": "Wear shoes with good grip, because the steps are steep, uneven and slick when wet. Rough weather can cancel boats, so leave a spare day."
+  "bestTime": "October to March, when Rajasthan is cooler. Go early or late in the day for the best light on the steps.",
+  "gettingThere": "Fly from New York to Delhi or Jaipur (with a connection), then drive about 95 km (59 miles) from Jaipur, roughly 1.5 to 2 hours.",
+  "tip": "There is no direct bus from Jaipur, so hire a car and driver. Listed hours and fees vary by source, so check before you go."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Wed Dec 23 close",
-  "story": "Stocks bounced back as chip makers recovered from Tuesday's selloff and oil prices fell. Late in the day, the U.S. and China agreed to extend their trade truce by six months.",
+  "asOf": "Thu Dec 24 close",
+  "story": "Stocks rose in a shortened Christmas Eve session after the U.S. and China extended their trade truce by six months. Chip stocks lagged because President Trump said he will sign a bill tightening AI chip exports to China.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,378",
-    "chg": 0.82
+    "value": "7,431",
+    "chg": 0.71
    }
   ],
   "movers": [
    {
-    "sym": "SMCI",
-    "move": "+5.5%",
+    "sym": "XIFR",
+    "move": "+95.6%",
     "dir": 1,
-    "why": "AI hardware stocks rallied"
-   },
-   {
-    "sym": "COHR",
-    "move": "+5.3%",
-    "dir": 1,
-    "why": "Rose with other AI hardware names"
+    "why": "Ares Management agreed to buy XPLR Infrastructure"
    },
    {
     "sym": "NVDA",
-    "move": "+4.4%",
+    "move": "+0.7%",
     "dir": 1,
-    "why": "Report that SpaceX plans to buy about $250 billion of its chips in 2027"
+    "why": "Held a small gain despite the chip export bill"
    },
    {
-    "sym": "AVGO",
-    "move": "+2.8%",
-    "dir": 1,
-    "why": "Chip stocks rebounded"
-   },
-   {
-    "sym": "MP",
-    "move": "−1.8%",
+    "sym": "AMD",
+    "move": "−1.3%",
     "dir": -1,
-    "why": "Gave back a big early gain after the U.S.-China truce news"
+    "why": "Worries about tighter chip export rules"
+   },
+   {
+    "sym": "MU",
+    "move": "−1.4%",
+    "dir": -1,
+    "why": "Worries about tighter chip export rules"
    }
   ],
   "lines": [
@@ -655,7 +647,7 @@
     "kick": "2026-12-25T21:30:00Z",
     "spread": "BUF −3",
     "total": "52.5",
-    "ml": "BUF −176 / DEN +148",
+    "ml": "BUF −177 / DEN +149",
     "bills": true
    },
    {
@@ -669,7 +661,7 @@
     "game": "Army @ Virginia Tech",
     "kick": "2026-12-28T19:00:00Z",
     "spread": "VT −1.5",
-    "total": "49.5",
+    "total": "48.5",
     "ml": "VT −130 / ARMY +110"
    }
   ],
@@ -680,26 +672,26 @@
     "p": 82
    },
    {
+    "game": "BYU @ Georgia",
+    "fav": "Georgia",
+    "p": 82
+   },
+   {
     "game": "Cardinals @ Saints",
     "fav": "Saints",
+    "p": 76
+   },
+   {
+    "game": "Ravens @ Bengals",
+    "fav": "Bengals",
     "p": 76
    },
    {
     "game": "Buccaneers @ Falcons",
     "fav": "Buccaneers",
     "p": 75
-   },
-   {
-    "game": "Texans @ Eagles",
-    "fav": "Texans",
-    "p": 74
-   },
-   {
-    "game": "Giants @ Lions",
-    "fav": "Lions",
-    "p": 74
    }
   ],
-  "sources": "AP and TheStreet (Dec 23 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 24)"
+  "sources": "AP and CNBC (Dec 24 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 25)"
  }
 }
