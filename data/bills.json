@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-25T06:34:24-05:00",
+ "updated": "2026-12-26T06:33:54-05:00",
  "team": "Buffalo Bills",
  "record": {
-  "w": 12,
+  "w": 13,
   "l": 2
  },
- "standing": "Clinched the AFC East",
- "pf": 424,
- "pa": 309,
+ "standing": "Clinched the AFC East; No. 1 seed in the AFC right now",
+ "pf": 448,
+ "pa": 329,
  "results": [
   {
    "wk": 1,
@@ -130,12 +130,21 @@
    "os": 28,
    "res": "W",
    "note": "Rallied from 14-0 down; clinched the AFC East"
+  },
+  {
+   "wk": 15,
+   "date": "Dec 25",
+   "opp": "at Denver",
+   "bs": 24,
+   "os": 20,
+   "res": "W",
+   "note": "Christmas Day; Allen's 46-yd TD to DJ Moore with 1:10 left"
   }
  ],
  "afcEast": [
   {
    "team": "Buffalo Bills",
-   "w": 12,
+   "w": 13,
    "l": 2,
    "me": true
   },
@@ -156,41 +165,34 @@
   }
  ],
  "lastGame": {
-  "title": "Bills 34, Bears 28",
+  "title": "Bills 24, Broncos 20",
   "stats": [
-   "Josh Allen: 17/28, 296 yds, 4 TD, 1 INT",
-   "DJ Moore: 2 TD vs. his old team, incl. the go-ahead 4-yarder in the 3rd",
-   "James Cook: 115 rush yds",
-   "Tyler Bass: 2 FG, incl. 45-yd go-ahead kick with 23 seconds left",
-   "Khalil Shakir and Keon Coleman: 1 TD each"
+   "Josh Allen: 26/39, 291 yds, 3 TD, 0 INT",
+   "DJ Moore: 3 rec, 70 yds, incl. the go-ahead 46-yd TD with 1:10 left",
+   "Khalil Shakir: 7 rec, 103 yds, TD",
+   "Dalton Kincaid: 7 rec, 51 yds, TD",
+   "Amani Hooker recovered a late Pat Bryant fumble, forced by Terrel Bernard, to seal it"
   ]
  },
  "news": [
   {
-   "h": "Top seed on the line today",
-   "b": "The Bills (12-2) clinch the AFC's No. 1 seed by beating Denver (11-3) today if Jacksonville also loses or ties at Dallas on Sunday night."
+   "h": "One step from the top seed",
+   "b": "The Bills (13-2) clinch the AFC's No. 1 seed if Jacksonville loses or ties at Dallas on Sunday night. Otherwise, one more win does it."
   },
   {
-   "h": "Rousseau questionable",
-   "b": "Greg Rousseau (knee) is questionable after missing two games. Landon Jackson (concussion) and Keleki Latu (thumb) are out."
+   "h": "DJ Moore's knee gets another look",
+   "b": "Moore said the first call on his left knee was hyperextension, with more detail expected today. He came back to catch the winning touchdown."
   },
   {
-   "h": "Gaines goes to injured reserve",
-   "b": "Defensive tackle Greg Gaines (ankle) is on injured reserve. Zane Durant (neck) is also still on injured reserve, so Buffalo is thin on the defensive line."
+   "h": "Tight ends banged up, but both returned",
+   "b": "Dalton Kincaid (right leg or hip) and Dawson Knox (ankle) were both hurt in Denver and came back. Kincaid said he feels \"a lot better.\""
   },
   {
-   "h": "Broncos rule out Cooper and Singleton",
-   "b": "Denver ruled out Jonathon Cooper (ankle) and Alex Singleton (ankle). Mike McGlinchey (ankle) is questionable."
+   "h": "Rousseau is back",
+   "b": "Greg Rousseau returned in Denver after missing two games with a knee injury. Greg Gaines (ankle) is still on injured reserve."
   }
  ],
  "schedule": [
-  {
-   "kick": "2026-12-25T16:30-05:00",
-   "opp": "Denver Broncos",
-   "home": false,
-   "venue": "Empower Field at Mile High",
-   "note": "Christmas Day, Netflix"
-  },
   {
    "kick": "2027-01-03T13:00-05:00",
    "opp": "Miami Dolphins",
@@ -206,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, Fox Sports, Buffalo Rumblings (Dec 23-25)"
+ "source": "ESPN, buffalobills.com, Yahoo Sports, Banged Up Bills (Dec 25-26)"
 }

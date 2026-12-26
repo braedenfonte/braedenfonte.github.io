@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:34:24-05:00",
+ "updated": "2026-12-26T06:33:54-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -562,47 +562,130 @@
     "kick": "2026-12-28T19:00:00Z",
     "note": "Military Bowl · ESPN · Annapolis, Md. · Mon Dec 28 (Army's next game)",
     "army": true
+   },
+   {
+    "away": "Duke",
+    "home": "Arizona",
+    "kick": "2026-12-28T22:00:00Z",
+    "note": "Holiday Bowl · The CW · San Diego",
+    "homeRank": 14
+   },
+   {
+    "away": "Houston",
+    "home": "Oregon",
+    "kick": "2026-12-30T02:00:00Z",
+    "note": "Alamo Bowl · ESPN · San Antonio",
+    "awayRank": 16,
+    "homeRank": 20
+   },
+   {
+    "away": "Louisville",
+    "home": "Auburn",
+    "kick": "2026-12-30T16:30:00Z",
+    "note": "Gator Bowl · ESPN · Jacksonville",
+    "homeRank": 23
+   },
+   {
+    "away": "Miami",
+    "home": "Utah",
+    "kick": "2026-12-31T00:30:00Z",
+    "note": "CFP quarterfinal, Fiesta Bowl · TNT · Glendale, Ariz.",
+    "awayRank": 6,
+    "homeRank": 2
+   },
+   {
+    "away": "Florida",
+    "home": "Nebraska",
+    "kick": "2026-12-31T17:00:00Z",
+    "note": "ReliaQuest Bowl · ESPN · Tampa",
+    "awayRank": 18
+   },
+   {
+    "away": "SMU",
+    "home": "UCLA",
+    "kick": "2026-12-31T19:00:00Z",
+    "note": "Sun Bowl · CBS · El Paso",
+    "homeRank": 15
+   },
+   {
+    "away": "USC",
+    "home": "Ole Miss",
+    "kick": "2026-12-31T20:45:00Z",
+    "note": "Las Vegas Bowl · ESPN",
+    "awayRank": 12,
+    "homeRank": 24
+   },
+   {
+    "away": "Iowa",
+    "home": "Notre Dame",
+    "kick": "2027-01-01T17:00:00Z",
+    "note": "CFP quarterfinal, Cotton Bowl · TNT · Arlington, Tex.",
+    "awayRank": 11,
+    "homeRank": 3
+   },
+   {
+    "away": "BYU",
+    "home": "Georgia",
+    "kick": "2027-01-01T21:00:00Z",
+    "note": "CFP quarterfinal, Peach Bowl · ABC/ESPN · Atlanta",
+    "awayRank": 10,
+    "homeRank": 1
+   },
+   {
+    "away": "Texas",
+    "home": "Wake Forest",
+    "kick": "2027-01-02T01:00:00Z",
+    "note": "CFP quarterfinal, Rose Bowl · ESPN · Pasadena",
+    "awayRank": 5,
+    "homeRank": 4
+   },
+   {
+    "away": "Oklahoma",
+    "home": "Wisconsin",
+    "kick": "2027-01-02T17:00:00Z",
+    "note": "Citrus Bowl · ABC · Orlando",
+    "awayRank": 17
    }
   ],
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Chand Baori",
-  "wiki": "Chand_Baori",
-  "country": "India",
-  "region": "Rajasthan",
-  "lat": 27.0073,
-  "lon": 76.6065,
-  "tagline": "3,500 steps zigzag 13 stories down to a pool of water.",
-  "intro": "Chand Baori is a giant stepwell in the small village of Abhaneri. Its walls are covered in a perfect zigzag of stone steps that narrow toward the water at the bottom. It was built over 1,000 years ago to store water in one of India's driest regions.",
+  "name": "Aogashima",
+  "wiki": "Aogashima",
+  "country": "Japan",
+  "region": "Izu Islands, Tokyo",
+  "lat": 32.457,
+  "lon": 139.767,
+  "tagline": "A volcano inside a volcano, with a village of about 170 people.",
+  "intro": "Aogashima is a tiny volcanic island in the Philippine Sea, about 358 km (222 miles) south of mainland Tokyo. Steep cliffs ring a wide crater, and a second, smaller cone sits inside it. It is still officially part of Tokyo.",
   "stats": [
    {
-    "label": "Steps",
-    "value": "About 3,500"
+    "label": "Size",
+    "value": "8.75 km² (3.4 sq mi)"
    },
    {
-    "label": "Depth",
-    "value": "About 100 ft (30 m)"
+    "label": "Highest point",
+    "value": "423 m (1,388 ft)"
    },
    {
-    "label": "Stories",
-    "value": "13"
+    "label": "People",
+    "value": "About 170"
    },
    {
-    "label": "Built",
-    "value": "8th-9th centuries"
+    "label": "Last eruption",
+    "value": "1781-1785"
    }
   ],
   "facts": [
-   "It is one of the deepest and largest stepwells in India.",
-   "It is named after Raja Chanda, a local ruler, but no inscription proves he built it.",
-   "It inspired a set in The Dark Knight Rises (2012), though the movie wasn't filmed there.",
-   "The Fall and the Bollywood films Paheli and Bhool Bhulaiyaa were shot here.",
-   "The Harshat Mata Temple next door dates to the 7th or 8th century, and many of its pillars and statues now lie scattered around it."
+   "Aogashima village has the smallest population of any municipality in Japan.",
+   "The 1785 eruption killed about 130 to 140 of the 327 people living there.",
+   "The island is built from the overlapping remains of at least four underwater calderas.",
+   "The island's sauna is heated by natural volcanic heat, and it sits next to the campsite.",
+   "In March 2022 the island's one school had 14 students and 24 staff."
   ],
-  "bestTime": "October to March, when Rajasthan is cooler. Go early or late in the day for the best light on the steps.",
-  "gettingThere": "Fly from New York to Delhi or Jaipur (with a connection), then drive about 95 km (59 miles) from Jaipur, roughly 1.5 to 2 hours.",
-  "tip": "There is no direct bus from Jaipur, so hire a car and driver. Listed hours and fees vary by source, so check before you go."
+  "bestTime": "Late spring is a good bet, ahead of the late summer and fall typhoon season. Rough seas matter more than temperature here.",
+  "gettingThere": "Fly from New York to Tokyo, then Haneda to Hachijojima. From there it's a 20-minute helicopter flight or a boat ride of about 3 hours.",
+  "tip": "The helicopter holds only 9 passengers and is usually booked about a month ahead. Boats are often canceled for high waves, so leave extra days."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -643,11 +726,11 @@
   ],
   "lines": [
    {
-    "game": "Buffalo Bills @ Denver Broncos",
-    "kick": "2026-12-25T21:30:00Z",
-    "spread": "BUF −3",
-    "total": "52.5",
-    "ml": "BUF −177 / DEN +149",
+    "game": "Buffalo Bills @ Miami Dolphins",
+    "kick": "2027-01-03T18:00:00Z",
+    "spread": "BUF −15.5",
+    "total": "46.5",
+    "ml": "BUF −1580 / MIA +900",
     "bills": true
    },
    {
@@ -682,16 +765,16 @@
     "p": 76
    },
    {
-    "game": "Ravens @ Bengals",
-    "fav": "Bengals",
+    "game": "Buccaneers @ Falcons",
+    "fav": "Buccaneers",
     "p": 76
    },
    {
-    "game": "Buccaneers @ Falcons",
-    "fav": "Buccaneers",
+    "game": "Iowa @ Notre Dame",
+    "fav": "Notre Dame",
     "p": 75
    }
   ],
-  "sources": "AP and CNBC (Dec 24 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 25)"
+  "sources": "AP and CNBC (Dec 24 close, markets closed Dec 25); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 26)"
  }
 }
