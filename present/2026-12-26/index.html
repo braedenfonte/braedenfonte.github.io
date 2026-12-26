@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>The Better Team Loses · Daily Brief</title>
+<meta name="description" content="The best team in baseball wins the World Series about one year in four. A small edge per game stays small over seven games: here is the math, and how long a fair series would have to be.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the better team, red = the underdog, violet = luck, green = real skill, blue = series math */
+:root{--fav:#fbbf24;--dog:#f87171;--luck:#a78bfa;--real:#34d399;--math:#7dd3fc}
+.fav{color:var(--fav)} .dog{color:var(--dog)} .luck{color:var(--luck)} .real{color:var(--real)} .math{color:var(--math)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--fav);color:#2a1a00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#2a1a00;color:var(--fav);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"The better team loses",sub:"The best team in baseball wins the World Series about one year in four. A small edge per game stays small over seven games.",date:"Sat 26 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. In October, the Brewers had the best record in baseball, and they won the World Series. That sounds normal. It isn't. Most years, the best team goes home early. Today I'll show you how much of a playoff series is skill, how much is luck, and how long a series would need to be to settle it.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · playoff series</p>
+ <h1 class="rv" style="--d:1">The better team <span class="dog glow">loses.</span></h1>
+ <p class="lead rv" style="--d:2">Why a best-of-seven barely tells you who is best, and what it would take to be sure.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Since nineteen ninety-five, [[years]] baseball has crowned thirty-two champions. [[nine]] The team with the best record won only nine times. That's twenty-eight percent. [[brewers]] This year's Brewers were one of the lucky ones. And it's not just baseball. Every best-of-seven series in every sport runs on the same quiet math.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · 32 seasons</p>
+ <h2 class="rv" style="--d:1">The best record <span class="dog">usually doesn't win.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvYears"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="nine"><p class="num real" id="n2a">0</p><p class="small">titles for the<br>best record</p></div>
+  <div class="rv" data-cue="nine"><p class="num fav" id="n2b">0</p><p class="small">of the 32 seasons,<br>1995 to 2026</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Think of a coin that lands your way fifty-five times in a hundred. [[coin]] That's roughly the edge a great baseball team has over a good one. [[seven]] Flip it seven times, and whoever gets four first wins. [[tally]] Run that over and over, and the weighted coin wins only about six series in ten. Seven flips is just not enough to show a small edge.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a weighted coin</p>
+ <h2 class="rv" style="--d:1">Fifty-five a flip, <span class="math">first to four.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCoin"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="coin"><p class="num fav" id="n3a">0</p><p class="small">chance per flip</p></div>
+  <div class="rv" data-cue="tally"><p class="num math" id="n3b">0</p><p class="small">series won<br>live, below</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I checked it"
+ data-say="Here's how I checked it. [[spread]] First, I separated skill from luck in this year's standings. Luck alone would spread teams out by about four percentage points. The real spread was about seven. [[shrink]] So about two thirds of a record is real. The Brewers' one hundred and three wins look more like ninety-six wins of true talent. [[run]] Then I played out a million brackets.">
+<div class="wrap">
+ <p class="kick rv">Methodology · skill, luck, then a million brackets</p>
+ <h2 class="rv" style="--d:1">Two thirds <span class="real">skill.</span> One third <span class="luck">luck.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFit"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="spread"><p class="num luck" id="n4a">0</p><p class="small">spread from<br>luck alone</p></div>
+  <div class="rv" data-cue="shrink"><p class="num real" id="n4b">0</p><p class="small">Brewers' wins<br>of true talent</p></div>
+  <div class="rv" data-cue="run"><p class="num math" id="n4c">0</p><p class="small">simulated<br>brackets</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Seven games"
+ data-say="Bottom line first. A series barely improves on a single game. [[game]] Against a typical playoff team, the Brewers' true odds of winning one game were about fifty-five percent. [[series]] Over a best of seven, that only rises to sixty-two percent. [[bars]] And most series go six or seven games, where one bad night decides it. The better team loses almost four times in ten.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · one game vs seven</p>
+ <h2 class="rv" style="--d:1">55% a game becomes <span class="math">just 62%.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSeven"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="game"><p class="num fav" id="n5a">0</p><p class="small">to win<br>one game</p></div>
+  <div class="rv" data-cue="series"><p class="num math" id="n5b">0</p><p class="small">to win<br>a best of seven</p></div>
+  <div class="rv" data-cue="bars"><p class="num dog" id="n5c">0</p><p class="small">go six<br>or seven</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="How long to be sure"
+ data-say="So how long would a fair series be? [[curve]] To be ninety percent sure the better team wins, you'd need a best of one hundred and forty-one games. [[season]] That's nearly a whole season. [[ninetyfive]] For ninety-five percent, two hundred and thirty-one games. Short series aren't broken, sir. They're built for drama, and luck is the price.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · how long to be sure</p>
+ <h2 class="rv" style="--d:1">To be 90% sure: <span class="math">best of 141.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLong"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="curve"><p class="num math" id="n6a">0</p><p class="small">games for<br>90% sure</p></div>
+  <div class="rv" data-cue="ninetyfive"><p class="num math" id="n6b">0</p><p class="small">games for<br>95% sure</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="This year's bracket"
+ data-say="Now this year's bracket. [[bars]] I played the twelve real playoff teams a million times. [[brewers]] The Brewers were the favourite, but only about one in three. Two times in three, someone else would have won. [[history]] Then I simulated whole seasons. The model says the best record wins it all about thirty-five percent of the time. History says twenty-eight. Those two agree, given only thirty-two seasons.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · the 2026 bracket, a million times</p>
+ <h2 class="rv" style="--d:1">The favourite: <span class="fav">one in three.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvBracket"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="brewers"><p class="num fav" id="n7a">0</p><p class="small">Brewers'<br>title odds</p></div>
+  <div class="rv" data-cue="history"><p class="num math" id="n7b">0</p><p class="small">model: best<br>record wins</p></div>
+  <div class="rv" data-cue="history"><p class="num real" id="n7c">0</p><p class="small">real, since<br>1995</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats. [[home]] Home field helps, but barely. It moves the Brewers' series odds from sixty-two to sixty-three percent. [[aces]] In the playoffs, teams lean on their best pitchers, so real edges may be a little bigger. At fifty-eight percent a game, a series is still only sixty-seven percent. [[sports]] And in basketball, edges are larger. At sixty-five percent a game, best of seven gets you to eighty percent.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could be off?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="home"><h3>Home field: +1 point</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Four of seven at home, home teams win 54%: 62% becomes 63%.</p></div>
+  <div class="card rv" data-cue="aces"><h3>Aces pitch more</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Even a bigger edge, 58% a game, gives only 67% a series.</p></div>
+  <div class="card rv" data-cue="sports"><h3>Other sports differ</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Basketball edges are bigger: 65% a game gives 80% a series.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] A small edge per game stays a small edge over seven games. Fifty-five becomes sixty-two. [[b2]] Settling it fairly would take well over a hundred games. [[b3]] So when the best team loses in October, don't call it a choke. It's mostly the coin.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">It's mostly <span class="luck glow">the coin.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>55% a game is <b class="math">62% a series.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>To be 90% sure: <b class="fav">141 games.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>An upset is <b class="luck">not a choke.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Best Of. [[set]] Pick a sport and type in two teams' records. [[odds]] It takes out the luck, works out the odds of one game, and the odds of the whole series, game by game. [[play]] You can play the series out and keep score. [[btn]] Try it on the next playoff matchup. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Best <span class="fav">Of.</span></h2>
+ <p class="lead rv" style="--d:2">Two records in, the real odds out: one game, the whole series, and how long it would take to be sure.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/best-of/"><span>Open Best Of</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: 2026 MLB final standings, StatMuse; Brewers beat Rays in 5 for the 2026 title, MLB.com (Oct 2026); best-record champions 1995-2022 (7 of 28: 1998, 2007, 2009, 2013, 2016, 2018, 2020), Sports Illustrated (Aug 2023), plus 2024 Dodgers and 2026 Brewers, MLB.com. Luck/skill split (binomial noise vs observed spread), log5 game odds, exact series odds, 1,000,000-bracket and 400,000-season simulations (current 12-team format, home team wins 54%): my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={fav:"#fbbf24",dog:"#f87171",luck:"#a78bfa",real:"#34d399",math:"#7dd3fc",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+
+/* ---- the math (same as the tool) ---- */
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const ser=(p,n)=>{const need=(n>>1)+1;let s=0;for(let j=0;j<need;j++)s+=C(need-1+j,j)*Math.pow(p,need)*Math.pow(1-p,j);return s};
+const P=0.554;/* Brewers' true per-game odds vs a typical 2026 playoff team */
+const len=p=>[4,5,6,7].map(g=>C(g-1,3)*(Math.pow(p,4)*Math.pow(1-p,g-4)+Math.pow(1-p,4)*Math.pow(p,g-4)));
+const lenFav=p=>[4,5,6,7].map(g=>C(g-1,3)*Math.pow(p,4)*Math.pow(1-p,g-4));
+
+/* title + end: rows of game results flipping, amber = better team, red = underdog */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);const cells=Array.from({length:220},()=>({ph:R()*20,sp:.4+R()*.8,u:R()}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=Math.max(10,Math.floor(w/34)),rows=Math.ceil(h/34),cw=w/cols,ch=h/rows;let i=0;
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const q=cells[i++%cells.length];const tt=reduce?q.ph:t*q.sp+q.ph;const flip=Math.floor(tt)%2;const fr=tt%1;const sq=Math.abs(Math.cos(fr*Math.PI));
+   const isFav=((q.u*7+Math.floor(tt))%1)<(calm?.62:.55);g.globalAlpha=(r===0||r===rows-1||k===0||k===cols-1?.35:.12)*(calm?.8:1);
+   g.fillStyle=isFav?COL.fav:COL.dog;g.beginPath();g.ellipse(k*cw+cw/2,r*ch+ch/2,Math.min(cw,ch)*.3,Math.min(cw,ch)*.3*sq,0,0,7);g.fill()}
+  g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: 32 seasons as tiles; the nine best-record champions light green; 2026 pulses */
+(function(){const c=$("#cvYears"),s=c.closest(".slide");const WIN=[1998,2007,2009,2013,2016,2018,2020,2024,2026];
+ const st=steps("s02",["years","nine","brewers"],{nine(){count($("#n2a"),9,{dur:1200});count($("#n2b"),28,{dur:1300,suf:"%"})},enter(){zero("#n2a","#n2b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cols=w<500?8:16,rows=32/cols,m=6,gw=(w-2*m)/cols,gh=Math.min((h-34)/rows,gw*1.1);const k=prog(st.years,1800,ease.inOut);const k2=prog(st.nine,1400);
+  for(let i=0;i<32;i++){const y=1995+i,cx=m+(i%cols)*gw,cy=8+Math.floor(i/cols)*gh;const a=cl(k*34-i);if(a<=0)continue;const win=WIN.indexOf(y)>=0;g.globalAlpha=a;
+   const on=win&&k2>WIN.indexOf(y)/9;g.fillStyle=on?"rgba(52,211,153,.22)":"#17181c";rr(g,cx+2,cy+2,gw-4,gh-4,6);g.fill();g.strokeStyle=on?COL.real:"#2a2c33";g.lineWidth=on?1.6:1;rr(g,cx+2,cy+2,gw-4,gh-4,6);g.stroke();g.lineWidth=1;
+   F(g,Math.min(12,gw*.24),700);T(g,"'"+String(y).slice(2),cx+gw/2,cy+gh/2+4,on?"#fff":COL.lab,"center");
+   if(y===2026&&st.brewers>=0){const p=.5+.5*Math.sin(t*5);g.strokeStyle=COL.fav;g.globalAlpha=a*(.4+.6*p);g.lineWidth=2.4;rr(g,cx-1,cy-1,gw+2,gh+2,8);g.stroke();g.lineWidth=1}
+   g.globalAlpha=1}
+  F(g,11,700);if(st.brewers>=0){T(g,"2026: Brewers, 103 wins, won in 5",w/2,h-6,COL.fav,"center")}else if(st.nine>=0)T(g,"green = best record won it all",w/2,h-6,COL.real,"center");else if(k>0)T(g,"one tile per season",w/2,h-6,COL.lab,"center");
+ })})();
+
+/* s03: a weighted coin plays series after series, live tally */
+(function(){const c=$("#cvCoin"),s=c.closest(".slide");const R=rng(55);let games=[],a=0,b=0,won=0,tot=0,last=0,res=[];
+ const reset=()=>{games=[];a=b=0;won=tot=0;res=[];last=now()};
+ const st=steps("s03",["coin","seven","tally"],{coin(){count($("#n3a"),55,{dur:1100,suf:"%"})},seven(){reset()},tally(){reset();for(let k=0;k<150;k++){let x=0,y=0;while(x<4&&y<4)R()<.55?x++:y++;res.push(x===4);if(res.length>40)res.shift();tot++;if(x===4)won++}},enter(){reset();zero("#n3a","#n3b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  const fast=st.tally>=0,dt=reduce?0:fast?90:520;
+  if(st.seven>=0){while(now()-last>dt||reduce){last+=dt||1;if(reduce){/* settle on the expected outcome */tot=200;won=124;break}
+   if(a===4||b===4){res.push(a===4);if(res.length>40)res.shift();tot++;if(a===4)won++;games=[];a=b=0;if(!fast)last+=700}
+   else{const x=R()<.55;games.push(x);x?a++:b++}
+   if(!fast)break}
+   if(fast||reduce)$("#n3b").textContent=tot?Math.round(won/tot*100)+"%":"0"}
+  /* the coin */
+  const r=Math.min(h*.17,w*.1),cx=w*.14,cy=h*.3;const spin=reduce?1:Math.cos(t*(st.seven>=0?9:2.2));const face=st.coin<0?COL.soft:(spin>0?COL.fav:COL.dog);
+  g.fillStyle=face;g.beginPath();g.ellipse(cx,cy,r,r*Math.max(.08,Math.abs(spin)),0,0,7);g.fill();
+  
+  /* the current series */
+  const x0=w*.3,sw=Math.min(54,(w-x0-12)/7);F(g,10.5,700);T(g,"this series: first to 4",x0,16,COL.lab);
+  for(let i=0;i<7;i++){const gm=games[i];g.fillStyle=gm===undefined?"#1b1c21":gm?COL.fav:COL.dog;rr(g,x0+i*sw+3,26,sw-6,sw*.8,6);g.fill()}
+  F(g,13,800);T(g,a+" – "+b,x0,26+sw*.8+20,"#fff");if(st.coin>=0){F(g,11.5,800);T(g,"each flip 55 / 45",x0+60,26+sw*.8+20,COL.fav)}
+  /* recent series */
+  if(st.seven>=0){const y0=h*.7,n=res.length,bw=(w-24)/40;F(g,10.5,700);T(g,"recent series · amber = better team won",12,y0-8,COL.lab);
+   res.forEach((v,i)=>{g.fillStyle=v?COL.fav:COL.dog;rr(g,12+i*bw+1,y0,bw-2,h*.14,3);g.fill()});
+   if(fast){F(g,11.5,800);T(g,tot+" series · better team won "+(tot?Math.round(won/tot*100):0)+"%",w/2,h-4,COL.math,"center")}}
+ })})();
+
+/* s04: 2026 records vs the luck-only bell curve; Brewers shrink from 103 to 96; bracket counter */
+(function(){const c=$("#cvFit"),s=c.closest(".slide");
+ const W=[94,88,80,77,74,103,89,82,77,75,100,91,86,65,58,98,93,87,79,79,85,84,77,76,69,81,80,76,64,62].map(x=>x/162);
+ const st=steps("s04",["spread","shrink","run"],{spread(){count($("#n4a"),3.9,{dur:1200,dec:1,suf:" pts"})},shrink(){count($("#n4b"),96,{dur:1300,from:103})},run(){count($("#n4c"),1000000,{dur:1800})},enter(){zero("#n4a","#n4b","#n4c")}});
+ const pdf=(x,sd)=>Math.exp(-.5*Math.pow((x-.5)/sd,2))/(sd*Math.sqrt(2*Math.PI));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:12,r:12,t:22,b:30},X=p=>m.l+(p-.33)/(.68-.33)*(w-m.l-m.r),base=h-m.b;
+  F(g,10);[.4,.5,.6].forEach(p=>{line(g,X(p),m.t,X(p),base,COL.grid);T(g,Math.round(p*162)+" W",X(p),h-12,COL.lab,"center")});
+  F(g,11,700);if(st.run<0)T(g,"2026 records, one dot per team",m.l,12,COL.soft);
+  /* dots stacked by 3-win bins */
+  const bins={},k=prog(Math.max(0,st.spread<0?now()-9000:st.spread)-0,1)>0?1:1;const r=Math.min(6,(w-m.l-m.r)/60);
+  W.forEach((p,i)=>{const b=Math.round(p*162/3);bins[b]=(bins[b]||0)+1;let x=X(p),y=base-r-(bins[b]-1)*r*2.3;
+   const isB=i===5;if(isB&&st.shrink>=0){const kk=prog(st.shrink,1500,ease.inOut);x=mix(X(103/162),X(.591),kk);y=mix(y,base-r,kk)}
+   dot(g,x,y,r,isB?COL.fav:COL.soft);if(isB){F(g,10.5,800);const lb=st.shrink>=0?"Brewers ≈ 96":"Brewers 103",tw=g.measureText(lb).width+12;g.fillStyle="rgba(5,5,6,.85)";rr(g,x-tw/2,y-r-22,tw,17,8);g.fill();T(g,lb,x,y-r-9,COL.fav,"center")}});
+  if(st.spread>=0){const kk=prog(st.spread,1500);const hh=(base-m.t)*.95;
+   const dr=(sd,col,lw)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let i=0;i<=120*kk;i++){const p=.33+i/120*.35;const y=base-pdf(p,sd)/pdf(.5,.0393)*hh*.9;i?g.lineTo(X(p),y):g.moveTo(X(p),y)}g.stroke();g.lineWidth=1};
+   dr(.0393,COL.luck,2.4);dr(.0681,COL.real,2);
+   if(kk>.9){F(g,10.5,800);T(g,"luck only",X(.5),m.t+14,COL.luck,"center");T(g,"real spread",X(.6),base-pdf(.6,.0681)/pdf(.5,.0393)*hh*.9-8,COL.real,"left")}}
+  if(st.run>=0){const kk=prog(st.run,900);g.globalAlpha=kk;g.fillStyle="rgba(5,5,6,.9)";rr(g,w-m.r-190,-2,190,22,11);g.fill();F(g,10.5,800);T(g,"then: 1,000,000 brackets",w-m.r-95,13,COL.math,"center");g.globalAlpha=1}
+ })})();
+
+/* s05: one game vs a best-of-seven, then how long series run */
+(function(){const c=$("#cvSeven"),s=c.closest(".slide");const L=len(P),LF=lenFav(P);
+ const st=steps("s05",["game","series","bars"],{game(){count($("#n5a"),55,{dur:1100,suf:"%"})},series(){count($("#n5b"),62,{dur:1300,suf:"%"})},bars(){count($("#n5c"),61,{dur:1200,suf:"%"})},enter(){zero("#n5a","#n5b","#n5c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.bars<0){/* two split bars */const bx=14,bw=w-28,bh=Math.min(34,h*.16);
+   const bar=(y,lab,p,t0,col)=>{const k=prog(t0,1300,ease.inOut);F(g,11,700);T(g,lab,bx,y-8,COL.soft);g.fillStyle="rgba(248,113,113,.75)";rr(g,bx,y,bw,bh,8);g.fill();g.fillStyle=col;rr(g,bx,y,bw*mix(.5,p,k),bh,8);g.fill();
+    line(g,bx+bw/2,y-4,bx+bw/2,y+bh+4,"rgba(255,255,255,.5)",1,[3,3]);F(g,13,800);T(g,Math.round(mix(50,p*100,k))+"%",bx+10,y+bh/2+5,"#1a1200");T(g,Math.round(mix(50,100-p*100,k))+"%",bx+bw-10,y+bh/2+5,"#2a0a0a","right")};
+   if(st.game>=0)bar(h*.22,"one game",P,st.game,COL.fav);
+   if(st.series>=0)bar(h*.6,"best of seven",ser(P,7),st.series,COL.math);
+   if(st.game>=0){F(g,10.5,700);T(g,"better team",bx,h-6,COL.fav);T(g,"underdog",bx+bw,h-6,COL.dog,"right")}return}
+  const m={l:14,r:14,t:22,b:30},gw=(w-m.l-m.r)/4,hh=h-m.t-m.b,mx=.34,k=prog(st.bars,1500);
+  F(g,11,700);T(g,"how a best of seven ends",m.l,12,COL.soft);
+  L.forEach((v,i)=>{const x=m.l+i*gw+gw*.18,bw=gw*.64,H1=hh*v/mx*cl(k*1.6-i*.2),H2=hh*LF[i]/mx*cl(k*1.6-i*.2);g.fillStyle="rgba(248,113,113,.8)";rr(g,x,h-m.b-H1,bw,H1,5);g.fill();g.fillStyle=COL.math;rr(g,x,h-m.b-H2,bw,H2,5);g.fill();
+   F(g,11,800);T(g,Math.round(v*100)+"%",x+bw/2,h-m.b-H1-6,i>=2?COL.dog:COL.soft,"center");F(g,10.5,700);T(g,(i+4)+" games",x+bw/2,h-12,COL.lab,"center")});
+  F(g,10,700);T(g,"blue = better team",w-m.r,12,COL.math,"right");
+ })})();
+
+/* s06: series win chance vs length, out to 251 games */
+(function(){const c=$("#cvLong"),s=c.closest(".slide");
+ const st=steps("s06",["curve","season","ninetyfive"],{curve(){count($("#n6a"),141,{dur:1400})},ninetyfive(){count($("#n6b"),231,{dur:1400})},enter(){zero("#n6a","#n6b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:38,r:14,t:20,b:30},NM=251,X=n=>m.l+Math.sqrt(n/NM)*(w-m.l-m.r),Y=p=>h-m.b-(p-.5)/.5*(h-m.t-m.b);
+  F(g,10);[.5,.6,.7,.8,.9,1].forEach(p=>{line(g,m.l,Y(p),w-m.r,Y(p),COL.grid);T(g,Math.round(p*100)+"%",m.l-5,Y(p)+4,COL.lab,"right")});[1,7,51,141,251].forEach(n=>T(g,""+n,X(n),h-12,COL.lab,"center"));
+  F(g,10.5,700);T(g,"better team's chance · by series length",m.l,12,COL.soft);
+  const k=prog(st.curve,2400,ease.inOut);g.strokeStyle=COL.math;g.lineWidth=2.6;g.beginPath();for(let n=1;n<=NM*k;n+=2){const y=Y(ser(P,n));n===1?g.moveTo(X(n),y):g.lineTo(X(n),y)}g.stroke();g.lineWidth=1;
+  const mk=(n,lab,col,t0,dy)=>{if(t0<0)return;const p=ser(P,n),x=X(n),y=Y(p),q=prog(t0,600,ease.back);dot(g,x,y,6*q,col);line(g,x,y,x,h-m.b,col,1,[3,3]);F(g,w<500?10.5:12,800);const rt=n>100;const tw=g.measureText(lab).width+10,lx=rt?x-8-tw:x+8,ly=y+(dy||-10);g.fillStyle="rgba(5,5,6,.85)";rr(g,lx-2,ly-12,tw+4,17,8);g.fill();T(g,lab,rt?x-13:x+13,ly,col,rt?"right":"left")};
+  if(st.curve>=0&&k>.05)mk(7,"7 games: 62%",COL.fav,st.curve);
+  if(k>.6)mk(141,"141: 90%",COL.math,st.curve+1400,20);
+  if(st.season>=0){const q=prog(st.season,800);g.globalAlpha=q;g.fillStyle="rgba(52,211,153,.12)";g.fillRect(X(162)-3,m.t,6,h-m.t-m.b);F(g,10.5,800);T(g,"162 = a season",X(162)-8,h-m.b-8,COL.real,"right");g.globalAlpha=1}
+  if(st.ninetyfive>=0)mk(231,"231: 95%",COL.math,st.ninetyfive,-12);
+ })})();
+
+/* s07: the 2026 bracket, title odds for all 12 teams, then model vs history */
+(function(){const c=$("#cvBracket"),s=c.closest(".slide");
+ const B=[["Brewers",33.5],["Dodgers",18.8],["Rays",16.7],["Guardians",7.5],["Braves",4.5],["Yankees",4.1],["Padres",3.4],["Astros",3.3],["White Sox",2.4],["Red Sox",2.1],["Cubs",2.0],["Phillies",1.9]];
+ const st=steps("s07",["bars","brewers","history"],{brewers(){count($("#n7a"),33,{dur:1200,suf:"%"})},history(){count($("#n7b"),35,{dur:1200,suf:"%"});count($("#n7c"),28,{dur:1200,suf:"%"})},enter(){zero("#n7a","#n7b","#n7c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  if(st.history<0){const m={l:w<500?78:96,r:44,t:20,b:4},rh=(h-m.t-m.b)/12,k=prog(st.bars,1800);F(g,10.5,700);T(g,"chance to win the 2026 title",m.l,12,COL.soft);
+   B.forEach(([n,v],i)=>{const y=m.t+i*rh,bw=(w-m.l-m.r)*v/36*cl(k*1.5-i*.05);const hi=i===0&&st.brewers>=0;F(g,Math.min(11,rh*.62),hi?800:600);T(g,n,m.l-6,y+rh*.7,hi?COL.fav:COL.soft,"right");
+    g.fillStyle=i===0?COL.fav:"rgba(200,203,210,.45)";if(st.brewers>=0&&i>0)g.fillStyle="rgba(248,113,113,.55)";rr(g,m.l,y+rh*.15,bw,rh*.7,3);g.fill();if(k>.5){F(g,Math.min(10.5,rh*.6),700);T(g,v.toFixed(1)+"%",m.l+bw+5,y+rh*.7,COL.lab)}});
+   if(st.brewers>=0){F(g,11,800);g.fillStyle="rgba(5,5,6,.85)";rr(g,w-m.r-150,h*.45,150,22,11);g.fill();T(g,"everyone else: 67%",w-m.r-75,h*.45+15,COL.dog,"center")}return}
+  /* model vs history: 32 seasons as dots, then bars */
+  const k=prog(st.history,1500),bx=w*.12,bw=w*.3,base=h-34,top=30;F(g,11,700);T(g,"best record wins the title",14,12,COL.soft);
+  [[.349,"model",COL.math],[9/32,"real 1995-2026",COL.real]].forEach(([v,lab,col],i)=>{const x=bx+i*(bw+w*.12),hh=(base-top)*v/.5*k;g.fillStyle=col;rr(g,x,base-hh,bw,hh,6);g.fill();F(g,14,800);T(g,Math.round(v*100*k)+"%",x+bw/2,base-hh-8,col,"center");F(g,10.5,700);T(g,lab,x+bw/2,base+16,COL.lab,"center")});
+  /* the honest range: 95% interval on 9 of 32 */
+  if(k>.8){const x=bx+bw+w*.12+bw+12,y1=base-(base-top)*.137/.5,y2=base-(base-top)*.467/.5;line(g,x,y1,x,y2,"#fff",1.6);line(g,x-8,y1,x+8,y1,"#fff",1.6);line(g,x-8,y2,x+8,y2,"#fff",1.6);F(g,10,700);T(g,w<500?"14-47%":"range 14-47%",x-4,y2-6,COL.soft,"right")}
+ })})();
+
+/* s08 minis */
+(function(){const s=$("#s08"),st=steps("s08",["home","aces","sports"]);
+ const pair=(id,a,b,ca,cb,la,lb,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);[[la,a,ca],[lb,b,cb]].forEach(([n,v,cc],i)=>{const y=3+i*(h/2);g.fillStyle="#23252c";rr(g,52,y,w-90,h/2-7,4);g.fill();g.fillStyle=cc;rr(g,52,y,(w-90)*v*k,h/2-7,4);g.fill();F(g,Math.min(10,h/3),700);T(g,n,0,y+h/4+3,COL.lab);T(g,Math.round(v*100*k)+"%",w,y+h/4+3,cc,"right")})};
+ loop(s,t=>{pair("#mn1",.617,.628,COL.math,COL.fav,"neutral","home",prog(st.home,1200));pair("#mn2",.58,.671,COL.fav,COL.math,"game","series",prog(st.aces,1200));pair("#mn3",.65,.80,COL.fav,COL.math,"game","series",prog(st.sports,1200))})})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: an old ballpark scoreboard with the matchup and a series playing out */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const R=rng(7);let seq=[];const st=steps("tool",["set","odds","play","btn"],{enter(){seq=[]}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);g.fillStyle="#1e4a35";rr(g,0,0,w,h,4);g.fill();g.strokeStyle="#e9dfc4";g.lineWidth=3;rr(g,6,6,w-12,h-12,3);g.stroke();g.lineWidth=1;const p=18;
+  g.font="800 "+Math.min(20,w*.045)+"px Inter";T(g,"BEST OF",p,p+18,"#f4c542");F(g,10.5,700);T(g,"BASEBALL · BEST OF 7",w-p,p+14,"#e9dfc4","right");
+  const rows=[["MIL","103-59"],["TB","98-64"]],rh=Math.min(30,(h-p*2-40)/3),x0=p,y0=p+34,cw=Math.min(30,(w-p*2-120)/7);
+  if(st.play>=0&&!reduce){const n=Math.floor((now()-st.play)/700);while(seq.length<Math.min(n,7)){const a=seq.filter(x=>x).length,b=seq.length-a;if(a===4||b===4)break;seq.push(R()<.52)}}
+  if(reduce&&st.play>=0)seq=[true,true,false,true,false,true];
+  rows.forEach(([tm,rec],i)=>{const y=y0+i*(rh+6);F(g,Math.min(14,rh*.5),800);T(g,tm,x0,y+rh*.65,"#e9dfc4");F(g,10,600);T(g,rec,x0+44,y+rh*.65,"#a9c4b2");
+   for(let j=0;j<7;j++){const xx=x0+104+j*(cw+4);g.fillStyle="#123326";rr(g,xx,y,cw,rh,2);g.fill();const v=seq[j];if(v!==undefined&&(v===(i===0))){F(g,Math.min(14,rh*.5),800);T(g,"W",xx+cw/2,y+rh*.66,i===0?"#f4c542":"#f28b82","center")}}});
+  if(st.odds>=0){const k=prog(st.odds,1100);const y=y0+2*(rh+6)+rh*.9;g.font="800 "+Math.min(26,h*.13)+"px Inter";const pg=.591*(1-.570)/(.591*(1-.570)+.570*(1-.591));T(g,Math.round(mix(50,ser(pg,7)*100,k))+"%",x0,y,"#f4c542");F(g,10.5,700);T(g,w<420?"MIL SERIES · "+Math.round(pg*100)+"% A GAME":"MIL WINS THE SERIES · "+Math.round(pg*100)+"% A GAME",x0+Math.min(70,w*.16),y-4,"#e9dfc4")}
+ })})();
+})();
+</script>
+</body>
+</html>

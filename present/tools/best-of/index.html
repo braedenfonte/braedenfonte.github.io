@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10251b">
+<title>Best Of · real odds for any series</title>
+<meta name="description" content="Type in two teams' records: Best Of takes out the luck, gives the true odds of one game and of the whole series, and plays it out game by game.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+:root{--board:#1e4a35;--board2:#173d2b;--slot:#0f2a1e;--cream:#efe6cc;--cream2:#a9c4b2;--gold:#f4c542;--brick:#f28b82;--chalk:#d8ecdf;--rule:rgba(239,230,204,.28)}
+body{background:#10251b;color:var(--cream);padding:max(22px,4svh) max(14px,5vw) 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 24px;max-width:1120px}
+.top a{color:var(--cream2);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1120px;margin:0 auto 22px}
+.head .kick{color:var(--gold)}
+.head h1{font-size:clamp(44px,9vw,92px);margin:8px 0;color:var(--cream);letter-spacing:-.04em;font-weight:850}
+.head h1 span{color:var(--gold)}
+.head .lead{color:var(--cream2);max-width:660px}
+#tool{max-width:1120px;margin:0 auto;display:grid;gap:18px}
+@media (min-width:980px){#tool{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}#pPlay{grid-column:1/-1}}
+.panel{background:var(--board);border:3px double var(--cream);border-radius:3px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 0 0 6px #10251b,0 0 0 7px rgba(239,230,204,.18)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.ph h2{font-size:clamp(19px,2.5vw,24px);letter-spacing:.02em;color:var(--cream);text-transform:uppercase;font-weight:800}
+.ph em{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--gold);font-style:normal}
+.tq{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cream2);margin-bottom:9px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;font-size:14px;padding:8px 13px;background:var(--slot);color:var(--cream);border:1px solid var(--rule);border-radius:3px;font-weight:650}
+.chip.on{background:var(--gold);color:#1d1600;border-color:var(--gold)}
+.teams{display:grid;gap:8px}
+.team{display:grid;grid-template-columns:minmax(0,1fr) 74px 14px 74px;gap:6px;align-items:center}
+.team input{min-height:46px;width:100%;border-radius:3px;border:1px solid var(--rule);background:var(--slot);color:var(--cream);padding:0 10px;font:700 17px/1 var(--mono);text-align:center}
+.team input.nm{text-align:left;font:800 16px/1 Inter,system-ui;text-transform:uppercase;letter-spacing:.04em}
+.team span{text-align:center;color:var(--cream2);font-weight:800}
+.lbl{display:grid;grid-template-columns:minmax(0,1fr) 74px 14px 74px;gap:6px;font:600 10px/1 var(--mono);letter-spacing:.12em;color:var(--cream2);text-transform:uppercase}
+.lbl b:nth-child(2){grid-column:2;text-align:center;font-weight:600} .lbl b:nth-child(3){grid-column:4;text-align:center;font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--chalk)}
+.tog input{width:22px;height:22px;accent-color:var(--gold)}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vrow output{font:800 20px/1 var(--mono);color:var(--gold)}
+input[type=range]{accent-color:var(--gold)}
+/* the big board */
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slotn{background:var(--slot);border:1px solid var(--rule);border-radius:3px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.slotn b{font:800 clamp(34px,7vw,56px)/1 var(--mono);color:var(--gold);letter-spacing:-.04em}
+.slotn b.b{color:var(--brick)}
+.slotn small{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream2)}
+.say{font-size:15.5px;line-height:1.45;color:var(--chalk)}
+.say b{color:var(--gold)}
+#cvLen,#cvCurve{width:100%;height:150px;display:block}
+.sure{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--rule);padding-top:12px}
+.sure b{font:800 26px/1 var(--mono);color:var(--chalk);white-space:nowrap}
+/* play board */
+.line{display:grid;grid-template-columns:72px repeat(var(--n),minmax(0,1fr)) 46px;gap:4px;align-items:center}
+.line .nm{font:800 15px/1 Inter,system-ui;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line i{height:40px;background:var(--slot);border:1px solid rgba(239,230,204,.14);border-radius:2px;display:grid;place-items:center;font:800 15px/1 var(--mono);font-style:normal;color:var(--gold);transition:background .25s}
+.line.b i{color:var(--brick)}
+.line i.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.line .tot{font:800 22px/1 var(--mono);text-align:center}
+.line.hd i{height:auto;background:none;border:0;color:var(--cream2);font:600 10px/1 var(--mono)}
+.line.hd i.hm{color:var(--gold)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 18px;border-radius:3px;background:var(--gold);color:#1d1600;font-weight:800;border:0}
+.btn.alt{background:none;color:var(--cream);border:1px solid var(--cream)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally div{background:var(--slot);border:1px solid var(--rule);padding:10px;border-radius:3px}
+.tally b{display:block;font:800 24px/1 var(--mono);color:var(--chalk)} .tally small{font:600 10px/1.3 var(--mono);color:var(--cream2);letter-spacing:.1em;text-transform:uppercase}
+#msg{min-height:22px;font-weight:700;color:var(--gold)}
+.how{max-width:1120px;margin:22px auto 0;color:var(--cream2);font-size:14.5px;line-height:1.55}
+.how b{color:var(--cream)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--cream);color:#10251b;padding:12px 18px;border-radius:3px;font-weight:700;transition:.3s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:420px){.line{grid-template-columns:52px repeat(var(--n),minmax(0,1fr)) 34px}.line i{height:34px;font-size:13px}.team,.lbl{grid-template-columns:minmax(0,1fr) 60px 10px 60px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-26/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Sat 26 Dec 2026</p><h1>Best <span>Of</span></h1><p class="lead">Type in two teams' records. It takes out the luck, gives the real odds of one game and of the whole series, tells you how long a series would need to be to settle it, and plays it out game by game.</p></div>
+
+<div id="tool">
+ <section class="panel" id="pSet">
+  <div class="ph"><h2>The matchup</h2><em>LINEUP CARD</em></div>
+  <div><p class="tq">Quick picks</p><div class="seg" id="tPre"></div></div>
+  <div><p class="tq">Sport</p><div class="seg" id="tSport"></div></div>
+  <div class="teams">
+   <div class="lbl"><b>Team</b><b>Won</b><b>Lost</b></div>
+   <div class="team"><input class="nm" id="aN" maxlength="12" aria-label="Team A name"><input id="aW" type="number" min="0" max="200" inputmode="numeric" aria-label="Team A wins"><span>–</span><input id="aL" type="number" min="0" max="200" inputmode="numeric" aria-label="Team A losses"></div>
+   <div class="team"><input class="nm" id="bN" maxlength="12" aria-label="Team B name"><input id="bW" type="number" min="0" max="200" inputmode="numeric" aria-label="Team B wins"><span>–</span><input id="bL" type="number" min="0" max="200" inputmode="numeric" aria-label="Team B losses"></div>
+  </div>
+  <label class="tog"><input type="checkbox" id="tLuck" checked> Take out the luck in the records</label>
+  <div><p class="tq">Home field</p><div class="seg" id="tHome"><button class="chip" data-h="a" type="button" id="hA">A</button><button class="chip" data-h="n" type="button">Neutral</button><button class="chip" data-h="b" type="button" id="hB">B</button></div></div>
+  <div><p class="tq">Series</p><div class="seg" id="tLen"></div></div>
+  <div><div class="vrow"><p class="tq" style="margin:0">Or any length: best of</p><output id="lenO">7</output></div><input type="range" id="lenR" min="1" max="201" step="2" value="7" aria-label="Series length"></div>
+ </section>
+
+ <section class="panel" id="pOdds">
+  <div class="ph"><h2>The real odds</h2><em id="oTag">BEST OF 7</em></div>
+  <div class="big">
+   <div class="slotn"><small id="gLab">one game</small><b id="gP">0%</b></div>
+   <div class="slotn"><small id="sLab">the series</small><b id="sP">0%</b></div>
+  </div>
+  <p class="say" id="say"></p>
+  <div><p class="tq">How it ends: gold = <span id="kA">A</span> wins, red = <span id="kB">B</span> wins</p><canvas id="cvLen"></canvas></div>
+  <div><p class="tq">Series odds as it gets longer</p><canvas id="cvCurve"></canvas></div>
+  <div class="sure"><span class="small" style="color:var(--cream2)" id="sureL">To be 90% sure the better team wins</span><b id="sure">–</b></div>
+ </section>
+
+ <section class="panel" id="pPlay">
+  <div class="ph"><h2>Play it out</h2><em id="pTag">SCOREBOARD</em></div>
+  <div id="board"></div>
+  <p id="msg"></p>
+  <div class="btns"><button class="btn" id="bPlay" type="button">Play the series</button><button class="btn alt" id="bMany" type="button">Play it 1,000 times</button><button class="btn alt" id="bShare" type="button">Share</button><button class="btn alt" id="bReset" type="button">Start over</button></div>
+  <div class="tally"><div><b id="tA">0</b><small id="tAl">A series won</small></div><div><b id="tB">0</b><small id="tBl">B series won</small></div><div><b id="tPct">–</b><small id="tPl">share so far</small></div></div>
+ </section>
+</div>
+
+<p class="how"><b>How it works.</b> A team's record is part skill and part luck. Luck alone spreads records out by a known amount (a coin flip has a spread of √(0.25/games)), so the tool shrinks each record toward .500 by the share that is luck. For baseball that share comes from the 2026 standings: records spread out by 6.8 points, luck alone accounts for 3.9, so about two thirds of a full-season record is real. For basketball, hockey and football it uses rough league-wide spreads (keep about 85%, 45% and 60% of a full season's record). Fewer games played means more luck, so it shrinks harder early in a season. One game: the "log5" formula, A×(1−B) ÷ (A×(1−B) + B×(1−A)), which treats each team as if it played an average opponent. Home field: the home team's edge is added the same way; series follow a 2-2-1-1-1 home pattern. The series odds are exact, adding up every way to reach the winning number first. "90% sure" uses neutral games. Custom turns the luck step off. Your settings are saved on this device only; Share makes a link with them.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const SPORTS=[
+ {id:"mlb",name:"Baseball",g:162,keep:.667,home:.54,len:7},
+ {id:"nba",name:"Basketball",g:82,keep:.85,home:.56,len:7},
+ {id:"nhl",name:"Hockey",g:82,keep:.45,home:.54,len:7},
+ {id:"nfl",name:"Football",g:17,keep:.60,home:.55,len:1},
+ {id:"cus",name:"Custom",g:100,keep:1,home:.54,len:7}];
+const PRE=[
+ {name:"2026 World Series",s:{sport:"mlb",a:["MIL",103,59],b:["TB",98,64],home:"a",len:7}},
+ {name:"Best vs worst",s:{sport:"mlb",a:["MIL",103,59],b:["COL",58,104],home:"a",len:7}},
+ {name:"Two 60-win NBA teams",s:{sport:"nba",a:["EAST",62,20],b:["WEST",56,26],home:"a",len:7}},
+ {name:"Coin flip",s:{sport:"cus",a:["HEADS",50,50],b:["TAILS",50,50],home:"n",len:7}}];
+const DEF={sport:"mlb",a:["MIL",103,59],b:["TB",98,64],home:"a",len:7,luck:true,tA:0,tB:0};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const q=JSON.parse(localStorage.getItem("bestOf")||"null");if(q)S={...S,...q}}catch(e){}
+try{const u=new URLSearchParams(location.search);if(u.get("s")){S.sport=u.get("s");S.a=[u.get("an")||"A",+u.get("aw")||0,+u.get("al")||0];S.b=[u.get("bn")||"B",+u.get("bw")||0,+u.get("bl")||0];S.home=u.get("h")||"n";S.len=+u.get("n")||7;S.luck=u.get("k")!=="0";S.tA=S.tB=0}}catch(e){}
+const save=()=>{try{localStorage.setItem("bestOf",JSON.stringify(S))}catch(e){}};
+const sport=()=>SPORTS.find(x=>x.id===S.sport)||SPORTS[0];
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove("on"),2200)};
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pc=v=>Math.round(v*100)+"%";
+
+/* ---- the math ---- */
+function talent(w,l){const g=w+l;if(!g)return .5;const p=cl(w/g,.02,.98);const sp=sport();if(!S.luck||sp.keep>=1)return p;
+ const vt=sp.keep/(1-sp.keep)*.25/sp.g;const keep=vt/(vt+.25/g);return .5+(p-.5)*keep}
+const log5=(a,b)=>a*(1-b)/(a*(1-b)+b*(1-a));
+const pattern=n=>Array.from({length:n},(_,i)=>i<2?1:i<4?0:(i-4)%2===0?1:0);
+function perGame(n){const a=talent(S.a[1],S.a[2]),b=talent(S.b[1],S.b[2]);const p=log5(a,b),h=sport().home;
+ const pat=n===1?[1]:pattern(n);return pat.map(x=>S.home==="n"?p:(S.home==="a")===!!x?log5(p,1-h):log5(p,h))}
+function series(q){const n=q.length,need=(n>>1)+1;let st=new Map([["0,0",1]]);const endA=new Array(n).fill(0),endB=new Array(n).fill(0);
+ for(let i=0;i<n;i++){const nx=new Map();st.forEach((pr,k)=>{const[a,b]=k.split(",").map(Number);
+  const A=[a+1,b],B=[a,b+1];if(A[0]===need)endA[i]+=pr*q[i];else nx.set(A+"",(nx.get(A+"")||0)+pr*q[i]);
+  if(B[1]===need)endB[i]+=pr*(1-q[i]);else nx.set(B+"",(nx.get(B+"")||0)+pr*(1-q[i]))});st=nx}
+ return{pA:endA.reduce((s,x)=>s+x,0),endA,endB}}
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const serN=(p,n)=>{const need=(n>>1)+1;let s=0;for(let j=0;j<need;j++)s+=C(need-1+j,j)*Math.pow(p,need)*Math.pow(1-p,j);return s};
+function sureN(p,t=.9){p=Math.max(p,1-p);if(p<.5005)return Infinity;for(let n=1;n<=4001;n+=2)if(serN(p,n)>=t)return n;return Infinity}
+
+/* ---- controls ---- */
+$("#tPre").innerHTML=PRE.map((p,i)=>`<button class="chip" data-i="${i}" type="button">${p.name}</button>`).join("");
+$("#tSport").innerHTML=SPORTS.map(x=>`<button class="chip" data-s="${x.id}" type="button">${x.name}</button>`).join("");
+$("#tLen").innerHTML=[1,3,5,7,9].map(n=>`<button class="chip" data-n="${n}" type="button">${n===1?"1 game":"Best of "+n}</button>`).join("");
+$("#tPre").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const p=PRE[+b.dataset.i].s;S={...S,...JSON.parse(JSON.stringify(p)),luck:p.sport!=="cus"};fill();upd(true)});
+$("#tSport").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.sport=b.dataset.s;S.len=sport().len;if(S.sport==="cus")S.luck=false;else S.luck=true;fill();upd(true)});
+$("#tHome").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.home=b.dataset.h;upd(true)});
+$("#tLen").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.len=+b.dataset.n;upd(true)});
+$("#lenR").addEventListener("input",e=>{S.len=+e.target.value;upd(true)});
+$("#tLuck").addEventListener("change",e=>{S.luck=e.target.checked;upd(false)});
+[["#aN","a",0],["#aW","a",1],["#aL","a",2],["#bN","b",0],["#bW","b",1],["#bL","b",2]].forEach(([id,t,k])=>$(id).addEventListener("input",e=>{const v=e.target.value;S[t][k]=k?cl(Math.round(+v||0),0,200):(v.trim().toUpperCase()||t.toUpperCase());upd(k===0?false:true)}));
+function fill(){$("#aN").value=S.a[0];$("#aW").value=S.a[1];$("#aL").value=S.a[2];$("#bN").value=S.b[0];$("#bW").value=S.b[1];$("#bL").value=S.b[2];$("#tLuck").checked=S.luck}
+
+/* ---- drawing ---- */
+function cv(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function drawLen(R){const{g,w,h}=cv($("#cvLen"));g.clearRect(0,0,w,h);const n=R.endA.length,need=(n>>1)+1,ks=[];for(let i=need-1;i<n;i++)ks.push(i);
+ const mx=Math.max(...ks.map(i=>Math.max(R.endA[i],R.endB[i])),.05),gw=w/ks.length,base=h/2;g.fillStyle="rgba(239,230,204,.25)";g.fillRect(0,base,w,1);
+ g.font="700 10px JetBrains Mono";g.textAlign="center";
+ ks.forEach((i,j)=>{const x=j*gw+gw*.18,bw=gw*.64,ha=(base-16)*R.endA[i]/mx,hb=(base-16)*R.endB[i]/mx;g.fillStyle="#f4c542";g.fillRect(x,base-ha,bw,ha);g.fillStyle="#f28b82";g.fillRect(x,base+1,bw,hb);
+  if(ks.length<=12){g.fillStyle="#efe6cc";g.fillText(Math.round(R.endA[i]*100)+"%",x+bw/2,base-ha-4);g.fillText(Math.round(R.endB[i]*100)+"%",x+bw/2,base+hb+12);g.fillStyle="#a9c4b2";g.fillText("G"+(i+1),x+bw/2,h-2)}});
+ if(ks.length>12){g.fillStyle="#a9c4b2";g.textAlign="left";g.fillText("game "+need,2,h-2);g.textAlign="right";g.fillText("game "+n,w-2,h-2)}g.textAlign="left"}
+function drawCurve(p){const{g,w,h}=cv($("#cvCurve"));g.clearRect(0,0,w,h);const m={l:34,r:8,t:8,b:18},NM=201,X=n=>m.l+Math.sqrt(n/NM)*(w-m.l-m.r),lo=Math.min(.5,p<.5?serN(p,NM):.5),hi=Math.max(.5,serN(Math.max(p,1-p),NM)),Y=v=>m.t+(1-(v-(p<.5?0:.5))/(.5))*(h-m.t-m.b);
+ g.font="600 10px JetBrains Mono";g.fillStyle="#a9c4b2";const ys=p<.5?[0,.25,.5]:[.5,.75,1];ys.forEach(v=>{g.fillStyle="rgba(239,230,204,.12)";g.fillRect(m.l,Y(v),w-m.l-m.r,1);g.fillStyle="#a9c4b2";g.textAlign="right";g.fillText(pc(v),m.l-4,Y(v)+4)});
+ g.textAlign="center";[1,7,51,101,201].forEach(n=>g.fillText(n,X(n),h-4));
+ g.strokeStyle="#f4c542";g.lineWidth=2.2;g.beginPath();for(let n=1;n<=NM;n+=2){const y=Y(serN(p,n));n===1?g.moveTo(X(n),y):g.lineTo(X(n),y)}g.stroke();g.lineWidth=1;
+ const n=S.len,y=Y(serN(p,n));g.fillStyle="#efe6cc";g.beginPath();g.arc(X(n),y,5,0,7);g.fill();g.textAlign=X(n)>w*.7?"right":"left";g.font="800 11px JetBrains Mono";g.fillText("best of "+n+": "+pc(serN(p,n)),X(n)+(X(n)>w*.7?-8:8),y-8);g.textAlign="left"}
+
+/* ---- the board ---- */
+let play=null;
+function board(){const n=S.len,show=n<=9;const pat=n===1?[1]:pattern(n);const el=$("#board");
+ if(!show){el.innerHTML=`<div class="line" style="--n:1"><span class="nm">${S.a[0]}</span><i id="bigA">0</i><b class="tot" id="sA">0</b></div><div class="line b" style="--n:1" ><span class="nm">${S.b[0]}</span><i id="bigB">0</i><b class="tot" id="sB">0</b></div>`;return}
+ const hd=`<div class="line hd" style="--n:${n}"><span></span>${pat.map((x,i)=>`<i class="${S.home!=="n"&&((S.home==="a")===!!x)?"hm":""}">${i+1}${S.home==="n"?"":(S.home==="a")===!!x?"·"+S.a[0].slice(0,3):"·"+S.b[0].slice(0,3)}</i>`).join("")}<span></span></div>`;
+ el.innerHTML=hd+`<div class="line" style="--n:${n}"><span class="nm">${S.a[0]}</span>${pat.map((_,i)=>`<i id="a${i}"></i>`).join("")}<b class="tot" id="sA">0</b></div><div class="line b" style="--n:${n}"><span class="nm">${S.b[0]}</span>${pat.map((_,i)=>`<i id="b${i}"></i>`).join("")}<b class="tot" id="sB">0</b></div>`}
+function tally(){$("#tA").textContent=S.tA;$("#tB").textContent=S.tB;$("#tAl").textContent=S.a[0]+" series won";$("#tBl").textContent=S.b[0]+" series won";$("#tPl").textContent=S.a[0]+"'s share so far";$("#tPct").textContent=S.tA+S.tB?pc(S.tA/(S.tA+S.tB)):"–"}
+function playOne(){if(play)clearInterval(play);board();const q=perGame(S.len),need=(S.len>>1)+1;let a=0,b=0,i=0;$("#msg").textContent="";
+ const step=()=>{if(a===need||b===need){clearInterval(play);play=null;const aw=a===need;aw?S.tA++:S.tB++;save();tally();$("#msg").textContent=(aw?S.a[0]:S.b[0])+" win "+Math.max(a,b)+"–"+Math.min(a,b)+(aw===(series(q).pA>=.5)?"":" · upset!");return}
+  const x=Math.random()<q[i];x?a++:b++;
+  if(S.len<=9){const c=$((x?"#a":"#b")+i);c.textContent="W";c.classList.add("flip")}else{$("#bigA").textContent=a;$("#bigB").textContent=b}
+  $("#sA").textContent=a;$("#sB").textContent=b;i++};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){while(a<need&&b<need)step();step()}else{play=setInterval(step,S.len>9?60:480)}}
+$("#bPlay").onclick=playOne;
+$("#bMany").onclick=()=>{const q=perGame(S.len),need=(S.len>>1)+1;let wa=0;for(let r=0;r<1000;r++){let a=0,b=0,i=0;while(a<need&&b<need){Math.random()<q[i]?a++:b++;i++}if(a===need)wa++}
+ S.tA+=wa;S.tB+=1000-wa;save();tally();$("#msg").textContent=`1,000 series: ${S.a[0]} won ${wa.toLocaleString()} (exact odds ${pc(series(q).pA)})`};
+$("#bReset").onclick=()=>{S.tA=S.tB=0;save();tally();board();$("#msg").textContent=""};
+$("#bShare").onclick=async()=>{const p=new URLSearchParams({s:S.sport,an:S.a[0],aw:S.a[1],al:S.a[2],bn:S.b[0],bw:S.b[1],bl:S.b[2],h:S.home,n:S.len,k:S.luck?1:0});const url=location.origin+location.pathname+"?"+p;
+ const R=series(perGame(S.len));const text=`${S.a[0]} (${S.a[1]}-${S.a[2]}) vs ${S.b[0]} (${S.b[1]}-${S.b[2]}): ${S.a[0]} wins a best of ${S.len} ${pc(R.pA)} of the time.`;
+ try{if(navigator.share){await navigator.share({title:"Best Of",text,url});return}}catch(e){}
+ try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied")}catch(e){toast("Copy this: "+url)}};
+
+function upd(resetBoard){S.len=cl(S.len|1,1,201);save();
+ document.querySelectorAll("#tSport .chip").forEach(b=>b.classList.toggle("on",b.dataset.s===S.sport));
+ document.querySelectorAll("#tHome .chip").forEach(b=>b.classList.toggle("on",b.dataset.h===S.home));
+ document.querySelectorAll("#tLen .chip").forEach(b=>b.classList.toggle("on",+b.dataset.n===S.len));
+ $("#hA").textContent=S.a[0]+" home";$("#hB").textContent=S.b[0]+" home";$("#lenR").value=S.len;$("#lenO").textContent=S.len;$("#kA").textContent=S.a[0];$("#kB").textContent=S.b[0];
+ const ta=talent(S.a[1],S.a[2]),tb=talent(S.b[1],S.b[2]),p=log5(ta,tb),q=perGame(S.len),R=series(q);
+ $("#oTag").textContent=S.len===1?"ONE GAME":"BEST OF "+S.len;
+ $("#gLab").textContent=S.a[0]+", one neutral game";$("#gP").textContent=pc(p);$("#sLab").textContent=S.a[0]+", "+(S.len===1?"this game":"the series");$("#sP").textContent=pc(R.pA);$("#sP").classList.toggle("b",R.pA<.5);$("#gP").classList.toggle("b",p<.5);
+ const g=sport().g,rec=t=>Math.round(t*g);
+ $("#say").innerHTML=(S.luck&&sport().keep<1?`Take out the luck and <b>${S.a[0]}</b> plays like a ${rec(ta)}-${g-rec(ta)} team, <b>${S.b[0]}</b> like ${rec(tb)}-${g-rec(tb)}. `:"")+
+  (S.len===1?`One game is close to a coin with a ${pc(Math.max(p,1-p))} lean.`:`A best of ${S.len} turns ${pc(p)} a game into <b>${pc(R.pA)}</b> for the series. The ${R.pA>=.5?"underdog":"favourite"}, ${R.pA>=.5?S.b[0]:S.a[0]}, still wins ${pc(Math.min(R.pA,1-R.pA))} of the time.`);
+ const n90=sureN(p);$("#sure").textContent=n90===Infinity?"never: dead even":n90>4000?"4,000+ games":n90.toLocaleString()+(n90===1?" game":" games");
+ $("#sureL").textContent=`To be 90% sure ${p>=.5?S.a[0]:S.b[0]} wins, a best of`;
+ drawLen(R);drawCurve(p);if(resetBoard!==false)board();tally()}
+fill();upd(true);addEventListener("resize",()=>upd(false));
+</script>
+</body>
+</html>

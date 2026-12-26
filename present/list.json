@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-26",
+  "title": "The better team loses",
+  "topic": "Why a playoff series barely tells you who is best: a small edge per game stays small over seven games, so baseball's best-record team wins the title only about one year in four",
+  "blurb": "A 55% edge per game is only 62% over a best of seven; being 90% sure would take a best of 141. The 2026 Brewers were a 1-in-3 favourite (1,000,000 brackets); best record won 9 of 32 titles since 1995.",
+  "tool": "Best Of",
+  "toolBlurb": "Type in two teams' records: it takes out the luck, gives the odds of one game and the whole series, how long a series would need to be, and plays it out game by game.",
+  "toolUrl": "/present/tools/best-of/",
+  "minutes": 4,
+  "url": "/present/2026-12-26/"
+ },
+ {
   "date": "2026-12-25",
   "title": "One dead bulb",
   "topic": "Why old-style mini lights fall apart in a rush: fifty bulbs share one chain, a dead bulb's shunt hands its voltage to the rest, and bulb life falls with the twelfth power of voltage",
