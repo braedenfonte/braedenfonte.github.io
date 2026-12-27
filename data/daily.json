@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T06:33:54-05:00",
+ "updated": "2026-12-27T06:34:01-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,29 +453,60 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP first round recap (Dec 18-24)",
+  "label": "Bowl and CFP first round recap (Dec 18-26)",
   "results": [
    {
-    "away": "San Diego State",
-    "home": "UNLV",
-    "as": 25,
-    "hs": 47,
-    "blurb": "UNLV shut out San Diego State 21-0 after halftime to win the Hawaii Bowl and finish 9-4.",
+    "away": "Illinois",
+    "home": "North Carolina",
+    "as": 35,
+    "hs": 14,
+    "blurb": "Illinois scored 35 straight points after falling behind 7-0 and won the Duke's Mayo Bowl.",
     "stats": [
-     "Jackson Arnold: 18/28, 292 yds, 4 TD; 119 rush yds (MVP)",
-     "Kayden McGee: 4 rec, 140 yds, 2 TD",
-     "Lucky Sutton (SDSU): 11 car, 148 yds, TD"
+     "Dane Eisenmenger: 19/24, 226 yds, 3 TD (MVP)",
+     "Jordan Anderson: 27 car, 103 yds",
+     "Jordan Shipp (UNC): 8 rec, 119 yds, TD"
     ]
    },
    {
-    "away": "Wyoming",
-    "home": "Tulane",
-    "as": 34,
-    "hs": 26,
-    "blurb": "Wyoming won the New Mexico Bowl, helped by Parker Moore's strip-sack and end zone recovery early in the fourth quarter.",
+    "away": "Minnesota",
+    "home": "UCF",
+    "as": 3,
+    "hs": 24,
+    "blurb": "UCF won the Cactus Bowl and ended Minnesota's nine-game bowl winning streak.",
     "stats": [
-     "Landon Sims: 21/29, 258 yds, 2 TD; 1 rush TD",
-     "Destyn Hill (TULN): 7 rec, 115 yds"
+     "Caleb Rollerson: 2 rec, 100 yds, TD",
+     "Minnesota: held to 184 total yards"
+    ]
+   },
+   {
+    "away": "Virginia",
+    "home": "Northwestern",
+    "as": 14,
+    "hs": 20,
+    "blurb": "Alijah Jones broke up a fourth-down pass with 1:13 left as Northwestern won the Pinstripe Bowl, its seventh straight bowl win.",
+    "stats": [
+     "Caleb Komolafe: 15 car, 105 yds",
+     "Griffin Wilde: 8 rec, 84 yds"
+    ]
+   },
+   {
+    "away": "James Madison",
+    "home": "Pittsburgh",
+    "as": 31,
+    "hs": 17,
+    "blurb": "James Madison won the Fenway Bowl on long touchdown passes of 50 and 65 yards to finish 10-3.",
+    "stats": [
+     "JC Evans: 13/22, 198 yds, 3 TD, 2 INT; 1 rush TD (offensive MVP)"
+    ]
+   },
+   {
+    "away": "Marshall",
+    "home": "Central Michigan",
+    "as": 41,
+    "hs": 24,
+    "blurb": "Marshall pulled away in the fourth quarter to win the 68 Ventures Bowl.",
+    "stats": [
+     "TJ Lester: 10 car, 130 yds, 3 TD"
     ]
    },
    {
@@ -515,43 +546,6 @@
      "L.J. Phillips Jr.: 22 car, 109 yds, TD",
      "Hank Brown: game-winning 17-yd TD run",
      "Cam Buffington: 18 tackles"
-    ]
-   },
-   {
-    "away": "Boise State",
-    "home": "Texas",
-    "as": 18,
-    "hs": 44,
-    "awayRank": 21,
-    "homeRank": 5,
-    "blurb": "Texas led 24-0 at halftime and rolled into a Rose Bowl quarterfinal against Wake Forest on Jan. 1.",
-    "stats": [
-     "Ryan Wingo: 7 rec, 105 yds, 3 TD (program postseason record)"
-    ]
-   },
-   {
-    "away": "Indiana",
-    "home": "BYU",
-    "as": 21,
-    "hs": 31,
-    "awayRank": 8,
-    "homeRank": 10,
-    "blurb": "BYU knocked out defending national champion Indiana at LaVell Edwards Stadium to open the College Football Playoff.",
-    "stats": [
-     "Bear Bachmeier: 15/20, 169 yds, 3 TD, 1 INT",
-     "Josh Hoover: 16/24, 224 yds, 2 TD, 2 INT",
-     "Charlie Becker: 6 rec, 116 yds, TD"
-    ]
-   },
-   {
-    "away": "Navy",
-    "home": "Army",
-    "as": 24,
-    "hs": 27,
-    "blurb": "Army rallied from a touchdown down in the fourth quarter at MetLife Stadium to win the 127th Army-Navy Game and finish the regular season 7-5.",
-    "stats": [
-     "Bryson Luter: 19 car, 188 yds, TD (57-yd run)",
-     "Cale Hellums: 4/4, 68 yds, 2 TD"
     ]
    }
   ],
@@ -650,42 +644,42 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Aogashima",
-  "wiki": "Aogashima",
-  "country": "Japan",
-  "region": "Izu Islands, Tokyo",
-  "lat": 32.457,
-  "lon": 139.767,
-  "tagline": "A volcano inside a volcano, with a village of about 170 people.",
-  "intro": "Aogashima is a tiny volcanic island in the Philippine Sea, about 358 km (222 miles) south of mainland Tokyo. Steep cliffs ring a wide crater, and a second, smaller cone sits inside it. It is still officially part of Tokyo.",
+  "name": "Trolltunga",
+  "wiki": "Trolltunga",
+  "country": "Norway",
+  "region": "Ullensvang, Vestland",
+  "lat": 60.133,
+  "lon": 6.755,
+  "tagline": "A thin tongue of rock hanging about 700 meters over a lake.",
+  "intro": "Trolltunga (\"Troll's tongue\") is a flat slab of rock that juts out of a cliff high above the lake Ringedalsvatnet in western Norway. Most people earn the view with a full day of hiking.",
   "stats": [
    {
-    "label": "Size",
-    "value": "8.75 km² (3.4 sq mi)"
+    "label": "Elevation",
+    "value": "1,126 m (3,694 ft)"
    },
    {
-    "label": "Highest point",
-    "value": "423 m (1,388 ft)"
+    "label": "Above the lake",
+    "value": "About 700 m (2,300 ft)"
    },
    {
-    "label": "People",
-    "value": "About 170"
+    "label": "Hike",
+    "value": "About 27 km (17 mi) round trip"
    },
    {
-    "label": "Last eruption",
-    "value": "1781-1785"
+    "label": "Time needed",
+    "value": "10-12 hours"
    }
   ],
   "facts": [
-   "Aogashima village has the smallest population of any municipality in Japan.",
-   "The 1785 eruption killed about 130 to 140 of the 327 people living there.",
-   "The island is built from the overlapping remains of at least four underwater calderas.",
-   "The island's sauna is heated by natural volcanic heat, and it sits next to the campsite.",
-   "In March 2022 the island's one school had 14 students and 24 staff."
+   "Fewer than 800 people a year hiked here until 2010. By 2016 it was an estimated 80,000 or more.",
+   "The ledge formed during the last Ice Age, about 10,000 years ago, when water froze in cracks and broke off huge blocks that the glacier carried away.",
+   "The rock itself is Precambrian, far older than the ice that carved it.",
+   "The full hike from Skjeggedal climbs about 1,100 m (3,600 ft).",
+   "A toll road to Mågelitopp, farther up the trail, opened in 2017, but it only takes 30 cars a day."
   ],
-  "bestTime": "Late spring is a good bet, ahead of the late summer and fall typhoon season. Rough seas matter more than temperature here.",
-  "gettingThere": "Fly from New York to Tokyo, then Haneda to Hachijojima. From there it's a 20-minute helicopter flight or a boat ride of about 3 hours.",
-  "tip": "The helicopter holds only 9 passengers and is usually booked about a month ahead. Boats are often canceled for high waves, so leave extra days."
+  "bestTime": "Mid-June to mid-September, depending on snowmelt. The rest of the year it is usually icy and snowy.",
+  "gettingThere": "Fly from New York to Bergen with a connection, then drive about 190 km (120 mi). The trail starts at Skjeggedal, near the town of Odda.",
+  "tip": "Reserve one of the 30 daily car spots on the Mågelitopp road online to shorten the hike. Start before 10 AM in summer, or by 8 AM in September."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -730,7 +724,7 @@
     "kick": "2027-01-03T18:00:00Z",
     "spread": "BUF −15.5",
     "total": "46.5",
-    "ml": "BUF −1580 / MIA +900",
+    "ml": "BUF −1560 / MIA +900",
     "bills": true
    },
    {
@@ -738,14 +732,14 @@
     "kick": "2026-12-31T00:30:00Z",
     "spread": "MIA −1.5",
     "total": "59.5",
-    "ml": "MIA −120 / UTAH +100"
+    "ml": "MIA −115 / UTAH −105"
    },
    {
     "game": "Army @ Virginia Tech",
     "kick": "2026-12-28T19:00:00Z",
     "spread": "VT −1.5",
-    "total": "48.5",
-    "ml": "VT −130 / ARMY +110"
+    "total": "45.5",
+    "ml": "VT −120 / ARMY +100"
    }
   ],
   "probs": [
@@ -760,21 +754,21 @@
     "p": 82
    },
    {
+    "game": "Commanders @ Jaguars",
+    "fav": "Jaguars",
+    "p": 81
+   },
+   {
+    "game": "Chiefs @ Chargers",
+    "fav": "Chiefs",
+    "p": 77
+   },
+   {
     "game": "Cardinals @ Saints",
     "fav": "Saints",
     "p": 76
-   },
-   {
-    "game": "Buccaneers @ Falcons",
-    "fav": "Buccaneers",
-    "p": 76
-   },
-   {
-    "game": "Iowa @ Notre Dame",
-    "fav": "Notre Dame",
-    "p": 75
    }
   ],
-  "sources": "AP and CNBC (Dec 24 close, markets closed Dec 25); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 26)"
+  "sources": "AP and CNBC (Dec 24 close, last trading day); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 27)"
  }
 }
