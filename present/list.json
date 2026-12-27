@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-27",
+  "title": "Say no at the register",
+  "topic": "What a store protection plan is really worth: the chance something breaks while only the plan covers it, times the repair bill, against the price, and why our gut overestimates breakdowns",
+  "blurb": "Plans pay back about 20 to 40 cents on the dollar (Lowe's 2024: 37¢). Over 40 purchases, saying no saved about $3,800 and won in 99.98% of 100,000 simulated lifetimes.",
+  "tool": "Warranty Check",
+  "toolBlurb": "Type in the price and the plan's price: it shows what the plan is really worth, the break rate it would need, a verdict for your savings, runs 1,000 owners like you, and keeps a repair jar.",
+  "toolUrl": "/present/tools/warranty-check/",
+  "minutes": 4,
+  "url": "/present/2026-12-27/"
+ },
+ {
   "date": "2026-12-26",
   "title": "The better team loses",
   "topic": "Why a playoff series barely tells you who is best: a small edge per game stays small over seven games, so baseball's best-record team wins the title only about one year in four",

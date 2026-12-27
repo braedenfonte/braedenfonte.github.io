@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Say No at the Register · Daily Brief</title>
+<meta name="description" content="Store protection plans pay back about twenty to forty cents on the dollar. Here is the math behind the extended warranty, a lifetime of saying no, and the rare case when yes makes sense.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = what the plan costs you, green = what comes back, red = a breakdown, violet = your gut, blue = the math */
+:root{--cost:#fbbf24;--back:#34d399;--brk:#f87171;--gut:#a78bfa;--math:#7dd3fc}
+.cost{color:var(--cost)} .back{color:var(--back)} .brk{color:var(--brk)} .gut{color:var(--gut)} .math{color:var(--math)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--back);color:#062316;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#062316;color:var(--back);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Say no at the register",sub:"Store protection plans pay back about twenty to forty cents on the dollar. A lifetime of saying no saves thousands, almost every time.",date:"Sun 27 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. This week, a lot of people are standing at a register with a new TV or laptop, and the cashier asks one question. Do you want the protection plan? Today I'll show you what that plan is really worth, who it pays, and the rare case when saying yes makes sense.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · extended warranties</p>
+ <h1 class="rv" style="--d:1">Say no at <span class="cost glow">the register.</span></h1>
+ <p class="lead rv" style="--d:2">What a protection plan is really worth, who it pays, and the one case when yes makes sense.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Start with the stores' own books. [[lowes]] In twenty twenty-four, Lowe's earned five hundred and sixty-one million dollars from protection plans, and paid out two hundred and ten million in claims. [[cents]] That's about thirty-seven cents back for every dollar. [[others]] One of the biggest plan companies, Assurant, paid out about nineteen cents. Best Buy once made a third of its profit this way.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · the stores' own books</p>
+ <h2 class="rv" style="--d:1">Most of every plan dollar <span class="cost">stays with the store.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvBooks"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="cents"><p class="num back" id="n2a">0</p><p class="small">back per dollar,<br>Lowe's 2024</p></div>
+  <div class="rv" data-cue="others"><p class="num back" id="n2b">0</p><p class="small">back per dollar,<br>Assurant 2024</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[hundred]] Picture a hundred people buying the same three hundred dollar TV, and each pays sixty dollars for the plan. [[pot]] That's six thousand dollars in the pot. [[break]] In the covered year, about six or seven of those TVs break. [[pay]] Even if every one is replaced outright, the plan pays out about two thousand. The store keeps the rest.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a hundred buyers</p>
+ <h2 class="rv" style="--d:1">Six thousand in. <span class="back">About two thousand out.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvHundred"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="pot"><p class="num cost" id="n3a">0</p><p class="small">paid for<br>100 plans</p></div>
+  <div class="rv" data-cue="break"><p class="num brk" id="n3b">0</p><p class="small">TVs break<br>while covered</p></div>
+  <div class="rv" data-cue="pay"><p class="num back" id="n3c">0</p><p class="small">paid back,<br>at most</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="Why we say yes"
+ data-say="So why do so many of us say yes? [[gut]] A Kellogg and Penn study of forty-five thousand real TV sales found shoppers acted as if one TV in eight would break. [[real]] The true rate was closer to one in twenty. [[fear]] And fear of risk barely mattered. It's not caution that sells these plans. It's a wrong guess about how often things break.">
+<div class="wrap">
+ <p class="kick rv">Why we say yes · 45,000 real sales</p>
+ <h2 class="rv" style="--d:1">Our gut says <span class="gut">one in eight.</span> It's <span class="brk">one in twenty.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGut"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="gut"><p class="num gut" id="n4a">0</p><p class="small">what shoppers<br>acted as if</p></div>
+  <div class="rv" data-cue="real"><p class="num brk" id="n4b">0</p><p class="small">how often TVs<br>really broke</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="How I checked it"
+ data-say="Here's how I checked it. [[ev]] First, for each plan, the chance something breaks while it's covered, times the average repair bill. That's what the plan is worth. [[sim]] Then I simulated a hundred thousand lifetimes, each with forty purchases, to see who comes out ahead. [[cushion]] Last, I asked how small your savings would need to be for the plan to make sense anyway.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1">Chance <span class="brk">×</span> repair bill <span class="math">= what it's worth.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="sim"><p class="num math" id="n5a">0</p><p class="small">simulated<br>lifetimes</p></div>
+  <div class="rv" data-cue="sim"><p class="num cost" id="n5b">0</p><p class="small">plan offers<br>in each</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="What each plan is worth"
+ data-say="Bottom line first. Every plan is priced well above what it pays. [[tv]] The sixty dollar TV plan is worth about fifteen dollars. It would only be fair if one TV in four broke. [[laptop]] A laptop plan at two hundred and forty dollars is worth about eighty-nine. [[washer]] A hundred dollar washer plan, about twenty. Things would need to break two and a half to five times more often.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · price vs worth</p>
+ <h2 class="rv" style="--d:1">You pay <span class="cost">$1</span>, it's worth <span class="back">20 to 37¢.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvWorth"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="tv"><p class="num back" id="n6a">0</p><p class="small">TV plan<br>worth, of $60</p></div>
+  <div class="rv" data-cue="laptop"><p class="num back" id="n6b">0</p><p class="small">laptop plan<br>worth, of $240</p></div>
+  <div class="rv" data-cue="washer"><p class="num back" id="n6c">0</p><p class="small">washer plan<br>worth, of $100</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="A lifetime of no"
+ data-say="Now a lifetime of saying no. [[life]] Over forty purchases, the plans would cost about fifty-six hundred dollars. You'd pay about eighteen hundred in repairs yourself. [[jar]] Skipping every plan comes out ahead in nearly every lifetime, all but two in ten thousand. [[luck]] The typical saving is about thirty-eight hundred dollars. Even the unluckiest one in a hundred still saves fourteen hundred.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · 100,000 lifetimes of saying no</p>
+ <h2 class="rv" style="--d:1">Saying no wins <span class="back">99.98% of the time.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLife"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="jar"><p class="num back" id="n7a">0</p><p class="small">lifetimes<br>ahead</p></div>
+  <div class="rv" data-cue="luck"><p class="num back" id="n7b">0</p><p class="small">typical<br>saving</p></div>
+  <div class="rv" data-cue="luck"><p class="num math" id="n7c">0</p><p class="small">unluckiest<br>1 in 100</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="When yes makes sense"
+ data-say="So when is the plan worth it, sir? [[curve]] I used a standard model of caution, where each lost dollar hurts more the less you have. [[line]] The TV plan only pays off if you have less than about three hundred and fifty dollars in savings. [[rule]] For the laptop, under about three hundred and eighty-five. In plain words, only if one breakdown would wipe you out.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · how thin your cushion would have to be</p>
+ <h2 class="rv" style="--d:1">Worth it only if <span class="brk">one repair wipes you out.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCushion"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="line"><p class="num math" id="n8a">0</p><p class="small">savings below which<br>the TV plan pays</p></div>
+  <div class="rv" data-cue="rule"><p class="num math" id="n8b">0</p><p class="small">same, for<br>the laptop</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[card]] Many credit cards already add a free year to the maker's warranty, so you may own a plan already. [[phone]] Phones are the closest call, because drops and cracked screens are common, and Apple's plan has a twenty-nine dollar screen fee. [[brand]] And my repair odds are averages. A brand with a bad record, or a costly item you'd struggle to replace, shifts the math.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could change it?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="card"><h3>Your card may cover it</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Many cards add a free year to the maker's warranty. Costco adds one or two.</p></div>
+  <div class="card rv" data-cue="phone"><h3>Phones: closest call</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Drops are common. AppleCare+ charges $29 per cracked screen.</p></div>
+  <div class="card rv" data-cue="brand"><h3>Odds are averages</h3><canvas class="mini" id="mn3"></canvas><p class="mute">A brand with a bad record, or an item you can't replace, moves it.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Protection plans pay back about twenty to forty cents on the dollar. [[b2]] Over a lifetime, saying no saves thousands, almost every time. [[b3]] So say no at the register, and put that money in a repair jar instead. That jar is your warranty.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">The jar is <span class="back glow">your warranty.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Plans pay back <b class="back">20 to 40¢</b> a dollar.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>A lifetime of no: <b class="math">about $3,800.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Yes only if <b class="brk">one repair wipes you out.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Warranty Check. [[set]] Pick what you're buying, or type in the price and the plan's price. [[verdict]] It works out what the plan is really worth, the break rate it would need, and gives a verdict. [[jar]] It also runs a thousand owners like you, and keeps your repair jar. [[btn]] Try it next time a cashier asks. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Warranty <span class="back">Check.</span></h2>
+ <p class="lead rv" style="--d:2">Price in, plan price in: what it's really worth, a verdict, and a repair jar for the money you keep.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/warranty-check/"><span>Open Warranty Check</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Lowe's and Assurant 2024 annual reports and plan prices (Home Depot, Best Buy, Apple), Checkbook (updated Jan 2026); Abito &amp; Salant, Review of Economic Studies 2018, via Kellogg Insight (TV failure 5-8%, shoppers acted as if 13%); SquareTrade laptop study, 30,000 laptops (31% fail in 3 years: 20.4% malfunction, 10.6% accidents), eWeek (Nov 2009). Washer repair odds (1 in 10 over two extra years) and repair-cost ranges are generous assumptions. Plan values, 100,000-lifetime simulation and log-utility savings check: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={cost:"#fbbf24",back:"#34d399",brk:"#f87171",gut:"#a78bfa",math:"#7dd3fc",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const money=v=>"$"+Math.round(v).toLocaleString("en-US");
+
+/* title + end: coins drifting down; most land amber (kept by the store), about a third turn green (paid back) */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);const P=Array.from({length:70},()=>({x:R(),y:R(),v:.03+R()*.06,r:5+R()*9,ph:R()*7,back:R()<(calm?.55:.3)}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);P.forEach(p=>{const yy=reduce?p.y:(p.y+t*p.v)%1.1-.05;const sq=Math.abs(Math.cos(t*1.3+p.ph));
+  g.globalAlpha=(calm?.22:.28)*(p.x<.15||p.x>.85?1.3:.7);g.strokeStyle=p.back?COL.back:COL.cost;g.lineWidth=1.6;g.beginPath();g.ellipse(p.x*w,yy*h,p.r,p.r*Math.max(.15,sq),0,0,7);g.stroke();
+  g.globalAlpha*=.35;g.fillStyle=p.back?COL.back:COL.cost;g.fill()});g.globalAlpha=1;g.lineWidth=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: Lowe's plan revenue bar, the claims slice, then cents back per dollar */
+(function(){const c=$("#cvBooks"),s=c.closest(".slide");
+ const st=steps("s02",["lowes","cents","others"],{cents(){count($("#n2a"),37,{dur:1200,suf:"¢"})},others(){count($("#n2b"),19,{dur:1200,suf:"¢"})},enter(){zero("#n2a","#n2b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m=14,bw=w-2*m;
+  const k=prog(st.lowes,1500,ease.inOut);F(g,11,700);T(g,"Lowe's protection plans, 2024",m,14,COL.soft);
+  const y1=28,bh=Math.min(40,h*.17);g.fillStyle="#1b1c21";rr(g,m,y1,bw,bh,8);g.fill();
+  g.fillStyle=COL.cost;rr(g,m,y1,bw*k,bh,8);g.fill();
+  const kc=prog(st.lowes+700,1300,ease.inOut);g.fillStyle=COL.back;rr(g,m,y1,bw*(210/561)*kc,bh,8);g.fill();
+  if(k>.3){F(g,w<420?10.5:12,800);T(g,"$561M earned",m+bw-10,y1+bh/2+5,"#2a1a00","right")}
+  if(kc>.5){F(g,w<420?10.5:12,800);T(g,"$210M claims",m+10,y1+bh/2+5,"#062316")}
+  /* coin row: one dollar = 100 cents */
+  if(st.cents>=0){const kk=prog(st.cents,1600);const y2=y1+bh+30,n=20,cw=bw/n,rad=Math.min(cw*.4,11);F(g,10.5,700);T(g,"each dollar of plan money",m,y2-10,COL.lab);
+   for(let i=0;i<n;i++){const on=i<Math.round(n*.374);const a=cl(kk*n*1.2-i);g.globalAlpha=a;dot(g,m+cw*i+cw/2,y2+rad+2,rad,on?COL.back:COL.cost);g.globalAlpha=1}
+   if(kk>.8){F(g,10.5,800);T(g,"green: back to customers · amber: kept",m,y2+rad*2+18,COL.soft)}}
+  if(st.others>=0){const kk=prog(st.others,1400);const y3=h-56,rows=[["Lowe's",.374],["Assurant",.189],["Analysts' guess","<.20"]];
+   const bx=w<420?118:140,bww=w-bx-50;rows.forEach(([n,v],i)=>{const yy=y3+i*17,val=typeof v==="number"?v:.2;F(g,10.5,700);T(g,n,bx-8,yy+9,COL.soft,"right");g.fillStyle="#1b1c21";rr(g,bx,yy,bww,11,5);g.fill();g.fillStyle=COL.back;g.globalAlpha=typeof v==="number"?1:.5;rr(g,bx,yy,bww*val*kk/.5,11,5);g.fill();g.globalAlpha=1;
+    T(g,typeof v==="number"?Math.round(v*100*kk)+"¢":"<20¢",bx+bww*val*kk/.5+6,yy+9,COL.back)})}
+ })})();
+
+/* s03: a hundred TVs, the pot fills, six or seven break, the payout bar */
+(function(){const c=$("#cvHundred"),s=c.closest(".slide");const R=rng(31);const BR=new Set();while(BR.size<7)BR.add(Math.floor(R()*100));
+ const st=steps("s03",["hundred","pot","break","pay"],{pot(){count($("#n3a"),6000,{dur:1500,pre:"$"})},break(){count($("#n3b"),6.5,{dur:1100,dec:1})},pay(){count($("#n3c"),2139,{dur:1400,pre:"$"})},enter(){zero("#n3a","#n3b","#n3c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const gridW=Math.min(w*.62,h*1.25),cols=10,cw=gridW/cols,ch=Math.min(cw*.72,(h-18)/10),x0=6,y0=6;
+  const k=prog(st.hundred,1600);for(let i=0;i<100;i++){const a=cl(k*110-i);if(a<=0)continue;const x=x0+(i%cols)*cw,y=y0+Math.floor(i/cols)*ch;const broke=BR.has(i)&&st.break>=0;
+   g.globalAlpha=a;g.fillStyle=broke?"rgba(248,113,113,.25)":"#1b1c21";rr(g,x+2,y+2,cw-4,ch-5,3);g.fill();g.strokeStyle=broke?COL.brk:"#3a3d45";g.lineWidth=broke?1.6:1;rr(g,x+2,y+2,cw-4,ch-5,3);g.stroke();
+   if(broke&&!reduce&&Math.sin(t*8+i)>.6){line(g,x+cw*.3,y+ch*.3,x+cw*.7,y+ch*.6,COL.brk,1.4)}
+   g.globalAlpha=1}g.lineWidth=1;
+  /* the pot column */
+  const px=x0+gridW+18,pw=Math.min(150,w-px-10),ph=h-30,base=h-14;F(g,10.5,700);T(g,"the pot",px,12,COL.soft);
+  g.strokeStyle="#3a3d45";rr(g,px,22,pw,ph-10,8);g.stroke();
+  const kp=prog(st.pot,1500,ease.inOut),full=ph-14;g.fillStyle=COL.cost;rr(g,px+3,base-full*kp,pw-6,full*kp,6);g.fill();
+  if(st.pay>=0){const kq=prog(st.pay,1400,ease.inOut),ph2=full*(2139/6000)*kq;g.fillStyle=COL.back;rr(g,px+3,base-ph2,pw-6,ph2,6);g.fill();
+   if(kq>.6){F(g,10.5,800);T(g,"paid",px+pw/2,base-ph2+16,"#062316","center");T(g,"kept",px+pw/2,base-full+18,"#2a1a00","center")}}
+  else if(kp>.4){F(g,11,800);T(g,"$6,000",px+pw/2,base-full*kp+18,"#2a1a00","center")}
+ })})();
+
+/* s04: two dials, gut vs real */
+(function(){const c=$("#cvGut"),s=c.closest(".slide");
+ const st=steps("s04",["gut","real","fear"],{gut(){count($("#n4a"),13,{dur:1200,suf:"%"})},real(){count($("#n4b"),5,{dur:1000,suf:"%"})},enter(){zero("#n4a","#n4b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const r=Math.min(w*.2,h*.42),cy=r+16;
+  const dial=(cx,val,t0,col,lab)=>{const k=prog(t0,1400,ease.out);g.lineWidth=Math.max(8,r*.16);g.strokeStyle="#1b1c21";g.beginPath();g.arc(cx,cy,r,Math.PI,2*Math.PI);g.stroke();
+   const a=Math.PI+Math.PI*(val/.25)*k;g.strokeStyle=col;g.beginPath();g.arc(cx,cy,r,Math.PI,a);g.stroke();g.lineWidth=1;
+   const wob=reduce?0:Math.sin(t*3)*.02*(1-k);line(g,cx,cy,cx+Math.cos(a+wob)*r*.8,cy+Math.sin(a+wob)*r*.8,"#fff",2);dot(g,cx,cy,4,"#fff");
+   F(g,11,700);T(g,lab,cx,cy+22,COL.soft,"center");F(g,10,600);T(g,"0%",cx-r,cy+14,COL.lab,"center");T(g,"25%",cx+r,cy+14,COL.lab,"center")};
+  const cx1=w*.27,cx2=w*.73;
+  if(st.gut>=0)dial(cx1,.13,st.gut,COL.gut,"shoppers' gut");else{g.lineWidth=Math.max(8,r*.16);g.strokeStyle="#1b1c21";g.beginPath();g.arc(cx1,cy,r,Math.PI,2*Math.PI);g.stroke();g.lineWidth=1}
+  if(st.real>=0)dial(cx2,.05,st.real,COL.brk,"real TVs");else{g.lineWidth=Math.max(8,r*.16);g.strokeStyle="#1b1c21";g.beginPath();g.arc(cx2,cy,r,Math.PI,2*Math.PI);g.stroke();g.lineWidth=1}
+  if(st.fear>=0){const k=prog(st.fear,900);g.globalAlpha=k;const y=h-14;F(g,w<420?10.5:12,800);const tx="the price is set for the gut, not the TV";T(g,tx,w/2,y,COL.cost,"center");g.globalAlpha=1}
+ })})();
+
+/* s05: three steps: chance x bill, lifetime lines, a cushion bar */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide");const R=rng(5);const L=Array.from({length:26},()=>{let v=0,a=[0];for(let i=0;i<40;i++){v+=95*(.6+R()*.8);if(R()<.14)v-=230+R()*400;a.push(v)}return a});
+ const st=steps("s05",["ev","sim","cushion"],{sim(){count($("#n5a"),100000,{dur:1600});count($("#n5b"),40,{dur:1000})},enter(){zero("#n5a","#n5b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=(w-24)/3,top=24,bh=h-top-26;
+  ["1 · worth","2 · lifetimes","3 · cushion"].forEach((n,i)=>{const on=[st.ev,st.sim,st.cushion][i]>=0;F(g,10.5,800);T(g,n,8+i*(cw+4)+cw/2,14,on?COL.soft:"#4a4d55","center");g.strokeStyle=on?"#3a3d45":"#1f2026";rr(g,8+i*(cw+4),top,cw,bh,10);g.stroke()});
+  /* step 1: chance bar times bill */
+  if(st.ev>=0){const k=prog(st.ev,1600,ease.inOut),x=8,cx=x+cw/2;const bill=bh*.62,ch=bill*.065*3;
+   g.fillStyle="#1b1c21";rr(g,x+cw*.14,top+bh-12-bill,cw*.3,bill,5);g.fill();g.fillStyle=COL.brk;rr(g,x+cw*.14,top+bh-12-bill*.065*k*3,cw*.3,bill*.065*k*3,5);g.fill();
+   g.fillStyle="#1b1c21";rr(g,x+cw*.56,top+bh-12-bill,cw*.3,bill,5);g.fill();g.fillStyle=COL.back;const wv=bill*.25*k;rr(g,x+cw*.56,top+bh-12-wv,cw*.3,wv,5);g.fill();
+   F(g,10,700);T(g,"chance",x+cw*.29,top+bh-12-bill-6,COL.brk,"center");T(g,"worth",x+cw*.71,top+bh-12-bill-6,COL.back,"center")}
+  /* step 2: lifetime lines draw */
+  if(st.sim>=0){const k=prog(st.sim,2200,ease.inOut),x=8+cw+4,mx=4200;L.forEach((a,j)=>{g.strokeStyle=j%9===0?COL.back:"rgba(125,211,252,.35)";g.lineWidth=j%9===0?1.8:1;g.beginPath();const n=Math.floor(40*k);for(let i=0;i<=n;i++){const px=x+6+(cw-12)*i/40,py=top+bh-10-(bh-20)*cl((a[i]+400)/(mx+400));i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()});g.lineWidth=1;
+   const zy=top+bh-10-(bh-20)*(400/(mx+400));line(g,x+6,zy,x+cw-6,zy,"rgba(255,255,255,.3)",1,[3,3])}
+  /* step 3: savings bar shrinking toward the repair bill */
+  if(st.cushion>=0){const k=prog(st.cushion,1800,ease.inOut),x=8+2*(cw+4),bw=cw*.44,bx=x+cw*.28,yb=top+bh-12,full=bh*.7;const sv=mix(full,full*.32,(Math.sin(t*1.2)+1)/2*(reduce?0:1))*k+(reduce?full*.6:0)*(1-k);
+   g.fillStyle=COL.math;rr(g,bx,yb-sv,bw,sv,6);g.fill();const rep=full*.3;line(g,bx-6,yb-rep,bx+bw+6,yb-rep,COL.brk,2);F(g,10,700);T(g,"savings",bx+bw/2,yb-full-8,COL.math,"center");F(g,9.5,800);T(g,"a repair",bx+bw/2,yb-rep-5,COL.brk,"center")}
+ })})();
+
+/* s06: plan price vs what it's worth, three items, then the break rate needed vs real */
+(function(){const c=$("#cvWorth"),s=c.closest(".slide");
+ const IT=[["TV",59.99,15,.26,.065,"tv"],["Laptop",240,89,.64,.265,"laptop"],["Washer",99.99,20,.5,.10,"washer"]];
+ const st=steps("s06",["tv","laptop","washer"],{tv(){count($("#n6a"),15,{dur:1000,pre:"$"})},laptop(){count($("#n6b"),89,{dur:1100,pre:"$"})},washer(){count($("#n6c"),20,{dur:1000,pre:"$"})},enter(){zero("#n6a","#n6b","#n6c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:68,r:12,t:22,b:6},rh=(h-m.t-m.b)/3,bw=w-m.l-m.r;
+  F(g,10.5,700);T(g,"plan price = full bar · worth = green",m.l,12,COL.soft);
+  IT.forEach(([n,price,worth,need,real,cue],i)=>{const t0=st[cue];const y=m.t+i*rh;F(g,12,800);T(g,n,m.l-8,y+rh*.32,t0>=0?"#fff":"#4a4d55","right");
+   const k=prog(t0,1300,ease.inOut);g.fillStyle="#1b1c21";rr(g,m.l,y+rh*.1,bw,rh*.3,6);g.fill();
+   if(t0<0)return;g.fillStyle=COL.cost;rr(g,m.l,y+rh*.1,bw*k,rh*.3,6);g.fill();const kw=prog(t0+500,1200,ease.inOut);g.fillStyle=COL.back;rr(g,m.l,y+rh*.1,bw*(worth/price)*kw,rh*.3,6);g.fill();
+   F(g,11,800);if(kw>.5){T(g,Math.round(worth/price*100)+"¢",m.l+bw*(worth/price)+6,y+rh*.32,COL.back);T(g,"$"+Math.round(price),m.l+bw-8,y+rh*.32,"#2a1a00","right")}
+   /* break rate: real dot vs needed dot on a 0-70% scale */
+   const ky=y+rh*.68,X=v=>m.l+bw*v/.7;line(g,m.l,ky,m.l+bw,ky,"#2a2c33",2);const kq=prog(t0+900,1100,ease.back);
+   if(kq>0){dot(g,X(real),ky,5*kq,COL.brk);dot(g,X(need),ky,5*kq,"#fff");line(g,X(real)+6,ky,X(real)+(X(need)-X(real)-6)*cl(kq),ky,"rgba(255,255,255,.4)",1.4,[3,3]);
+    F(g,10,700);T(g,Math.round(real*100)+"% real",X(real),ky+15,COL.brk,"center");T(g,Math.round(need*100)+"% to be fair",Math.min(X(need),w-48),ky+15,"#fff","center")}});
+ })})();
+
+/* s07: the repair-jar fan over forty purchases, then the final spread */
+(function(){const c=$("#cvLife"),s=c.closest(".slide");
+ const Q=[[-60,85,263],[-68,190,427],[-37,294,579],[6,393,722],[54,491,863],[107,587,997],[161,681,1127],[222,776,1254],[284,871,1385],[347,965,1507],[410,1058,1631],[476,1154,1753],[544,1251,1872],[612,1347,1995],[676,1440,2116],[746,1533,2234],[819,1627,2351],[891,1721,2466],[962,1817,2583],[1035,1911,2703],[1113,2007,2815],[1185,2101,2933],[1261,2193,3048],[1334,2287,3161],[1408,2381,3277],[1482,2475,3390],[1560,2570,3501],[1637,2664,3612],[1712,2759,3722],[1787,2853,3837],[1862,2947,3951],[1936,3041,4063],[2011,3136,4171],[2095,3230,4280],[2176,3325,4391],[2254,3420,4500],[2329,3513,4614],[2406,3609,4722],[2487,3701,4830],[2567,3798,4939]];
+ const st=steps("s07",["life","jar","luck"],{jar(){count($("#n7a"),99.98,{dur:1400,dec:2,suf:"%"})},luck(){count($("#n7b"),3800,{dur:1300,pre:"$"});count($("#n7c"),1400,{dur:1300,pre:"+$"})},enter(){zero("#n7a","#n7b","#n7c")}});
+ const R=rng(77);const paths=Array.from({length:18},()=>{let v=0,a=[0];for(let i=0;i<40;i++){const typ=Math.floor(R()*3),sc=Math.exp((R()+R()+R()-1.5)*.6);const plan=[60,240,100][typ]*sc;v+=plan;const p=[.065,.265,.1][typ];if(R()<p)v-=[329,1000,699][typ]*sc*[.7,.375,.286][typ]*(.5+R());a.push(v)}return a});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:44,r:14,t:22,b:24},X=i=>m.l+(w-m.l-m.r)*i/40,Y=v=>h-m.b-(h-m.t-m.b)*(v+600)/(5400+600);
+  F(g,10);[0,2000,4000].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v===0?"rgba(255,255,255,.3)":COL.grid,1,v===0?[3,3]:null);T(g,v?"$"+v/1000+"k":"$0",m.l-6,Y(v)+4,COL.lab,"right")});[1,10,20,30,40].forEach(i=>T(g,""+i,X(i),h-8,COL.lab,"center"));
+  F(g,10.5,700);T(g,"your repair jar if you say no · purchase number",m.l,12,COL.soft);
+  const k=prog(st.life,2400,ease.inOut);
+  /* lifetimes drawn as thin lines: plan money in, repairs out */
+  paths.forEach(a=>{g.strokeStyle="rgba(125,211,252,.28)";g.beginPath();const n=Math.floor(40*k);for(let i=0;i<=n;i++){i?g.lineTo(X(i),Y(a[i])):g.moveTo(X(0),Y(0))}g.stroke()});
+  if(st.jar>=0){const kk=prog(st.jar,1600,ease.inOut),n=Math.max(1,Math.floor(40*kk));g.fillStyle="rgba(52,211,153,.18)";g.beginPath();g.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)g.lineTo(X(i),Y(Q[i-1][2]));for(let i=n;i>=1;i--)g.lineTo(X(i),Y(Q[i-1][0]));g.lineTo(X(0),Y(0));g.fill();
+   g.strokeStyle=COL.back;g.lineWidth=2.6;g.beginPath();g.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)g.lineTo(X(i),Y(Q[i-1][1]));g.stroke();g.lineWidth=1;
+   if(kk>.9){F(g,10.5,800);const tl="typical $3,800",tw=g.measureText(tl).width+10;g.fillStyle="rgba(5,5,6,.85)";rr(g,X(40)-tw,Y(3798)-26,tw,17,8);g.fill();T(g,tl,X(40)-5,Y(3798)-13,COL.back,"right")}}
+  if(st.luck>=0){const kk=prog(st.luck,900,ease.back);dot(g,X(40),Y(1431),5*kk,COL.math);F(g,10.5,800);if(kk>.5){const tl="unluckiest 1%: +$1,400",tw=g.measureText(tl).width+10;g.fillStyle="rgba(5,5,6,.85)";rr(g,X(40)-tw-6,Y(1431)+4,tw,17,8);g.fill();T(g,tl,X(40)-11,Y(1431)+17,COL.math,"right")}}
+ })})();
+
+/* s08: the most a cautious person would pay for the TV plan, by savings (log utility) */
+(function(){const c=$("#cvCushion"),s=c.closest(".slide");const p=.065,L=329,PLAN=60;
+ const maxPay=w=>w-Math.exp(p*Math.log(Math.max(w-L,1e-9))+(1-p)*Math.log(w));
+ const st=steps("s08",["curve","line","rule"],{line(){count($("#n8a"),348,{dur:1200,pre:"$"})},rule(){count($("#n8b"),385,{dur:1200,pre:"$"})},enter(){zero("#n8a","#n8b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:42,r:14,t:22,b:26},lo=Math.log(330),hi=Math.log(20000),X=v=>m.l+(w-m.l-m.r)*(Math.log(v)-lo)/(hi-lo),Y=v=>h-m.b-(h-m.t-m.b)*v/180;
+  F(g,10);[0,60,120,180].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,"$"+v,m.l-6,Y(v)+4,COL.lab,"right")});[500,1000,5000,20000].forEach(v=>T(g,v>=1000?"$"+v/1000+"k":"$"+v,X(v),h-9,COL.lab,"center"));
+  F(g,10.5,700);T(g,w<420?"most the TV plan is worth to you":"most the TV plan is worth to you · by your savings",m.l,12,COL.soft);
+  const k=prog(st.curve,2000,ease.inOut);g.strokeStyle=COL.math;g.lineWidth=2.6;g.beginPath();let first=true;for(let i=0;i<=200*k;i++){const v=Math.exp(lo+(hi-lo)*i/200);const y=Y(Math.min(180,maxPay(v)));first?g.moveTo(X(v),y):g.lineTo(X(v),y);first=false}g.stroke();g.lineWidth=1;
+  if(k>.95){F(g,10.5,800);T(g,"fair value $15 →",w-m.r,Y(maxPay(20000))-8,COL.back,"right")}
+  if(st.line>=0){const kk=prog(st.line,1200,ease.inOut);line(g,m.l,Y(PLAN),m.l+(w-m.l-m.r)*kk,Y(PLAN),COL.cost,2,[6,4]);F(g,10.5,800);T(g,"plan price $60",w-m.r,Y(PLAN)-6,COL.cost,"right");
+   if(kk>.8){const x=X(348);g.fillStyle="rgba(248,113,113,.14)";g.fillRect(m.l,m.t,x-m.l,h-m.t-m.b);dot(g,x,Y(PLAN),6,"#fff");line(g,x,Y(PLAN),x,h-m.b,"#fff",1,[3,3]);F(g,10.5,800);T(g,"yes only below $348",x+8,m.t+14,"#fff")}}
+ })})();
+
+/* s09 minis */
+(function(){const s=$("#s09"),st=steps("s09",["card","phone","brand"]);
+ const yrs=(id,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);const seg=(w-8)/3;["maker","card","plan"].forEach((n,i)=>{const col=[COL.math,COL.back,COL.cost][i];g.fillStyle=col;g.globalAlpha=i===1?k:i===2?.35:1;rr(g,i*seg+2,4,seg-4,h*.45,4);g.fill();g.globalAlpha=1;F(g,Math.min(10,h/3.5),700);T(g,i===1?"+1 free":n==="plan"?"year 3":"year 1",i*seg+seg/2,h-3,i===1?COL.back:COL.lab,"center")})};
+ const drops=(id,t,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);for(let i=0;i<8;i++){const x=10+i*(w-20)/7,yy=reduce?h*.5:h*.15+((t*.8+i*.37)%1)*h*.6;g.globalAlpha=k;g.fillStyle=i%3===0?COL.brk:"#3a3d45";rr(g,x-5,yy-8,10,16,2);g.fill();g.globalAlpha=1}};
+ const spread=(id,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);for(let i=0;i<7;i++){const v=[.4,.6,.75,1,1.2,1.6,2.4][i];const bh=(h-6)*v/2.4*k;g.fillStyle=i===6?COL.brk:i===3?COL.math:"#3a3d45";rr(g,4+i*(w-8)/7,h-bh,(w-8)/7-5,bh,3);g.fill()}};
+ loop(s,t=>{yrs("#mn1",prog(st.card,1000));drops("#mn2",t,prog(st.phone,800));spread("#mn3",prog(st.brand,1100))})})();
+
+steps("s10",["b1","b2","b3"]);
+
+/* tool preview: a paper receipt printing out with the verdict stamp */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["set","verdict","jar","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w*.62,300),px=8;const k=reduce?1:prog(st.set,1800,ease.out);const ph=h*Math.max(.35,k);
+  g.fillStyle="#f4efe2";g.beginPath();g.moveTo(px,0);g.lineTo(px+pw,0);g.lineTo(px+pw,ph);for(let x=px+pw;x>px;x-=10){g.lineTo(x-5,ph-6);g.lineTo(x-10,ph)}g.closePath();g.fill();
+  const ink="#23201b";F(g,Math.min(12,pw*.045),800);T(g,"WARRANTY CHECK",px+pw/2,20,ink,"center");F(g,Math.min(10.5,pw*.04),600);
+  const rows=[["55\" TV","$329.00"],["2-yr plan","$59.99"],["worth","$15.00"],["per $1","25¢"]];rows.forEach(([a,b],i)=>{const y=40+i*16;if(y>ph-24)return;T(g,a,px+12,y,ink);T(g,b,px+pw-12,y,i===2?"#0f7a4f":ink,"right")});
+  line(g,px+10,30,px+pw-10,30,"rgba(35,32,27,.4)",1,[2,3]);
+  if(st.verdict>=0){const kk=prog(st.verdict,700,ease.back);g.save();g.translate(px+pw*.62,Math.min(ph-26,h*.72));g.rotate(-.18);g.scale(kk,kk);g.strokeStyle="#c2362b";g.lineWidth=3;rr(g,-44,-16,88,32,4);g.stroke();g.font="900 18px Inter";g.fillStyle="#c2362b";g.textAlign="center";g.fillText("SKIP IT",0,7);g.restore();g.textAlign="left";g.lineWidth=1}
+  /* the jar */
+  const jx=px+pw+20,jw=w-jx-10;if(jw>50){const jy=h*.18,jh=h*.74;g.strokeStyle=COL.soft;g.lineWidth=2;rr(g,jx,jy,jw,jh,12);g.stroke();g.lineWidth=1;F(g,10.5,700);T(g,"repair jar",jx+jw/2,jy-8,COL.soft,"center");
+   const fill=st.jar>=0?prog(st.jar,2200,ease.inOut):0;const R=rng(4);const n=Math.floor(40*fill);for(let i=0;i<n;i++){const cx=jx+10+R()*(jw-20),cy=jy+jh-10-(i/40)*(jh-26)-R()*8;dot(g,cx,cy,5,i%5===0?COL.back:COL.cost)}
+   if(fill>.2){F(g,13,800);const tx="$"+Math.round(fill*3800).toLocaleString("en-US");g.fillStyle="rgba(5,5,6,.85)";rr(g,jx+jw/2-34,jy+8,68,20,10);g.fill();T(g,tx,jx+jw/2,jy+23,COL.back,"center")}}
+ })})();
+})();
+</script>
+</body>
+</html>

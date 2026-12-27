@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1814">
+<title>Warranty Check · is the protection plan worth it?</title>
+<meta name="description" content="Type in the price and the plan's price: Warranty Check works out what the protection plan is really worth, the break rate it would need, a verdict for your savings, and keeps a repair jar.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+:root{--counter:#1c1814;--counter2:#26201a;--paper:#f4efe2;--paper2:#e9e2cf;--ink:#23201b;--ink2:#6d6455;--red:#c2362b;--green:#0f7a4f;--amber:#b7791f;--rule:rgba(35,32,27,.32);--chalk:#efe6d2;--chalk2:#b5a993}
+body{background:var(--counter);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px);color:var(--chalk);padding:max(22px,4svh) max(14px,5vw) 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 24px;max-width:1120px}
+.top a{color:var(--chalk2);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1120px;margin:0 auto 24px}
+.head .kick{color:#e3b35a}
+.head h1{font-size:clamp(44px,9vw,92px);margin:8px 0;color:var(--chalk);letter-spacing:-.04em;font-weight:850}
+.head h1 span{color:#6fd3a5}
+.head .lead{color:var(--chalk2);max-width:660px}
+#tool{max-width:1120px;margin:0 auto;display:grid;gap:22px}
+@media (min-width:980px){#tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#pOwners,#pJar{grid-column:auto}}
+/* receipt paper */
+.rcpt{position:relative;background:var(--paper);color:var(--ink);padding:clamp(16px,3vw,26px) clamp(14px,3vw,24px) 34px;display:flex;flex-direction:column;gap:15px;min-width:0;font-family:var(--mono);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.rcpt:after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(-45deg,transparent 8px,var(--paper) 0) 0 0/16px 12px,linear-gradient(45deg,transparent 8px,var(--paper) 0) 0 0/16px 12px;background-repeat:repeat-x}
+.rh{text-align:center;border-bottom:1px dashed var(--rule);padding-bottom:12px}
+.rh h2{font:800 clamp(17px,2.4vw,21px)/1.15 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.rh small{display:block;margin-top:5px;font:600 10.5px/1.3 var(--mono);letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.tq{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;font:700 13px/1 var(--mono);padding:8px 12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:2px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.fld input{min-height:46px;width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:0 10px;font:800 18px/1 var(--mono);border-radius:2px 2px 0 0}
+.sl{display:flex;flex-direction:column;gap:4px}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vrow output{font:800 16px/1 var(--mono);color:var(--ink)}
+input[type=range]{accent-color:var(--ink);width:100%}
+.tog{display:flex;align-items:center;gap:10px;font:600 13.5px/1.3 var(--mono);color:var(--ink)}
+.tog input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.acc{display:grid;gap:10px;padding-left:12px;border-left:2px solid var(--rule)}
+.acc[hidden]{display:none}
+/* the bill */
+.bill{display:flex;flex-direction:column;gap:6px;font:600 14px/1.3 var(--mono)}
+.bill div{display:flex;justify-content:space-between;gap:10px}
+.bill div span:first-child{color:var(--ink2)}
+.bill .tot{border-top:1px dashed var(--rule);padding-top:8px;margin-top:2px;font-weight:800;font-size:16px}
+.bill .g{color:var(--green)} .bill .r{color:var(--red)}
+.stampw{position:relative;min-height:96px;display:grid;place-items:center}
+.stamp{font:900 clamp(30px,6vw,42px)/1 Inter,system-ui;letter-spacing:.04em;padding:10px 18px;border:4px solid currentColor;border-radius:4px;transform:rotate(-7deg);color:var(--red);opacity:.92;text-transform:uppercase}
+.stamp.g{color:var(--green)} .stamp.a{color:var(--amber)}
+.stamp.hit{animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thud{0%{transform:rotate(-7deg) scale(1.9);opacity:0}100%{transform:rotate(-7deg) scale(1);opacity:.92}}
+.say{font:500 14px/1.5 Inter,system-ui;color:var(--ink)}
+.say b{font-weight:800}
+#cvNeed,#cvOwn{width:100%;display:block}
+#cvNeed{height:92px} #cvOwn{height:200px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 16px;border-radius:2px;background:var(--ink);color:var(--paper);font:800 13.5px/1 var(--mono);letter-spacing:.04em;border:0}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally div{border:1px dashed var(--rule);padding:9px}
+.tally b{display:block;font:800 21px/1 var(--mono)} .tally small{font:700 9.5px/1.3 var(--mono);color:var(--ink2);letter-spacing:.1em;text-transform:uppercase}
+.jar{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+#cvJar{width:96px;height:130px}
+.jt b{display:block;font:800 clamp(30px,6vw,40px)/1 var(--mono);color:var(--green)}
+.jt small{font:700 10px/1.3 var(--mono);letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.log{display:flex;flex-direction:column;gap:3px;font:600 12.5px/1.35 var(--mono);max-height:160px;overflow:auto}
+.log div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--rule);padding:3px 0}
+.log .out{color:var(--red)}
+.spend{display:grid;grid-template-columns:1fr auto;gap:8px}
+.spend input{min-height:46px;border:0;border-bottom:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:0 10px;font:800 16px/1 var(--mono);min-width:0}
+.barcode{height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.85;margin-top:4px}
+.how{max-width:1120px;margin:30px auto 0;color:var(--chalk2);font-size:14.5px;line-height:1.55}
+.how b{color:var(--chalk)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:2px;font:700 14px/1.3 var(--mono);transition:.3s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:520px){.f2{grid-template-columns:1fr 1fr}.chip{font-size:12.5px;padding:8px 10px}.jar{grid-template-columns:80px 1fr}#cvJar{width:80px;height:116px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-27/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Sun 27 Dec 2026</p><h1>Warranty <span>Check</span></h1><p class="lead">The cashier asks if you want the protection plan. Type in the price and the plan's price: this works out what the plan is really worth, how often things would need to break for it to be fair, and whether your savings change the answer.</p></div>
+
+<div id="tool">
+ <section class="rcpt" id="pSet">
+  <div class="rh"><h2>What you're buying</h2><small>Ring it up</small></div>
+  <div><p class="tq">Quick picks · typical numbers, change them</p><div class="seg" id="tPre"></div></div>
+  <div class="f2">
+   <div class="fld"><label for="iPrice">Item price $</label><input id="iPrice" type="number" min="1" step="1" inputmode="decimal"></div>
+   <div class="fld"><label for="iPlan">Plan price $</label><input id="iPlan" type="number" min="0" step="1" inputmode="decimal"></div>
+   <div class="fld"><label for="iYrs">Plan length, years</label><input id="iYrs" type="number" min="1" max="10" step="1" inputmode="numeric"></div>
+   <div class="fld"><label for="iMaker">Maker's warranty, years</label><input id="iMaker" type="number" min="0" max="10" step="1" inputmode="numeric"></div>
+  </div>
+  <label class="tog"><input type="checkbox" id="iCard"> My credit card adds a free year</label>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">Chance it breaks, per year</p><output id="oF">5%</output></div><input type="range" id="iF" min="0.5" max="30" step="0.1" aria-label="Chance it breaks per year"></div>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">Typical repair, share of price</p><output id="oR">50%</output></div><input type="range" id="iR" min="5" max="100" step="1" aria-label="Typical repair cost as a share of price"></div>
+  <div class="f2"><div class="fld"><label for="iDed">Plan's repair fee $</label><input id="iDed" type="number" min="0" step="1" inputmode="decimal"></div>
+   <div class="fld"><label for="iSave">Your savings $</label><input id="iSave" type="number" min="0" step="100" inputmode="decimal"></div></div>
+  <label class="tog"><input type="checkbox" id="iAcc"> The plan also covers drops and spills</label>
+  <div class="acc" id="accBox"><div class="sl"><div class="vrow"><p class="tq" style="margin:0">Chance of an accident, per year</p><output id="oA">5%</output></div><input type="range" id="iA" min="0" max="40" step="0.5" aria-label="Chance of an accident per year"></div>
+   <div class="fld"><label for="iAF">Fee per accident claim $</label><input id="iAF" type="number" min="0" step="1" inputmode="decimal"></div></div>
+ </section>
+
+ <section class="rcpt" id="pBill">
+  <div class="rh"><h2>The real bill</h2><small id="billTag">Plan value</small></div>
+  <div class="bill" id="bill"></div>
+  <div class="stampw"><div class="stamp" id="stamp">Skip it</div></div>
+  <p class="say" id="say"></p>
+  <div><p class="tq">Break rate: yours vs what makes it fair</p><canvas id="cvNeed"></canvas></div>
+  <div class="barcode" aria-hidden="true"></div>
+ </section>
+
+ <section class="rcpt" id="pOwners">
+  <div class="rh"><h2>1,000 owners like you</h2><small>Same odds as yours</small></div>
+  <canvas id="cvOwn"></canvas>
+  <p class="say" id="ownSay">Press run: each square is one owner over the plan's years. Red means it broke.</p>
+  <div class="btns"><button class="btn" id="bRun" type="button">Run 1,000 owners</button><button class="btn alt" id="bShare" type="button">Share</button></div>
+  <div class="tally"><div><b id="oBr">–</b><small>had a breakdown</small></div><div><b id="oWin">–</b><small>plan paid more than it cost</small></div><div><b id="oSave">–</b><small>average kept by saying no</small></div></div>
+ </section>
+
+ <section class="rcpt" id="pJar">
+  <div class="rh"><h2>Your repair jar</h2><small>Say no, put the plan money here</small></div>
+  <div class="jar"><canvas id="cvJar"></canvas><div class="jt"><b id="jTot">$0</b><small id="jSub">in the jar · saved on this device</small></div></div>
+  <div class="btns"><button class="btn" id="bAdd" type="button">Add this plan's price</button></div>
+  <div class="spend"><input id="iSpend" type="number" min="0" step="1" inputmode="decimal" placeholder="Repair you paid $" aria-label="Repair you paid"><button class="btn alt" id="bSpend" type="button">Log it</button></div>
+  <div class="log" id="jLog"></div>
+  <div class="btns"><button class="btn alt" id="bClear" type="button">Start over</button></div>
+ </section>
+</div>
+
+<p class="how"><b>How it works.</b> A plan is worth the chance something breaks while the plan, and only the plan, covers it, times what the repair would cost you. The plan starts the day you buy, so the years the maker's warranty (and a credit card's free extra year) already cover don't count for breakdowns. Drops and spills are not covered by makers, so if the plan covers them they count for every year. Each kind of claim is counted once, and the repair is capped at the item's price, since past that you'd just replace it. "Per $1" is what the plan is worth divided by its price; store plans usually pay back 20 to 40 cents (Lowe's paid out 37 cents per dollar of plan revenue in 2024). The savings check uses a standard model of caution (log utility): a lost dollar hurts more the less you have. If the plan only wins under that model because a repair would eat most of your savings, the stamp says so. The 1,000 owners each get random breakdowns at your odds and a repair bill between 40% and 160% of your typical repair (capped at the price). Quick picks are rough typical numbers: TV and laptop odds from Consumer Reports and a 30,000-laptop SquareTrade study, the others are guesses. Your settings and jar are saved on this device only; Share makes a link with your settings.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PRE=[
+ {name:"TV",s:{price:329,plan:59.99,yrs:2,maker:1,f:6.5,r:70,ded:0,acc:false,a:0,af:0}},
+ {name:"Laptop",s:{price:1000,plan:240,yrs:3,maker:1,f:8.3,r:37.5,ded:0,acc:true,a:3.7,af:99}},
+ {name:"Phone",s:{price:799,plan:239.98,yrs:2,maker:1,f:3,r:40,ded:0,acc:true,a:15,af:29}},
+ {name:"Washer",s:{price:699,plan:99.99,yrs:3,maker:1,f:5.1,r:28.6,ded:0,acc:false,a:0,af:0}},
+ {name:"Fridge",s:{price:1500,plan:200,yrs:3,maker:1,f:5,r:20,ded:0,acc:false,a:0,af:0}},
+ {name:"Headphones",s:{price:250,plan:40,yrs:2,maker:1,f:5,r:60,ded:0,acc:false,a:0,af:0}}];
+const DEF={...PRE[0].s,card:false,save:5000,pre:"TV"};
+let S={...DEF};
+try{const q=JSON.parse(localStorage.getItem("warrantyCheck")||"null");if(q)S={...S,...q}}catch(e){}
+try{const u=new URLSearchParams(location.search);if(u.get("p")){const n=k=>+u.get(k)||0;S={...S,price:n("p"),plan:n("q"),yrs:n("y")||1,maker:n("m"),f:n("f"),r:n("r"),ded:n("d"),acc:u.get("x")==="1",a:n("a"),af:n("af"),card:u.get("c")==="1",save:n("s"),pre:u.get("n")||"Custom"}}}catch(e){}
+let JAR=[];try{JAR=JSON.parse(localStorage.getItem("warrantyJar")||"[]")||[]}catch(e){JAR=[]}
+const save=()=>{try{localStorage.setItem("warrantyCheck",JSON.stringify(S))}catch(e){}};
+const saveJar=()=>{try{localStorage.setItem("warrantyJar",JSON.stringify(JAR))}catch(e){}};
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove("on"),2200)};
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const $$=v=>"$"+(Math.abs(v)>=100?Math.round(v).toLocaleString("en-US"):v.toFixed(2));
+const pc=v=>(v<.1&&v>0?(v*100).toFixed(1):Math.round(v*100))+"%";
+
+/* ---- the math ---- */
+function calc(s){const price=Math.max(1,+s.price||1),plan=Math.max(0,+s.plan||0),yrs=Math.max(1,Math.round(+s.yrs||1));
+ const free=Math.max(0,Math.round(+s.maker||0))+(s.card?1:0),cov=Math.max(0,yrs-free);
+ const f=cl((+s.f||0)/100,0,.99),a=s.acc?cl((+s.a||0)/100,0,.99):0;
+ const R=price*cl((+s.r||0)/100,0,1),ded=Math.max(0,+s.ded||0),af=Math.max(0,+s.af||0);
+ const pM=1-Math.pow(1-f,cov),pA=s.acc?1-Math.pow(1-a,yrs):0;
+ const gM=Math.max(0,R-ded),gA=Math.max(0,R-af);
+ const worth=pM*gM+pA*gA;
+ let need=null;/* yearly break chance that would make the plan fair */
+ if(cov>0&&gM>0){const pm=(plan-pA*gA)/gM;need=pm<=0?0:pm>=1?Infinity:1-Math.pow(1-pm,1/cov)}
+ /* log-utility savings check */
+ const w0=Math.max(0,+s.save||0);
+ const pN=Math.max(0,1-pM-pA);
+ const EU=(w,buy)=>{const ln=x=>x>0?Math.log(x):-1e9;return buy?pN*ln(w-plan)+pM*ln(w-plan-Math.min(ded,R))+pA*ln(w-plan-Math.min(af,R)):pN*ln(w)+pM*ln(w-R)+pA*ln(w-R)};
+ const buyWins=w=>EU(w,true)>EU(w,false);
+ let thr=0;if(worth<plan&&(pM+pA)>0){let lo=Math.max(R,plan)+.01,hi=1e7;if(buyWins(lo)){for(let i=0;i<80;i++){const m=(lo+hi)/2;buyWins(m)?lo=m:hi=m}thr=lo}else thr=0}
+ return{price,plan,yrs,cov,free,f,a,R,ded,af,pM,pA,worth,cents:plan?worth/plan:Infinity,need,thr,w0,buyHere:w0<thr||(worth>=plan)}}
+
+/* ---- controls ---- */
+const tPre=$("#tPre");
+[...PRE,{name:"Custom"}].forEach(p=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p.name;b.dataset.n=p.name;b.onclick=()=>{if(p.s)S={...S,...p.s};S.pre=p.name;sync();render(true)};tPre.appendChild(b)});
+const F=[["iPrice","price"],["iPlan","plan"],["iYrs","yrs"],["iMaker","maker"],["iDed","ded"],["iSave","save"],["iAF","af"]];
+F.forEach(([id,k])=>$("#"+id).addEventListener("input",e=>{S[k]=+e.target.value;S.pre="Custom";render(false)}));
+$("#iF").oninput=e=>{S.f=+e.target.value;S.pre="Custom";render(false)};
+$("#iR").oninput=e=>{S.r=+e.target.value;S.pre="Custom";render(false)};
+$("#iA").oninput=e=>{S.a=+e.target.value;S.pre="Custom";render(false)};
+$("#iCard").onchange=e=>{S.card=e.target.checked;render(true)};
+$("#iAcc").onchange=e=>{S.acc=e.target.checked;if(S.acc&&!S.a)S.a=5;S.pre="Custom";sync();render(true)};
+function sync(){F.forEach(([id,k])=>$("#"+id).value=S[k]);$("#iF").value=S.f;$("#iR").value=S.r;$("#iA").value=S.a;$("#iCard").checked=!!S.card;$("#iAcc").checked=!!S.acc}
+
+/* ---- the bill ---- */
+let lastV="";
+function render(stampIt){const c=calc(S);save();
+ document.querySelectorAll("#tPre .chip").forEach(b=>b.classList.toggle("on",b.dataset.n===S.pre));
+ $("#oF").textContent=(+S.f).toFixed(1)+"%";$("#oR").textContent=Math.round(S.r)+"% · "+$$(c.R);$("#oA").textContent=(+S.a).toFixed(1)+"%";$("#accBox").hidden=!S.acc;
+ const rows=[["Item",$$(c.price)],["Plan, "+c.yrs+" yr",$$(c.plan)],["Years only the plan covers",c.cov+" of "+c.yrs],["Chance of a covered breakdown",pc(c.pM)]];
+ if(S.acc)rows.push(["Chance of an accident",pc(c.pA)]);
+ rows.push(["Typical repair",$$(c.R)]);
+ $("#bill").innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join("")+
+  `<div class="tot"><span>Plan is worth</span><span class="g">${$$(c.worth)}</span></div><div><span>Per $1 you pay</span><span class="${c.cents>=.9?"g":"r"}">${isFinite(c.cents)?Math.round(c.cents*100)+"¢":"–"}</span></div><div><span>Kept by the store</span><span class="r">${$$(Math.max(0,c.plan-c.worth))}</span></div>`;
+ $("#billTag").textContent=c.free?`Maker covers ${c.free} yr${c.free>1?"s":""}`:"No maker warranty";
+ let v,cls,say;
+ if(c.worth>=c.plan*.9){v="Fair deal";cls="g";say=`At your odds the plan is worth about <b>${$$(c.worth)}</b> for <b>${$$(c.plan)}</b>. That's close to fair, which is rare. Buy it if you like the peace of mind.`}
+ else if(c.w0<c.thr){v="Buy it";cls="a";say=`The plan is only worth <b>${$$(c.worth)}</b>, but with <b>${$$(c.w0)}</b> saved, a <b>${$$(c.R)}</b> repair would hurt a lot. Below about <b>${$$(c.thr)}</b> in savings the plan makes sense. Build the jar and this flips.`}
+ else{v="Skip it";cls="";const nd=c.need===null?"":c.need===Infinity?" Even if it broke every year, it wouldn't be fair.":` It would only be fair if it broke <b>${pc(c.need)}</b> of years, not <b>${pc(c.f)}</b>.`;
+  say=`You'd pay <b>${$$(c.plan)}</b> for about <b>${$$(c.worth)}</b> of protection.${c.cov===0&&!S.acc?" The maker's warranty already covers every year of this plan.":nd} With ${$$(c.w0)} saved, you can cover a ${$$(c.R)} repair yourself${c.thr>0?` (the plan only wins below about ${$$(c.thr)})`:""}.`}
+ const st=$("#stamp");st.textContent=v;st.className="stamp "+cls;if(stampIt||v!==lastV){void st.offsetWidth;st.classList.add("hit")}lastV=v;
+ $("#say").innerHTML=say;drawNeed(c);drawJar()}
+
+function cv(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function drawNeed(c){const{g,w,h}=cv($("#cvNeed"));g.clearRect(0,0,w,h);const mx=Math.max(.3,Math.min(1,(c.need&&isFinite(c.need)?c.need:c.f)*1.25)),X=v=>12+(w-24)*Math.min(v,mx)/mx,y=h*.45;
+ g.strokeStyle="#23201b";g.lineWidth=2;g.beginPath();g.moveTo(12,y);g.lineTo(w-12,y);g.stroke();g.font="600 10px JetBrains Mono";g.fillStyle="#6d6455";
+ for(let i=0;i<=4;i++){const v=mx*i/4,x=X(v);g.fillRect(x-.5,y-5,1,10);g.textAlign="center";g.fillText(Math.round(v*100)+"%",x,y+20)}
+ const mark=(v,col,lab,up)=>{const x=X(v);g.fillStyle=col;g.beginPath();g.arc(x,y,7,0,7);g.fill();g.font="800 11px JetBrains Mono";g.textAlign=x<60?"left":x>w-60?"right":"center";g.fillText(lab,x,up?y-14:y+38)};
+ mark(c.f,"#c2362b","yours "+pc(c.f),true);
+ if(c.need!==null){if(c.need===Infinity){g.font="800 11px JetBrains Mono";g.fillStyle="#23201b";g.textAlign="right";g.fillText("fair: never",w-12,y+38)}else mark(c.need,"#0f7a4f","fair "+pc(c.need),false)}
+ else{g.font="700 11px JetBrains Mono";g.fillStyle="#6d6455";g.textAlign="left";g.fillText("no breakdown years covered",12,y+38)}
+ g.textAlign="left"}
+
+/* ---- 1,000 owners ---- */
+let ownT=0,own=null;
+function runOwners(){const c=calc(S);const N=1000;let br=0,win=0,kept=0;const arr=[];
+ for(let i=0;i<N;i++){let pay=0,cost=0,b=false;const yrs=c.yrs;for(let y=0;y<yrs;y++){const covered=y>=c.free;if(Math.random()<c.f){b=true;const rep=Math.min(c.price,c.R*(.4+Math.random()*1.2));if(covered){pay+=Math.max(0,rep-c.ded);cost+=rep}else cost+=0;break}}
+  if(S.acc&&Math.random()<c.pA){b=true;const rep=Math.min(c.price,c.R*(.4+Math.random()*1.2));pay+=Math.max(0,rep-c.af);cost+=rep}
+  if(b)br++;if(pay>c.plan)win++;kept+=c.plan-pay;arr.push(b?(pay>c.plan?2:1):0)}
+ own={arr,t0:performance.now()};$("#oBr").textContent=pc(br/N);$("#oWin").textContent=pc(win/N);$("#oSave").textContent=$$(kept/N);
+ $("#ownSay").innerHTML=`Out of 1,000 owners, <b>${br}</b> had a breakdown or accident while it mattered. Only <b>${win}</b> got more back from the plan than they paid for it. On average, saying no kept <b>${$$(kept/N)}</b> each.`;
+ cancelAnimationFrame(ownT);const step=()=>{drawOwn();if(performance.now()-own.t0<1800)ownT=requestAnimationFrame(step)};step()}
+function drawOwn(){const{g,w,h}=cv($("#cvOwn"));g.clearRect(0,0,w,h);const cols=50,rows=20,cw=w/cols,ch=h/rows,k=own?Math.min(1,(performance.now()-own.t0)/1600):0;
+ for(let i=0;i<1000;i++){const x=(i%cols)*cw,y=Math.floor(i/cols)*ch;const v=own&&i<k*1000?own.arr[i]:-1;g.fillStyle=v===-1?"#e2dac4":v===0?"#cfc6ae":v===1?"#c2362b":"#0f7a4f";g.fillRect(x+1,y+1,cw-2,ch-2)}
+ if(own&&k>=1){g.font="700 10.5px JetBrains Mono";g.fillStyle="rgba(244,239,226,.92)";g.fillRect(w-196,h-20,196,20);g.fillStyle="#23201b";g.textAlign="right";g.fillText("red: broke · green: plan came out ahead",w-6,h-6);g.textAlign="left"}}
+$("#bRun").onclick=runOwners;
+
+/* ---- jar ---- */
+function drawJar(){const tot=JAR.reduce((s,x)=>s+x.v,0);$("#jTot").textContent=(tot<0?"−":"")+"$"+Math.abs(Math.round(tot)).toLocaleString("en-US");$("#jSub").textContent=JAR.length?`${JAR.filter(x=>x.v>0).length} plan${JAR.filter(x=>x.v>0).length===1?"":"s"} skipped · ${JAR.filter(x=>x.v<0).length} repair${JAR.filter(x=>x.v<0).length===1?"":"s"} paid`:"in the jar · saved on this device";
+ $("#jLog").innerHTML=JAR.slice().reverse().slice(0,30).map(x=>`<div class="${x.v<0?"out":""}"><span>${x.d} · ${x.n}</span><span>${x.v<0?"−":"+"}$${Math.abs(x.v).toFixed(2)}</span></div>`).join("")||`<div><span>Nothing yet. Next time you say no, add it here.</span><span></span></div>`;
+ const{g,w,h}=cv($("#cvJar"));g.clearRect(0,0,w,h);g.strokeStyle="#23201b";g.lineWidth=2.4;g.beginPath();g.roundRect(6,14,w-12,h-18,12);g.stroke();g.fillStyle="#23201b";g.fillRect(14,6,w-28,8);
+ const fill=cl(tot/2000,0,1),fh=(h-26)*fill;g.fillStyle="#0f7a4f";g.globalAlpha=.85;g.beginPath();g.roundRect(10,h-8-fh,w-20,fh,8);g.fill();g.globalAlpha=1;
+ for(let i=0;i<Math.min(18,Math.floor(fill*18));i++){g.strokeStyle="rgba(244,239,226,.55)";g.lineWidth=1.2;g.beginPath();g.ellipse(18+((i*37)%(w-36)),h-14-i*(fh/18),7,3,0,0,7);g.stroke()}}
+const today=()=>new Date().toLocaleDateString("en-US",{month:"short",day:"numeric"});
+$("#bAdd").onclick=()=>{const c=calc(S);if(!c.plan){toast("Type in the plan's price first");return}JAR.push({d:today(),n:"said no: "+(S.pre!=="Custom"?S.pre:"plan"),v:+c.plan.toFixed(2)});saveJar();drawJar();toast("Added "+$$(c.plan)+" to the jar")};
+$("#bSpend").onclick=()=>{const v=+$("#iSpend").value;if(!(v>0)){toast("Type in what the repair cost");return}JAR.push({d:today(),n:"repair",v:-v});$("#iSpend").value="";saveJar();drawJar();toast("Logged a "+$$(v)+" repair")};
+$("#bClear").onclick=()=>{if(!JAR.length)return;if(!confirm("Empty the repair jar?"))return;JAR=[];saveJar();drawJar()};
+
+/* ---- share ---- */
+$("#bShare").onclick=async()=>{const p=new URLSearchParams({p:S.price,q:S.plan,y:S.yrs,m:S.maker,f:S.f,r:S.r,d:S.ded,x:S.acc?1:0,a:S.a,af:S.af,c:S.card?1:0,s:S.save,n:S.pre});const url=location.origin+location.pathname+"?"+p;const c=calc(S);
+ const text=`A ${$$(c.plan)} protection plan on a ${$$(c.price)} ${S.pre!=="Custom"?S.pre.toLowerCase():"purchase"} is worth about ${$$(c.worth)}: ${Math.round(c.cents*100)} cents on the dollar.`;
+ try{if(navigator.share){await navigator.share({title:"Warranty Check",text,url});return}}catch(e){}
+ try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied")}catch(e){toast("Copy this: "+url)}};
+
+sync();render(true);runOwners();addEventListener("resize",()=>{render(false);drawOwn()});
+</script>
+</body>
+</html>
