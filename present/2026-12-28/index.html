@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>The Quiet One Percent · Daily Brief</title>
+<meta name="description" content="A one percent yearly fee takes about a quarter of a working life of saving. The market can't wash it out, and pricier funds haven't bought better results.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: red = the fee, green = money you keep, blue = the market, amber = active funds and advisors, violet = the no-skill model */
+:root{--fee:#f87171;--keep:#34d399;--mkt:#7dd3fc;--act:#fbbf24;--mod:#a78bfa}
+.fee{color:var(--fee)} .keep{color:var(--keep)} .mkt{color:var(--mkt)} .act{color:var(--act)} .mod{color:var(--mod)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--keep);color:#062316;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#062316;color:var(--keep);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"The quiet one percent",sub:"A one percent yearly fee takes about a quarter of a working life of saving, and the market can't wash it out.",date:"Mon 28 Dec 2026",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. One percent sounds like nothing. It's the fee many advisors charge each year, and it's printed in tiny type. Today I'll show you what that one percent really costs over a working life, why the market can't make it go away, and what the people charging more actually deliver.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · investment fees</p>
+ <h1 class="rv" style="--d:1">The quiet <span class="fee glow">one percent.</span></h1>
+ <p class="lead rv" style="--d:2">What a small yearly fee really costs over a working life, and what paying more actually buys.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Start with what funds charge. [[ici]] In twenty twenty-five, the average actively managed stock fund took about sixty-four dollars a year for every ten thousand invested. [[index]] An index fund, which simply buys the whole market, took five dollars. [[adv]] Many advisors then add about one percent on top, another hundred dollars a year. Small numbers. Here's why they aren't.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · what $10,000 pays each year</p>
+ <h2 class="rv" style="--d:1">The fees look <span class="fee">tiny.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFees"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="ici"><p class="num act" id="n2a">0</p><p class="small">active stock fund,<br>per $10k a year</p></div>
+  <div class="rv" data-cue="index"><p class="num keep" id="n2b">0</p><p class="small">index fund,<br>per $10k a year</p></div>
+  <div class="rv" data-cue="adv"><p class="num fee" id="n2c">0</p><p class="small">a 1% advisor,<br>on top</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[leak]] A fee is a slow leak, not a toll. It isn't one percent of your gains. It's one percent of everything, every single year. [[seventh]] In a seven percent year, that's a seventh of your growth gone. [[snow]] And every dollar it takes stops growing for good, so the damage snowballs, like interest in reverse.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a slow leak</p>
+ <h2 class="rv" style="--d:1">One percent of <span class="fee">everything,</span> every year.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLeak"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="seventh"><p class="num fee" id="n3a">0</p><p class="small">of a 7% year's<br>growth, gone</p></div>
+  <div class="rv" data-cue="snow"><p class="num fee" id="n3b">0</p><p class="small">short after 40 years,<br>$10k left alone</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I checked it"
+ data-say="Here's how I checked it. [[plan]] First, a simple plan: five hundred dollars a month for forty years, growing seven percent a year after inflation, with different fees. [[replay]] Then I replayed a hundred thousand working lives using real stock market years from nineteen twenty-eight to twenty twenty-five, shuffled. [[test]] Last, I tested whether paying more for an active fund buys better results.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1">Same savings. <span class="mkt">Real markets.</span> <span class="fee">Different fees.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="replay"><p class="num mkt" id="n4a">0</p><p class="small">replayed<br>working lives</p></div>
+  <div class="rv" data-cue="replay"><p class="num mkt" id="n4b">0</p><p class="small">real market<br>years, 1928-2025</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="What it costs"
+ data-say="Bottom line first. A one percent fee takes about a quarter of your retirement. [[index]] Five hundred a month in an index fund grows to about one point two six million dollars. [[adv]] Add a one percent advisor, and it's about nine hundred and fifty thousand. [[active]] With an active fund as well, about eight hundred and ten thousand. [[gap]] You'd pay about a hundred and thirty thousand in fees, but end up three hundred and ten thousand short.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · $500 a month for 40 years, 7% a year</p>
+ <h2 class="rv" style="--d:1">One percent takes <span class="fee">about a quarter.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPots"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="index"><p class="num keep" id="n5a">0</p><p class="small">index fund<br>at 0.05%</p></div>
+  <div class="rv" data-cue="adv"><p class="num act" id="n5b">0</p><p class="small">plus a<br>1% advisor</p></div>
+  <div class="rv" data-cue="gap"><p class="num fee" id="n5c">0</p><p class="small">short, from<br>that 1%</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Market vs fee"
+ data-say="Now the market. [[spread]] Across a hundred thousand replayed lives, the market mattered enormously. The lucky tenth ended with about eleven times as much as the unlucky tenth. [[share]] But the one percent fee barely moved. It took between twenty and twenty-nine percent of the pot in ninety-eight lives out of a hundred. [[sure]] The market is a gamble. The fee is a guarantee.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · 100,000 lives replayed from real market years</p>
+ <h2 class="rv" style="--d:1">The market is a gamble. <span class="fee">The fee is a guarantee.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSpread"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="spread"><p class="num mkt" id="n6a">0</p><p class="small">lucky tenth vs<br>unlucky tenth</p></div>
+  <div class="rv" data-cue="share"><p class="num fee" id="n6b">0</p><p class="small">taken by the 1% fee,<br>98 lives in 100</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Does paying more help"
+ data-say="So do pricier funds earn their fee, sir? [[spiva]] S and P's latest scorecard says no. Over fifteen years, ninety percent of large company funds trailed the S and P five hundred. Over twenty years, ninety-three percent. [[model]] I built a model where managers have no skill, just luck, the fee, and the real rate of funds closing. [[match]] It predicts eighty-eight and ninety-two percent. The real results look like no skill, plus fees.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · large-company funds that trailed the S&amp;P 500</p>
+ <h2 class="rv" style="--d:1">Real results look like <span class="mod">no skill,</span> <span class="fee">plus fees.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSpiva"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="spiva"><p class="num act" id="n7a">0</p><p class="small">trailed over<br>20 years, real</p></div>
+  <div class="rv" data-cue="match"><p class="num mod" id="n7b">0</p><p class="small">no-skill model<br>predicts</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats. [[worth]] A good advisor can be worth it, if they keep you from selling in a crash or save you real money on taxes. A flat-fee planner can do that too. [[seven]] Seven percent is an assumption, not a promise. The share a fee takes holds up either way. [[some]] And some active funds do win. The trouble is picking them in advance.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What could change it?</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="worth"><h3>Advice can pay</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Not selling in a crash, or real tax savings, can beat 1%. A flat-fee planner gives advice without the yearly cut.</p></div>
+  <div class="card rv" data-cue="seven"><h3>7% isn't promised</h3><canvas class="mini" id="mn2"></canvas><p class="mute">At 4% a year the 1% fee takes 22%; at 10%, 26%. The share barely moves.</p></div>
+  <div class="card rv" data-cue="some"><h3>Some funds win</h3><canvas class="mini" id="mn3"></canvas><p class="mute">About 1 in 14 large-company funds beat the index over 20 years. Spotting it early is the hard part.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Over a working life, a one percent fee takes about a quarter of what you'd have. [[b2]] The market can't wash it out, and higher fees haven't bought better results. [[b3]] So check the fee on every account you own, and keep it close to zero.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Keep the fee <span class="keep glow">near zero.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>1% a year takes <b class="fee">about a quarter.</b></span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>The market can't wash it out; <b class="mod">paying more didn't help.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Check every account: <b class="keep">aim under 0.1%.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Fee Leak. [[set]] Put in what you have, what you add each month, and the fees you pay. [[leak]] It shows the money that leaks out by retirement, year by year, and what a cheaper fund would leave you. [[paths]] It also replays real market history, so you can see the fee hold steady. [[btn]] Check your own accounts with it. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Fee <span class="fee">Leak.</span></h2>
+ <p class="lead rv" style="--d:2">Your balance, your monthly saving, your fees: what leaks out by retirement, and what a cheaper fund would leave you.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/fee-leak/"><span>Open Fee Leak</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: ICI, Trends in the Expenses and Fees of Funds, 2025 (Mar 2026: active domestic equity funds 0.64%, index equity funds 0.05%, asset-weighted); S&amp;P Dow Jones Indices, SPIVA U.S. Year-End 2025 (large-cap funds trailing the S&amp;P 500: 85.6% over 10 yrs, 89.9% over 15, 92.9% over 20; 50.6% and 34.6% of funds survived 15 and 20 yrs); Damodaran, NYU Stern, S&amp;P 500 total returns 1928-2025. The 1% advisor fee and 7% after-inflation return are assumptions. Fee math, 100,000-life bootstrap and the no-skill fund model (4% yearly luck, 0.64% fee, 4.8% of funds closing a year, closed funds counted as trailing): my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={fee:"#f87171",keep:"#34d399",mkt:"#7dd3fc",act:"#fbbf24",mod:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now(),mix=(a,b,k)=>a+(b-a)*k;
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const pill=(g,s,x,y,c,al="left")=>{const tw=g.measureText(s).width+12;const x0=al==="right"?x-tw:al==="center"?x-tw/2:x;g.fillStyle="rgba(5,5,6,.85)";rr(g,x0,y-13,tw,18,9);g.fill();T(g,s,x0+6,y,c)};
+/* real S&P 500 total returns, 1928-2025 (Damodaran, NYU Stern) */
+const RET=[43.81,-8.30,-25.12,-43.84,-8.64,49.98,-1.19,46.74,31.94,-35.34,29.28,-1.10,-10.67,-12.77,19.17,25.06,19.03,35.82,-8.43,5.20,5.70,18.30,30.81,23.68,18.15,-1.21,52.56,32.60,7.44,-10.46,43.72,12.06,0.34,26.64,-8.81,22.61,16.42,12.40,-9.97,23.80,10.81,-8.24,3.56,14.22,18.76,-14.31,-25.90,37.00,23.83,-6.98,6.51,18.52,31.74,-4.70,20.42,22.34,6.15,31.24,18.49,5.81,16.54,31.48,-3.06,30.23,7.49,9.97,1.33,37.20,22.68,33.10,28.34,20.89,-9.03,-11.85,-21.97,28.36,10.74,4.83,15.61,5.48,-36.55,25.94,14.82,2.10,15.89,32.15,13.52,1.38,11.77,21.61,-4.23,31.21,18.02,28.47,-18.04,26.06,24.88,17.78].map(v=>v/100);
+const pot=(f,r=.07,yrs=40,c=6000)=>{let b=0;for(let i=0;i<yrs;i++)b=(b+c)*(1+r)*(1-f);return b};
+
+/* title + end: drops leaking off a rising line */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);const P=Array.from({length:60},()=>({x:R(),y:R(),v:.04+R()*.08,r:2+R()*4,red:R()<(calm?.18:.45)}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  g.globalAlpha=calm?.2:.28;g.strokeStyle=COL.keep;g.lineWidth=2;g.beginPath();for(let i=0;i<=60;i++){const x=i/60*w,y=h*(.86-.5*Math.pow(i/60,1.7))+Math.sin(i*.7+t)*3;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  g.strokeStyle=COL.fee;g.setLineDash([5,6]);g.beginPath();for(let i=0;i<=60;i++){const x=i/60*w,y=h*(.86-(calm?.42:.36)*Math.pow(i/60,1.7));i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);g.lineWidth=1;
+  P.forEach(p=>{const yy=reduce?p.y:(p.y+t*p.v)%1.1-.05;g.globalAlpha=(calm?.2:.3)*(p.x<.15||p.x>.85?1.3:.75);g.fillStyle=p.red?COL.fee:COL.keep;g.beginPath();g.ellipse(p.x*w,yy*h,p.r,p.r*1.5,0,0,7);g.fill()});g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: yearly fee on $10,000: index $5, active $64, advisor $100 */
+(function(){const c=$("#cvFees"),s=c.closest(".slide");
+ const st=steps("s02",["ici","index","adv"],{ici(){count($("#n2a"),64,{dur:1100,pre:"$"})},index(){count($("#n2b"),5,{dur:800,pre:"$"})},adv(){count($("#n2c"),100,{dur:1100,pre:"+$"})},enter(){zero("#n2a","#n2b","#n2c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  /* the $10,000 as a stack of 100 bills; the fee is the slice pulled off */
+  const cols=20,rows=5,gx=8,gw=Math.min(w-16,520),cw=gw/cols,chh=Math.min(cw*.62,(h*.42)/rows);F(g,10.5,700);T(g,"$10,000 invested · each block $100",gx,12,COL.soft);
+  for(let i=0;i<100;i++){const x=gx+(i%cols)*cw,y=22+Math.floor(i/cols)*chh;g.fillStyle="#1b1c21";rr(g,x+1.5,y+1.5,cw-3,chh-3,3);g.fill();g.strokeStyle="rgba(52,211,153,.35)";rr(g,x+1.5,y+1.5,cw-3,chh-3,3);g.stroke()}
+  const by=22+rows*chh+22,bh=Math.min(26,(h-by-10)/3.4),scale=(w-104-gx-12-78)/164;
+  const rowsB=[["index fund",5,COL.keep,st.index],["active fund",64,COL.act,st.ici],["+ 1% advisor",100,COL.fee,st.adv]];
+  rowsB.forEach(([n,v,col,t0],i)=>{const y=by+i*(bh+8);F(g,10.5,700);T(g,n,gx,y+bh*.68,t0>=0?COL.soft:"#4a4d55");const x0=gx+104;g.fillStyle="#141519";rr(g,x0,y,w-x0-12,bh,6);g.fill();
+   if(t0<0)return;const k=prog(t0,1100,ease.inOut);let base=0;if(i===2)base=64;g.fillStyle=col;rr(g,x0+base*scale,y,Math.max(3,v*scale*k),bh,6);g.fill();
+   if(i===2){g.fillStyle=COL.act;g.globalAlpha=.5;rr(g,x0,y,64*scale,bh,6);g.fill();g.globalAlpha=1}
+   F(g,11,800);T(g,"$"+Math.round((i===2?164:v)*k)+(i===2?" total":""),x0+(base+v)*scale*k+8,y+bh*.68,col);
+   /* the matching blocks light up in the stack */
+   const blocks=i===0?.05:i===1?.64:1;const lit=blocks*k;g.fillStyle=col;g.globalAlpha=.85;const x=gx+(99%cols)*cw-(i===2?cw:0),yb=22+4*chh;rr(g,x+1.5+(cw-3)*(1-Math.min(1,lit)),yb+1.5,(cw-3)*Math.min(1,lit),chh-3,3);g.fill();g.globalAlpha=1});
+  if(st.adv>=0&&prog(st.adv,1400)>.9){F(g,10,700);T(g,"all three together: under 2% of the stack",gx,22+rows*chh+12,COL.fee)}
+ })})();
+
+/* s03: two curves, no fee vs 1% fee, the gap leaking as drops */
+(function(){const c=$("#cvLeak"),s=c.closest(".slide");const R=rng(11);const D=Array.from({length:40},()=>({x:R(),o:R()}));
+ const st=steps("s03",["leak","seventh","snow"],{seventh(){count($("#n3a"),14,{dur:1000,suf:"%"})},snow(){count($("#n3b"),33,{dur:1300,suf:"%"})},enter(){zero("#n3a","#n3b")}});
+ const A=[],B=[];for(let i=0;i<=40;i++){A.push(Math.pow(1.07,i));B.push(Math.pow(1.07*.99,i))}
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:16,t:20,b:22},X=i=>m.l+(w-m.l-m.r)*i/40,Y=v=>h-m.b-(h-m.t-m.b)*(v-1)/(A[40]-1);
+  F(g,10);[1,5,10,15].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),COL.grid);T(g,"$"+(v*10)+"k",m.l-6,Y(v)+4,COL.lab,"right")});[0,10,20,30,40].forEach(i=>T(g,i+"y",X(i),h-6,COL.lab,"center"));
+  F(g,10.5,700);T(g,"$10,000 left alone at 7% a year",m.l,12,COL.soft);
+  const k=st.leak>=0?prog(st.leak,2400,ease.inOut):.0;const n=Math.round(40*k);
+  if(n>0){
+   if(st.snow>=0){const kk=prog(st.snow,1200);g.fillStyle="rgba(248,113,113,"+(.28*kk)+")";g.beginPath();g.moveTo(X(0),Y(A[0]));for(let i=1;i<=n;i++)g.lineTo(X(i),Y(A[i]));for(let i=n;i>=0;i--)g.lineTo(X(i),Y(B[i]));g.fill()}
+   g.strokeStyle=COL.keep;g.lineWidth=2.4;g.beginPath();for(let i=0;i<=n;i++)i?g.lineTo(X(i),Y(A[i])):g.moveTo(X(i),Y(A[i]));g.stroke();
+   g.strokeStyle=COL.fee;g.beginPath();for(let i=0;i<=n;i++)i?g.lineTo(X(i),Y(B[i])):g.moveTo(X(i),Y(B[i]));g.stroke();g.lineWidth=1;
+   /* drops falling from the fee line */
+   if(!reduce)D.forEach(d=>{const i=d.x*n;const ph=(t*.7+d.o)%1;const x=X(i),y=Y(Math.pow(1.07*.99,i))+ph*40;g.globalAlpha=(1-ph)*.8;dot(g,x,y,2.2,COL.fee);g.globalAlpha=1});
+   F(g,10.5,800);if(k>.95){pill(g,"no fee $150k",X(40)-2,Y(A[40])+16,COL.keep,"right");pill(g,"1% fee $100k",X(40)-2,Y(B[40])+16,COL.fee,"right")}}
+  /* the seventh: one year's growth split into 7 slices */
+  if(st.seventh>=0){const kk=prog(st.seventh,1000,ease.back);const cx=m.l+46,cy=m.t+46,r=30*kk;for(let j=0;j<7;j++){g.fillStyle=j===0?COL.fee:"rgba(52,211,153,.75)";g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,-Math.PI/2+j*2*Math.PI/7+.03,-Math.PI/2+(j+1)*2*Math.PI/7-.03);g.closePath();g.fill()}
+   F(g,10,700);if(kk>.8)T(g,"one year's 7% growth",cx+38,cy+4,COL.soft)}
+ })})();
+
+/* s04: three panels */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide");const R=rng(5);
+ const paths=Array.from({length:22},()=>{let v=1,a=[1];for(let i=0;i<40;i++){v*=1+RET[Math.floor(R()*RET.length)];a.push(v)}return a});
+ const funds=Array.from({length:60},()=>({x:R(),y:(R()+R()+R()-1.5)*.5-.15}));
+ const st=steps("s04",["plan","replay","test"],{replay(){count($("#n4a"),100000,{dur:1600});count($("#n4b"),98,{dur:1100})},enter(){zero("#n4a","#n4b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=(w-24)/3,top=24,bh=h-top-10;
+  ["1 · the plan","2 · replay","3 · the test"].forEach((n,i)=>{const on=[st.plan,st.replay,st.test][i]>=0;F(g,10.5,800);T(g,n,8+i*(cw+4)+cw/2,14,on?COL.soft:"#4a4d55","center");g.strokeStyle=on?"#3a3d45":"#1f2026";rr(g,8+i*(cw+4),top,cw,bh,10);g.stroke()});
+  if(st.plan>=0){const k=prog(st.plan,2400,ease.inOut),x=8;const n=Math.floor(40*k);const bw=(cw-16)/40;for(let i=0;i<n;i++){const vA=pot(.0005,.07,i+1)/pot(.0005),vB=pot(.0105,.07,i+1)/pot(.0005);const hh=(bh-26)*vA,hb=(bh-26)*vB;g.fillStyle="rgba(248,113,113,.7)";g.fillRect(x+8+i*bw,top+bh-8-hh,bw-1,hh-hb);g.fillStyle=COL.keep;g.fillRect(x+8+i*bw,top+bh-8-hb,bw-1,hb)}
+   F(g,9.5,700);T(g,"$500 a month",x+10,top+16,COL.keep)}
+  if(st.replay>=0){const k=prog(st.replay,2200,ease.inOut),x=8+cw+4,lo=0,hi=Math.log(400);paths.forEach((a,j)=>{g.strokeStyle=j%7===0?COL.mkt:"rgba(125,211,252,.3)";g.lineWidth=j%7===0?1.6:1;g.beginPath();const n=Math.floor(40*k);for(let i=0;i<=n;i++){const px=x+6+(cw-12)*i/40,py=top+bh-8-(bh-20)*cl((Math.log(a[i])-lo)/(hi-lo));i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()});g.lineWidth=1}
+  if(st.test>=0){const k=prog(st.test,1600),x=8+2*(cw+4),zy=top+bh*.42;line(g,x+6,zy,x+cw-6,zy,"rgba(255,255,255,.4)",1,[3,3]);F(g,9.5,700);T(g,"index",x+cw-8,zy-5,COL.soft,"right");
+   funds.forEach((f,i)=>{if(i/funds.length>k)return;const yy=zy-f.y*bh*.5+(reduce?0:Math.sin(t*2+i)*1.5);dot(g,x+12+f.x*(cw-24),yy,3,f.y>0?COL.act:"rgba(251,191,36,.35)")})}
+ })})();
+
+/* s05: three pots, then fees paid vs money short */
+(function(){const c=$("#cvPots"),s=c.closest(".slide");
+ const st=steps("s05",["index","adv","active","gap"],{index(){count($("#n5a"),1.26,{dur:1200,pre:"$",suf:"M",dec:2})},adv(){count($("#n5b"),953,{dur:1200,pre:"$",suf:"k"})},gap(){count($("#n5c"),310,{dur:1300,pre:"$",suf:"k"})},enter(){zero("#n5a","#n5b","#n5c")}});
+ const P=[["index fund · 0.05%",1263486,COL.keep,"index"],["+ 1% advisor · 1.05%",953142,COL.act,"adv"],["active fund + advisor · 1.64%",810039,COL.fee,"active"]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const x0=10,bw=w-20,top=4,rh=Math.min(44,(h-58)/3-6);const S=v=>bw*v/1263486;
+  P.forEach(([n,v,col,cue],i)=>{const t0=st[cue],y=top+i*(rh+6);F(g,10.5,700);T(g,n,x0,y+11,t0>=0?COL.soft:"#4a4d55");g.fillStyle="#141519";rr(g,x0,y+16,bw,rh-18,6);g.fill();if(t0<0)return;
+   const k=prog(t0,1300,ease.inOut);g.fillStyle=col;rr(g,x0,y+16,S(v)*k,rh-18,6);g.fill();
+   
+   F(g,11,800);if(k>.6)T(g,"$"+Math.round(v/1000).toLocaleString("en-US")+"k",x0+S(v)*k-8,y+16+(rh-18)*.68,"#08100c","right");
+   if(i>0&&k>.95){const gx=x0+S(v),gw=S(1263486)-S(v);g.strokeStyle=COL.fee;g.setLineDash([4,3]);rr(g,gx,y+16,gw,rh-18,6);g.stroke();g.setLineDash([])}});
+  if(st.gap>=0){const k=prog(st.gap,1500,ease.inOut),y=top+3*(rh+6)+14,sc=(bw-120)/320000;F(g,10.5,700);
+   T(g,"fees you hand over",x0,y-4,COL.soft);g.fillStyle=COL.act;rr(g,x0+132,y-14,128000*sc*k,12,5);g.fill();T(g,"$128k",x0+136+128000*sc*k,y-4,COL.act);
+   T(g,"money you end short",x0,y+20,COL.soft);g.fillStyle=COL.fee;rr(g,x0+132,y+10,310343*sc*k,12,5);g.fill();T(g,"$310k",x0+136+310343*sc*k,y+20,COL.fee)}
+ })})();
+
+/* s06: market fan (log scale) vs the narrow fee share histogram */
+(function(){const c=$("#cvSpread"),s=c.closest(".slide");
+ const LH=[15,33,71,164,357,696,1144,1952,2919,4038,5489,6790,8081,8878,9669,9604,9052,8006,6769,5249,3952,2866,1808,1088,665];/* log10 ending pot, 5.0 to 7.5 */
+ const FH=[0,0,2,5,19,41,84,165,330,669,1203,2336,4078,6879,10763,16090,20495,20573,12968,3201,99,0,0,0];/* % taken by 1% fee, 10 to 34 */
+ const st=steps("s06",["spread","share","sure"],{spread(){count($("#n6a"),11,{dur:1200,suf:"×"})},share(){count($("#n6b"),20,{dur:900,suf:"-29%"})},enter(){zero("#n6a","#n6b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const half=(h-10)/2;
+  /* top: ending pot spread */
+  const m=12,bw=w-2*m;F(g,10.5,700);T(g,"ending pot, index fund · each bar = how many lives",m,12,COL.soft);
+  const k=prog(st.spread,1800,ease.inOut),mx=9669,bwid=bw/LH.length;
+  LH.forEach((v,i)=>{const hh=(half-36)*v/mx*cl(k*LH.length*1.2-i);g.fillStyle=(i>=10&&i<=19)?COL.mkt:"rgba(125,211,252,.45)";rr(g,m+i*bwid+1,18+half-26-hh,bwid-2,hh,2);g.fill()});
+  F(g,9.5,600);[[5,"$100k"],[6,"$1M"],[7,"$10M"]].forEach(([v,l])=>T(g,l,m+(v-5)/2.5*bw,18+half-12,COL.lab,"center"));
+  if(k>.9){const x1=m+(5.968-5)/2.5*bw,x2=m+(7.023-5)/2.5*bw,yy=26;line(g,x1,yy,x2,yy,COL.mkt,1.6);line(g,x1,yy-4,x1,yy+4,COL.mkt,1.6);line(g,x2,yy-4,x2,yy+4,COL.mkt,1.6);F(g,10,800);pill(g,"11× apart",(x1+x2)/2,yy+16,COL.mkt,"center")}
+  /* bottom: share taken by fee */
+  const y0=half+26;F(g,10.5,700);T(g,"share of the pot the 1% fee took · same lives",m,y0,st.share>=0?COL.soft:"#4a4d55");
+  if(st.share>=0){const kk=prog(st.share,1500,ease.inOut),fx=v=>m+bw*(v-10)/25,mf=20573;
+   FH.forEach((v,i)=>{const hh=(half-62)*v/mf*kk;g.fillStyle=(i>=10&&i<20)?COL.fee:"rgba(248,113,113,.4)";rr(g,fx(10+i)+1,y0+half-42-hh,bw/25-2,hh,2);g.fill()});
+   F(g,9.5,600);[10,20,30].forEach(v=>T(g,v+"%",fx(v),y0+half-28,COL.lab,"center"));
+   if(st.sure>=0){const kq=prog(st.sure,900);g.globalAlpha=kq;g.strokeStyle=COL.fee;g.lineWidth=1.6;rr(g,fx(19.6),y0+12,fx(29.4)-fx(19.6),half-56,6);g.stroke();g.lineWidth=1;F(g,10,800);T(g,"98 in 100",fx(29.4)+6,y0+28,COL.fee);g.globalAlpha=1}}
+ })})();
+
+/* s07: SPIVA real vs no-skill model, by horizon */
+(function(){const c=$("#cvSpiva"),s=c.closest(".slide");
+ const H=[1,3,5,10,15,20],REAL=[78.78,66.84,88.96,85.59,89.93,92.89],MOD=[58.6,67.2,72.9,82.5,88.4,92.1];
+ const st=steps("s07",["spiva","model","match"],{spiva(){count($("#n7a"),93,{dur:1200,suf:"%"})},match(){count($("#n7b"),92,{dur:1200,suf:"%"})},enter(){zero("#n7a","#n7b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:38,r:10,t:22,b:22},cw=(w-m.l-m.r)/6,Y=v=>h-m.b-(h-m.t-m.b)*(v-40)/60;
+  F(g,10);[40,50,75,100].forEach(v=>{line(g,m.l,Y(v),w-m.r,Y(v),v===50?"rgba(255,255,255,.3)":COL.grid,1,v===50?[3,3]:null);T(g,v+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  F(g,10.5,700);T(g,"funds trailing the index · years held",m.l,12,COL.soft);
+  H.forEach((n,i)=>{const x=m.l+i*cw+cw/2;F(g,10.5,700);T(g,n+"y",x,h-6,COL.lab,"center");
+   if(st.spiva>=0){const k=prog(st.spiva+i*120,1100,ease.inOut);const bw=cw*.44;g.fillStyle=COL.act;g.globalAlpha=i>=3?1:.55;rr(g,x-bw/2,Y(40+(REAL[i]-40)*k),bw,Y(40)-Y(40+(REAL[i]-40)*k),5);g.fill();g.globalAlpha=1;
+    if(k>.9&&i>=3){F(g,10,800);T(g,Math.round(REAL[i])+"%",x,Y(REAL[i])-6,COL.act,"center")}}
+   if(st.model>=0){const k=prog(st.model+i*150,900,ease.back);if(k>0){const y=Y(MOD[i]);g.strokeStyle=COL.mod;g.lineWidth=3;line(g,x-cw*.36*k,y,x+cw*.36*k,y,COL.mod,3);dot(g,x,y,4*k,COL.mod)}}});
+  if(st.model>=0){const k=prog(st.model,1600);g.strokeStyle="rgba(167,139,250,.6)";g.lineWidth=1.4;g.beginPath();H.forEach((n,i)=>{const x=m.l+i*cw+cw/2,y=Y(MOD[i]);i?g.lineTo(x,y):g.moveTo(x,y)});g.globalAlpha=k;g.stroke();g.globalAlpha=1;g.lineWidth=1}
+  F(g,9.5,700);pill(g,"coin flip",m.l+4,Y(50)+4,COL.lab);
+  if(st.match>=0){const k=prog(st.match,900);g.globalAlpha=k;F(g,10.5,800);pill(g,"no skill + fees ≈ reality",m.l+cw*1.5,Y(95),COL.mod,"center");g.globalAlpha=1}
+ })})();
+
+/* s08 minis */
+(function(){const s=$("#s08"),st=steps("s08",["worth","seven","some"]);
+ const crash=(id,t,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);g.strokeStyle=COL.mkt;g.lineWidth=1.8;g.beginPath();for(let i=0;i<=40;i++){const x=4+(w-8)*i/40*k,v=i<18?i*.6:i<24?10.8-(i-18)*1.6:1.2+(i-24)*1.05;const y=h-4-(h-8)*v/18;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;if(k>.6){const x=4+(w-8)*24/40;dot(g,x,h-4-(h-8)*1.2/18,4,COL.keep)}};
+ const rates=(id,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);[[4,22],[7,24.6],[10,26.4]].forEach(([r,v],i)=>{const bw=(w-12)/3-6,x=4+i*((w-12)/3),bh=(h-14)*v/30*k;g.fillStyle=COL.fee;rr(g,x,h-12-bh,bw,bh,3);g.fill();F(g,Math.min(9.5,h/4),700);T(g,r+"%",x+bw/2,h-2,COL.lab,"center")})};
+ const win=(id,t,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);const n=14,cw=(w-8)/n;for(let i=0;i<n;i++){g.globalAlpha=cl(k*n-i);dot(g,4+cw*i+cw/2,h/2+(reduce?0:Math.sin(t*2+i)*2),Math.min(cw*.36,8),i===9?COL.act:"#3a3d45");g.globalAlpha=1}};
+ loop(s,t=>{crash("#mn1",t,prog(st.worth,1200));rates("#mn2",prog(st.seven,1000));win("#mn3",t,prog(st.some,1100))})})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: a leaking pot with a dial of the fee */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["set","leak","paths","btn"]);const R=rng(21);
+ const paths=Array.from({length:14},()=>{let v=1,a=[1];for(let i=0;i<30;i++){v*=1+RET[Math.floor(R()*RET.length)];a.push(v)}return a});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w*.5,250),px=6;
+  /* card */g.fillStyle="#f1ede4";rr(g,px,4,pw,h-8,6);g.fill();const ink="#1d1b18";F(g,Math.min(12,pw*.05),800);T(g,"FEE LEAK",px+14,24,ink);
+  const k=prog(st.set,1400);F(g,Math.min(10.5,pw*.042),600);const rowsT=[["balance","$25,000"],["each month","$500"],["years","30"],["your fees","1.05%"]];
+  rowsT.forEach(([a,b],i)=>{const y=46+i*17;if(y>h-50)return;g.globalAlpha=cl(k*4-i);T(g,a,px+14,y,"#6d6455");T(g,b,px+pw-14,y,ink,"right");g.globalAlpha=1});
+  if(st.leak>=0){const kk=prog(st.leak,1600,ease.inOut);F(g,Math.min(20,pw*.085),900);T(g,"−$"+Math.round(152*kk)+"k",px+14,h-22,"#c2362b");F(g,Math.min(9.5,pw*.04),700);T(g,"leaks out by retirement",px+14,h-10,"#6d6455")}
+  /* right: paths with the fee share band */
+  const x0=px+pw+14,cw=w-x0-6;if(cw>60){F(g,10,700);T(g,"real market years",x0,14,COL.soft);const kp=st.paths>=0?prog(st.paths,2200,ease.inOut):0;const lo=0,hi=Math.log(60);
+   paths.forEach((a,j)=>{g.strokeStyle=j%5===0?COL.mkt:"rgba(125,211,252,.3)";g.beginPath();const n=Math.floor(30*kp);for(let i=0;i<=n;i++){const xx=x0+cw*i/30,yy=h-10-(h-30)*cl((Math.log(a[i])-lo)/(hi-lo));i?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();
+    if(n>0){const i=n;const xx=x0+cw*i/30,yy=h-10-(h-30)*cl((Math.log(a[i]*Math.pow(.99,i))-lo)/(hi-lo));if(j%5===0)dot(g,xx,yy,3,COL.fee)}});
+   if(kp>.95){F(g,10,800);pill(g,"fee: ~20% every time",x0+cw,h-14,COL.fee,"right")}}
+ })})();
+})();
+</script>
+</body>
+</html>

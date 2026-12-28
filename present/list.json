@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-28",
+  "title": "The quiet one percent",
+  "topic": "What a small yearly fund or advisor fee really costs over a working life: it takes a slice of everything every year, the market's ups and downs can't wash it out, and pricier funds haven't bought better results",
+  "blurb": "$500 a month for 40 years: about $1.26M in an index fund vs $953k with a 1% advisor. Across 100,000 lives replayed from real market years the 1% fee took 20-29% in 98 of 100; 93% of large-company funds trailed the S&P 500 over 20 years.",
+  "tool": "Fee Leak",
+  "toolBlurb": "Put in your balance, what you add each month and your fees: it shows what leaks out by retirement year by year, what a cheaper fund would leave you, what the pricier option must beat to be worth it, and replays 1,000 lives from real market years.",
+  "toolUrl": "/present/tools/fee-leak/",
+  "minutes": 5,
+  "url": "/present/2026-12-28/"
+ },
+ {
   "date": "2026-12-27",
   "title": "Say no at the register",
   "topic": "What a store protection plan is really worth: the chance something breaks while only the plan covers it, times the repair bill, against the price, and why our gut overestimates breakdowns",

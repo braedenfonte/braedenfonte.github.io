@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee2">
+<title>Fee Leak · what your fund fee really costs</title>
+<meta name="description" content="Put in your balance, what you add each month and the fee you pay: Fee Leak shows what leaks out by retirement, what a cheaper fund would leave you, and replays real market history.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+:root{--paper:#f3eee2;--paper2:#e8e1cf;--ink:#1f2a24;--ink2:#5f6a62;--rule:#b9cbb8;--red:#b8322a;--green:#16704a;--blue:#2b5f8a;--amber:#a5701a}
+body{background:var(--paper);background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(22,112,74,.10) 31px 32px);color:var(--ink);padding:max(22px,4svh) max(14px,5vw) 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 22px;max-width:1120px}
+.top a{color:var(--ink2);text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1120px;margin:0 auto 22px;border-bottom:3px double var(--ink);padding-bottom:16px}
+.head .kick{color:var(--green)}
+.head h1{font:900 clamp(46px,9vw,96px)/.95 Inter,system-ui;margin:8px 0;color:var(--ink);letter-spacing:-.045em}
+.head h1 span{color:var(--red)}
+.head .lead{color:var(--ink2);max-width:680px}
+#tool{max-width:1120px;margin:0 auto;display:grid;gap:22px}
+@media (min-width:980px){#tool{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#pReplay,#pBeat{grid-column:auto}}
+.pane{background:#fbf8f1;border:1.5px solid var(--ink);padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:15px;min-width:0;box-shadow:6px 6px 0 rgba(31,42,36,.14)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:9px}
+.ph h2{font:800 clamp(16px,2.3vw,20px)/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.ph small{font:700 10.5px/1.2 var(--mono);letter-spacing:.12em;color:var(--ink2);text-transform:uppercase;text-align:right}
+.tq{font:700 10.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;font:700 12.5px/1.1 var(--mono);padding:7px 11px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;text-align:left}
+.chip.on{background:var(--ink);color:var(--paper)}
+.chip small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font:700 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.fld input{min-height:46px;width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:0 10px;font:800 18px/1 var(--mono);border-radius:0}
+.sl{display:flex;flex-direction:column;gap:4px}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vrow output{font:800 16px/1 var(--mono);color:var(--ink)}
+.vrow output.r{color:var(--red)} .vrow output.g{color:var(--green)}
+input[type=range]{accent-color:var(--ink);width:100%}
+.big{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:end}
+.big b{font:900 clamp(40px,8vw,64px)/.9 var(--mono);color:var(--red);letter-spacing:-.04em}
+.big span{font:600 14px/1.35 Inter,system-ui;color:var(--ink2)}
+.rows{display:flex;flex-direction:column;font:600 14px/1.3 var(--mono)}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dotted var(--rule)}
+.rows div span:first-child{color:var(--ink2)}
+.rows .g{color:var(--green)} .rows .r{color:var(--red)}
+.say{font:500 14.5px/1.55 Inter,system-ui;color:var(--ink)}
+.say b{font-weight:800}
+#cvGrow{width:100%;height:240px;display:block}
+#cvRep{width:100%;height:220px;display:block}
+#cvBeat{width:100%;height:120px;display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 16px;border-radius:0;background:var(--ink);color:var(--paper);font:800 13.5px/1 var(--mono);letter-spacing:.04em;border:0}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally div{border:1px solid var(--rule);padding:9px;background:var(--paper)}
+.tally b{display:block;font:800 20px/1 var(--mono)} .tally small{font:700 9.5px/1.3 var(--mono);color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.mile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;font:600 12.5px/1.3 var(--mono);border-top:1px solid var(--ink)}
+.mile div{padding:6px 4px;border-bottom:1px dotted var(--rule)}
+.mile .h{font-weight:800;color:var(--ink2);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.mile .r{color:var(--red)}
+.how{max-width:1120px;margin:30px auto 0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+.how b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 18px;font:700 14px/1.3 var(--mono);transition:.3s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:520px){.chip{font-size:12px;padding:7px 9px}.mile{font-size:11.5px}.big{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-28/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Mon 28 Dec 2026</p><h1>Fee <span>Leak</span></h1><p class="lead">A fund fee is a slow leak: a small slice of everything, every year. Put in your balance, what you add each month and the fee you pay. This shows what leaks out by the time you stop, and what a cheaper fund would leave you.</p></div>
+
+<div id="tool">
+ <section class="pane" id="pSet">
+  <div class="ph"><h2>Your account</h2><small>Saved on this device</small></div>
+  <div><p class="tq">Quick picks</p><div class="seg" id="tPre"></div></div>
+  <div class="f2">
+   <div class="fld"><label for="iBal">Balance now $</label><input id="iBal" type="number" min="0" step="100" inputmode="decimal"></div>
+   <div class="fld"><label for="iAdd">Add each month $</label><input id="iAdd" type="number" min="0" step="10" inputmode="decimal"></div>
+   <div class="fld"><label for="iYrs">Years until you stop</label><input id="iYrs" type="number" min="1" max="60" step="1" inputmode="numeric"></div>
+   <div class="fld"><label for="iRet">Growth a year, % after inflation</label><input id="iRet" type="number" min="0" max="15" step="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">Fees you pay now, % a year (all of them)</p><output id="oFee" class="r">1.05%</output></div><input type="range" id="iFee" min="0" max="2.5" step="0.01" aria-label="Fees you pay now"></div>
+  <div><p class="tq">Common fees</p><div class="seg" id="tFee"></div></div>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">Cheaper option to compare, %</p><output id="oAlt" class="g">0.05%</output></div><input type="range" id="iAlt" min="0" max="1.5" step="0.01" aria-label="Cheaper option fee"></div>
+ </section>
+
+ <section class="pane" id="pLeak">
+  <div class="ph"><h2>The leak</h2><small id="leakTag">by retirement</small></div>
+  <div class="big"><b id="oLeak">$0</b><span id="oLeakSub">leaks out compared with the cheaper option</span></div>
+  <canvas id="cvGrow"></canvas>
+  <div class="rows" id="rows"></div>
+  <p class="say" id="say"></p>
+  <div class="mile" id="mile"></div>
+ </section>
+
+ <section class="pane" id="pReplay">
+  <div class="ph"><h2>Real market replay</h2><small>S&amp;P 500 years, 1928-2025</small></div>
+  <canvas id="cvRep"></canvas>
+  <p class="say" id="repSay">Press replay: each line is one working life built from real stock market years in random order. The red dot is the same life with your fee.</p>
+  <div class="btns"><button class="btn" id="bRun" type="button">Replay 1,000 lives</button><button class="btn alt" id="bShare" type="button">Share</button></div>
+  <div class="tally"><div><b id="tSpread">–</b><small>lucky vs unlucky tenth</small></div><div><b id="tShare">–</b><small>fee took, middle 90%</small></div><div><b id="tLost">–</b><small>typical dollars leaked</small></div></div>
+ </section>
+
+ <section class="pane" id="pBeat">
+  <div class="ph"><h2>What would make it worth it</h2><small>break-even</small></div>
+  <canvas id="cvBeat"></canvas>
+  <p class="say" id="beatSay"></p>
+ </section>
+</div>
+
+<p class="how"><b>How it works.</b> Each month your deposit goes in, the account grows by the monthly share of your yearly growth, and the fee takes its monthly share of the whole balance. "Leaks out" is the difference at the end between the cheaper fee and yours, so it counts both the fees you hand over and the growth that money would have earned. Growth is an assumption: 7% a year after inflation is a common long-run figure for US stocks, not a promise. The replay builds each life from real S&amp;P 500 yearly total returns, 1928 to 2025 (Damodaran, NYU Stern), drawn in random order, then runs it twice: once with each fee. Your fee should include everything: the fund's expense ratio, any advisor or platform fee, and wrap fees. Fee figures in the quick picks are 2025 averages from ICI (active domestic stock funds 0.64%, index stock funds 0.05%) plus an assumed 1% advisor fee. The over-20-years figure is from S&amp;P's SPIVA U.S. Year-End 2025 scorecard. Not financial advice.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const RET=[43.81,-8.30,-25.12,-43.84,-8.64,49.98,-1.19,46.74,31.94,-35.34,29.28,-1.10,-10.67,-12.77,19.17,25.06,19.03,35.82,-8.43,5.20,5.70,18.30,30.81,23.68,18.15,-1.21,52.56,32.60,7.44,-10.46,43.72,12.06,0.34,26.64,-8.81,22.61,16.42,12.40,-9.97,23.80,10.81,-8.24,3.56,14.22,18.76,-14.31,-25.90,37.00,23.83,-6.98,6.51,18.52,31.74,-4.70,20.42,22.34,6.15,31.24,18.49,5.81,16.54,31.48,-3.06,30.23,7.49,9.97,1.33,37.20,22.68,33.10,28.34,20.89,-9.03,-11.85,-21.97,28.36,10.74,4.83,15.61,5.48,-36.55,25.94,14.82,2.10,15.89,32.15,13.52,1.38,11.77,21.61,-4.23,31.21,18.02,28.47,-18.04,26.06,24.88,17.78].map(v=>v/100);
+const PRE=[
+ {name:"Just starting",sub:"$0 · $500/mo · 40 yrs",s:{bal:0,add:500,yrs:40}},
+ {name:"Mid-career 401(k)",sub:"$80k · $1,000/mo · 25 yrs",s:{bal:80000,add:1000,yrs:25}},
+ {name:"IRA",sub:"$25k · $500/mo · 30 yrs",s:{bal:25000,add:500,yrs:30}},
+ {name:"Advisor account",sub:"$250k · nothing added · 20 yrs",s:{bal:250000,add:0,yrs:20}}];
+const FEES=[["Index fund",0.05],["Target-date",0.12],["Active fund",0.64],["Advisor + index",1.05],["Advisor + active",1.64]];
+const DEF={bal:25000,add:500,yrs:30,ret:7,fee:1.05,alt:0.05,pre:"IRA"};
+let S={...DEF};
+try{const q=JSON.parse(localStorage.getItem("feeLeak")||"null");if(q)S={...S,...q}}catch(e){}
+const U=new URLSearchParams(location.search);if(U.has("b")){S={bal:+U.get("b")||0,add:+U.get("a")||0,yrs:+U.get("y")||30,ret:+U.get("r")||7,fee:+U.get("f")||1,alt:+U.get("c")||0.05,pre:"Custom"}}
+const save=()=>{try{localStorage.setItem("feeLeak",JSON.stringify(S))}catch(e){}};
+const $$=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+const short=v=>{const a=Math.abs(v);return a>=1e6?"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M":a>=1e3?"$"+Math.round(a/1e3)+"k":"$"+Math.round(a)};
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cv(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+
+/* monthly model: deposit, grow, fee */
+function path(bal,add,yrs,annual,fee){const n=Math.round(yrs*12);const gm=annual.length?null:Math.pow(1+annual/100,1/12);const fm=Math.pow(1-fee/100,1/12);let b=bal,paid=0;const out=[b];
+ for(let m=0;m<n;m++){const g=gm||Math.pow(1+annual[Math.floor(m/12)],1/12);b=(b+add)*g;const f=b*(1-fm);paid+=f;b-=f;if((m+1)%12===0)out.push(b)}return{end:b,paid,yr:out}}
+function calc(){const A=path(S.bal,S.add,S.yrs,S.ret,S.alt),B=path(S.bal,S.add,S.yrs,S.ret,S.fee);const put=S.bal+S.add*12*S.yrs;return{A,B,put,leak:A.end-B.end,share:A.end>0?1-B.end/A.end:0}}
+
+/* ---- inputs ---- */
+const ids={iBal:"bal",iAdd:"add",iYrs:"yrs",iRet:"ret"};
+function sync(){for(const k in ids)$("#"+k).value=S[ids[k]];$("#iFee").value=S.fee;$("#iAlt").value=S.alt;$("#oFee").textContent=S.fee.toFixed(2)+"%";$("#oAlt").textContent=S.alt.toFixed(2)+"%";
+ document.querySelectorAll("#tPre .chip").forEach(b=>b.classList.toggle("on",b.dataset.n===S.pre));document.querySelectorAll("#tFee .chip").forEach(b=>b.classList.toggle("on",Math.abs(+b.dataset.v-S.fee)<.001))}
+$("#tPre").innerHTML=PRE.map(p=>`<button class="chip" type="button" data-n="${p.name}">${p.name}<small>${p.sub}</small></button>`).join("");
+$("#tFee").innerHTML=FEES.map(([n,v])=>`<button class="chip" type="button" data-v="${v}">${n}<small>${v.toFixed(2)}%</small></button>`).join("");
+document.querySelectorAll("#tPre .chip").forEach(b=>b.onclick=()=>{const p=PRE.find(q=>q.name===b.dataset.n);S={...S,...p.s,pre:p.name};sync();render(true)});
+document.querySelectorAll("#tFee .chip").forEach(b=>b.onclick=()=>{S.fee=+b.dataset.v;if(S.alt>S.fee)S.alt=Math.min(.05,S.fee);sync();render(true)});
+for(const k in ids)$("#"+k).oninput=e=>{let v=parseFloat(e.target.value);if(!isFinite(v))return;if(k==="iYrs")v=cl(Math.round(v),1,60);if(k==="iRet")v=cl(v,0,15);if(v<0)v=0;S[ids[k]]=v;S.pre="Custom";sync2();render(false)};
+$("#iFee").oninput=e=>{S.fee=+e.target.value;$("#oFee").textContent=S.fee.toFixed(2)+"%";sync2();render(false)};
+$("#iAlt").oninput=e=>{S.alt=+e.target.value;$("#oAlt").textContent=S.alt.toFixed(2)+"%";render(false)};
+function sync2(){document.querySelectorAll("#tPre .chip").forEach(b=>b.classList.toggle("on",b.dataset.n===S.pre));document.querySelectorAll("#tFee .chip").forEach(b=>b.classList.toggle("on",Math.abs(+b.dataset.v-S.fee)<.001))}
+
+/* ---- the leak ---- */
+let anim=0,C=null;
+function render(go){save();C=calc();const c=C;
+ $("#leakTag").textContent="after "+S.yrs+" year"+(S.yrs>1?"s":"");
+ const lk=Math.max(0,c.leak);countTo($("#oLeak"),lk);
+ $("#oLeakSub").textContent=c.leak>0?`leaks out at ${S.fee.toFixed(2)}% compared with ${S.alt.toFixed(2)}%: ${Math.round(c.share*100)}% of what you'd have.`:"Your fee is already as low as the one you compare with.";
+ $("#rows").innerHTML=`<div><span>You put in</span><span>${$$(c.put)}</span></div><div><span>Ending at ${S.alt.toFixed(2)}%</span><span class="g">${$$(c.A.end)}</span></div><div><span>Ending at ${S.fee.toFixed(2)}%</span><span>${$$(c.B.end)}</span></div><div><span>Fees you hand over</span><span>${$$(c.B.paid)}</span></div><div><span>Growth those fees would have made</span><span class="r">${$$(Math.max(0,c.leak-(c.B.paid-c.A.paid)))}</span></div>`;
+ const yrsTo=k=>{for(let i=1;i<c.A.yr.length;i++)if(c.A.yr[i]-c.B.yr[i]>=k)return i;return null};
+ const y1=yrsTo(Math.max(1,c.leak/2));
+ $("#say").innerHTML=c.leak>0?`Your fee is <b>${(S.fee/S.ret*100).toFixed(0)}%</b> of a ${S.ret}% growth year. The gap grows faster near the end${y1?`: half of it opens up only after year <b>${y1}</b>`:""}, because the fee is a slice of a bigger and bigger pot.`:"Nothing leaks: try a higher fee, or a lower one to compare with.";
+ const steps=[];for(let y=5;y<=S.yrs;y+=S.yrs>30?10:5)steps.push(y);if(steps[steps.length-1]!==S.yrs)steps.push(S.yrs);
+ $("#mile").innerHTML=`<div class="h">year</div><div class="h">${S.alt.toFixed(2)}%</div><div class="h">${S.fee.toFixed(2)}%</div><div class="h">leaked</div>`+steps.map(y=>`<div>${y}</div><div>${short(c.A.yr[y])}</div><div>${short(c.B.yr[y])}</div><div class="r">${short(c.A.yr[y]-c.B.yr[y])}</div>`).join("");
+ if(go){anim=performance.now()}drawGrow();drawBeat();if(REP)runReplay(false)}
+function countTo(el,to){const from=+(el.dataset.v||0);el.dataset.v=to;if(reduce){el.textContent=$$(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=$$(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const drops=Array.from({length:26},(_,i)=>({x:Math.random(),o:Math.random()}));
+function drawGrow(){const{g,w,h}=cv($("#cvGrow"));g.clearRect(0,0,w,h);if(!C)return;const A=C.A.yr,B=C.B.yr,n=A.length-1,mx=Math.max(1,A[n]);const m={l:50,r:10,t:14,b:22},X=i=>m.l+(w-m.l-m.r)*i/n,Y=v=>h-m.b-(h-m.t-m.b)*v/mx;
+ const k=reduce?1:Math.min(1,(performance.now()-anim)/1400);const kn=Math.max(1,Math.round(n*(1-Math.pow(1-k,3))));
+ g.font="600 10px JetBrains Mono";g.fillStyle="#5f6a62";g.textAlign="right";for(let j=0;j<=4;j++){const v=mx*j/4;g.strokeStyle="rgba(31,42,36,.12)";g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(short(v),m.l-6,Y(v)+3)}
+ g.textAlign="left";g.fillText("yr 0",X(0),h-6);g.textAlign="center";g.fillText("yr "+Math.round(n/2),X(Math.round(n/2)),h-6);g.textAlign="right";g.fillText("yr "+n,X(n),h-6);g.textAlign="left";
+ g.fillStyle="rgba(184,50,42,.18)";g.beginPath();g.moveTo(X(0),Y(A[0]));for(let i=1;i<=kn;i++)g.lineTo(X(i),Y(A[i]));for(let i=kn;i>=0;i--)g.lineTo(X(i),Y(B[i]));g.fill();
+ g.lineWidth=2.6;g.strokeStyle="#16704a";g.beginPath();for(let i=0;i<=kn;i++)i?g.lineTo(X(i),Y(A[i])):g.moveTo(X(i),Y(A[i]));g.stroke();
+ g.strokeStyle="#b8322a";g.beginPath();for(let i=0;i<=kn;i++)i?g.lineTo(X(i),Y(B[i])):g.moveTo(X(i),Y(B[i]));g.stroke();g.lineWidth=1;
+ /* put-in line */g.strokeStyle="rgba(31,42,36,.4)";g.setLineDash([4,4]);g.beginPath();for(let i=0;i<=kn;i++){const v=S.bal+S.add*12*i;i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))}g.stroke();g.setLineDash([]);
+ if(!reduce&&C.leak>0){const t=performance.now()/1000;drops.forEach(d=>{const i=d.x*kn,ph=(t*.6+d.o)%1;const j=Math.floor(i),v=B[j]+(B[Math.min(kn,j+1)]-B[j])*(i-j);g.globalAlpha=(1-ph)*.75;g.fillStyle="#b8322a";g.beginPath();g.ellipse(X(i),Y(v)+ph*34,2.2,3.2,0,0,7);g.fill()});g.globalAlpha=1}
+ g.font="800 11px JetBrains Mono";g.fillStyle="#16704a";g.fillText(S.alt.toFixed(2)+"%",m.l+6,m.t+10);g.fillStyle="#b8322a";g.fillText(S.fee.toFixed(2)+"%",m.l+64,m.t+10);g.fillStyle="#5f6a62";g.fillText("- - put in",m.l+122,m.t+10)}
+function tick(){drawGrow();if(REP&&!REP.done)drawRep();requestAnimationFrame(tick)}
+
+/* ---- replay ---- */
+let REP=null;
+function runReplay(go=true){const N=1000,yrs=S.yrs;const ends=[],shares=[],lost=[],lines=[];let seed=12345;const R=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+ for(let j=0;j<N;j++){const seq=[];for(let y=0;y<yrs;y++)seq.push(RET[Math.floor(R()*RET.length)]);const a=path(S.bal,S.add,yrs,seq,S.alt),b=path(S.bal,S.add,yrs,seq,S.fee);ends.push(a.end);shares.push(a.end>0?1-b.end/a.end:0);lost.push(a.end-b.end);if(j<40)lines.push([a.yr,b.end])}
+ const q=(arr,p)=>{const s=[...arr].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
+ REP={ends,lines,t0:go?performance.now():0,done:false,p10:q(ends,.1),p90:q(ends,.9),s5:q(shares,.05),s95:q(shares,.95),lmed:q(lost,.5)};
+ $("#tSpread").textContent=REP.p10>0?(REP.p90/REP.p10).toFixed(0)+"×":"–";$("#tShare").textContent=Math.round(REP.s5*100)+"-"+Math.round(REP.s95*100)+"%";$("#tLost").textContent=short(REP.lmed);
+ $("#repSay").innerHTML=`Across 1,000 lives the market swung the ending pot about <b>${(REP.p90/REP.p10).toFixed(0)} times</b> from the unlucky tenth to the lucky tenth. Your fee took <b>${Math.round(REP.s5*100)}% to ${Math.round(REP.s95*100)}%</b> in nine lives out of ten. Real years include inflation, so dollars run higher than the chart above.`;
+ if(!go)REP.t0=0;drawRep()}
+function drawRep(){const{g,w,h}=cv($("#cvRep"));g.clearRect(0,0,w,h);if(!REP){g.font="600 12px JetBrains Mono";g.fillStyle="#5f6a62";g.fillText("press replay",12,h/2);return}
+ const L=REP.lines,n=L[0][0].length-1;const lo=Math.log(Math.max(1000,Math.min(...L.map(l=>Math.min(...l[0].filter(v=>v>0))))));const hi=Math.log(Math.max(...L.map(l=>l[0][n])));const m={l:48,r:12,t:12,b:20},X=i=>m.l+(w-m.l-m.r)*i/n,Y=v=>h-m.b-(h-m.t-m.b)*cl((Math.log(Math.max(v,1))-lo)/(hi-lo||1),0,1);
+ const k=REP.t0?Math.min(1,(performance.now()-REP.t0)/2200):1;if(k>=1)REP.done=true;const kn=Math.max(1,Math.round(n*k));
+ g.font="600 10px JetBrains Mono";g.fillStyle="#5f6a62";g.textAlign="right";for(let e=3;e<=9;e++){const v=Math.pow(10,e);if(Math.log(v)<lo||Math.log(v)>hi)continue;g.strokeStyle="rgba(31,42,36,.12)";g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(short(v),m.l-6,Y(v)+3)}g.textAlign="left";
+ L.forEach(([a,bend],j)=>{g.strokeStyle=j%8===0?"#2b5f8a":"rgba(43,95,138,.28)";g.lineWidth=j%8===0?1.6:1;g.beginPath();for(let i=0;i<=kn;i++)i?g.lineTo(X(i),Y(a[i])):g.moveTo(X(i),Y(a[i]));g.stroke();
+  if(k>=1){g.fillStyle="#b8322a";g.beginPath();g.arc(X(n),Y(bend),2.6,0,7);g.fill()}});g.lineWidth=1;
+ g.font="600 10px JetBrains Mono";g.fillStyle="#5f6a62";g.fillText(w<420?"40 lives · log scale · red = your fee":"40 of 1,000 lives · log scale · red = with your fee",m.l,h-4)}
+$("#bRun").onclick=()=>runReplay(true);
+
+/* ---- break-even ---- */
+function drawBeat(){const{g,w,h}=cv($("#cvBeat"));g.clearRect(0,0,w,h);const diff=Math.max(0,S.fee-S.alt);
+ const bw=w-20,y=30,X=v=>10+bw*v/Math.max(3,S.ret);g.fillStyle="#e8e1cf";g.fillRect(10,y,bw,22);g.fillStyle="#16704a";g.fillRect(10,y,X(S.ret)-10,22);g.fillStyle="#b8322a";g.fillRect(X(S.ret-diff),y,X(S.ret)-X(S.ret-diff),22);
+ g.font="700 10.5px JetBrains Mono";g.fillStyle="#1f2a24";g.fillText("a "+S.ret+"% growth year",10,y-8);g.fillStyle="#b8322a";g.textAlign="right";g.fillText("extra fee "+diff.toFixed(2)+"%",X(S.ret),y+40);g.textAlign="left";
+ const share=S.ret>0?diff/S.ret:0;g.fillStyle="#1f2a24";g.font="800 12px JetBrains Mono";g.fillText(Math.round(share*100)+"% of each year's growth",10,y+70);
+ $("#beatSay").innerHTML=diff>0?`To earn its keep, the ${S.fee.toFixed(2)}% option has to beat the ${S.alt.toFixed(2)}% one by <b>${diff.toFixed(2)} percentage points every year</b>, after its own costs, or save you that much in taxes or mistakes. Over 20 years, <b>93%</b> of large-company stock funds didn't beat the S&amp;P 500 at all.`:"Your fee is no higher than the cheaper option, so there's nothing to win back.";}
+
+/* ---- share ---- */
+$("#bShare").onclick=async()=>{const p=new URLSearchParams({b:S.bal,a:S.add,y:S.yrs,r:S.ret,f:S.fee,c:S.alt});const url=location.origin+location.pathname+"?"+p;const c=C||calc();
+ const text=`At ${S.fee.toFixed(2)}% a year instead of ${S.alt.toFixed(2)}%, about ${$$(Math.max(0,c.leak))} leaks out over ${S.yrs} years: ${Math.round(c.share*100)}% of the pot.`;
+ try{if(navigator.share){await navigator.share({title:"Fee Leak",text,url});return}}catch(e){}
+ try{await navigator.clipboard.writeText(text+" "+url);toast("Link copied")}catch(e){toast("Copy this: "+url)}};
+
+sync();render(true);runReplay(false);requestAnimationFrame(tick);addEventListener("resize",()=>{drawGrow();drawRep();drawBeat()});
+</script>
+</body>
+</html>
