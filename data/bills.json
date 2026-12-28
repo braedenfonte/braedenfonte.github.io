@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:34:01-05:00",
+ "updated": "2026-12-28T06:34:11-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 13,
@@ -151,17 +151,17 @@
   {
    "team": "New England Patriots",
    "w": 8,
-   "l": 6
+   "l": 7
   },
   {
    "team": "New York Jets",
-   "w": 5,
+   "w": 6,
    "l": 9
   },
   {
    "team": "Miami Dolphins",
    "w": 1,
-   "l": 13
+   "l": 14
   }
  ],
  "lastGame": {
@@ -176,20 +176,20 @@
  },
  "news": [
   {
-   "h": "The No. 1 seed could be locked up tonight",
-   "b": "The Bills (13-2) clinch the AFC's top seed if Jacksonville loses or ties at Dallas tonight (8:20 PM, NBC). If not, one win over Miami or the Jets does it."
+   "h": "No. 1 seed has to wait a week",
+   "b": "Jacksonville beat Dallas 30-24 last night. The Bills clinch the AFC's top seed with a win or tie at Miami on Jan. 3, or if the Jaguars lose or tie against Washington on Jan. 2."
   },
   {
-   "h": "Still waiting on DJ Moore's knee",
-   "b": "Moore called it a \"pretty severe\" hyperextension of his left knee and was due for more tests Saturday. No results found yet. ESPN lists him as questionable."
+   "h": "Still no word on DJ Moore's knee",
+   "b": "Moore said the first call on his left knee was a hyperextension, with more tests expected Saturday. No results found yet. ESPN lists him as questionable."
   },
   {
-   "h": "Kincaid also questionable",
-   "b": "ESPN lists Dalton Kincaid (leg) as questionable. He got hurt in Denver but came back in the game. The Bills play next on Jan. 3."
+   "h": "Kincaid still questionable",
+   "b": "ESPN still lists Dalton Kincaid as questionable. He got hurt in Denver but came back in the game."
   },
   {
-   "h": "Winning despite turnovers",
-   "b": "Buffalo is 7-1 when it loses the turnover battle, the first NFL team to win seven of those games in one season, per the team."
+   "h": "Next two opponents split Sunday",
+   "b": "The Dolphins lost 22-20 to the Chargers and are 1-14. The Jets shut out the Patriots 34-0 behind Cade Klubnik after Geno Smith hurt his knee."
   }
  ],
  "schedule": [
@@ -208,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, buffalobills.com, Yahoo Sports (Dec 25-27)"
+ "source": "ESPN, CBS Sports, ClutchPoints (Dec 26-28)"
 }

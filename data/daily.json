@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:34:01-05:00",
+ "updated": "2026-12-28T06:34:11-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -554,7 +554,7 @@
     "away": "Army",
     "home": "Virginia Tech",
     "kick": "2026-12-28T19:00:00Z",
-    "note": "Military Bowl · ESPN · Annapolis, Md. · Mon Dec 28 (Army's next game)",
+    "note": "Military Bowl · ESPN · Annapolis, Md. · today, 2 PM ET",
     "army": true
    },
    {
@@ -644,42 +644,42 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Trolltunga",
-  "wiki": "Trolltunga",
-  "country": "Norway",
-  "region": "Ullensvang, Vestland",
-  "lat": 60.133,
-  "lon": 6.755,
-  "tagline": "A thin tongue of rock hanging about 700 meters over a lake.",
-  "intro": "Trolltunga (\"Troll's tongue\") is a flat slab of rock that juts out of a cliff high above the lake Ringedalsvatnet in western Norway. Most people earn the view with a full day of hiking.",
+  "name": "Tikal",
+  "wiki": "Tikal",
+  "country": "Guatemala",
+  "region": "Petén",
+  "lat": 17.222,
+  "lon": -89.624,
+  "tagline": "Maya temples rising above the rainforest.",
+  "intro": "Tikal was one of the great cities of the ancient Maya, at its height from about AD 200 to 900. Today its stone temples stand in a protected rainforest in northern Guatemala.",
   "stats": [
    {
-    "label": "Elevation",
-    "value": "1,126 m (3,694 ft)"
+    "label": "Tallest temple",
+    "value": "Temple IV, about 70 m (230 ft)"
    },
    {
-    "label": "Above the lake",
-    "value": "About 700 m (2,300 ft)"
+    "label": "Mapped structures",
+    "value": "About 3,000"
    },
    {
-    "label": "Hike",
-    "value": "About 27 km (17 mi) round trip"
+    "label": "National park",
+    "value": "570 sq km (220 sq mi)"
    },
    {
-    "label": "Time needed",
-    "value": "10-12 hours"
+    "label": "UNESCO site since",
+    "value": "1979"
    }
   ],
   "facts": [
-   "Fewer than 800 people a year hiked here until 2010. By 2016 it was an estimated 80,000 or more.",
-   "The ledge formed during the last Ice Age, about 10,000 years ago, when water froze in cracks and broke off huge blocks that the glacier carried away.",
-   "The rock itself is Precambrian, far older than the ice that carved it.",
-   "The full hike from Skjeggedal climbs about 1,100 m (3,600 ft).",
-   "A toll road to Mågelitopp, farther up the trail, opened in 2017, but it only takes 30 cars a day."
+   "Tikal was the rebel base moon Yavin 4 in the first Star Wars film. Rogue One and Andor went back to it.",
+   "The city had no water source except rain, which it stored in ten reservoirs.",
+   "Temple IV is one of the tallest structures built in the Americas before Columbus.",
+   "Until an airstrip was built in 1951, getting here took several days on foot or by mule.",
+   "The park, created in 1955, was Guatemala's first protected area."
   ],
-  "bestTime": "Mid-June to mid-September, depending on snowmelt. The rest of the year it is usually icy and snowy.",
-  "gettingThere": "Fly from New York to Bergen with a connection, then drive about 190 km (120 mi). The trail starts at Skjeggedal, near the town of Odda.",
-  "tip": "Reserve one of the 30 daily car spots on the Mågelitopp road online to shorten the hike. Start before 10 AM in summer, or by 8 AM in September."
+  "bestTime": "The drier months, roughly November to April. Go early in the day to beat the heat.",
+  "gettingThere": "Fly from New York to Guatemala City, then take a short flight to Flores. Tikal is about 64 km (40 mi) from Flores by road.",
+  "tip": "Regular hours are about 6 AM to 6 PM. Sunrise entry costs extra, so check the current rules before you go."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -722,9 +722,9 @@
    {
     "game": "Buffalo Bills @ Miami Dolphins",
     "kick": "2027-01-03T18:00:00Z",
-    "spread": "BUF −15.5",
+    "spread": "BUF −14.5",
     "total": "46.5",
-    "ml": "BUF −1560 / MIA +900",
+    "ml": "BUF −1580 / MIA +900",
     "bills": true
    },
    {
@@ -737,12 +737,22 @@
    {
     "game": "Army @ Virginia Tech",
     "kick": "2026-12-28T19:00:00Z",
-    "spread": "VT −1.5",
-    "total": "45.5",
-    "ml": "VT −120 / ARMY +100"
+    "spread": "ARMY −3.5",
+    "total": "43.5",
+    "ml": "ARMY −185 / VT +154"
    }
   ],
   "probs": [
+   {
+    "game": "Bills @ Dolphins",
+    "fav": "Bills",
+    "p": 87
+   },
+   {
+    "game": "Iowa State @ LSU",
+    "fav": "LSU",
+    "p": 84
+   },
    {
     "game": "East Carolina @ South Carolina",
     "fav": "South Carolina",
@@ -756,19 +766,9 @@
    {
     "game": "Commanders @ Jaguars",
     "fav": "Jaguars",
-    "p": 81
-   },
-   {
-    "game": "Chiefs @ Chargers",
-    "fav": "Chiefs",
-    "p": 77
-   },
-   {
-    "game": "Cardinals @ Saints",
-    "fav": "Saints",
-    "p": 76
+    "p": 82
    }
   ],
-  "sources": "AP and CNBC (Dec 24 close, last trading day); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 27)"
+  "sources": "AP and CNBC (Dec 24 close, last trading day); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 28)"
  }
 }
