@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-29",
+  "title": "The seventeen-dollar workout",
+  "topic": "Whether a gym membership pays for itself: real members paid far more per workout than a day pass, because we plan to go more than twice as often as we do, and a fee-divided-by-visit-price test tells you before you sign",
+  "blurb": "Monthly members at three real gyms paid $17.27 a workout when a 10-visit pass cost $10. In 100,000 simulated members, 82% would have paid less per visit (real study: 80%), overpaying about $650 each.",
+  "tool": "Gym Math",
+  "toolBlurb": "Put in your gym's monthly fee, the price of one visit and how often you plan to go: it scales your plan the way real members behave, says which option is cheaper, runs 1,000 years like yours, and keeps a punch card of your real visits.",
+  "toolUrl": "/present/tools/gym-math/",
+  "minutes": 5,
+  "url": "/present/2026-12-29/"
+ },
+ {
   "date": "2026-12-28",
   "title": "The quiet one percent",
   "topic": "What a small yearly fund or advisor fee really costs over a working life: it takes a slice of everything every year, the market's ups and downs can't wash it out, and pricier funds haven't bought better results",

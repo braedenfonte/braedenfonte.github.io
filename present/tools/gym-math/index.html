@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe9dc">
+<title>Gym Math · is the membership worth it?</title>
+<meta name="description" content="Put in your gym's monthly fee, the price of one visit and how often you plan to go. Gym Math scales your plan the way real members behave, shows the real cost per workout, the cheaper option, and keeps a punch card of your real visits.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+:root{--card:#efe9dc;--card2:#e4dccb;--ink:#17130c;--ink2:#6b604d;--rule:#c9bda5;--org:#c8430b;--grn:#16704a;--blu:#245d86;--vio:#5b45a8}
+body{background:var(--card);background-image:radial-gradient(rgba(23,19,12,.06) 1px,transparent 1.2px);background-size:14px 14px;color:var(--ink);padding:max(22px,4svh) max(14px,5vw) 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 22px;max-width:1120px}
+.top a{color:var(--ink2);text-decoration:none;font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1120px;margin:0 auto 22px;padding-bottom:16px;border-bottom:2px dashed var(--ink)}
+.head .kick{color:var(--org)}
+.head h1{font:900 clamp(48px,10vw,104px)/.9 Inter,system-ui;margin:8px 0;color:var(--ink);letter-spacing:-.05em;text-transform:uppercase}
+.head h1 span{color:var(--org)}
+.head .lead{color:var(--ink2);max-width:680px}
+#tool{max-width:1120px;margin:0 auto;display:grid;gap:22px}
+@media (min-width:980px){#tool{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.pane{position:relative;background:#faf6ec;border:2px solid var(--ink);border-radius:14px;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:15px;min-width:0}
+.pane::before,.pane::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--card);border:2px solid var(--ink);transform:translateY(-50%)}
+.pane::before{left:-11px;clip-path:inset(0 0 0 50%)} .pane::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px dashed var(--rule);padding-bottom:9px}
+.ph h2{font:900 clamp(17px,2.4vw,21px)/1.1 Inter,system-ui;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.ph small{font:700 10.5px/1.2 var(--mono);letter-spacing:.12em;color:var(--ink2);text-transform:uppercase;text-align:right}
+.tq{font:700 10.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;font:700 12.5px/1.1 var(--mono);padding:7px 12px;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:999px;text-align:left}
+.chip.on{background:var(--ink);color:var(--card)}
+.chip small{display:block;font-size:10px;opacity:.7;margin-top:2px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.f3{grid-template-columns:1fr 1fr}.f3 .fld:last-child{grid-column:1/-1}}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font:700 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.fld input{min-height:46px;width:100%;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 10px;font:800 18px/1 var(--mono);border-radius:10px}
+.sl{display:flex;flex-direction:column;gap:4px}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vrow output{font:800 16px/1 var(--mono);color:var(--ink)}
+input[type=range]{accent-color:var(--org);width:100%}
+.verdict{display:flex;flex-direction:column;gap:4px;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:#fff}
+.verdict small{font:700 10.5px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
+.verdict b{font:900 clamp(30px,6.4vw,50px)/1 Inter,system-ui;letter-spacing:-.035em}
+.verdict b.mem{color:var(--org)} .verdict b.ppv{color:var(--grn)} .verdict b.tie{color:var(--blu)}
+.verdict span{font:600 14px/1.4 Inter,system-ui;color:var(--ink2)}
+.rows{display:flex;flex-direction:column;font:600 14px/1.3 var(--mono)}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--rule)}
+.rows div span:first-child{color:var(--ink2)}
+.rows .o{color:var(--org)} .rows .g{color:var(--grn)} .rows .b{color:var(--blu)}
+.say{font:500 14.5px/1.55 Inter,system-ui;color:var(--ink)}
+.say b{font-weight:800}
+canvas{display:block;width:100%}
+#cvBar{height:140px} #cvSim{height:200px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--card);font:800 13.5px/1 var(--mono);letter-spacing:.04em;border:0}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.btn.org{background:var(--org);color:#fff}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally div{border:2px solid var(--ink);border-radius:10px;padding:9px;background:#fff}
+.tally b{display:block;font:800 20px/1 var(--mono)} .tally small{font:700 9.5px/1.3 var(--mono);color:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.tog{display:flex;gap:10px;align-items:center;font:600 13.5px/1.3 Inter,system-ui;color:var(--ink)}
+.tog input{width:20px;height:20px;accent-color:var(--org)}
+.punch{max-width:420px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.punch .dw{font:700 9.5px/1 var(--mono);color:var(--ink2);text-align:center;letter-spacing:.08em}
+.punch button{aspect-ratio:1;min-height:34px;border-radius:50%;border:2px dashed var(--rule);background:transparent;font:700 11px/1 var(--mono);color:var(--ink2);padding:0}
+.punch button.today{border-color:var(--ink);border-style:solid;color:var(--ink)}
+.punch button.hit{background:var(--org);border:2px solid var(--org);color:#fff;box-shadow:inset 0 0 0 4px #faf6ec}
+.punch button.fut{opacity:.35}
+.punch span.pad{display:block}
+.how{max-width:1120px;margin:30px auto 0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+.how b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--card);padding:12px 18px;border-radius:999px;font:700 14px/1.3 var(--mono);transition:.3s;z-index:9;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:520px){.chip{font-size:12px;padding:7px 10px}.tally b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-29/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Tue 29 Dec 2026</p><h1>Gym <span>Math</span></h1><p class="lead">A membership is a bet on your future self. Put in your gym's prices and how often you plan to go: this scales your plan the way real members behave and tells you whether the membership or paying per visit is cheaper.</p></div>
+
+<div id="tool">
+ <section class="pane" id="pSet">
+  <div class="ph"><h2>Your gym</h2><small>Saved on this device</small></div>
+  <div><p class="tq">Quick picks</p><div class="seg" id="tPre"></div></div>
+  <div class="f3">
+   <div class="fld"><label for="iMem">Membership $ a month</label><input id="iMem" type="number" min="0" step="1" inputmode="decimal"></div>
+   <div class="fld"><label for="iVis">One visit $</label><input id="iVis" type="number" min="0.5" step="0.5" inputmode="decimal"></div>
+   <div class="fld"><label for="iYr">Join + yearly fees $</label><input id="iYr" type="number" min="0" step="1" inputmode="decimal"></div>
+  </div>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">You plan to go, times a week</p><output id="oPlan">3</output></div><input type="range" id="iPlan" min="0.5" max="7" step="0.5" aria-label="Planned visits a week"></div>
+  <div class="sl"><div class="vrow"><p class="tq" style="margin:0">How much of the plan really happens</p><output id="oReal">44%</output></div><input type="range" id="iReal" min="15" max="100" step="1" aria-label="Follow-through"></div>
+  <div><p class="tq">Follow-through</p><div class="seg" id="tReal"></div></div>
+ </section>
+
+ <section class="pane" id="pVerdict">
+  <div class="ph"><h2>The verdict</h2><small id="vTag">one year</small></div>
+  <div class="verdict"><small>Cheaper for you</small><b id="oVerdict">–</b><span id="oVsub"></span></div>
+  <canvas id="cvBar"></canvas>
+  <div class="rows" id="rows"></div>
+  <p class="say" id="say"></p>
+ </section>
+
+ <section class="pane" id="pSim">
+  <div class="ph"><h2>1,000 years like yours</h2><small>with real-world drop-off</small></div>
+  <canvas id="cvSim"></canvas>
+  <label class="tog"><input type="checkbox" id="iQuit" checked> People stop going and cancel late, as in the study</label>
+  <p class="say" id="simSay">1,000 people with your prices and plan, each with good and bad months. Bars left of the line are years when the membership was cheaper.</p>
+  <div class="btns"><button class="btn org" id="bRun" type="button">Run 1,000 years</button><button class="btn alt" id="bShare" type="button">Share</button></div>
+  <div class="tally"><div><b id="tWin">–</b><small>membership was cheaper</small></div><div><b id="tCpw">–</b><small>typical cost per workout</small></div><div><b id="tDead">–</b><small>paid with no visits</small></div></div>
+ </section>
+
+ <section class="pane" id="pPunch">
+  <div class="ph"><h2>Punch card</h2><small id="pMonth">this month</small></div>
+  <p class="say" id="punchSay">Tap a day when you went, or press Log it today. It keeps your real cost per workout this month.</p>
+  <div class="punch" id="punch"></div>
+  <div class="tally"><div><b id="pVis">0</b><small>visits this month</small></div><div><b id="pCpw">–</b><small>your cost per workout</small></div><div><b id="pNeed">–</b><small>more to beat one visit</small></div></div>
+  <div class="btns"><button class="btn" id="bLog" type="button">Log it today</button></div>
+ </section>
+</div>
+
+<p class="how"><b>How it works.</b> The bar to clear is the monthly fee (plus yearly fees spread over twelve months) divided by the price of one visit: that is how many times a month you must really go. Your plan is scaled by your follow-through. The 44% default comes from DellaVigna and Malmendier's study of 7,752 members at three gyms: people expected about 9.5 visits a month and members really made about 4.2. The 1,000-year run gives each person their own good and bad months and lets visits fade over the year in the shape seen in the study (busy in month two, about a third lower by month twelve). With drop-off on, about 1 in 16 people a month stop going and keep paying for about 2.3 months before cancelling, the study's figure, and visits are scaled so the average per paid month still matches your follow-through. Paying per visit costs only the visits you make. Your inputs and punch card stay in this browser. Nothing is sent anywhere.</p>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const Deck={reduce:matchMedia("(prefers-reduced-motion: reduce)").matches,ease:{out:t=>1-Math.pow(1-t,3)}};
+const KEY="gym-math-v1",PKEY="gym-math-punch";
+const PRE=[["Study gyms","$75 · $10",{m:75,v:10,y:0}],["Budget gym","$15 · $10",{m:15,v:10,y:49}],["Big-box gym","$60 · $15",{m:60,v:15,y:50}],["Climbing gym","$95 · $25",{m:95,v:25,y:0}],["Boutique studio","$199 · $32",{m:199,v:32,y:0}]];
+const REAL=[["Study average","44%",44],["Fairly steady","65%",65],["Proven habit","90%",90]];
+const D={m:75,v:10,y:0,p:3,r:44};
+let S=Object.assign({},D);
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const q=new URLSearchParams(location.search);["m","v","y","p","r"].forEach(k=>{if(q.has(k)&&!isNaN(+q.get(k)))S[k]=+q.get(k)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const money=(x,d=0)=>(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const WK=52/12;
+const fit=m=>3.173+2.208*Math.exp(-(m-2)/5.092);/* visits by month after joining, fitted to the study */
+const SH=[3.45];for(let m=2;m<=12;m++)SH.push(fit(m));const SHm=SH.reduce((a,b)=>a+b)/12;
+const toast=s=>{const t=$("#toast");t.textContent=s;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),2200)};
+
+/* chips */
+const mk=(box,list,on)=>{box.innerHTML="";list.forEach(([n,s,val])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.innerHTML=n+"<small>"+s+"</small>";b.onclick=()=>on(val);box.appendChild(b)})};
+mk($("#tPre"),PRE,val=>{Object.assign(S,val);sync();upd()});
+mk($("#tReal"),REAL,val=>{S.r=val;sync();upd()});
+const sync=()=>{$("#iMem").value=S.m;$("#iVis").value=S.v;$("#iYr").value=S.y;$("#iPlan").value=S.p;$("#iReal").value=S.r};
+[["#iMem","m"],["#iVis","v"],["#iYr","y"],["#iPlan","p"],["#iReal","r"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;upd()}}));
+
+const calc=()=>{const m=Math.max(0,S.m),v=Math.max(.5,S.v),y=Math.max(0,S.y),perMonth=m+y/12;
+ const planM=S.p*WK,realM=planM*S.r/100,bar=perMonth/v;
+ const memYr=perMonth*12,ppvYr=realM*v*12,cpw=realM>0?perMonth/realM:Infinity;
+ return{m,v,y,perMonth,planM,realM,bar,memYr,ppvYr,cpw,needPlanWk:bar/WK/(S.r/100)}};
+
+/* verdict bar chart */
+const drawBar=(c,k=1)=>{const cv=$("#cvBar");const r=cv.getBoundingClientRect();const dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);const w=r.width,h=r.height;g.clearRect(0,0,w,h);
+ const mx=Math.max(c.memYr,c.ppvYr,1),x0=0,bw=w-84;g.font="700 11px JetBrains Mono";
+ [["Membership",c.memYr,"#c8430b"],["Pay per visit",c.ppvYr,"#16704a"]].forEach(([n,v,col],i)=>{const y=18+i*56;g.fillStyle="#6b604d";g.fillText(n.toUpperCase(),0,y-5);g.fillStyle="#e4dccb";g.beginPath();g.roundRect(x0,y,bw,28,14);g.fill();g.fillStyle=col;g.beginPath();g.roundRect(x0,y,Math.max(28,bw*v/mx*k),28,14);g.fill();g.fillStyle="#17130c";g.font="800 13px JetBrains Mono";g.fillText(money(v),x0+Math.max(28,bw*v/mx*k)+8,y+19);g.font="700 11px JetBrains Mono"});
+ g.fillStyle="#6b604d";g.fillText("a year, at "+c.realM.toFixed(1)+" real visits a month",0,h-6)};
+
+let anim=0;
+const upd=()=>{save();const c=calc();$("#oPlan").textContent=S.p+(S.p===1?" time":" times");$("#oReal").textContent=Math.round(S.r)+"%";
+ document.querySelectorAll("#tReal .chip").forEach((b,i)=>b.classList.toggle("on",REAL[i][2]===Math.round(S.r)));
+ document.querySelectorAll("#tPre .chip").forEach((b,i)=>{const p=PRE[i][2];b.classList.toggle("on",p.m===S.m&&p.v===S.v&&p.y===S.y)});
+ const diff=c.ppvYr-c.memYr,close=Math.abs(diff)<Math.max(30,.08*c.memYr);
+ const vb=$("#oVerdict");vb.className=close?"tie":diff>0?"mem":"ppv";vb.textContent=close?"Too close to call":diff>0?"The membership":"Pay per visit";
+ $("#oVsub").textContent=close?"Within "+money(Math.abs(diff))+" a year either way. Go with whichever you'd actually use.":(diff>0?"Saves about "+money(diff)+" a year at your realistic pace.":"Saves about "+money(-diff)+" a year at your realistic pace.");
+ $("#rows").innerHTML=[["Planned visits a month",c.planM.toFixed(1),""],["Realistic visits a month",c.realM.toFixed(1),"b"],["Real cost per workout, membership",isFinite(c.cpw)?money(c.cpw,2):"–","o"],["One visit without it",money(c.v,2),"g"],["Real visits a month to break even",c.bar.toFixed(1),"b"],["Plan needed at your follow-through",c.needPlanWk>7?"over 7 a week":c.needPlanWk.toFixed(1)+" a week",""]].map(([a,b,cl])=>`<div><span>${a}</span><span class="${cl}">${b}</span></div>`).join("");
+ $("#say").innerHTML=`To beat paying ${money(c.v,2)} a visit, you must <b>really go ${c.bar.toFixed(1)} times a month</b>. You plan ${c.planM.toFixed(1)}, and at ${Math.round(S.r)}% follow-through that's about <b>${c.realM.toFixed(1)}</b>. `+(c.realM>=c.bar?"You clear the bar.":"You fall short by "+(c.bar-c.realM).toFixed(1)+" a month.");
+ cancelAnimationFrame(anim);const t0=performance.now();const step=n=>{const k=Deck.reduce?1:Math.min(1,(n-t0)/600);drawBar(c,Deck.ease.out(k));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);clearTimeout(upd.f);upd.f=setTimeout(()=>{cancelAnimationFrame(anim);drawBar(c,1)},700);
+ punchDraw()};
+
+/* 1,000 years */
+const rnd=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(Date.now()%100000);
+const gamma=k=>{/* Marsaglia-Tsang, k>=1 */const d=k-1/3,cc=1/Math.sqrt(9*d);for(;;){let x,v;do{const u1=rnd(),u2=rnd();x=Math.sqrt(-2*Math.log(u1||1e-9))*Math.cos(6.2832*u2);v=1+cc*x}while(v<=0);v=v*v*v;const u=rnd();if(Math.log(u||1e-9)<.5*x*x+d-d*v+d*Math.log(v))return d*v}};
+const pois=l=>{if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*(Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(6.2832*rnd()))));let L=Math.exp(-l),k=0,p=1;do{k++;p*=rnd()}while(p>L);return k-1};
+let simRes=null;
+const runSim=()=>{const c=calc(),quit=$("#iQuit").checked,N=1000,out=[];let raw=[];
+ for(let i=0;i<N;i++){const mult=gamma(2.5)/2.5;let act=12,lag=0;if(quit){act=0;while(act<12&&rnd()>.0642)act++;if(act<12){lag=0;while(rnd()>1/3.31)lag++}}
+  const paid=Math.min(12,act+lag);let ev=[];for(let m=0;m<act;m++)ev.push(mult*SH[m]/SHm);raw.push({ev,paid,act})}
+ /* scale so visits per paid month average your realistic pace */
+ const tp=raw.reduce((a,r)=>a+(quit?r.paid:12),0),te=raw.reduce((a,r)=>a+r.ev.reduce((x,y)=>x+y,0),0),sc=te>0?c.realM*tp/te:0;
+ let win=0,dead=0,cps=[];raw.forEach(r=>{let vis=0;r.ev.forEach(e=>vis+=pois(e*sc));const paidM=quit?r.paid:12;const mem=c.perMonth*paidM+(paidM>0?0:0),ppv=vis*c.v;if(mem<ppv)win++;dead+=paidM-r.act>0?paidM-r.act:0;out.push(mem-ppv);cps.push(vis?mem/vis:Infinity)});
+ cps.sort((a,b)=>a-b);simRes={out,win:win/N,cpw:cps[N>>1],dead:dead/N,t0:performance.now()};
+ $("#tWin").textContent=Math.round(simRes.win*100)+"%";$("#tCpw").textContent=isFinite(simRes.cpw)?money(simRes.cpw,2):"–";$("#tDead").textContent=quit?simRes.dead.toFixed(1)+" mo":"0 mo";
+ const med=[...out].sort((a,b)=>a-b)[N>>1];
+ setTimeout(drawSim,950);$("#simSay").innerHTML=`In <b>${Math.round(simRes.win*100)} of 100</b> years the membership was cheaper. The typical year, the membership cost <b>${money(Math.abs(med))} ${med>0?"more":"less"}</b> than paying per visit.`+(quit?" The run counts the months people paid after they stopped going.":"");
+ drawSim()};
+const drawSim=()=>{const cv=$("#cvSim");const r=cv.getBoundingClientRect();const dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);const w=r.width,h=r.height;g.clearRect(0,0,w,h);
+ g.font="700 10.5px JetBrains Mono";g.fillStyle="#6b604d";
+ if(!simRes){/* idle: dashed ticket */g.strokeStyle="#c9bda5";g.setLineDash([5,5]);g.strokeRect(1,1,w-2,h-2);g.setLineDash([]);g.textAlign="center";g.fillText("press run",w/2,h/2);g.textAlign="left";return}
+ const so=[...simRes.out].sort((a,b)=>a-b),lo=so[Math.floor(so.length*.02)],hi=so[Math.ceil(so.length*.98)-1],o=simRes.out.map(v=>Math.max(lo,Math.min(hi,v))),span=Math.max(50,hi-lo),B=30,bins=new Array(B).fill(0);o.forEach(v=>bins[Math.min(B-1,Math.floor((v-lo)/span*B))]++);const mx=Math.max(...bins);
+ const k=Deck.reduce?1:Math.min(1,(performance.now()-simRes.t0)/900),bw=(w-8)/B,base=h-22,X=v=>4+(v-lo)/span*(w-8);
+ bins.forEach((n,i)=>{const v0=lo+span*i/B,v1=v0+span/B,hh=(base-34)*n/mx*Deck.ease.out(Math.min(1,k*1.4-i/B*.4));g.fillStyle=v1<=0?"#c8430b":v0>=0?"#16704a":"#245d86";g.beginPath();g.roundRect(4+i*bw+1,base-hh,bw-2,Math.max(0,hh),3);g.fill()});
+ if(lo<0&&hi>0){const x=X(0);g.strokeStyle="#17130c";g.lineWidth=2;g.beginPath();g.moveTo(x,20);g.lineTo(x,base);g.stroke();g.fillStyle="#17130c";g.fillText("even",x+4,28)}
+ g.fillStyle="#6b604d";g.fillText(money(lo),4,h-6);g.textAlign="right";g.fillText(money(hi),w-4,h-6);g.textAlign="center";if(w>520)g.fillText("membership minus pay per visit, one year",w/2,h-6);g.textAlign="left";
+ g.font="800 10px JetBrains Mono";g.fillStyle="#c8430b";g.fillText("← membership cheaper",4,14);g.textAlign="right";g.fillStyle="#16704a";g.fillText("pass cheaper →",w-4,14);g.textAlign="left";
+ if(k<1)requestAnimationFrame(drawSim);else{clearTimeout(drawSim.f)}};
+$("#bRun").onclick=runSim;$("#iQuit").onchange=()=>{if(simRes)runSim()};
+
+/* punch card */
+let P={};try{P=JSON.parse(localStorage.getItem(PKEY)||"{}")}catch(e){}
+const savP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const punchDraw=()=>{const box=$("#punch"),d=new Date(),y=d.getFullYear(),mo=d.getMonth(),n=new Date(y,mo+1,0).getDate(),first=(new Date(y,mo,1).getDay()+6)%7,today=d.getDate();
+ $("#pMonth").textContent=d.toLocaleString("en-US",{month:"long",year:"numeric"});
+ box.innerHTML=["M","T","W","T","F","S","S"].map(x=>`<span class="dw">${x}</span>`).join("")+'<span class="pad"></span>'.repeat(first);
+ let vis=0;for(let i=1;i<=n;i++){const key=ymd(new Date(y,mo,i)),b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("aria-label","Day "+i);if(P[key]){b.classList.add("hit");vis++}if(i===today)b.classList.add("today");if(i>today)b.classList.add("fut");
+  b.onclick=()=>{if(i>today)return;if(P[key])delete P[key];else P[key]=1;savP();punchDraw()};box.appendChild(b)}
+ const c=calc();$("#pVis").textContent=vis;$("#pCpw").textContent=vis?money(c.perMonth/vis,2):"–";const need=Math.max(0,Math.ceil(c.bar-1e-9)-vis);$("#pNeed").textContent=need?need+" visits":"done";
+ $("#punchSay").innerHTML=vis?`This month each workout has cost you <b>${money(c.perMonth/vis,2)}</b>, against ${money(c.v,2)} for one visit. `+(need?`${need} more and the membership pays for itself this month.`:"The membership has paid for itself this month."):"Tap a day when you went, or press Log it today. It keeps your real cost per workout this month."};
+$("#bLog").onclick=()=>{P[ymd(new Date())]=1;savP();punchDraw();toast("Logged today")};
+
+$("#bShare").onclick=async()=>{const u=location.origin+location.pathname+"?"+new URLSearchParams({m:S.m,v:S.v,y:S.y,p:S.p,r:S.r});const c=calc();const text=`Gym Math: $${S.m}/mo vs $${S.v} a visit. You need ${c.bar.toFixed(1)} real visits a month to make it pay.`;
+ try{if(navigator.share){await navigator.share({title:"Gym Math",text,url:u});return}await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){toast("Copy this: "+u)}};
+addEventListener("resize",()=>{drawBar(calc(),1);if(simRes)drawSim()});
+sync();upd();runSim();let simT=0;["#iMem","#iVis","#iYr","#iPlan","#iReal"].forEach(id=>$(id).addEventListener("input",()=>{clearTimeout(simT);simT=setTimeout(runSim,350)}));document.querySelectorAll("#tPre .chip,#tReal .chip").forEach(b=>b.addEventListener("click",()=>setTimeout(runSim,50)));
+})();
+</script>
+</body>
+</html>
