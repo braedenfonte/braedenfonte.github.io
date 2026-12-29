@@ -1,4 +1,3 @@
-2026-11-26T18:43-05:00 | health-check | OK | nightly-prep OK at 17:46 |
 2026-11-27T06:36-05:00 | morning-update | FAIL | Bills 13-10 over KC (10-1), place Easter Island, football upcoming trimmed, markets kept (Wed close, Thanksgiving), MA486 deck L36 built, brief/alarm/tonight/song written | Canvas key expired, make a new one (MA376/EM481/MA481X/SS388 decks and due dates not refreshed); flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept)
 2026-11-27T07:05-05:00 | morning-text | OK | sent break text (0 due, 0 alerts) |
 2026-11-27T07:48-05:00 | health-check | RETRY morning-update | FAIL: Canvas key expired (MA376/EM481/MA481X/SS388 decks and due dates not refreshed) |
@@ -198,3 +197,4 @@
 2026-12-29T06:34-05:00 | morning-update | OK | Football (Army won Military Bowl 34-18, Arizona won Holiday Bowl), Bills news, place Ushguli, Mon Dec 28 market close, lines, brief, alarm; study decks skipped (Christmas break); flights and San Juan prices skipped (laptop off, no new email) |
 2026-12-29T06:35-05:00 | morning-text | FAIL | not sent (0 due, 0 alerts; Christmas break) | iMessage send refused: 30 unanswered messages in a row, Inkbox blocks more until Braeden replies to the line |
 2026-12-29T07:47-05:00 | health-check | OK | morning-update checked: OK at 06:34, daily.json updated today; daily-presentation OK at 04:02, list.json first entry is today |
+2026-12-29T17:47-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-30), Christmas break; phone files rebuilt |
