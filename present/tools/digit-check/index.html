@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Digit Check · does this list follow Benford's law?</title>
+<meta name="description" content="Paste any list of numbers. Digit Check tests the first digits against Benford's law, tells you how sure it can be, and dares you to fake a list it can't catch.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--one:#fbbf24;--law:#7dd3fc;--real:#34d399;--fake:#f87171;--paper:#f1ece0;--pk:#17130c;--inkm:#6b604d;--red:#b8322a;--grn:#2f6b4f;--blu:#1f5f86}
+.one{color:var(--one)} .fake{color:var(--fake)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:22px auto 0;color:var(--mute);font-size:14.5px}
+.how p+p{margin-top:8px}
+.grid{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.box{background:#101114;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:16px}
+.tq{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:40px;font-size:14px;padding:8px 14px}
+.seg .chip.on{background:var(--one);border-color:var(--one);color:#1c1300}
+textarea{width:100%;min-height:150px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:#0a0a0c;color:#e8e9ec;padding:12px 14px;font:13.5px/1.5 var(--mono)}
+textarea:focus,input[type=text]:focus{outline:2px solid rgba(251,191,36,.5);outline-offset:1px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+/* the exhibit sheet */
+.sheet{background:var(--paper);color:var(--pk);border-radius:6px;padding:clamp(16px,3vw,26px);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);
+ background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(23,19,12,.06) 27px 28px)}
+.sheet .hd{display:flex;justify-content:space-between;gap:10px;font:800 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--pk);padding-bottom:10px}
+.sheet .hd span:last-child{color:var(--inkm);font-weight:600;text-align:right}
+#cv{display:block;width:100%;height:min(46svh,300px);min-height:220px;margin-top:12px}
+.stamp{position:absolute;right:clamp(14px,4vw,30px);top:58px;transform:rotate(-9deg) scale(.7);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;border:3px solid currentColor;border-radius:6px;padding:6px 12px 5px;font:900 clamp(20px,4vw,30px)/1 var(--mono);letter-spacing:.06em;text-align:center;background:rgba(241,236,224,.82)}
+.stamp small{display:block;font:700 10px/1.3 var(--mono);letter-spacing:.04em;margin-top:3px}
+.stamp.on{opacity:.95;transform:rotate(-9deg) scale(1)}
+.stamp.fit{color:var(--grn)} .stamp.flag{color:var(--red)} .stamp.weak{color:var(--inkm)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;border-top:1px dashed rgba(23,19,12,.35);padding-top:12px}
+.facts b{display:block;font:800 clamp(20px,4vw,28px)/1.1 var(--mono);letter-spacing:-.02em}
+.facts span{font:600 11px/1.3 var(--mono);color:var(--inkm);text-transform:uppercase;letter-spacing:.06em}
+.say{margin-top:12px;font-size:15.5px;line-height:1.45}
+.say em{font-style:normal;font-weight:700}
+/* challenge */
+.ch-in{display:grid;grid-template-columns:1fr auto;gap:10px}
+.ch-in input{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0a0a0c;color:#fff;padding:0 14px;font:15px var(--mono)}
+.tape{display:flex;flex-wrap:wrap;gap:6px;max-height:120px;overflow:auto}
+.tape span{font:600 12.5px/1 var(--mono);padding:7px 9px;border-radius:8px;background:#17181c;color:var(--soft)}
+.tape span b{color:var(--one)}
+.meter{height:10px;border-radius:9px;background:#1d1f24;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--fake);transition:width .4s,background .3s}
+.chres{font-size:15px;color:var(--soft)}
+.chres b{font-family:var(--mono)}
+.rec{font:600 12px/1.4 var(--mono);color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-30/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Wed 30 Dec 2026</p><h1>Digit <span class="one">Check</span></h1><p class="lead">Paste any list of numbers. It counts the first digits, holds them up against Benford's law, and tells you how sure it can be. Then try to fake a list it can't catch.</p></div>
+
+<div class="grid">
+ <div class="box">
+  <div><p class="tq">Start from</p><div class="seg" id="pre"></div></div>
+  <div><p class="tq">Your numbers · one per line, or separated by spaces</p><textarea id="ta" spellcheck="false" placeholder="Paste amounts from a bank statement, an expense report, invoices, sales by store…"></textarea></div>
+  <div class="row2"><span class="small" id="parsed">0 numbers read</span><span class="row" style="gap:8px"><button class="btn ghost" id="clear" type="button">Start over</button><button class="btn" id="share" type="button">Share</button></span></div>
+ </div>
+
+ <div class="sheet" id="sheet">
+  <div class="hd"><span>Exhibit A · first digits</span><span id="hdName">—</span></div>
+  <canvas id="cv"></canvas>
+  <div class="stamp" id="stamp"></div>
+  <div class="facts">
+   <div><b id="fN">0</b><span>numbers</span></div>
+   <div><b id="fOne">0%</b><span>start with 1 (law 30.1%)</span></div>
+   <div><b id="fP">—</b><span>chance luck is this far off</span></div>
+  </div>
+  <p class="say" id="say">Pick a data set or paste a list.</p>
+ </div>
+
+ <div class="box" style="grid-column:1/-1">
+  <div class="row2"><div><p class="tq" style="margin-bottom:6px">The challenge · fake it</p><p class="small">Type made-up amounts, the way you would pad an expense report. After 10 the checker starts looking. Can you reach 40 without getting flagged?</p></div><span class="rec" id="rec"></span></div>
+  <div class="ch-in"><input type="text" id="chIn" inputmode="decimal" placeholder="e.g. 482.17" maxlength="14"><button class="btn" id="chAdd" type="button">Add</button></div>
+  <div class="meter"><i id="chMeter"></i></div>
+  <p class="chres" id="chRes">0 of 40 made-up numbers.</p>
+  <div class="tape" id="tape"></div>
+  <div class="row" style="gap:8px"><button class="btn ghost" id="chTest" type="button">Test my fakes on the sheet</button><button class="btn ghost" id="chReset" type="button">Start over</button></div>
+ </div>
+</div>
+
+<div class="how">
+ <p>How it works: Benford's law says the first digit d appears log10(1 + 1/d) of the time: 30.1% for 1, down to 4.6% for 9. Digit Check counts the first digit of every number you give it (zeros and minus signs are ignored), then scores the gap between your bars and the law with a chi-square test. "Chance luck is this far off" is how often a list that truly follows the law, of the same size, would look at least this different. Under 80 numbers it gets that by simulating 4,000 honest lists on your phone; above, it uses the exact chi-square formula.</p>
+ <p>Read it right: the law fits numbers that grow by percentages and span several powers of ten (sales, populations, bills, account balances). It does not fit labels or capped numbers (phone numbers, ZIP codes, ages, $9.99 prices). A flag is a reason to look closer, never proof: at the 5% line, 1 honest list in 20 is flagged by chance. Your list and challenge are saved on this device only.</p>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const B=[1,2,3,4,5,6,7,8,9].map(d=>Math.log10(1+1/d));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+/* ---------- data sets (World Bank 2025, S&P 500 10-K revenue, the Arizona checks) ---------- */
+const POP=[1463865525,1406585000,341784857,285721236,255219554,237527782,212812405,175686899,143513328,135472051,131946900,123366734,118365995,116786962,112832473,101598527,92417681,85878556,83491249,71619863,70545865,69487000,68720337,64747319,58915656,57532493,54850648,53425635,51684564,51662147,51384894,49355143,47435312,47020774,45851378,43844111,41773878,41651653,39040039,38980376,38430770,37053428,36973555,36435861,35977838,35631653,35064272,34576665,32740678,32711547,29879337,29618118,28516896,27917831,27614411,26571036,25620427,25198821,24074580,22216120,21913874,21756000,21003705,20843754,19859921,19654739,19020271,18931966,18687881,18289896,18087633,17847982,16950795,15099727,14814460,14569341,14390003,12581843,12348573,12188788,11941781,11906095,11520684,11520487,11513149,11005850,10937203,10886878,10804871,10786734,10762817,10596620,10413962,10246996,10122800,9514251,9208163,9092436,9085991,8819794,8591626,7873046,7618847,7498900,7458555,7343064,7013078,7007502,6549143,6484437,6433302,6365503,6111175,6009169,5849421,5731206,5646436,5610870,5513282,5494691,5484367,5413813,5413596,5324700,5315065,5152950,4865298,4571189,3935766,3876200,3607003,3568978,3384688,3184835,3140095,3092816,3086700,2972215,2888774,2837077,2822093,2593130,2562122,2363325,2360527,2349580,2249515,2130986,1938431,1847785,1820909,1600366,1418517,1370754,1367764,1366475,1256174,1243741,1184076,933154,882847,838645,835986,796682,686970,685900,639850,623129,579704,529676,527326,466330,422924,403033,392404,335169,295333,282623,282465,240254,219306,180149,168999,156263,136488,122730,117303,113683,108785,103792,103742,99924,94209,84118,82904,75844,65871,64555,56831,54900,46922,46855,46029,43923,43541,41024,40126,39732,38341,36282,34109,24941,17663,12025,9492];
+const REV=[716924000000,713163000000,478834000000,447567000000,403430000000,402836000000,402836000000,402067000000,371444000000,337397299000,332238000000,331839000000,303154000000,274900000000,254248000000,215938000000,200966000000,199125000000,194777000000,189031000000,187267000000,185019000000,182447000000,164683000000,147642000000,138191000000,133188000000,132699000000,132376000000,129664000000,125648000000,123707000000,122687000000,113538000000,113097000000,106531000000,104780000000,102344000000,94827000000,94720000000,94193000000,93925000000,89463000000,88661000000,88603000000,88309000000,87671000000,87032000000,86286000000,85225000000,84553000000,83699000000,80269000000,77084000000,75600000000,75048000000,74183445000,72229000000,70645000000,70329000000,67685000000,67589000000,67535000000,67357000000,65179000000,65011000000,63364000000,63325000000,62579000000,61160000000,60774000000,60527000000,60372000000,59402000000,59070000000,58944000000,58283000000,56419000000,54774000000,53434000000,52853000000,52550000000,52017000000,48828000000,48194000000,47941000000,47704000000,46739000000,46398000000,45903000000,45855000000,45183036000,44556000000,44328000000,43120000000,42724369000,41954000000,41691000000,41525000000,40648000000,40550000000,39968000000,39063072000,38537000000,38068000000,37910600000,37447000000,37442000000,36751000000,36364000000,35954000000,35708000000,34639000000,34446000000,34186934000,33986000000,33670000000,33629000000,33172000000,33043400000,32791000000,32494000000,32237000000,32049000000,31179000000,30762000000,30713000000,30153000000,29553000000,29443000000,29213000000,28656000000,28479697000,28444800000,28368000000,28063000000,27914000000,27733000000,27448000000,27412000000,26981000000,26917000000,26885000000,26775000000,26622000000,26186000000,25915000000,25666000000,25533000000,25204000000,25201406000,25116000000,24948000000,24942000000,24935000000,24568000000,24510000000,24300141000,24258000000,24216000000,24193683000,23921000000,23769000000,23634000000,23574300000,23506000000,23279000000,23232690000,23099000000,23094700000,22750559000,22669000000,22632000000,22424100000,22184000000,21947400000,21876000000,21747000000,21593000000,21499000000,21448000000,21321900000,21193000000,21108000000,20625000000,20398000000,20382000000,20338555000,20322000000,20319000000,20248000000,20080000000,20074000000,19976000000,19929000000,19885000000,19464307000,19457000000,19411800000,19317000000,19027000000,18986000000,18982000000,18911000000,18454000000,18424600000,18176581000,17942000000,17935000000,17781992000,17738000000,17682000000,17561101000,17539000000,17537683000,17496000000,17364829000,17311953000,17271900000,17188000000,17181000000,17174000000,17164000000,17126000000,17126000000,17028300000,16986422000,16937000000,16918000000,16603000000,16506000000,16447000000,16310000000,16232763000,16099000000,16081200000,16044000000,15875000000,15814000000,15776851000,15629000000,15625500000,15524046000,15336000000,15179047000,15130400000,15090000000,15049000000,15026000000,15004989000,14799000000,14733000000,14707856000,14669000000,14450265000,14431000000,14342900000,14299900000,14092000000,13951700000,13944000000,13942000000,13717000000,13702000000,13643069000,13579476000,13547244000,13278000000,13210900000,13184000000,13161000000,13017000000,12990900000,12946686000,12919000000,12814300000,12640000000,12631000000,12484000000,12392820000,12269000000,12241000000,12195000000,12180000000,12168000000,12124000000,12063194000,12039000000,12001300000,11999096000,11950000000,11925601000,11692576000,11682000000,11480000000,11264761000,11244000000,11167000000,11102600000,11100000000,11069009000,11035000000,10890000000,10838034000,10677000000,10644600000,10557000000,10323959000,10229900000,10064700000,9890600000,9827592000,9800100000,9773958000,9708000000,9690000000,9552000000,9467000000,9415300000,9357000000,9217000000,9139000000,9101641000,9050900000,9042000000,9035000000,9028000000,9028000000,9017000000,9005700000,8989300000,8989000000,8855500000,8799000000,8795000000,8790127000,8644211000,8539000000,8325000000,8294343000,8262000000,8252000000,8247000000,8231500000,8214000000,8200500000,8194600000,8166000000,8114500000,8092571000,8086400000,8004200000,7941100000,7902500000,7806816000,7718000000,7705878000,7650900000,7562000000,7551000000,7526000000,7513000000,7476800000,7401116000,7314800000,7245519000,7206000000,7181325000,7157000000,7137924000,7118181000,7104000000,7084000000,6925000000,6905000000,6901737000,6849000000,6840300000,6799600000,6695000000,6656400000,6522800000,6520600000,6512000000,6497226000,6466491000,6399188000,6377100000,6364505000,6205000000,6203200000,6150000000,6115400000,6114000000,6112692000,6074500000,6067600000,5995400000,5994318000,5961600000,5935900000,5902000000,5844600000,5833980000,5749377000,5653443000,5601482000,5503000000,5496389000,5480717000,5472296000,5396000000,5365900000,5339939000,5296759000,5219376000,5195300000,5156100000,5142733000,5141242000,5140000000,5067220000,5000000000,4980252000,4951100000,4939994000,4824113000,4812005000,4754000000,4735151000,4714200000,4713100000,4666209000,4662000000,4528403000,4475446000,4473000000,4362000000,4343000000,4303702000,4264000000,4246300000,4209147000,4208175000,4176000000,4159100000,4067300000,4067258000,4034964000,4026399000,4015382000,4006116000,3959600000,3928000000,3830200000,3761050000,3662843000,3587300000,3482279000,3457500000,3427158000,3416669000,3377542000,3247000000,3195311000,3190024000,3165286000,3134459000,3093959000,3076099000,3074100000,3072700000,3014000000,2919000000,2856051000,2822512000,2815139000,2790459000,2779536000,2733431000,2729296000,2708100000,2544339000,2534873000,2476256000,2332340000,2209126000,2202506000,2140116000,2023994000,1944000000,1887345000,1712317000,1656600000,1573544000,1553524000,1278975000,798190000,8260000];
+const AZ=[1927.48,27902.31,86241.90,72117.46,81321.75,97473.96,93249.11,89658.17,87776.89,92105.83,79949.16,87602.93,96879.27,91806.47,84991.67,90831.83,93766.67,88338.72,94639.49,83709.28,96412.21,88432.86,71552.16];
+const POW=Array.from({length:100},(_,i)=>2n**BigInt(i+1));
+const FIB=(()=>{const a=[1n,1n];while(a.length<100)a.push(a[a.length-1]+a[a.length-2]);return a})();
+const PRESETS=[["pop","Country populations",()=>POP.join("\n")],["rev","S&P 500 sales",()=>REV.join("\n")],["az","Arizona fake checks",()=>AZ.map(x=>x.toFixed(2)).join("\n")],["pow","Powers of 2",()=>POW.join("\n")],["fib","Fibonacci",()=>FIB.join("\n")],["own","My own list",null]];
+/* ---------- maths ---------- */
+function firstDigit(s){const m=String(s).replace(/^[^1-9]*/,"");const d=m.charCodeAt(0)-48;return d>=1&&d<=9?d:0}
+function parse(txt){const out=[];const re=/-?\$?\s?\d[\d,]*(?:\.\d+)?(?:[eE][+-]?\d+)?/g;let m;
+ while((m=re.exec(txt))){let t=m[0].replace(/[-$\s]/g,"");if(/e/i.test(t)){const v=Math.abs(parseFloat(t.replace(/,/g,"")));if(v>0)out.push(v.toExponential(5));continue}
+  const d=firstDigit(t.replace(/,/g,""));if(d)out.push(t)}return out}
+const counts=list=>{const c=new Array(9).fill(0);list.forEach(s=>{const d=firstDigit(String(s).replace(/,/g,""));if(d)c[d-1]++});return c};
+const chi=(c,n)=>c.reduce((a,o,i)=>a+(o-n*B[i])**2/(n*B[i]),0);
+const sfChi8=x=>{const h=x/2;return Math.exp(-h)*(1+h+h*h/2+h*h*h/6)};
+const cdfB=(()=>{const a=[];let s=0;B.forEach(b=>{s+=b;a.push(s)});return a})();
+function pLuck(c,n){const x=chi(c,n);if(n>=80)return sfChi8(x);let hit=0;const T=4000,k=new Array(9);
+ for(let t=0;t<T;t++){k.fill(0);for(let i=0;i<n;i++){const u=Math.random();let j=0;while(u>cdfB[j]&&j<8)j++;k[j]++}if(chi(k,n)>=x-1e-9)hit++}return(hit+1)/(T+1)}
+const fmtP=p=>p>.99?">99%":p<.001?"<0.1%":p<.01?(p*100).toFixed(1)+"%":Math.round(p*100)+"%";
+/* ---------- state ---------- */
+const S=(()=>{try{return JSON.parse(localStorage.getItem("digit-check"))||{}}catch(e){return{}}})();
+S.pre=S.pre||"pop";S.own=S.own||"";S.fakes=S.fakes||[];S.best=S.best||0;
+const save=()=>{try{localStorage.setItem("digit-check",JSON.stringify(S))}catch(e){}};
+/* shared link: #l=numbers separated by "_" */
+try{const h=location.hash.match(/l=([\d._,eE+-]+)/);if(h){S.pre="own";S.own=h[1].split("_").join("\n");history.replaceState(null,"",location.pathname)}}catch(e){}
+$("#pre").innerHTML=PRESETS.map(p=>`<button class="chip" type="button" data-p="${p[0]}">${p[1]}</button>`).join("");
+/* ---------- the chart ---------- */
+let anim={from:new Array(9).fill(0),to:new Array(9).fill(0),t0:0,law:0};
+function draw(){const c=$("#cv"),r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+ const g=c.getContext("2d");g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ const k=cl((performance.now()-anim.t0)/900),e=1-Math.pow(1-k,3);const v=anim.from.map((a,i)=>a+(anim.to[i]-a)*e);
+ const m={l:34,r:8,t:14,b:26},bw=(w-m.l-m.r)/9,bh=h-m.t-m.b,mx=Math.max(.35,...anim.to.map(x=>x*1.12));
+ g.font="600 10px JetBrains Mono";g.fillStyle="#6b604d";g.textAlign="right";
+ for(let p=0;p<=mx;p+=mx>.6?.2:.1){const y=m.t+bh-bh*p/mx;g.fillText(Math.round(p*100)+"%",m.l-6,y+3);g.fillStyle="rgba(23,19,12,.12)";g.fillRect(m.l,y,w-m.l-m.r,1);g.fillStyle="#6b604d"}
+ g.textAlign="center";
+ v.forEach((x,i)=>{const hh=bh*x/mx,over=anim.to[i]-B[i];const bad=Math.abs(over)>.06&&anim.n>=10;
+  g.fillStyle=bad?"#b8322a":i===0?"#c98a0b":"#2f6b4f";g.beginPath();g.roundRect(m.l+i*bw+bw*.16,m.t+bh-hh,bw*.68,hh,[3,3,0,0]);g.fill();
+  g.fillStyle="#17130c";g.font="800 12px JetBrains Mono";g.fillText(String(i+1),m.l+i*bw+bw/2,h-8);
+  if(k>.95&&anim.n){g.font="700 "+Math.min(10.5,bw*.3)+"px JetBrains Mono";g.fillStyle=bad?"#b8322a":"#4a4234";g.fillText(Math.round(anim.to[i]*100)+"%",m.l+i*bw+bw/2,m.t+bh-hh-5)}});
+ /* the law */
+ g.strokeStyle="#1f5f86";g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();B.forEach((b,i)=>{const x=m.l+i*bw+bw/2,y=m.t+bh-bh*b/mx;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);
+ B.forEach((b,i)=>{g.fillStyle="#1f5f86";g.beginPath();g.arc(m.l+i*bw+bw/2,m.t+bh-bh*b/mx,3.4,0,7);g.fill()});
+ g.font="700 10px JetBrains Mono";g.textAlign="left";g.fillStyle="#1f5f86";g.fillText("- - Benford's law",m.l+8,m.t+8);
+ if(k<1)requestAnimationFrame(draw)}
+addEventListener("resize",()=>{$("#cv").width=0;draw()});
+/* ---------- render a list ---------- */
+let lastKey="";
+function show(list,name){const n=list.length,c=counts(list),p=n?c.map(x=>x/n):new Array(9).fill(0);
+ anim={from:anim.to.slice(),to:p,t0:performance.now(),n};requestAnimationFrame(draw);
+ $("#hdName").textContent=name;$("#fN").textContent=n.toLocaleString();$("#fOne").textContent=n?Math.round(p[0]*1000)/10+"%":"0%";
+ const st=$("#stamp");st.className="stamp";
+ if(n<10){$("#fP").textContent="—";$("#say").innerHTML=n?`Only ${n} numbers. Add at least 10; with about 40 the test can catch a faker 9 times in 10.`:"Pick a data set or paste a list.";return}
+ const pl=pLuck(c,n);$("#fP").textContent=fmtP(pl);
+ let worst=0;p.forEach((x,i)=>{if(Math.abs(x-B[i])>Math.abs(p[worst]-B[worst]))worst=i});const dir=p[worst]>B[worst]?"more":"fewer";
+ const dtxt=`<em>${Math.round(p[worst]*100)}%</em> start with ${worst+1}, where the law expects ${(B[worst]*100).toFixed(1)}% (${dir} than expected).`;
+ let cls,label,small,txt;
+ if(pl<.01){cls="flag";label="FLAGGED";small="luck: "+fmtP(pl);txt=`This list is far from the law: a real list this size would look this different ${pl<.001?"less than once in 1,000 tries":"about once in "+Math.round(1/pl)+" tries"}. Biggest gap: ${dtxt} Look closer, but remember labels, prices and capped numbers never follow the law.`}
+ else if(pl<.05){cls="flag";label="CHECK IT";small="luck: "+fmtP(pl);txt=`Borderline. A real list this size looks this far off ${fmtP(pl)} of the time. Biggest gap: ${dtxt} Get more numbers before reading much into it.`}
+ else{cls=n<40?"weak":"fit";label=n<40?"NO FLAG":"FITS";small="luck: "+fmtP(pl);txt=n<40?`Nothing stands out, but ${n} numbers is a small sample: even an obvious faker slips through about ${n<20?"half":"a quarter"} of the time. Biggest gap: ${dtxt}`:`Consistent with Benford's law. Luck alone would produce a gap this big ${fmtP(pl)} of the time. Biggest gap: ${dtxt}`}
+ st.innerHTML=label+"<small>"+small+"</small>";st.classList.add(cls);requestAnimationFrame(()=>st.classList.add("on"));$("#say").innerHTML=txt}
+function current(){const P=PRESETS.find(p=>p[0]===S.pre)||PRESETS[0];$$("#pre .chip").forEach(b=>b.classList.toggle("on",b.dataset.p===S.pre));
+ const txt=P[2]?P[2]():S.own;if($("#ta").value!==txt)$("#ta").value=txt;const list=parse(txt);$("#parsed").textContent=list.length.toLocaleString()+" numbers read";
+ const key=S.pre+":"+list.length+":"+txt.length;if(key!==lastKey){lastKey=key;show(list,P[1])}save()}
+$$("#pre .chip").forEach(b=>b.onclick=()=>{S.pre=b.dataset.p;current()});
+let tt=null;$("#ta").oninput=()=>{const P=PRESETS.find(p=>p[0]===S.pre);if(P&&P[2]&&$("#ta").value!==P[2]()){S.pre="own"}S.own=S.pre==="own"?$("#ta").value:S.own;clearTimeout(tt);tt=setTimeout(()=>{if(S.pre==="own")S.own=$("#ta").value;current()},250)};
+$("#clear").onclick=()=>{S.pre="own";S.own="";current();$("#ta").focus({preventScroll:true})};
+$("#share").onclick=async()=>{const list=parse($("#ta").value);const c=counts(list),n=list.length;const P=PRESETS.find(p=>p[0]===S.pre);
+ let url="https://braedenfonte.com/present/tools/digit-check/";if(S.pre==="own"&&n&&n<=150)url+="#l="+list.map(s=>String(s).replace(/,/g,"")).join("_");
+ const txt=n?`Digit Check on ${n} numbers (${P?P[1]:"my list"}): ${Math.round(c[0]/n*100)}% start with 1 vs 30.1% under Benford's law. Verdict: ${$("#stamp").textContent.replace(/luck.*/,"").trim()||"too few"}. ${url}`:`Digit Check: does your list of numbers follow Benford's law? ${url}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied";setTimeout(()=>$("#share").textContent="Share",1500)}catch(e){}};
+/* ---------- the challenge ---------- */
+function chRender(){const n=S.fakes.length,c=counts(S.fakes);let pl=1;if(n>=10)pl=pLuck(c,n);
+ $("#tape").innerHTML=S.fakes.map(s=>`<span><b>${String(s)[0]}</b>${String(s).slice(1)}</span>`).reverse().join("");
+ const caught=n>=10&&pl<.05;const m=$("#chMeter");m.style.width=cl(n/40)*100+"%";m.style.background=caught?"#f87171":n>=10?"#fbbf24":"#34d399";
+ if(caught&&!S.caughtAt)S.caughtAt=n;
+ if(n<10)$("#chRes").innerHTML=`<b>${n}</b> of 40 made-up numbers. The checker starts at 10.`;
+ else if(caught)$("#chRes").innerHTML=`<b class="fake">Caught at ${S.caughtAt}.</b> Right now ${Math.round(c[0]/n*100)}% of your fakes start with 1 (law: 30%), and luck would look this odd only ${fmtP(pl)} of the time.`;
+ else if(n>=40)$("#chRes").innerHTML=`<b class="one">You beat it with ${n}.</b> ${Math.round(c[0]/n*100)}% start with 1. Few people manage that: most spread their first digits too evenly.`;
+ else $("#chRes").innerHTML=`<b>${n}</b> of 40, not flagged yet (luck: ${fmtP(pl)}). Keep going.`;
+ if(n>=40&&!caught&&!S.won){S.won=1;S.best=Math.max(S.best,n)}
+ $("#rec").textContent=S.best?`Best clean run: ${S.best}`:"";save()}
+function chAdd(){const v=$("#chIn").value.trim();const l=parse(v);if(!l.length){$("#chIn").focus({preventScroll:true});return}
+ l.slice(0,10).forEach(x=>{if(S.fakes.length<200)S.fakes.push(String(x).replace(/,/g,""))});$("#chIn").value="";chRender()}
+$("#chAdd").onclick=chAdd;$("#chIn").onkeydown=e=>{if(e.key==="Enter")chAdd()};
+$("#chReset").onclick=()=>{S.fakes=[];S.caughtAt=0;S.won=0;chRender()};
+$("#chTest").onclick=()=>{if(!S.fakes.length)return;S.pre="own";S.own=S.fakes.join("\n");current();$("#sheet").scrollIntoView({behavior:"smooth",block:"start"})};
+current();chRender();
+})();
+</script>
+</body>
+</html>

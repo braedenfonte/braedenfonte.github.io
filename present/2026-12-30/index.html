@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Why One Comes First · Daily Brief</title>
+<meta name="description" content="In real lists of numbers, about 30% start with a 1 and under 5% with a 9. Why growth by percentages causes it, checked on 1,928 real numbers, and how it caught $1.88 million in fake checks.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = the digit one, blue = Benford's law, green = real data, red = made-up numbers, violet = growth */
+:root{--one:#fbbf24;--law:#7dd3fc;--real:#34d399;--fake:#f87171;--grow:#a78bfa}
+.one{color:var(--one)} .law{color:var(--law)} .real{color:var(--real)} .fake{color:var(--fake)} .grow{color:var(--grow)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--one);color:#2a1d02;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#2a1d02;color:var(--one);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Why one comes first",sub:"In real lists of numbers, about 30% start with a 1 and under 5% with a 9. Why it happens, and how it catches fake numbers.",date:"Wed 30 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Pick a number from almost any real list: a country's population, a company's sales, a river's length. Today I'll show you why its first digit is a one nearly a third of the time, why that happens, and how investigators use it to catch made-up numbers.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · Benford's law</p>
+ <h1 class="rv" style="--d:1">Why <span class="one glow">one</span> comes first.</h1>
+ <p class="lead rv" style="--d:2">In real numbers, the first digit is a 1 about 30% of the time. Why, the proof on real data, and how it catches fakes.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[checks]] In nineteen ninety-three, a manager in the Arizona state treasurer's office was found guilty of writing twenty-three checks to a vendor that didn't exist. [[total]] They came to almost one point nine million dollars. [[digits]] Twenty-one of the twenty-three began with a seven, an eight or a nine. Real payments almost never look like that.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · State of Arizona v. Nelson, 1993</p>
+ <h2 class="rv" style="--d:1"><span class="fake">21 of 23</span> fake checks began with 7, 8 or 9.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvChecks"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="checks"><p class="num fake" id="n2a">0</p><p class="small">checks to a<br>made-up vendor</p></div>
+  <div class="rv" data-cue="total"><p class="num fake" id="n2b">0</p><p class="small">total<br>amount</p></div>
+  <div class="rv" data-cue="digits"><p class="num fake" id="n2c">0</p><p class="small">began with<br>7, 8 or 9</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[grow]] Picture a town that grows ten percent a year. Going from one thousand to two thousand people takes about seven years. [[nine]] Going from nine thousand to ten thousand takes just over one year. [[ruler]] Anything that grows by percentages lingers in the ones and rushes through the nines. Then it starts again at ten thousand.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a town growing 10% a year</p>
+ <h2 class="rv" style="--d:1">Growth <span class="grow">lingers</span> in the ones.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTown"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="grow"><p class="num one" id="n3a">0</p><p class="small">years from<br>1,000 to 2,000</p></div>
+  <div class="rv" data-cue="nine"><p class="num grow" id="n3b">0</p><p class="small">years from<br>9,000 to 10,000</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="The law"
+ data-say="The pattern has a name, Benford's law. [[one]] A first digit of one shows up about thirty percent of the time. [[fall]] Each digit after that is rarer. [[nine]] Nine leads only four point six percent of the time, so a one is six and a half times as common as a nine. Most people would guess every digit is equally likely, at eleven percent.">
+<div class="wrap">
+ <p class="kick rv">Benford's law · share of numbers by first digit</p>
+ <h2 class="rv" style="--d:1">A <span class="one">1</span> is 6.6 times as common as a <span class="law">9</span>.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLaw"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="one"><p class="num one" id="n4a">0</p><p class="small">start<br>with 1</p></div>
+  <div class="rv" data-cue="nine"><p class="num law" id="n4b">0</p><p class="small">start<br>with 9</p></div>
+  <div class="rv" data-cue="nine"><p class="num" id="n4c" style="color:var(--mute)">0</p><p class="small">if every digit<br>were equal</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="How I checked it"
+ data-say="Here's how I checked it. [[data]] I took three real public lists: the populations of two hundred and fifteen countries, the size of their economies, and the sales, assets and profits of five hundred large American companies. [[count]] I counted the first digits of almost two thousand numbers. [[test]] Then I ran a chi-square test. It scores how far the bars sit from the law, and how often luck alone would be that far off.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1"><span class="real">Real lists.</span> First digits. <span class="law">A fair test.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="data"><p class="num real" id="n5a">0</p><p class="small">public<br>lists</p></div>
+  <div class="rv" data-cue="count"><p class="num real" id="n5b">0</p><p class="small">real numbers<br>counted</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Real data fits"
+ data-say="Bottom line first, sir. Real numbers follow the law closely. [[ones]] Thirty point three percent of them start with a one. The law says thirty point one. [[fit]] Luck alone produces a gap this big about one time in four, so the fit is clean. [[yen]] And the law doesn't care about units. Company sales converted to yen still fit.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · 1,928 real numbers · countries and S&amp;P 500 companies</p>
+ <h2 class="rv" style="--d:1">Real data <span class="real">lands on the law.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFit"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="ones"><p class="num real" id="n6a">0</p><p class="small">start with 1<br>(law: 30.1%)</p></div>
+  <div class="rv" data-cue="fit"><p class="num law" id="n6b">0</p><p class="small">chance luck alone<br>is this far off</p></div>
+  <div class="rv" data-cue="yen"><p class="num one" id="n6c">0</p><p class="small">same test,<br>sales in yen</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Why growth does it"
+ data-say="Second, the growth story holds up. [[start]] I simulated ten thousand towns, every one starting at exactly one thousand people, so every first digit is a one. [[run]] Each year, each town grows or shrinks by a random percentage. [[settle]] By year fifty the ones are down to thirty-three percent. By year one hundred, thirty point two. The law appears on its own.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · 10,000 simulated towns, random yearly growth</p>
+ <h2 class="rv" style="--d:1">Start with all ones. <span class="grow">Growth</span> makes the law.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGrow"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="run"><p class="num grow" id="n7a">0</p><p class="small">years<br>simulated</p></div>
+  <div class="rv" data-cue="settle"><p class="num one" id="n7b">0</p><p class="small">start with 1<br>at year 100</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Catching fakes"
+ data-say="Third, it catches fakes. [[nelson]] For the Arizona checks, the chance of that many sevens, eights and nines by luck is about two in a thousand trillion. [[power]] And when someone spreads their first digits evenly, the test catches them about four times in ten with ten numbers, [[forty]] and nearly nine times in ten with forty.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · how often the test flags made-up numbers</p>
+ <h2 class="rv" style="--d:1">Forty numbers is <span class="fake">usually enough.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCatch"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="nelson"><p class="num fake" id="n8a">0</p><p class="small">in 1,000 trillion:<br>the checks by luck</p></div>
+  <div class="rv" data-cue="power"><p class="num law" id="n8b">0</p><p class="small">caught with<br>10 numbers</p></div>
+  <div class="rv" data-cue="forty"><p class="num fake" id="n8c">0</p><p class="small">caught with<br>40 numbers</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[range]] The data must span several powers of ten. Adult heights in centimeters nearly all start with a one, and that's no law at all. [[assigned]] Assigned numbers, like phone numbers, zip codes or prices set at nine ninety-nine, don't follow it. [[proof]] And a flag is not proof. At the usual setting, one honest list in twenty gets flagged by chance.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">When it doesn't apply</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="range"><h3>Needs a wide range</h3><canvas class="mini" id="mn1"></canvas><p class="mute">Heights, ages and test scores sit in a narrow band. The law needs numbers spread over several powers of ten.</p></div>
+  <div class="card rv" data-cue="assigned"><h3>Not for labels</h3><canvas class="mini" id="mn2"></canvas><p class="mute">Phone numbers, ZIP codes, invoice numbers and $9.99 prices are chosen, not grown.</p></div>
+  <div class="card rv" data-cue="proof"><h3>A lead, not proof</h3><canvas class="mini" id="mn3"></canvas><p class="mute">At the 5% level, 1 honest list in 20 is flagged anyway. Look closer; don't accuse.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] In real data that spans many sizes, about thirty percent of numbers start with a one, and under five percent with a nine. [[b2]] It comes from growth by percentages. [[b3]] When a list breaks the pattern, look closer, but treat it as a lead, not a verdict.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Expect ones. <span class="fake glow">Question nines.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>Real numbers: <b class="one">30% start with 1</b>, under 5% with 9.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>The cause is <b class="grow">growth by percentages.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>A list that breaks it is <b class="fake">a lead, not a verdict.</b></span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Digit Check. [[paste]] Paste any list of numbers, like a bank statement or an expense report, or pick a real data set. [[verdict]] It draws the first digits against the law, and tells you whether the list fits and how sure it can be. [[fake]] There's also a challenge: make up numbers yourself and see if it catches you. [[btn]] That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Digit <span class="one">Check.</span></h2>
+ <p class="lead rv" style="--d:2">Paste any list of numbers: it tests the first digits against Benford's law, says how sure it can be, and dares you to fake it.</p>
+ <canvas id="cvTool" class="rv" data-cue="paste"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/digit-check/"><span>Open Digit Check</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Nigrini, "I've Got Your Number," Journal of Accountancy, May 1999 (State of Arizona v. Wayne James Nelson, CV92-18841: 23 checks, $1,878,687.58, 21 begin with 7-9). Benford, "The Law of Anomalous Numbers," 1938 (20,229 numbers). Data: World Bank 2025 country populations (215) and GDP (212), S&amp;P 500 10-K revenue, assets and net income (1,501), via github.com/datasets. Chi-square tests, 10,000-town growth simulation and 200,000-trial power analysis: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={one:"#fbbf24",law:"#7dd3fc",real:"#34d399",fake:"#f87171",grow:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const pill=(g,s,x,y,c,al="left")=>{const tw=g.measureText(s).width+12;const x0=al==="right"?x-tw:al==="center"?x-tw/2:x;g.fillStyle="rgba(5,5,6,.85)";rr(g,x0,y-13,tw,18,9);g.fill();T(g,s,x0+6,y,c)};
+const B=[1,2,3,4,5,6,7,8,9].map(d=>Math.log10(1+1/d)*100);
+/* bar chart helper: bars (pct per digit) + Benford dots/line. k = draw progress */
+const bars=(g,x0,y0,w,h,vals,col,k,mx,opt={})=>{const bw=w/9;
+ vals.forEach((v,i)=>{const kk=cl(k*10-i*.9);const hh=h*Math.min(v,mx)/mx*kk;g.fillStyle=typeof col==="function"?col(i):col;g.globalAlpha=opt.alpha||.9;rr(g,x0+i*bw+bw*.14,y0+h-hh,bw*.72,hh,3);g.fill();g.globalAlpha=1;
+  if(opt.lab&&kk>.9){F(g,opt.fs||9.5,800);T(g,v.toFixed(opt.dec??0)+"%",x0+i*bw+bw/2,y0+h-hh-5,typeof col==="function"?col(i):col,"center")}});
+ if(opt.digits){F(g,opt.fs||10,700);for(let i=0;i<9;i++)T(g,String(i+1),x0+i*bw+bw/2,y0+h+13,i===0?COL.one:COL.lab,"center")}};
+const lawLine=(g,x0,y0,w,h,mx,k)=>{const bw=w/9;g.strokeStyle=COL.law;g.lineWidth=2;g.beginPath();const n=Math.max(1,Math.ceil(9*k));for(let i=0;i<n;i++){const x=x0+i*bw+bw/2,y=y0+h-h*B[i]/mx;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;for(let i=0;i<n;i++)dot(g,x0+i*bw+bw/2,y0+h-h*B[i]/mx,3.4,COL.law)};
+
+/* title + end: drifting first digits, drawn in Benford proportions; ones glow amber */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);const pick=()=>{const u=R();return Math.floor(Math.pow(10,u))};
+ const P=Array.from({length:90},()=>({x:R(),y:R(),d:pick(),z:.4+R()*.9,v:.2+R()*.6}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  P.forEach(p=>{const y=((p.y-(reduce?0:t*.012*p.v))%1+1)%1;const sz=14+p.z*26;F(g,sz,800);g.globalAlpha=(calm?.05:.08)+(p.d===1?(calm?.08:.14):0)*p.z;T(g,String(p.d),p.x*w,y*(h+60)-20,p.d===1?COL.one:"#5a5d66","center")});
+  g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: the 23 checks, then their first digits against the law */
+(function(){const c=$("#cvChecks"),s=c.closest(".slide");
+ const A=[1927.48,27902.31,86241.90,72117.46,81321.75,97473.96,93249.11,89658.17,87776.89,92105.83,79949.16,87602.93,96879.27,91806.47,84991.67,90831.83,93766.67,88338.72,94639.49,83709.28,96412.21,88432.86,71552.16];
+ const N=[1,1,0,0,0,0,3,9,9].map(v=>v/23*100);
+ const st=steps("s02",["checks","total","digits"],{checks(){count($("#n2a"),23,{dur:1200})},total(){count($("#n2b"),1.88,{dur:1300,pre:"$",dec:2,suf:"M"})},digits(){count($("#n2c"),21,{dur:1100,suf:"/23"})},enter(){zero("#n2a","#n2b","#n2c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const narrow=w<520;
+  const lw=narrow?w*.5:Math.min(w*.46,420),cols=narrow?2:3,rows=Math.ceil(23/cols),rh=Math.min(20,(h-20)/rows),cw=lw/cols;
+  F(g,10.5,700);T(g,"the 23 check amounts",4,12,COL.soft);
+  const k=st.checks>=0?(reduce?23:Math.floor(cl((now()-st.checks)/2300)*23)):0;
+  const fs=Math.min(10.5,cw/9.6);
+  A.slice(0,k).forEach((a,i)=>{const x=4+(i%cols)*cw,y=24+Math.floor(i/cols)*rh;const sx=a.toLocaleString("en-US",{minimumFractionDigits:2});const hot=st.digits>=0&&"789".includes(sx[0]);
+   F(g,fs,700);g.fillStyle=hot?"rgba(248,113,113,.13)":"#15161a";rr(g,x,y,cw-5,rh-3,4);g.fill();T(g,"$",x+4,y+rh*.66,COL.lab);T(g,sx[0],x+4+fs*.7,y+rh*.66,hot?COL.fake:COL.soft);T(g,sx.slice(1),x+4+fs*1.35,y+rh*.66,"#6b6f78")});
+  /* right: first-digit bars */
+  const x0=lw+22,bw=w-x0-6,top=24,bh=h-top-22;if(bw<90)return;
+  F(g,10.5,700);T(g,bw>200?"first digits of the checks":"first digits",x0,12,st.digits>=0?COL.soft:"#4a4d55");
+  line(g,x0,top+bh,x0+bw,top+bh,COL.grid);
+  if(st.digits>=0){const kk=prog(st.digits,1500,ease.inOut);bars(g,x0,top,bw,bh,N,i=>i>5?COL.fake:COL.soft,kk,45,{digits:true,lab:bw>200,fs:9});
+   if(kk>.6){lawLine(g,x0,top,bw,bh,45,1);F(g,9.5,800);pill(g,"Benford's law",x0+4,top+bh-bh*30.1/45-10,COL.law)}}
+ })})();
+
+/* s03: a town growing 10% a year on a log ruler; time spent under each first digit */
+(function(){const c=$("#cvTown"),s=c.closest(".slide");
+ const st=steps("s03",["grow","nine","ruler"],{grow(){count($("#n3a"),7.3,{dur:1100,dec:1})},nine(){count($("#n3b"),1.1,{dur:1100,dec:1})},enter(){zero("#n3a","#n3b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m=12,X=v=>m+(w-2*m)*Math.log10(v/1000),ry=Math.min(h*.36,92);
+  F(g,10.5,700);T(g,st.ruler>=0?"each digit's width = time spent there":"population, on a ruler where each step = ×10%",m,12,COL.soft);
+  /* ruler bands */
+  for(let d=1;d<=9;d++){const x0=X(d*1000),x1=X((d+1)*1000);const hot=(d===1&&st.grow>=0)||(d===9&&st.nine>=0);const lit=st.ruler>=0;
+   g.fillStyle=hot?(d===1?"rgba(251,191,36,.22)":"rgba(167,139,250,.25)"):lit?"rgba(255,255,255,.05)":"#121317";rr(g,x0+1,ry-22,x1-x0-2,44,6);g.fill();
+   F(g,Math.min(13,(x1-x0)*.5),800);T(g,String(d),(x0+x1)/2,ry+5,d===1?COL.one:d===9?COL.grow:COL.lab,"center");
+   if(lit){const yrs=Math.log((d+1)/d)/Math.log(1.1);F(g,Math.min(9.5,(x1-x0)*.32),700);if(x1-x0>18||d<4)T(g,yrs.toFixed(1)+"y",(x0+x1)/2,ry+38,COL.lab,"center")}}
+  F(g,9,600);[1000,2000,5000,10000].forEach(v=>T(g,v.toLocaleString(),Math.min(w-m-14,X(v)),ry-30,"#5a5d66","center"));
+  /* moving town */
+  if(st.grow>=0){const per=reduce?0:((now()-st.grow)/9000)%1,yr=per*24.16,pop=1000*Math.pow(1.1,yr);const x=X(pop);
+   line(g,x,ry-26,x,ry+26,"#fff",1.5);dot(g,x,ry-30,5,COL.one);F(g,10.5,800);
+   const lab=Math.round(pop).toLocaleString()+" · year "+yr.toFixed(1);pill(g,lab,cl(x,m+60,w-m-60),ry+64,COL.soft,"center");
+   /* timeline of years: which digit leads, year by year */
+   const ty=Math.min(h-16,ry+88),tw=w-2*m;F(g,9,700);T(g,"years 0-24, coloured by first digit",m,ty-10,COL.lab);
+   for(let y=0;y<24.16;y+=.1){const d=Math.floor(1000*Math.pow(1.1,y)/1000);const x0=m+tw*y/24.16;if(y>yr)break;g.fillStyle=d===1?COL.one:d===9?COL.grow:"#3a3d45";g.fillRect(x0,ty,tw*.1/24.16+.6,10)}}
+ })})();
+
+/* s04: the law, bar by bar */
+(function(){const c=$("#cvLaw"),s=c.closest(".slide");
+ const st=steps("s04",["one","fall","nine"],{one(){count($("#n4a"),30.1,{dur:1100,dec:1,suf:"%"})},nine(){count($("#n4b"),4.6,{dur:1100,dec:1,suf:"%"});count($("#n4c"),11.1,{dur:1100,dec:1,suf:"%"})},enter(){zero("#n4a","#n4b","#n4c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:8,r:8,t:24,b:20},bw=w-m.l-m.r,bh=h-m.t-m.b,mx=34;
+  line(g,m.l,m.t+bh,m.l+bw,m.t+bh,COL.grid);
+  const vals=B.map((v,i)=>i===0?(st.one>=0?v:0):(st.fall>=0?v:0));
+  const k=st.fall>=0?prog(st.fall,1800,ease.inOut):st.one>=0?prog(st.one,700)*.12:0;
+  const kk=st.fall>=0?k:Math.min(.1,k);
+  bars(g,m.l,m.t,bw,bh,vals,i=>i===0?COL.one:i===8&&st.nine>=0?COL.law:"#5b8ea8",st.fall>=0?kk:prog(st.one,700),mx,{digits:true,lab:true,dec:1,fs:Math.min(10,bw/48)});
+  if(st.nine>=0){const kk2=prog(st.nine,1000);const y=m.t+bh-bh*11.1/mx;g.globalAlpha=kk2;line(g,m.l,y,m.l+bw*kk2,y,"rgba(255,255,255,.4)",1.4,[5,4]);F(g,9.5,800);pill(g,"if digits were equal: 11.1%",m.l+bw-4,y-8,COL.soft,"right");g.globalAlpha=1}
+  F(g,10.5,700);T(g,"share of numbers whose first digit is…",m.l,12,COL.soft);
+  /* a little ×6.6 bracket */
+  if(st.nine>=0&&prog(st.nine,1400)>.9){F(g,10,800);pill(g,"1 ÷ 9 = 6.6×",m.l+bw/9+6,m.t+bh-bh*B[0]/mx+14,COL.one)}
+ })})();
+
+/* s05: three panels: lists stream in, digits drop into bins, the test */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide");const R=rng(5);
+ const drops=Array.from({length:120},()=>{const u=R();return{d:Math.floor(Math.pow(10,u)),o:R(),src:Math.floor(R()*3)}});
+ const st=steps("s05",["data","count","test"],{data(){count($("#n5a"),3,{dur:900})},count(){count($("#n5b"),1928,{dur:1600})},enter(){zero("#n5a","#n5b")}});
+ const OBS=[30.3,17.2,11.2,10.6,8.4,6.6,5.4,6.1,4.3];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=(w-24)/3,top=24,bh=h-top-10;
+  ["1 · real lists","2 · first digits","3 · the test"].forEach((n,i)=>{const on=[st.data,st.count,st.test][i]>=0;F(g,10.5,800);T(g,n,8+i*(cw+4)+cw/2,14,on?COL.soft:"#4a4d55","center");g.strokeStyle=on?"#3a3d45":"#1f2026";rr(g,8+i*(cw+4),top,cw,bh,10);g.stroke()});
+  if(st.data>=0){const x=8,k=prog(st.data,1400);F(g,Math.min(10,cw/12),700);
+   [["countries",215],["economies",212],["companies",1501]].forEach(([n,v],i)=>{const y=top+16+i*(bh-20)/3;g.globalAlpha=cl(k*3-i);g.fillStyle="rgba(52,211,153,.12)";rr(g,x+8,y,cw-16,(bh-20)/3-8,6);g.fill();T(g,n,x+14,y+15,COL.real);F(g,Math.min(9,cw/13),600);T(g,v.toLocaleString()+" numbers",x+14,y+29,COL.lab);F(g,Math.min(10,cw/12),700);g.globalAlpha=1})}
+  if(st.count>=0){const x=8+cw+4,k=prog(st.count,2600),bw=(cw-16)/9,base=top+bh-20;const n=Math.floor(drops.length*k);const cnt=new Array(9).fill(0);
+   drops.slice(0,n).forEach((p,i)=>{const col=p.d-1;cnt[col]++;});
+   for(let i=0;i<9;i++){const hh=Math.min(bh-50,cnt[i]*(bh-50)/40);g.fillStyle=i===0?COL.one:COL.real;g.globalAlpha=.85;rr(g,x+8+i*bw+1,base-hh,bw-2,hh,2);g.fill();g.globalAlpha=1;F(g,Math.min(9,bw*.8),700);T(g,String(i+1),x+8+i*bw+bw/2,base+12,COL.lab,"center")}
+   if(!reduce&&k<1){const p=drops[n%drops.length],fall=((now()-st.count)/180)%1;F(g,13,800);T(g,String(p.d),x+8+(p.d-1)*bw+bw/2,top+14+fall*(bh-60),p.d===1?COL.one:COL.real,"center")}}
+  if(st.test>=0){const x=8+2*(cw+4),k=prog(st.test,1800,ease.inOut),bw=(cw-16)/9,base=top+bh-34,hh=bh-70;
+   for(let i=0;i<9;i++){const xo=x+8+i*bw+bw/2,yo=base-hh*OBS[i]/34,yb=base-hh*B[i]/34;g.fillStyle="rgba(52,211,153,.75)";rr(g,x+8+i*bw+2,yo,bw-4,base-yo,2);g.fill();
+    if(k>i/9){line(g,xo,yo,xo,yb,COL.fake,2);dot(g,xo,yb,2.6,COL.law)}}
+   if(k>.95){F(g,Math.min(9.5,cw/17),800);T(g,"gap score 10.0",x+cw/2,base+16,COL.soft,"center");T(g,"luck: 27% of the time",x+cw/2,base+29,COL.law,"center")}}
+ })})();
+
+/* s06: pooled real data vs the law, then yen */
+(function(){const c=$("#cvFit"),s=c.closest(".slide");
+ const OBS=[30.3,17.2,11.2,10.6,8.4,6.6,5.4,6.1,4.3],YEN=[30.5,18.6,13.0,8.6,7.0,6.8,5.4,4.4,5.6];
+ const st=steps("s06",["ones","fit","yen"],{ones(){count($("#n6a"),30.3,{dur:1100,dec:1,suf:"%"})},fit(){count($("#n6b"),27,{dur:1100,suf:"%"})},yen(){count($("#n6c"),91,{dur:1100,suf:"%"})},enter(){zero("#n6a","#n6b","#n6c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:8,r:8,t:24,b:20},bw=w-m.l-m.r,bh=h-m.t-m.b,mx=34;
+  const showY=st.yen>=0,ky=prog(st.yen,1300,ease.inOut);
+  F(g,10.5,700);T(g,showY?"S&P 500 sales converted to yen · bars":"1,928 real numbers · bars",m.l,12,COL.soft);
+  line(g,m.l,m.t+bh,m.l+bw,m.t+bh,COL.grid);
+  const k=st.ones>=0?prog(st.ones,1800,ease.inOut):0;
+  const vals=OBS.map((v,i)=>v+(YEN[i]-v)*ky);
+  bars(g,m.l,m.t,bw,bh,vals,i=>i===0?COL.one:showY?"#c79a2a":COL.real,k,mx,{digits:true,lab:k>.95,dec:1,fs:Math.min(10,bw/48)});
+  if(k>.5){lawLine(g,m.l,m.t,bw,bh,mx,cl((k-.5)*2));F(g,9.5,800);pill(g,"law",m.l+bw/9*1.5+6,m.t+bh-bh*B[1]/mx-12,COL.law)}
+  if(st.fit>=0){const kk=prog(st.fit,900);g.globalAlpha=kk;F(g,10,800);pill(g,showY?"yen: luck this far off 91% of the time · fits":"gap this big by luck: 27% of the time · fits",m.l+bw-4,m.t+28,showY?COL.one:COL.law,"right");g.globalAlpha=1}
+ })})();
+
+/* s07: the growth simulation, year by year (frames from my 10,000-town run) */
+(function(){const c=$("#cvGrow"),s=c.closest(".slide");
+ const G=[[100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[52.9,0.0,0.0,0.0,0.0,0.1,2.6,14.5,29.9],[54.7,0.0,0.0,0.0,0.1,1.3,6.1,15.8,22.0],[55.8,0.0,0.0,0.0,0.5,2.7,7.6,14.6,18.8],[55.7,0.3,0.0,0.1,1.1,3.9,8.7,13.6,16.5],[56.4,0.8,0.0,0.3,1.5,4.7,9.3,12.8,14.3],[56.2,1.5,0.1,0.5,1.8,5.6,8.6,12.0,13.8],[56.3,2.4,0.2,0.7,2.6,5.5,9.2,10.7,12.5],[55.7,3.2,0.3,1.0,3.0,5.6,8.5,10.7,11.9],[55.4,4.1,0.5,1.2,3.5,5.9,8.3,10.3,10.8],[55.1,5.4,0.7,1.5,3.8,6.0,8.2,9.3,10.0],[54.2,6.3,0.9,1.8,4.2,5.9,8.0,9.3,9.4],[53.2,7.2,1.3,2.1,4.2,6.3,7.6,8.9,9.3],[52.6,8.2,1.7,2.3,4.4,6.3,7.5,8.2,8.8],[51.5,9.6,2.2,2.4,4.4,6.3,7.6,7.8,8.2],[50.3,10.6,2.5,2.8,4.3,6.3,6.9,7.8,8.5],[49.7,11.3,3.1,2.8,4.5,5.9,7.5,7.5,7.7],[49.3,11.9,3.5,3.1,4.8,5.7,7.1,7.6,7.1],[48.3,12.4,4.0,3.3,4.4,5.7,7.3,7.5,7.1],[47.5,13.0,4.5,3.7,4.7,5.7,6.8,7.0,7.0],[46.4,13.9,4.9,4.1,4.8,5.6,6.3,6.9,7.1],[45.5,14.5,5.2,4.6,4.6,5.7,6.0,6.6,7.2],[45.2,15.0,5.9,4.5,4.9,5.7,6.0,6.6,6.1],[44.1,15.6,6.3,4.7,5.0,5.5,6.1,6.4,6.3],[43.3,16.1,6.4,4.9,5.0,5.8,6.1,6.2,6.4],[42.8,16.2,7.2,5.0,4.9,5.6,5.9,6.1,6.3],[42.5,16.2,7.3,5.2,5.1,5.7,5.9,6.2,5.9],[41.6,16.4,7.9,5.4,5.4,5.7,5.6,6.0,5.9],[41.2,16.7,8.0,5.7,5.7,5.3,5.8,5.9,5.8],[41.0,16.4,8.3,6.1,5.6,5.4,5.4,5.8,5.8],[40.3,17.0,8.7,6.6,5.3,5.4,5.4,5.9,5.4],[40.1,16.9,9.1,6.4,6.0,5.2,5.5,5.5,5.4],[39.5,17.0,9.2,6.5,6.2,5.3,5.6,5.2,5.4],[39.2,17.2,9.4,6.6,6.2,5.4,5.1,5.5,5.5],[38.6,17.4,9.6,7.0,6.0,5.6,5.4,5.3,5.1],[38.2,17.7,10.0,6.7,6.1,5.7,5.4,5.0,5.1],[37.7,17.8,10.3,7.2,6.0,5.5,5.6,4.9,4.9],[36.9,18.4,10.2,7.3,6.1,5.6,5.2,5.2,5.0],[36.7,18.3,10.3,7.6,6.1,5.6,5.2,5.1,5.0],[36.0,18.7,10.5,7.3,6.4,5.6,5.7,4.9,5.0],[35.8,18.2,10.8,7.7,6.2,6.0,5.4,4.9,5.0],[35.3,18.7,10.7,7.6,6.6,5.7,5.2,5.4,4.8],[34.2,18.8,11.2,7.9,6.6,5.4,5.4,5.6,4.8],[34.1,18.3,11.6,8.2,6.4,5.6,5.2,5.9,4.7],[34.2,18.4,11.9,8.1,6.1,6.0,5.5,5.2,4.6],[33.9,18.4,12.0,8.5,6.3,6.0,5.5,4.7,4.8],[33.4,18.4,12.0,8.4,6.7,5.6,5.6,5.1,4.8],[33.4,18.3,12.1,8.6,6.5,5.8,5.4,4.8,4.9],[33.7,18.7,11.4,8.9,7.0,5.6,5.0,5.1,4.5],[33.1,18.7,11.8,8.4,7.0,6.3,5.1,4.8,4.8],[32.8,18.4,12.2,8.4,6.8,6.5,5.3,4.6,5.0],[32.8,18.3,12.4,8.5,6.8,6.5,5.3,4.8,4.4],[32.7,18.7,12.4,8.6,6.8,6.1,5.7,4.6,4.4],[32.4,18.5,12.7,8.6,6.6,6.4,5.4,5.0,4.5],[32.3,18.4,12.7,8.8,6.9,6.1,5.6,5.0,4.2],[31.9,18.6,12.2,9.0,7.2,6.1,5.4,4.9,4.6],[31.9,18.8,12.2,9.3,7.2,5.8,5.4,4.9,4.5],[32.3,18.6,12.0,9.4,7.2,6.3,5.0,4.7,4.6],[31.7,18.8,12.3,9.0,7.6,6.2,5.1,4.6,4.7],[31.2,19.1,12.4,8.9,7.4,6.1,5.3,5.0,4.7],[31.6,18.5,12.5,9.4,7.4,6.1,5.3,4.8,4.4],[31.8,18.0,12.6,9.4,7.2,6.1,5.6,4.6,4.7],[31.4,18.4,12.6,9.5,7.3,5.9,5.1,5.1,4.5],[31.3,19.0,11.8,9.8,7.8,5.9,5.2,4.6,4.5],[31.3,18.7,12.2,9.6,7.8,5.9,5.4,4.7,4.3],[31.2,18.7,12.4,9.3,7.9,6.1,5.5,4.5,4.4],[30.8,18.4,12.9,8.8,8.0,6.1,5.7,5.0,4.3],[30.9,18.4,12.7,9.2,7.8,6.1,5.5,5.0,4.4],[31.0,18.4,12.9,9.1,7.5,6.0,5.8,4.9,4.3],[30.8,18.4,12.6,9.4,7.5,6.2,5.3,4.8,5.0],[31.3,18.1,12.8,8.8,8.0,6.4,5.1,4.9,4.7],[31.1,18.3,12.5,9.3,7.7,6.3,5.3,5.0,4.5],[31.0,18.4,12.8,8.7,7.9,6.7,5.0,5.0,4.5],[30.9,18.2,12.8,9.1,8.0,6.2,5.4,5.0,4.4],[30.9,18.4,12.4,9.0,8.1,6.2,5.6,5.1,4.4],[30.6,18.5,12.6,9.0,7.6,6.6,5.6,4.9,4.5],[31.2,18.0,12.6,9.1,8.1,6.2,5.6,4.8,4.4],[30.9,18.1,12.6,9.4,7.6,6.3,5.8,4.8,4.4],[30.9,18.0,13.0,9.5,7.4,6.7,5.5,4.8,4.3],[31.2,17.9,12.4,9.5,7.7,6.2,5.7,5.1,4.1],[31.0,18.1,12.3,9.7,7.7,6.5,5.8,4.7,4.2],[31.3,17.7,12.8,9.6,7.8,6.6,5.3,4.6,4.4],[30.9,17.9,12.6,9.8,8.0,6.2,5.4,5.0,4.3],[30.6,18.2,12.3,9.6,8.2,6.7,5.4,4.8,4.3],[30.7,18.0,12.5,9.6,8.0,6.9,5.3,4.5,4.3],[30.2,18.2,12.4,9.9,7.9,6.9,5.5,4.8,4.2],[30.4,18.1,12.7,9.7,7.9,6.8,5.6,4.6,4.5],[30.3,17.8,12.9,9.6,8.0,6.5,5.5,4.8,4.6],[30.6,17.9,12.4,9.9,8.0,6.3,5.8,4.6,4.6],[30.5,18.2,12.1,10.4,7.7,6.1,5.7,4.8,4.4],[30.2,18.1,12.3,10.1,7.6,6.3,5.8,5.1,4.6],[30.2,18.0,12.6,9.9,8.0,6.3,5.4,5.1,4.5],[30.0,18.2,12.5,10.0,7.8,6.5,5.6,4.8,4.5],[30.3,17.9,12.8,9.6,8.0,6.5,5.4,5.0,4.5],[30.6,17.6,13.0,9.9,7.4,6.6,5.3,5.2,4.4],[30.7,17.6,13.2,9.6,7.5,6.7,5.6,4.7,4.5],[30.1,18.2,12.7,9.7,7.8,6.3,6.0,4.9,4.4],[30.1,17.9,13.0,9.5,8.0,6.4,5.9,4.6,4.5],[30.1,17.5,13.2,9.4,8.1,6.7,5.6,5.1,4.4],[30.0,17.5,13.0,9.5,8.4,6.6,5.6,4.9,4.5],[30.2,18.0,12.4,9.7,7.9,6.9,5.8,4.6,4.4]];
+ const frame=yr=>{const i=Math.min(99,Math.floor(yr)),q=yr-i;return G[i].map((v,j)=>v+(G[i+1][j]-v)*q)};
+ const R=rng(8);const towns=Array.from({length:60},()=>({x:R(),y:R(),g:R()}));
+ const st=steps("s07",["start","run","settle"],{settle(){count($("#n7b"),30.2,{dur:1200,dec:1,suf:"%"})},enter(){zero("#n7a","#n7b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:8,r:8,t:24,b:20},bw=w-m.l-m.r,bh=h-m.t-m.b,mx=100;
+  const yr=st.run>=0?(reduce?100:cl((now()-st.run)/9000)*100):0;const v=frame(yr);$("#n7a").textContent=String(Math.round(yr));
+  F(g,10.5,700);T(g,"first digits of 10,000 towns · year "+Math.round(yr),m.l,12,COL.soft);
+  /* faint towns drifting in the background */
+  towns.forEach(p=>{const r=2+2*Math.exp((p.g-.5)*yr*.03);g.globalAlpha=.12;dot(g,m.l+p.x*bw,m.t+p.y*bh*.5,Math.min(9,r),COL.grow);g.globalAlpha=1});
+  line(g,m.l,m.t+bh,m.l+bw,m.t+bh,COL.grid);
+  const k=st.start>=0?prog(st.start,900):0;
+  /* use a square-root scale so the 100% start bar and the 5% bars both read */
+  const sq=x=>Math.sqrt(x/100)*100;
+  bars(g,m.l,m.t,bw,bh,v.map(sq),i=>i===0?COL.one:COL.grow,k,mx,{digits:true,fs:Math.min(10,bw/48)});
+  if(k>.9){F(g,Math.min(10,bw/48),800);const bw9=bw/9;v.forEach((x,i)=>{if(x>.05)T(g,x.toFixed(x<10?1:0)+"%",m.l+i*bw9+bw9/2,m.t+bh-bh*sq(x)/mx-5,i===0?COL.one:COL.grow,"center")})}
+  if(yr>3){const bw9=bw/9;g.strokeStyle="rgba(125,211,252,.7)";g.setLineDash([3,3]);g.beginPath();B.forEach((b,i)=>{const x=m.l+i*bw9+bw9/2,y=m.t+bh-bh*sq(b)/mx;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);F(g,9.5,800);if(yr>60)pill(g,"Benford's law",m.l+bw-4,m.t+bh*.35,COL.law,"right")}
+ })})();
+
+/* s08: Nelson digits vs the law (left), power curve (right) */
+(function(){const c=$("#cvCatch"),s=c.closest(".slide");
+ const NS=[10,15,20,25,30,40,50,60,80,100],PW=[37.8,49.4,60,69.2,76.9,88,94,97.3,99.5,99.9],N=[1,1,0,0,0,0,3,9,9].map(v=>v/23*100);
+ const st=steps("s08",["nelson","power","forty"],{nelson(){count($("#n8a"),2,{dur:900})},power(){count($("#n8b"),38,{dur:1100,suf:"%"})},forty(){count($("#n8c"),88,{dur:1100,suf:"%"})},enter(){zero("#n8a","#n8b","#n8c")}});
+ const pw=n=>{for(let i=1;i<NS.length;i++)if(n<=NS[i]){const q=(n-NS[i-1])/(NS[i]-NS[i-1]);return PW[i-1]+(PW[i]-PW[i-1])*q}return 99.9};
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const lw=Math.min(w*.36,260),top=24,bh=h-top-22;
+  F(g,10.5,700);T(g,"Arizona checks",4,12,st.nelson>=0?COL.soft:"#4a4d55");
+  const k=prog(st.nelson,1400,ease.inOut);line(g,4,top+bh,lw,top+bh,COL.grid);
+  bars(g,4,top,lw-4,bh,N,i=>i>5?COL.fake:COL.soft,k,45,{digits:true,fs:9});if(k>.4)lawLine(g,4,top,lw-4,bh,45,cl((k-.4)/.6));
+  /* right: power curve */
+  const x0=lw+40,X=n=>x0+(w-x0-10)*(n-10)/90,Y=v=>top+bh-bh*v/100;
+  F(g,10.5,700);T(g,w-x0>220?"faker caught · by list size":"faker caught",x0-30,12,st.power>=0?COL.soft:"#4a4d55");
+  F(g,9);[0,50,100].forEach(v=>{line(g,x0,Y(v),w-10,Y(v),COL.grid);T(g,v+"%",x0-5,Y(v)+4,COL.lab,"right")});[10,40,100].forEach(n=>T(g,String(n),X(n),top+bh+14,COL.lab,"center"));
+  if(st.power>=0){const kk=prog(st.power,2600,ease.inOut),ne=10+90*kk;g.strokeStyle=COL.fake;g.lineWidth=2.4;g.beginPath();for(let n=10;n<=ne;n+=1)n===10?g.moveTo(X(n),Y(pw(n))):g.lineTo(X(n),Y(pw(n)));g.stroke();g.lineWidth=1;
+   dot(g,X(10),Y(37.8),5,COL.law);F(g,9.5,800);pill(g,"10: 38%",X(10)+8,Y(37.8)+18,COL.law);
+   line(g,x0,Y(5),w-10,Y(5),"rgba(125,211,252,.35)",1,[3,3]);F(g,9,700);T(g,"honest lists flagged: 5%",w-12,Y(5)-4,COL.lab,"right")}
+  if(st.forty>=0){const kk=prog(st.forty,900,ease.back);dot(g,X(40),Y(88),6*kk,COL.fake);F(g,10,800);if(kk>.8)pill(g,"40: 88%",X(40)+8,Y(88)+18,COL.fake)}
+ })})();
+
+/* s09 minis */
+(function(){const s=$("#s09"),st=steps("s09",["range","assigned","proof"]);
+ const hist=(id,vals,cols,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);const bw=(w-4)/9,mx=Math.max(...vals);vals.forEach((v,i)=>{const hh=(h-12)*v/mx*cl(k*9-i*.8);g.fillStyle=cols(i);rr(g,2+i*bw+1,h-11-hh,bw-2,hh,2);g.fill();F(g,Math.min(8.5,h/4.5),700);T(g,String(i+1),2+i*bw+bw/2,h-1,COL.lab,"center")})};
+ const grid=(id,k)=>{const{g,w,h}=canvas($(id));g.clearRect(0,0,w,h);const n=20,cw=(w-4)/n;for(let i=0;i<n;i++){g.globalAlpha=cl(k*n-i);dot(g,2+cw*i+cw/2,h/2,Math.min(cw*.32,8),i===13?COL.fake:COL.real);g.globalAlpha=1}};
+ loop(s,t=>{hist("#mn1",[99,1,.5,.5,.5,.5,.5,.5,.5],i=>i?"#3a3d45":COL.one,prog(st.range,1000));hist("#mn2",[11,11,11,11,11,11,11,11,11],()=>"#6b6f78",prog(st.assigned,1000));grid("#mn3",prog(st.proof,1100))})})();
+
+steps("s10",["b1","b2","b3"]);
+
+/* tool preview: an evidence sheet with digit bars and a stamp */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["paste","verdict","fake","btn"]);
+ const OBS=[30.3,17.2,11.2,10.6,8.4,6.6,5.4,6.1,4.3],FK=[8,12,11,13,10,12,11,12,11];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w-12,520),px=6,ink="#17130c";
+  g.fillStyle="#f1ece0";rr(g,px,4,pw,h-8,6);g.fill();F(g,Math.min(12,pw*.03),800);T(g,"DIGIT CHECK · EXHIBIT A",px+14,22,ink);
+  for(let y=34;y<h-10;y+=16){g.fillStyle="rgba(23,19,12,.06)";g.fillRect(px+10,y,pw-20,1)}
+  const k=prog(st.paste,1500,ease.inOut),fk=st.fake>=0?prog(st.fake,1400,ease.inOut):0;
+  const vals=OBS.map((v,i)=>v+(FK[i]-v)*fk);const bx=px+14,bw=pw*.58,by=34,bh=h-62;
+  const bwi=bw/9;vals.forEach((v,i)=>{const hh=bh*v/34*cl(k*10-i);g.fillStyle=fk>.5?"#b8322a":i===0?"#c98a0b":"#2f6b4f";rr(g,bx+i*bwi+3,by+bh-hh,bwi-6,hh,2);g.fill();F(g,9,700);T(g,String(i+1),bx+i*bwi+bwi/2,by+bh+12,"#6b604d","center")});
+  g.strokeStyle="#1f5f86";g.lineWidth=1.6;g.beginPath();B.forEach((b,i)=>{const x=bx+i*bwi+bwi/2,y=by+bh-bh*b/34;i?g.lineTo(x,y):g.moveTo(x,y)});if(k>.6)g.stroke();g.lineWidth=1;
+  if(st.verdict>=0){const kk=prog(st.verdict,800,ease.back);const sx=px+pw*.8,sy=h*.5;g.save();g.translate(sx,sy);g.rotate(-.18);g.scale(.6+.4*kk,.6+.4*kk);g.globalAlpha=cl(kk);
+   const bad=fk>.5,col=bad?"#b8322a":"#2f6b4f",txt=bad?"FLAGGED":"FITS";F(g,Math.min(22,pw*.05),900);const tw=g.measureText(txt).width+24;g.strokeStyle=col;g.lineWidth=3;rr(g,-tw/2,-20,tw,40,6);g.stroke();T(g,txt,0,8,col,"center");
+   F(g,Math.min(9.5,pw*.022),700);T(g,bad?"luck: under 1 in 1,000":"luck: 27% of the time",0,36,col,"center");g.restore();g.globalAlpha=1}
+ })})();
+})();
+</script>
+</body>
+</html>

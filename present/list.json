@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-30",
+  "title": "Why one comes first",
+  "topic": "Benford's law: in real lists of numbers that span many sizes, about 30% start with a 1 and under 5% with a 9, because growth by percentages lingers in the ones; investigators use it to spot made-up numbers",
+  "blurb": "1,928 real numbers (country populations, GDPs, S&P 500 sales, assets, profits): 30.3% start with 1 vs 30.1% predicted. 21 of 23 fake Arizona checks began with 7-9; an even-spread faker is caught 88% of the time with 40 numbers.",
+  "tool": "Digit Check",
+  "toolBlurb": "Paste any list of numbers or pick a real data set: it tests the first digits against Benford's law, says how sure it can be, and dares you to fake a list it can't catch.",
+  "toolUrl": "/present/tools/digit-check/",
+  "minutes": 4,
+  "url": "/present/2026-12-30/"
+ },
+ {
   "date": "2026-12-29",
   "title": "The seventeen-dollar workout",
   "topic": "Whether a gym membership pays for itself: real members paid far more per workout than a day pass, because we plan to go more than twice as often as we do, and a fee-divided-by-visit-price test tells you before you sign",
