@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:34:20-05:00",
+ "updated": "2026-12-30T06:34:27-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,7 +453,7 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP first round recap (Dec 18-28)",
+  "label": "Bowl and CFP first round recap (Dec 18-29)",
   "results": [
    {
     "away": "Army",
@@ -468,6 +468,44 @@
     ]
    },
    {
+    "away": "Houston",
+    "home": "Oregon",
+    "as": 16,
+    "hs": 38,
+    "awayRank": 16,
+    "homeRank": 20,
+    "blurb": "Devon Jackson's late interception return for a touchdown put away the Alamo Bowl as Oregon finished 9-4.",
+    "stats": [
+     "Dylan Raiola: 23/36, 292 yds, TD",
+     "Jeremiah McClellan: 8 rec, 128 yds",
+     "Makhi Hughes (Houston): 19 car, 107 yds, TD"
+    ]
+   },
+   {
+    "away": "Oklahoma State",
+    "home": "Clemson",
+    "as": 44,
+    "hs": 21,
+    "blurb": "Oklahoma State picked off three passes and ran past Clemson in the Pop-Tarts Bowl to finish 9-4.",
+    "stats": [
+     "Caleb Hawkins: 19 car, 137 yds, 2 TD; 1 TD catch",
+     "William Mason: 10 car, 94 yds, TD",
+     "Oklahoma State: 251 rush yds, 0 turnovers"
+    ]
+   },
+   {
+    "away": "East Carolina",
+    "home": "South Carolina",
+    "as": 27,
+    "hs": 35,
+    "blurb": "LaNorris Sellers led two fourth-quarter scoring drives as South Carolina came back to win the Birmingham Bowl.",
+    "stats": [
+     "LaNorris Sellers: 20/31, 258 yds, TD; 85 rush yds, TD",
+     "Sellers: now South Carolina's career leader in total offense",
+     "TJ Engleman Jr. (ECU): 22 car, 96 yds, TD"
+    ]
+   },
+   {
     "away": "Duke",
     "home": "Arizona",
     "as": 14,
@@ -478,40 +516,6 @@
      "Noah Fifita: 28/34, 297 yds, TD",
      "Dan Mahan (Duke): 23/33, 307 yds",
      "Nate Sheppard (Duke): 2 TD, ACC-record 27 this season"
-    ]
-   },
-   {
-    "away": "Illinois",
-    "home": "North Carolina",
-    "as": 35,
-    "hs": 14,
-    "blurb": "Illinois scored 35 straight points after falling behind 7-0 and won the Duke's Mayo Bowl.",
-    "stats": [
-     "Dane Eisenmenger: 19/24, 226 yds, 3 TD (MVP)",
-     "Jordan Anderson: 27 car, 103 yds",
-     "Jordan Shipp (UNC): 8 rec, 119 yds, TD"
-    ]
-   },
-   {
-    "away": "Minnesota",
-    "home": "UCF",
-    "as": 3,
-    "hs": 24,
-    "blurb": "UCF won the Cactus Bowl and ended Minnesota's nine-game bowl winning streak.",
-    "stats": [
-     "Caleb Rollerson: 2 rec, 100 yds, TD",
-     "Minnesota: held to 184 total yards"
-    ]
-   },
-   {
-    "away": "Virginia",
-    "home": "Northwestern",
-    "as": 14,
-    "hs": 20,
-    "blurb": "Alijah Jones broke up a fourth-down pass with 1:13 left as Northwestern won the Pinstripe Bowl, its seventh straight bowl win.",
-    "stats": [
-     "Caleb Komolafe: 15 car, 105 yds",
-     "Griffin Wilde: 8 rec, 84 yds"
     ]
    },
    {
@@ -555,14 +559,6 @@
    }
   ],
   "upcoming": [
-   {
-    "away": "Houston",
-    "home": "Oregon",
-    "kick": "2026-12-30T02:00:00Z",
-    "note": "Alamo Bowl · ESPN · San Antonio",
-    "awayRank": 16,
-    "homeRank": 20
-   },
    {
     "away": "Louisville",
     "home": "Auburn",
@@ -635,78 +631,84 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Ushguli",
-  "wiki": "Ushguli",
-  "country": "Georgia",
-  "region": "Svaneti",
-  "lat": 42.918,
-  "lon": 43.016,
-  "tagline": "Medieval stone towers under the Caucasus peaks.",
-  "intro": "Ushguli is a group of small villages high in the Caucasus Mountains of northwestern Georgia. Families here built stone tower houses to live in and to defend themselves, and many still stand today.",
+  "name": "Great Zimbabwe",
+  "wiki": "Great_Zimbabwe",
+  "country": "Zimbabwe",
+  "region": "Masvingo Province",
+  "lat": -20.267,
+  "lon": 30.933,
+  "tagline": "A medieval stone city built without mortar.",
+  "intro": "Great Zimbabwe is the ruins of a large stone city in the southeastern hills of Zimbabwe. Work on the stone walls began in the 11th century and went on for more than 300 years. Its biggest structure, the Great Enclosure, still stands.",
   "stats": [
    {
-    "label": "Elevation",
-    "value": "About 2,100 m (6,900 ft)"
+    "label": "Area",
+    "value": "7.22 km² (2.79 sq mi)"
    },
    {
-    "label": "Population",
-    "value": "228 (2014 census)"
+    "label": "Tallest walls",
+    "value": "11 m (36 ft)"
    },
    {
-    "label": "Towers built",
-    "value": "Mostly 9th to 12th centuries"
+    "label": "Built",
+    "value": "11th to 15th centuries"
    },
    {
     "label": "UNESCO site since",
-    "value": "1996 (Upper Svaneti)"
+    "value": "1986"
    }
   ],
   "facts": [
-   "UNESCO says the village of Chazhashi, part of Ushguli, still has more than 200 medieval tower houses, churches and castles.",
-   "The towers are usually three to five stories tall.",
-   "Snow covers Ushguli for about six months of the year.",
-   "Many locals speak Svan, an unwritten language related to Georgian.",
-   "Shkhara, Georgia's highest mountain at about 5,200 m (17,000 ft), is in the same region."
+   "The country is named after the ruins. It took the name Zimbabwe in 1980.",
+   "The walls are dry stone, which means no mortar holds them together.",
+   "Eight carved soapstone birds once stood on tall stone pillars here.",
+   "Diggers found Chinese porcelain, glass beads from Persia and China, and Arabian coins at the site.",
+   "Estimates of its peak population range from under 10,000 to about 20,000."
   ],
-  "bestTime": "June to September. Snow often makes the road hard or impossible in winter.",
-  "gettingThere": "Fly from New York to Tbilisi with a connection, then take a small plane to Mestia from Natakhtari airfield, or drive about 7 hours. Ushguli is about 47 km (29 mi) past Mestia by road.",
-  "tip": "Mountain weather can cancel the small flights to Mestia, so leave a spare day in your plan."
+  "bestTime": "May to October, the dry season. May to August is the mildest.",
+  "gettingThere": "Fly from New York to Harare with a connection, then drive about 4 hours south to Masvingo. The ruins are roughly 25 to 30 km (16 to 19 mi) past the town.",
+  "tip": "Go around 9 AM. The site gets hot from about 11 AM to 2 PM."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Mon Dec 28 close",
-  "story": "Stocks slipped as a U.S. strike on Cuba and new curbs on chip equipment exports to China made investors more careful. Big tech stocks were the main drag.",
+  "asOf": "Tue Dec 29 close",
+  "story": "Stocks slipped for a second day as big tech and chip stocks fell. Memory chip makers dropped on worries about a growing Chinese rival.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,419",
-    "chg": -0.16
+    "value": "7,393",
+    "chg": -0.34
    }
   ],
   "movers": [
    {
     "sym": "CRML",
-    "move": "+19.4%",
+    "move": "+19.1%",
     "dir": 1,
-    "why": "Rare earth stocks rose on fears China will limit exports"
+    "why": "Rare earth stocks rose again on fears China could limit exports"
    },
    {
-    "sym": "USAR",
-    "move": "+13.1%",
+    "sym": "IONQ",
+    "move": "+8.4%",
     "dir": 1,
-    "why": "Same rare earth rally"
+    "why": "Will join the S&P MidCap 400 on Jan 4"
    },
    {
-    "sym": "AVGO",
-    "move": "+1.4%",
+    "sym": "MRNA",
+    "move": "+6.9%",
     "dir": 1,
-    "why": "Rose as chip stocks recovered"
+    "why": "Won an appeals court ruling in a COVID vaccine patent case"
    },
    {
     "sym": "MU",
-    "move": "−1.8%",
+    "move": "−4.5%",
     "dir": -1,
-    "why": "Fell even as the chip index gained"
+    "why": "Memory chip stocks fell on competition from China's CXMT"
+   },
+   {
+    "sym": "GOOGL",
+    "move": "−1.6%",
+    "dir": -1,
+    "why": "Part of the big tech pullback"
    }
   ],
   "lines": [
@@ -715,22 +717,22 @@
     "kick": "2027-01-03T18:00:00Z",
     "spread": "BUF −17.5",
     "total": "43.5",
-    "ml": "BUF −1600 / MIA +900",
+    "ml": "BUF −1260 / MIA +770",
     "bills": true
    },
    {
     "game": "Miami @ Utah",
     "kick": "2026-12-31T00:30:00Z",
-    "spread": "MIA −1.5",
-    "total": "60.5",
+    "spread": "UTAH −1.5",
+    "total": "63.5",
     "ml": "MIA −110 / UTAH −110"
    },
    {
     "game": "Texas @ Wake Forest",
     "kick": "2027-01-02T01:00:00Z",
-    "spread": "TEX −3",
-    "total": "44.5",
-    "ml": "TEX −166 / WAKE +140"
+    "spread": "TEX −3.5",
+    "total": "43.5",
+    "ml": "TEX −175 / WAKE +145"
    }
   ],
   "probs": [
@@ -745,21 +747,21 @@
     "p": 84
    },
    {
-    "game": "BYU @ Georgia",
-    "fav": "Georgia",
-    "p": 82
-   },
-   {
     "game": "Commanders @ Jaguars",
     "fav": "Jaguars",
     "p": 82
    },
    {
-    "game": "East Carolina @ South Carolina",
-    "fav": "South Carolina",
+    "game": "BYU @ Georgia",
+    "fav": "Georgia",
     "p": 82
+   },
+   {
+    "game": "Chiefs @ Chargers",
+    "fav": "Chiefs",
+    "p": 78
    }
   ],
-  "sources": "AP and The Company Chronicle (Dec 28 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 29)"
+  "sources": "Yahoo Finance and StockTitan (Dec 29 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 30)"
  }
 }

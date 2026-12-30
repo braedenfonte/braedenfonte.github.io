@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:34:20-05:00",
+ "updated": "2026-12-30T06:34:27-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 13,
@@ -180,16 +180,16 @@
    "b": "Coach Joe Brady said Monday that tests on DJ Moore's knee and Dalton Kincaid's hip showed nothing of major concern. ESPN still lists both as questionable for Sunday."
   },
   {
+   "h": "Win Sunday and the No. 1 seed is theirs",
+   "b": "ESPN's Week 17 scenarios say the Bills lock up the top seed and home-field advantage with a win at Miami, or if Jacksonville loses to Washington on Saturday."
+  },
+  {
+   "h": "Bills add a tight end",
+   "b": "Buffalo signed 6-foot-7 Zach Davidson to the active roster Monday. Dalton Kincaid (hip) and Keleki Latu are both listed as questionable."
+  },
+  {
    "h": "Starters will play in Miami",
    "b": "Brady said the Bills plan to play their starters Sunday against the 1-14 Dolphins."
-  },
-  {
-   "h": "No. 1 seed could come Saturday",
-   "b": "The Bills clinch the AFC's top seed if Jacksonville loses or ties against Washington on Jan. 2. If not, a win or tie at Miami does it. It would be their first No. 1 seed since 1993."
-  },
-  {
-   "h": "Dolphins turn to Kyle McCord",
-   "b": "Miami quarterback Malik Willis is having season-ending core muscle surgery. McCord is expected to start the last two games."
   }
  ],
  "schedule": [
@@ -208,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, NBC Sports, Yahoo Sports, CBS Sports, RotoBaller (Dec 28-29)"
+ "source": "ESPN, Heavy, The Buffalo News via ESPN (Dec 28-30)"
 }

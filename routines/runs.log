@@ -1,4 +1,3 @@
-2026-11-27T07:48-05:00 | health-check | RETRY morning-update | FAIL: Canvas key expired (MA376/EM481/MA481X/SS388 decks and due dates not refreshed) |
 2026-11-27T07:52-05:00 | morning-update | FAIL | health-check re-run: data from 06:36 run kept (still current: no games or market close since, place Easter Island, MA486 L36 deck), brief/alarm/tonight/song kept | Canvas key expired, make a new one (MA376/EM481/MA481X/SS388 decks and due dates not refreshed); flights skipped (laptop off); trip tracker skipped (Chrome off, trip.enc kept)
 2026-11-27T17:46-05:00 | nightly-prep | FAIL | No classes tomorrow (2026-11-28, Thanksgiving break); phone files rebuilt, night briefs written | Canvas key expired, make a new one (not needed tonight, but Monday prep will fail without it)
 2026-11-27T18:44-05:00 | health-check | RETRY nightly-prep | FAIL: Canvas key expired (not needed tonight, Monday prep will fail without it) |
@@ -198,3 +197,4 @@
 2026-12-29T17:47-05:00 | nightly-prep | OK | No classes tomorrow (2026-12-30), Christmas break; phone files rebuilt |
 2026-12-29T18:33-05:00 | health-check | OK | nightly-prep checked: OK at 17:47 |
 2026-12-30T03:52-05:00 | daily-presentation | OK | Why one comes first (11 slides, voice ok, tool: Digit Check) |
+2026-12-30T06:34-05:00 | morning-update | FAIL | Football (3 new bowls), Bills news, place Great Zimbabwe, Tue Dec 29 market close, lines, brief, alarm; study decks skipped (Christmas break); flights and San Juan prices skipped (laptop off, no new email) | Canvas key expired, make a new one (check exit 2), so due dates and tests could not be checked
