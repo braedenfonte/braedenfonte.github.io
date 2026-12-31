@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:34:27-05:00",
+ "updated": "2026-12-31T06:34:17-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,47 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP first round recap (Dec 18-29)",
+  "label": "Bowl and CFP recap (Dec 23-30)",
   "results": [
+   {
+    "away": "Miami",
+    "home": "Utah",
+    "as": 18,
+    "hs": 35,
+    "awayRank": 6,
+    "homeRank": 2,
+    "blurb": "Utah trailed 10-7 at halftime, then pulled away in the Fiesta Bowl to stay unbeaten at 14-0 and reach the CFP semifinals.",
+    "stats": [
+     "Devon Dampier: 17/26, 171 yds, 2 TD; 1 rush TD",
+     "Wayshawn Parker: 16 car, 153 yds, 2 TD (long of 85)",
+     "Darian Mensah (Miami): 31/41, 255 yds, TD, INT"
+    ]
+   },
+   {
+    "away": "Louisville",
+    "home": "Auburn",
+    "as": 17,
+    "hs": 61,
+    "homeRank": 23,
+    "blurb": "Byrum Brown accounted for 383 yards and five touchdowns as Auburn rolled in the Gator Bowl to finish 9-4.",
+    "stats": [
+     "Byrum Brown: 22 car, 204 yds, 2 TD; 19/26, 179 yds, 3 TD",
+     "Rayshawn Pleasant: 100-yd kickoff return TD",
+     "Auburn: 588 total yds, 340 rushing"
+    ]
+   },
+   {
+    "away": "Penn State",
+    "home": "Kentucky",
+    "as": 27,
+    "hs": 20,
+    "blurb": "Backup Alex Manske threw the go-ahead touchdown with 6:12 left as Penn State came back to win the Music City Bowl.",
+    "stats": [
+     "Benjamin Brahmer: 9 rec, 161 yds, TD",
+     "Ibn McDaniels: 2 INT, the last one with 1:54 left",
+     "Jovantae Barnes (Kentucky): 15 car, 91 yds, TD"
+    ]
+   },
    {
     "away": "Army",
     "home": "Virginia Tech",
@@ -506,19 +545,6 @@
     ]
    },
    {
-    "away": "Duke",
-    "home": "Arizona",
-    "as": 14,
-    "hs": 24,
-    "homeRank": 14,
-    "blurb": "Noah Fifita won his final college game as Arizona took the Holiday Bowl to finish 10-3.",
-    "stats": [
-     "Noah Fifita: 28/34, 297 yds, TD",
-     "Dan Mahan (Duke): 23/33, 307 yds",
-     "Nate Sheppard (Duke): 2 TD, ACC-record 27 this season"
-    ]
-   },
-   {
     "away": "UTSA",
     "home": "Air Force",
     "as": 7,
@@ -529,51 +555,9 @@
      "Air Force: 306 rush yds as a team",
      "Owen McCown (UTSA): 17/29, 189 yds, TD, INT"
     ]
-   },
-   {
-    "away": "Texas Tech",
-    "home": "Miami",
-    "as": 33,
-    "hs": 35,
-    "awayRank": 9,
-    "homeRank": 6,
-    "blurb": "Miami won in double overtime on Darian Mensah's 3-yard TD pass to Cooper Barkate, then stopped Texas Tech's 2-point try to reach the Fiesta Bowl vs. Utah.",
-    "stats": [
-     "Darian Mensah: 41/52, 360 yds",
-     "Thomas Castellanos: 18/36, 240 yds, 3 TD; 1 rush TD"
-    ]
-   },
-   {
-    "away": "Iowa",
-    "home": "Tennessee",
-    "as": 25,
-    "hs": 24,
-    "awayRank": 11,
-    "homeRank": 7,
-    "blurb": "Iowa won its first CFP game at Neyland Stadium, holding on after Tennessee's late 2-point try failed, and gets Notre Dame in the Cotton Bowl.",
-    "stats": [
-     "L.J. Phillips Jr.: 22 car, 109 yds, TD",
-     "Hank Brown: game-winning 17-yd TD run",
-     "Cam Buffington: 18 tackles"
-    ]
    }
   ],
   "upcoming": [
-   {
-    "away": "Louisville",
-    "home": "Auburn",
-    "kick": "2026-12-30T16:30:00Z",
-    "note": "Gator Bowl · ESPN · Jacksonville",
-    "homeRank": 23
-   },
-   {
-    "away": "Miami",
-    "home": "Utah",
-    "kick": "2026-12-31T00:30:00Z",
-    "note": "CFP quarterfinal, Fiesta Bowl · TNT · Glendale, Ariz.",
-    "awayRank": 6,
-    "homeRank": 2
-   },
    {
     "away": "Florida",
     "home": "Nebraska",
@@ -631,101 +615,94 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Great Zimbabwe",
-  "wiki": "Great_Zimbabwe",
-  "country": "Zimbabwe",
-  "region": "Masvingo Province",
-  "lat": -20.267,
-  "lon": 30.933,
-  "tagline": "A medieval stone city built without mortar.",
-  "intro": "Great Zimbabwe is the ruins of a large stone city in the southeastern hills of Zimbabwe. Work on the stone walls began in the 11th century and went on for more than 300 years. Its biggest structure, the Great Enclosure, still stands.",
+  "name": "Ilulissat Icefjord",
+  "wiki": "Ilulissat_Icefjord",
+  "country": "Greenland",
+  "region": "Disko Bay, western Greenland",
+  "lat": 69.15,
+  "lon": -49.55,
+  "tagline": "Where skyscraper-size icebergs drift out to sea.",
+  "intro": "Ilulissat Icefjord is an ice-packed fjord about 250 km (155 mi) north of the Arctic Circle. It runs about 40 km (25 mi) from the Greenland ice sheet to Disko Bay, just south of the town of Ilulissat. The Jakobshavn Glacier keeps filling it with giant icebergs.",
   "stats": [
    {
-    "label": "Area",
-    "value": "7.22 km² (2.79 sq mi)"
+    "label": "Protected area",
+    "value": "402,400 ha (994,000 acres)"
    },
    {
-    "label": "Tallest walls",
-    "value": "11 m (36 ft)"
+    "label": "Glacier speed",
+    "value": "20 to 35 m (66 to 115 ft) a day"
    },
    {
-    "label": "Built",
-    "value": "11th to 15th centuries"
+    "label": "Ice out each year",
+    "value": "About 20 billion tonnes"
    },
    {
     "label": "UNESCO site since",
-    "value": "1986"
+    "value": "2004"
    }
   ],
   "facts": [
-   "The country is named after the ruins. It took the name Zimbabwe in 1980.",
-   "The walls are dry stone, which means no mortar holds them together.",
-   "Eight carved soapstone birds once stood on tall stone pillars here.",
-   "Diggers found Chinese porcelain, glass beads from Persia and China, and Arabian coins at the site.",
-   "Estimates of its peak population range from under 10,000 to about 20,000."
+   "Ilulissat is the Greenlandic word for \"icebergs.\"",
+   "The glacier makes around 10% of all Greenland icebergs.",
+   "Some icebergs are too tall to float out, so they sit stuck on the shallow bottom for years.",
+   "Some of the ice in the fjord is about 250,000 years old.",
+   "The town has about 5,100 people and almost as many sled dogs."
   ],
-  "bestTime": "May to October, the dry season. May to August is the mildest.",
-  "gettingThere": "Fly from New York to Harare with a connection, then drive about 4 hours south to Masvingo. The ruins are roughly 25 to 30 km (16 to 19 mi) past the town.",
-  "tip": "Go around 9 AM. The site gets hot from about 11 AM to 2 PM."
+  "bestTime": "June to September for boat tours and hiking. January to April for dog sledding and northern lights.",
+  "gettingThere": "In summer, United flies nonstop from Newark to Nuuk (2027 flights are expected to start June 8). From Nuuk, take an Air Greenland flight to Ilulissat.",
+  "tip": "Start at the Icefjord Centre and take the boardwalk, the easiest way to the ice. In summer, bring bug spray for the mosquitoes."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Tue Dec 29 close",
-  "story": "Stocks slipped for a second day as big tech and chip stocks fell. Memory chip makers dropped on worries about a growing Chinese rival.",
+  "asOf": "Wed Dec 30 close",
+  "story": "Stocks fell for a third day after notes from the Fed's December meeting pointed to more rate hikes. Chip and big tech stocks were among the biggest drags.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,393",
-    "chg": -0.34
+    "value": "7,331",
+    "chg": -0.84
    }
   ],
   "movers": [
    {
-    "sym": "CRML",
-    "move": "+19.1%",
+    "sym": "SNAP",
+    "move": "+5.7%",
     "dir": 1,
-    "why": "Rare earth stocks rose again on fears China could limit exports"
+    "why": "Agreed to pay up to $500 million to settle state child safety claims"
    },
    {
-    "sym": "IONQ",
-    "move": "+8.4%",
+    "sym": "CRWD",
+    "move": "+3.4%",
     "dir": 1,
-    "why": "Will join the S&P MidCap 400 on Jan 4"
+    "why": "Cybersecurity stocks rallied after Google said Gemini code was stolen"
    },
    {
-    "sym": "MRNA",
-    "move": "+6.9%",
-    "dir": 1,
-    "why": "Won an appeals court ruling in a COVID vaccine patent case"
-   },
-   {
-    "sym": "MU",
-    "move": "−4.5%",
+    "sym": "ETSY",
+    "move": "−8.0%",
     "dir": -1,
-    "why": "Memory chip stocks fell on competition from China's CXMT"
+    "why": "Rosenblatt cut its price target to $95 from $105"
    },
    {
-    "sym": "GOOGL",
-    "move": "−1.6%",
+    "sym": "NVDA",
+    "move": "−2.5%",
     "dir": -1,
-    "why": "Part of the big tech pullback"
+    "why": "Chip stocks fell ahead of a new US chip export law"
+   },
+   {
+    "sym": "META",
+    "move": "−2.3%",
+    "dir": -1,
+    "why": "Part of the selling in AI-linked stocks"
    }
   ],
   "lines": [
    {
     "game": "Buffalo Bills @ Miami Dolphins",
     "kick": "2027-01-03T18:00:00Z",
-    "spread": "BUF −17.5",
+    "spread": "BUF −15.5",
     "total": "43.5",
-    "ml": "BUF −1260 / MIA +770",
+    "ml": "BUF −1520 / MIA +880",
     "bills": true
-   },
-   {
-    "game": "Miami @ Utah",
-    "kick": "2026-12-31T00:30:00Z",
-    "spread": "UTAH −1.5",
-    "total": "63.5",
-    "ml": "MIA −110 / UTAH −110"
    },
    {
     "game": "Texas @ Wake Forest",
@@ -733,6 +710,13 @@
     "spread": "TEX −3.5",
     "total": "43.5",
     "ml": "TEX −175 / WAKE +145"
+   },
+   {
+    "game": "Iowa @ Notre Dame",
+    "kick": "2027-01-01T17:00:00Z",
+    "spread": "ND −10",
+    "total": "43.5",
+    "ml": "IOWA +310 / ND −395"
    }
   ],
   "probs": [
@@ -747,6 +731,11 @@
     "p": 84
    },
    {
+    "game": "Ravens @ Bengals",
+    "fav": "Bengals",
+    "p": 83
+   },
+   {
     "game": "Commanders @ Jaguars",
     "fav": "Jaguars",
     "p": 82
@@ -755,13 +744,8 @@
     "game": "BYU @ Georgia",
     "fav": "Georgia",
     "p": 82
-   },
-   {
-    "game": "Chiefs @ Chargers",
-    "fav": "Chiefs",
-    "p": 78
    }
   ],
-  "sources": "Yahoo Finance and StockTitan (Dec 29 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 30)"
+  "sources": "Yahoo Finance, Swingfolio and Eurasia Business News (Dec 30 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 31)"
  }
 }

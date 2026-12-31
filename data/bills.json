@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:34:27-05:00",
+ "updated": "2026-12-31T06:34:17-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 13,
@@ -176,20 +176,20 @@
  },
  "news": [
   {
-   "h": "Good news on Moore and Kincaid",
-   "b": "Coach Joe Brady said Monday that tests on DJ Moore's knee and Dalton Kincaid's hip showed nothing of major concern. ESPN still lists both as questionable for Sunday."
+   "h": "Moore and Knox miss practice",
+   "b": "DJ Moore (knee) and Dawson Knox (ankle/knee) sat out Wednesday. Coach Joe Brady said Moore is day to day. Dalton Kincaid (hip) was limited."
   },
   {
-   "h": "Win Sunday and the No. 1 seed is theirs",
-   "b": "ESPN's Week 17 scenarios say the Bills lock up the top seed and home-field advantage with a win at Miami, or if Jacksonville loses to Washington on Saturday."
+   "h": "Six Bills make the Pro Bowl",
+   "b": "Josh Allen, James Cook, Dion Dawkins, O'Cyrus Torrence, Amani Hooker and Greg Rousseau were picked. It's the first time for Torrence, Hooker and Rousseau."
   },
   {
-   "h": "Bills add a tight end",
-   "b": "Buffalo signed 6-foot-7 Zach Davidson to the active roster Monday. Dalton Kincaid (hip) and Keleki Latu are both listed as questionable."
+   "h": "One step from the No. 1 seed",
+   "b": "The Bills lock up the AFC's top seed with a win or tie at Miami, or if Jacksonville loses or ties against Washington on Saturday."
   },
   {
-   "h": "Starters will play in Miami",
-   "b": "Brady said the Bills plan to play their starters Sunday against the 1-14 Dolphins."
+   "h": "Dolphins lose their quarterback",
+   "b": "Miami put Malik Willis on injured reserve Tuesday, and he needs core muscle surgery. Kyle McCord is expected to start Sunday."
   }
  ],
  "schedule": [
@@ -208,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, Heavy, The Buffalo News via ESPN (Dec 28-30)"
+ "source": "ESPN, NFL.com, Yahoo Sports, BVM Sports, Bleacher Report (Dec 30-31)"
 }
