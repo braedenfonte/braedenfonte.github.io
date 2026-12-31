@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Habit Runway · make your resolution stick</title>
+<meta name="description" content="Put your resolution on a calendar: the danger zone, the day it should lock in, your odds under three ways of handling a missed day, and a daily check-in that won't let you miss twice.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--spark:#fbbf24;--habit:#34d399;--quit:#f87171;--data:#7dd3fc;--back:#a78bfa;--paper:#0f1012}
+.spark{color:var(--spark)} .habit{color:var(--habit)} .quit{color:var(--quit)} .back{color:var(--back)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:26px auto 0;color:var(--mute);font-size:14.5px;display:grid;gap:10px}
+.how h3{color:var(--soft);font-size:17px}
+main{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+@media (min-width:980px){main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start} .plan{grid-column:2;grid-row:1/span 2}}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,26px);position:relative}
+.box::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--habit);opacity:.7}
+.tq{font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:40px;font-size:14.5px;padding:8px 14px;border-radius:6px}
+.seg .chip.on{background:var(--habit);border-color:var(--habit);color:#03241a}
+#rules .chip.on[data-r="aon"]{background:var(--quit);border-color:var(--quit);color:#2a0606}
+#rules .chip.on[data-r="small"]{background:var(--back);border-color:var(--back);color:#170b33}
+#rules .chip.on[data-r="base"]{background:var(--soft);border-color:var(--soft);color:#000}
+.field{display:grid;gap:16px}
+input[type=text],input[type=date]{width:100%;min-height:46px;border-radius:6px;border:1px solid var(--line);background:#0a0b0d;color:#fff;padding:0 14px;font:inherit;color-scheme:dark}
+.g2{gap:16px}
+.big{font-size:clamp(22px,3.6vw,34px);font-weight:750;letter-spacing:-.03em;line-height:1.15}
+.big b{font-weight:800}
+.runway{position:relative;height:58px;margin:18px 0 6px;border-radius:4px;background:repeating-linear-gradient(90deg,#1a1b20 0 2px,transparent 2px 100%) 0 0/calc(100%/12) 100%,#121317;overflow:hidden}
+.runway .dz{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(90deg,rgba(248,113,113,.35),rgba(248,113,113,.08))}
+.runway .lk{position:absolute;top:0;bottom:0;width:3px;background:var(--habit);box-shadow:0 0 18px var(--habit)}
+.runway .cl{position:absolute;top:50%;height:2px;left:0;right:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 14px,transparent 14px 28px)}
+.rlab{display:flex;justify-content:space-between;font:600 11px/1.2 var(--mono);color:var(--mute)}
+.odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.odds div{border-top:2px solid var(--line);padding-top:10px}
+.odds div.sel{border-top-color:currentColor}
+.odds .num{font-size:clamp(28px,5vw,44px)}
+#chart{width:100%;height:230px;display:block;margin-top:14px}
+.track{margin-top:4px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;max-width:400px}
+.days button{aspect-ratio:1;border-radius:5px;background:#16171b;border:1px solid transparent;font:600 11px/1 var(--mono);color:var(--mute);display:grid;place-items:center;position:relative;padding:0}
+.days button.dz{background:rgba(248,113,113,.09)}
+.days button.lk{border-color:var(--habit)}
+.days button.done{background:var(--habit);color:#03241a}
+.days button.small{background:var(--back);color:#170b33}
+.days button.miss{background:#2a1414;color:var(--quit)}
+.days button.today{outline:2px solid #fff;outline-offset:1px}
+.days button:disabled{opacity:.35;cursor:default}
+.days .wk{font:600 10px/1 var(--mono);color:var(--mute);grid-column:1/-1;margin-top:6px}
+.warn{display:none;margin-top:12px;padding:12px 14px;border-radius:6px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.4);color:#ddd3ff;font-size:15px}
+.warn.on{display:block}
+.meter{height:10px;border-radius:5px;background:#1b1c21;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--habit);width:0;transition:width .5s}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2026-12-31/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Thu 31 Dec 2026</p><h1>Habit <span class="habit">Runway</span></h1><p class="lead">Put your resolution on a calendar. See the danger zone, the day it should lock in, and your odds three ways. Then check in each day: it won't let you miss twice.</p></div>
+<main>
+ <section class="box field" id="setup">
+  <div><p class="tq">Your resolution</p><div class="seg" id="presets"></div></div>
+  <div><input type="text" id="name" maxlength="60" placeholder="Or type your own, e.g. Stretch 10 minutes"></div>
+  <div class="g2">
+   <div><p class="tq">It's a</p><div class="seg" id="kind"><button class="chip" data-k="do" type="button">Do</button><button class="chip" data-k="dont" type="button">Don't</button></div></div>
+   <div><p class="tq">How hard</p><div class="seg" id="hard"><button class="chip" data-h="easy" type="button">Easy</button><button class="chip" data-h="med" type="button">Medium</button><button class="chip" data-h="hard" type="button">Hard</button></div></div>
+  </div>
+  <div class="g2">
+   <div><p class="tq">How often</p><div class="seg" id="freq"><button class="chip" data-f="7" type="button">Daily</button><button class="chip" data-f="5" type="button">5× a week</button><button class="chip" data-f="3" type="button">3× a week</button></div></div>
+   <div><p class="tq">Start</p><input type="date" id="start"></div>
+  </div>
+  <div><p class="tq">After a missed day, I will</p><div class="seg" id="rules"><button class="chip" data-r="aon" type="button">Call it failed</button><button class="chip" data-r="base" type="button">Try again</button><button class="chip" data-r="small" type="button">Do a half-size version</button></div></div>
+  <div><p class="tq">My half-size version</p><input type="text" id="small" maxlength="60" placeholder="e.g. a 10-minute run"></div>
+ </section>
+
+ <section class="box plan" id="plan">
+  <p class="tq">The plan</p>
+  <p class="big" id="verdict"></p>
+  <div class="runway" id="runway"><div class="dz" id="dz"></div><div class="cl"></div><div class="lk" id="lk"></div></div>
+  <div class="rlab" id="rlab"></div>
+  <div class="odds" id="odds">
+   <div data-r="aon" class="quit"><p class="num" id="oA">0%</p><p class="small">one miss = failed</p></div>
+   <div data-r="base" style="color:var(--soft)"><p class="num" id="oB">0%</p><p class="small">try again</p></div>
+   <div data-r="small" class="back"><p class="num" id="oS">0%</p><p class="small">half-size comeback</p></div>
+  </div>
+  <p class="small" style="margin-top:8px">Chance you still have it one year from the start, from 4,000 simulated people like you.</p>
+  <canvas id="chart"></canvas>
+  <div class="legend"><span style="--c:var(--quit)">one miss = failed</span><span style="--c:var(--soft)">try again</span><span style="--c:var(--back)">half-size comeback</span><span style="--c:rgba(248,113,113,.35)">danger zone</span></div>
+ </section>
+
+ <section class="box track" id="trackBox">
+  <p class="tq">Check in · first 12 weeks</p>
+  <p class="small" id="tHint">Tap a day: done, then half-size, then missed, then clear.</p>
+  <div class="warn" id="warn"></div>
+  <div class="days" id="days"></div>
+  <div style="margin-top:14px"><div style="display:flex;justify-content:space-between" class="small"><span>How automatic it should feel</span><span id="autoP">0%</span></div><div class="meter"><i id="autoBar"></i></div></div>
+  <div class="row2"><span class="small" id="tally">0 done · streak 0</span><span class="row" style="gap:8px"><button class="btn ghost" id="reset" type="button">Start over</button><button class="btn" id="share" type="button">Share</button></span></div>
+ </section>
+</main>
+<div class="how">
+ <h3>How it works</h3>
+ <p>Each simulated person has motivation that starts high and halves about every 8.5 days, and a habit that grows with each repetition (typical: 66 repetitions to become automatic, from Lally et al. 2010, range 18 to 254). On any day they act if motivation plus habit, with day-to-day ups and downs, beats the effort it takes. Two misses in a row and they quit. Those settings were tuned so 100,000 people match a real study of New Year's resolvers (77% still going at 1 week, 55% at 1 month, 40% at 6 months, 19% at 2 years; Norcross &amp; Vangarelli).</p>
+ <p>"Half-size comeback" means the day after a miss takes half the effort. "Hard" stretches the habit time by 1.5×, "easy" shortens it to 0.6× (my assumption), and doing it 3 times a week instead of daily means the same 66 repetitions take more calendar days while motivation keeps fading on the calendar. Don't-goals scale the one-year odds by 47.1/54.7 and do-goals by 58.9/54.7, from a Stockholm study of 1,066 resolvers (Oscarsson et al. 2020). The danger zone is the stretch when more than 5% of people still going quit each week. It's a model: use it as a guide, not a promise. Everything is saved on this device only.</p>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const PRE=[["Run 20 minutes","do","hard",3,"a 10-minute run"],["Read 20 pages","do","easy",7,"read 5 pages"],["Lift weights","do","hard",3,"one set of each lift"],["Cook dinner at home","do","med",5,"a simple 10-minute meal"],["No phone in bed","dont","med",7,"phone out of reach for 10 min"],["Save $10 a day","do","easy",7,"save $3"],["Stop sugary drinks","dont","med",7,"swap just one drink"]];
+const KEY="habit-runway";
+const S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+const D0={name:PRE[1][0],kind:"do",hard:"easy",freq:7,start:"2027-01-01",rule:"small",small:PRE[1][4],log:{}};
+for(const k in D0)if(S[k]===undefined)S[k]=D0[k];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* model fitted in the brief */
+const P={mu:.7186,s:.5657,tau:12.33,H:1.708,sd:.394};
+const MED={easy:.6,med:1,hard:1.5};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function sim(){const N=4000,R=rng(11),gauss=()=>{let u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+ const per=S.freq,T=Math.ceil(365*per/7),mult=MED[S.hard];
+ const ppl=[];for(let i=0;i<N;i++){ppl.push({c:Math.log(20)/(66*mult*Math.exp(.675*gauss())),m0:Math.exp(P.mu+P.s*gauss()),noise:new Float32Array(0)})}
+ const noise=new Float32Array(N*T);for(let i=0;i<noise.length;i++)noise[i]=gauss()*P.sd;
+ const out={};
+ for(const rule of ["aon","base","small"]){const alive=new Uint8Array(N).fill(1),miss=new Uint8Array(N);const surv=new Float32Array(366);const qd=new Int16Array(N).fill(999);
+  for(let k=0;k<T;k++){const day=k*7/per;for(let i=0;i<N;i++){if(!alive[i])continue;const p=ppl[i];const Dv=p.m0*Math.exp(-day/P.tau)+P.H*(1-Math.exp(-p.c*k));
+    const thr=rule==="small"&&miss[i]?.5:1;if(Dv+noise[i*T+k]>thr)miss[i]=0;else{miss[i]++;if(miss[i]>=(rule==="aon"?1:2)){alive[i]=0;qd[i]=Math.floor(day)}}}}
+  for(let d=0;d<=365;d++){let n=0;for(let i=0;i<N;i++)if(qd[i]>d)n++;surv[d]=n/N}
+  out[rule]=surv}
+ /* do / don't adjustment so the one-year odds scale by the Stockholm ratio */
+ const f=S.kind==="dont"?47.1/54.7:58.9/54.7;
+ for(const r in out){const a=out[r],s365=Math.max(1e-4,a[365]);if(s365<.999&&s365>1e-3){const g=Math.log(Math.min(.999,s365*f))/Math.log(s365);for(let d=0;d<=365;d++)a[d]=Math.pow(Math.max(1e-6,a[d]),g)}}
+ /* danger zone: weeks where more than 5% of those left quit (usual rule) */
+ const b=out.base;let dz=0;for(let w=0;w<52;w++){const h=(b[w*7]-b[w*7+7])/Math.max(1e-6,b[w*7]);if(h>.05)dz=w+1;else if(w>2)break}
+ out.dz=Math.max(1,dz);out.lock=Math.round(66*mult*7/per);return out}
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const startDate=()=>{const p=(S.start||"2027-01-01").split("-").map(Number);return new Date(p[0],p[1]-1,p[2])};
+let RES=null;
+function chips(){
+ $("#presets").innerHTML=PRE.map((p,i)=>`<button class="chip${S.name===p[0]?" on":""}" data-i="${i}" type="button">${p[0]}</button>`).join("");
+ document.querySelectorAll("#kind .chip").forEach(b=>b.classList.toggle("on",b.dataset.k===S.kind));
+ document.querySelectorAll("#hard .chip").forEach(b=>b.classList.toggle("on",b.dataset.h===S.hard));
+ document.querySelectorAll("#freq .chip").forEach(b=>b.classList.toggle("on",+b.dataset.f===S.freq));
+ document.querySelectorAll("#rules .chip").forEach(b=>b.classList.toggle("on",b.dataset.r===S.rule));
+ document.querySelectorAll("#odds div").forEach(b=>b.classList.toggle("sel",b.dataset.r===S.rule));
+ if(document.activeElement!==$("#name"))$("#name").value=PRE.some(p=>p[0]===S.name)?"":S.name;
+ if(document.activeElement!==$("#small"))$("#small").value=S.small||"";
+ $("#start").value=S.start}
+function plan(){RES=sim();const st=startDate(),dzEnd=addD(st,RES.dz*7-1),lk=addD(st,RES.lock);
+ const pc=r=>Math.round(RES[r][365]*100);
+ $("#oA").textContent=pc("aon")+"%";$("#oB").textContent=pc("base")+"%";$("#oS").textContent=pc("small")+"%";
+ const nm=S.name||"Your resolution";
+ $("#verdict").innerHTML=`<span class="quit">Danger zone: ${fmt(st)} to ${fmt(dzEnd)}.</span> “${esc(nm)}” should feel automatic around <b class="habit">${fmt(lk)}</b>. With your rule, the odds of a full year are <b class="${S.rule==="aon"?"quit":S.rule==="small"?"back":""}">${pc(S.rule)}%</b>.`;
+ const span=Math.max(RES.lock+14,84);$("#dz").style.width=(RES.dz*7/span*100)+"%";$("#lk").style.left=(RES.lock/span*100)+"%";
+ $("#rlab").innerHTML=`<span>${fmt(st)}</span><span class="habit">lock-in ${fmt(lk)}</span><span>${fmt(addD(st,span))}</span>`;
+ drawChart();days()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let anim=0;
+function drawChart(){const c=$("#chart"),dpr=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+ const m={l:34,r:8,t:10,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,X=d=>m.l+pw*d/365,Y=v=>m.t+ph-ph*v;const t0=performance.now();cancelAnimationFrame(anim);
+ const COL={aon:"#f87171",base:"#c8cbd2",small:"#a78bfa"};
+ const frame=()=>{const k=Math.min(1,(performance.now()-t0)/1100);const e=1-Math.pow(1-k,3);g.clearRect(0,0,w,h);
+  g.fillStyle="rgba(248,113,113,.12)";g.fillRect(X(0),m.t,X(RES.dz*7)-X(0),ph);
+  g.font="600 10px JetBrains Mono";g.fillStyle="#8d919b";g.textAlign="right";[0,.5,1].forEach(v=>{g.fillStyle="rgba(255,255,255,.08)";g.fillRect(m.l,Y(v),pw,1);g.fillStyle="#8d919b";g.fillText(Math.round(v*100)+"%",m.l-5,Y(v)+4)});
+  g.textAlign="center";[[0,"start"],[91,"3 mo"],[182,"6 mo"],[273,"9 mo"],[365,"1 yr"]].forEach(([d,n])=>g.fillText(n,Math.min(w-14,Math.max(m.l+12,X(d))),h-4));
+  g.fillStyle="#34d399";g.fillRect(X(RES.lock)-1,m.t,2,ph);
+  ["aon","base","small"].forEach(r=>{const a=RES[r];g.strokeStyle=COL[r];g.lineWidth=r===S.rule?3:1.5;g.globalAlpha=r===S.rule?1:.55;g.beginPath();for(let d=0;d<=365*e;d++){d?g.lineTo(X(d),Y(a[d])):g.moveTo(X(d),Y(a[d]))}g.stroke();g.globalAlpha=1});
+  g.lineWidth=1;if(k<1)anim=requestAnimationFrame(frame)};frame()}
+/* tracker */
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const keyOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function days(){const st=startDate(),tk=todayKey();let html="";const per=S.freq;
+ for(let i=0;i<84;i++){if(i%7===0)html+=`<span class="wk">Week ${i/7+1}</span>`;const d=addD(st,i),k=keyOf(d),v=S.log[k]||"";
+  const fut=k>tk;const cls=[v,i<RES.dz*7?"dz":"",i===RES.lock?"lk":"",k===tk?"today":""].filter(Boolean).join(" ");
+  html+=`<button type="button" data-k="${k}" class="${cls}" ${fut?"disabled":""} title="${fmt(d)}">${v==="done"?"✓":v==="small"?"½":v==="miss"?"×":d.getDate()}</button>`}
+ $("#days").innerHTML=html;
+ let done=0,streak=0,run=0,reps=0;const ks=[];for(let i=0;i<84;i++){const k=keyOf(addD(st,i));if(k>tk)break;ks.push(k)}
+ ks.forEach(k=>{const v=S.log[k];if(v==="done"||v==="small"){done++;reps++;run++}else if(v==="miss"){run=0}});streak=run;
+ $("#tally").textContent=`${done} done · streak ${streak}`;
+ const c=Math.log(20)/(66*MED[S.hard]);const a=Math.round((1-Math.exp(-c*reps))*100);$("#autoP").textContent=a+"%";$("#autoBar").style.width=a+"%";
+ const y=keyOf(addD(new Date(),-1)),y2=keyOf(addD(new Date(),-2));const w=$("#warn");
+ if(st>new Date()){$("#tHint").textContent=`Starts ${fmt(st)}. Days unlock as they arrive. Tap: done, half-size, missed, clear.`}else $("#tHint").textContent="Tap a day: done, then half-size, then missed, then clear.";
+ if(S.log[y]==="miss"&&S.log[y2]==="miss"){w.className="warn on";w.textContent="Two misses in a row. This is the moment most people quit. Restart today with the half-size version: "+(S.small||"a smaller version")+"."}
+ else if(S.log[y]==="miss"&&S.log[tk]!=="done"&&S.log[tk]!=="small"){w.className="warn on";w.textContent="Yesterday was a miss. Don't miss twice: today, just do "+(S.small||"a half-size version")+"."}
+ else w.className="warn"}
+$("#days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.k,o=["","done","small","miss"];const v=S.log[k]||"";S.log[k]=o[(o.indexOf(v)+1)%4];if(!S.log[k])delete S.log[k];save();days()});
+$("#presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const p=PRE[+b.dataset.i];S.name=p[0];S.kind=p[1];S.hard=p[2];S.freq=p[3];S.small=p[4];save();chips();plan()});
+$("#kind").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.kind=b.dataset.k;save();chips();plan()});
+$("#hard").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.hard=b.dataset.h;save();chips();plan()});
+$("#freq").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.freq=+b.dataset.f;save();chips();plan()});
+$("#rules").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.rule=b.dataset.r;save();chips();plan()});
+let tm=0;$("#name").addEventListener("input",e=>{S.name=e.target.value.trim()||PRE[0][0];save();clearTimeout(tm);tm=setTimeout(()=>{chips();plan()},300)});
+$("#small").addEventListener("input",e=>{S.small=e.target.value.trim();save();days()});
+$("#start").addEventListener("change",e=>{if(e.target.value){S.start=e.target.value;save();plan()}});
+$("#reset").addEventListener("click",()=>{if(Object.keys(S.log).length&&!confirm("Clear your check-ins and settings?"))return;Object.assign(S,JSON.parse(JSON.stringify(D0)));save();chips();plan()});
+$("#share").addEventListener("click",async()=>{const st=startDate();const txt=`My resolution: ${S.name}. Danger zone until ${fmt(addD(st,RES.dz*7-1))}, should lock in around ${fmt(addD(st,RES.lock))}. Odds of a full year: ${Math.round(RES[S.rule][365]*100)}% with my rule (${Math.round(RES.base[365]*100)}% the usual way). ${location.origin}/present/tools/habit-runway/`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied";setTimeout(()=>$("#share").textContent="Share",1500)}catch(e){}});
+addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(drawChart,150)});
+chips();plan();
+})();
+</script>
+</body>
+</html>

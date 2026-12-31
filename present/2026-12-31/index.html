@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Make It to March · Daily Brief</title>
+<meta name="description" content="Most New Year's resolutions die in January. When they die, why the first five weeks are the danger zone, and the one rule that more than doubles the odds in a 100,000-person simulation.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: amber = motivation, green = habit, red = quitting, blue = real studies, violet = the comeback rule */
+:root{--spark:#fbbf24;--habit:#34d399;--quit:#f87171;--data:#7dd3fc;--back:#a78bfa}
+.spark{color:var(--spark)} .habit{color:var(--habit)} .quit{color:var(--quit)} .data{color:var(--data)} .back{color:var(--back)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--habit);color:#03241a;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#03241a;color:var(--habit);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Make it to March",sub:"Most New Year's resolutions die in January. When they die, why, and the one rule that more than doubles the odds.",date:"Thu 31 Dec 2026",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Tonight, millions of people will make a New Year's resolution, and most will quit before February. Today I'll show you when resolutions die, why the first five weeks are the danger zone, and one simple rule that more than doubles the odds in my model.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · New Year's resolutions</p>
+ <h1 class="rv" style="--d:1">Make it to <span class="habit glow">March.</span></h1>
+ <p class="lead rv" style="--d:2">Most resolutions die in January. When they die, why, and the one rule that more than doubles the odds.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[study]] In a classic study, psychologists followed two hundred people who made New Year's resolutions. [[week]] After one week, seventy-seven percent were still going. [[month]] After one month, fifty-five percent. [[two]] After two years, just nineteen percent. That's fewer than one in five.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · Norcross &amp; Vangarelli, 200 resolvers</p>
+ <h2 class="rv" style="--d:1">Fewer than <span class="quit">1 in 5</span> last two years.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvPeople"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="week"><p class="num data" id="n2a">0</p><p class="small">still going<br>after 1 week</p></div>
+  <div class="rv" data-cue="month"><p class="num data" id="n2b">0</p><p class="small">after<br>1 month</p></div>
+  <div class="rv" data-cue="two"><p class="num quit" id="n2c">0</p><p class="small">after<br>2 years</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. Think of a two-stage rocket. [[boost]] The first stage is motivation. It burns hot on January first and fades fast. [[habit]] The second stage is habit. It starts weak and builds slowly. [[gap]] If the first stage burns out before the second one takes over, the rocket falls. That gap is where resolutions die.">
+<div class="wrap">
+ <p class="kick rv">The intuition · a two-stage rocket</p>
+ <h2 class="rv" style="--d:1"><span class="spark">Motivation</span> fades before <span class="habit">habit</span> builds.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRocket"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="boost"><p class="num spark" id="n3a">0</p><p class="small">days for motivation<br>to halve</p></div>
+  <div class="rv" data-cue="habit"><p class="num habit" id="n3b">0</p><p class="small">days for a typical<br>habit to set</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I modeled it"
+ data-say="Here's how I modeled it. [[data]] First, real dropout numbers from two studies of resolutions. [[habit]] Second, a habit curve from a London study of ninety-six people. For the typical person, a new daily habit took sixty-six days to become automatic. [[sim]] Third, I simulated one hundred thousand resolvers day by day, and tuned the model until it matched the real dropout.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1"><span class="data">Real dropout.</span> <span class="habit">A habit curve.</span> 100,000 people.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="habit"><p class="num habit" id="n4a">0</p><p class="small">people in the<br>habit study</p></div>
+  <div class="rv" data-cue="sim"><p class="num" id="n4b">0</p><p class="small">simulated<br>resolvers</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Danger is early"
+ data-say="Bottom line first, sir. The danger is front-loaded. [[fit]] My model lands within five points of the real study at every checkpoint. [[week]] In week one, about one in five people quit. [[late]] By week twenty, it's fewer than one in a hundred a week. [[half]] More than half of all the quitting over two years happens in January.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · 100,000 simulated resolvers vs the real study</p>
+ <h2 class="rv" style="--d:1">Most quitting happens <span class="quit">in January.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvFit"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="week"><p class="num quit" id="n5a">0</p><p class="small">quit in<br>week 1</p></div>
+  <div class="rv" data-cue="late"><p class="num" id="n5b" style="color:var(--soft)">0</p><p class="small">quit per week<br>by week 20</p></div>
+  <div class="rv" data-cue="half"><p class="num quit" id="n5c">0</p><p class="small">of all quitting<br>is in January</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Odds climb"
+ data-say="Second, every week you survive improves your odds. [[start]] On January first, the chance of lasting a full year is about thirty-one percent. [[feb]] Still going on February first? It jumps to fifty-six percent. [[march]] Still going after sixty-six days, in early March, it's sixty-seven percent. In the real study too, the two-year rate nearly doubles for people who get through January.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · chance of lasting a full year, by how far you've come</p>
+ <h2 class="rv" style="--d:1">Get to March and the odds <span class="habit">flip.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvOdds"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="start"><p class="num quit" id="n6a">0</p><p class="small">on<br>January 1</p></div>
+  <div class="rv" data-cue="feb"><p class="num spark" id="n6b">0</p><p class="small">still going<br>February 1</p></div>
+  <div class="rv" data-cue="march"><p class="num habit" id="n6c">0</p><p class="small">still going<br>at day 66</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Never miss twice"
+ data-say="Third, how you treat a missed day matters most. [[aon]] If one miss means you've failed, the model says almost nobody lasts to summer. [[normal]] The usual pattern, quitting after two misses in a row, keeps thirty-one percent for a year. [[comeback]] But if, the day after a miss, you do a half-size version, a ten-minute run instead of twenty, the one-year rate climbs to seventy-three percent.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · same 100,000 people, three ways to handle a miss</p>
+ <h2 class="rv" style="--d:1">Never miss <span class="back">twice.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRules"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="aon"><p class="num quit" id="n7a">0</p><p class="small">all-or-nothing<br>at 6 months</p></div>
+  <div class="rv" data-cue="normal"><p class="num" id="n7b" style="color:var(--soft)">0</p><p class="small">usual,<br>at 1 year</p></div>
+  <div class="rv" data-cue="comeback"><p class="num back" id="n7c">0</p><p class="small">half-size comeback<br>at 1 year</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Do, not don't"
+ data-say="Fourth, phrase it as something to do. [[study]] A Swedish study followed one thousand sixty-six resolvers for a year. [[do]] Fifty-nine percent with a do-goal, like eat more fruit, succeeded. [[dont]] Only forty-seven percent with a don't-goal, like stop eating sweets. [[test]] I rebuilt the counts and ran a chi-square test. Luck alone makes a gap that big about two times in a thousand.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · Oscarsson et al. 2020, Stockholm, one year</p>
+ <h2 class="rv" style="--d:1">"Do" beats <span class="quit">"don't."</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvDo"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="do"><p class="num habit" id="n8a">0</p><p class="small">succeeded with<br>a do-goal</p></div>
+  <div class="rv" data-cue="dont"><p class="num quit" id="n8b">0</p><p class="small">with a<br>don't-goal</p></div>
+  <div class="rv" data-cue="test"><p class="num data" id="n8c">0</p><p class="small">in 1,000:<br>a gap this big by luck</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[self]] Success in these studies is self-reported, and the classic sample is only two hundred people from the nineteen eighties. [[model]] The comeback effect comes from my model. The direction matches the research, but the exact size is a model estimate. [[range]] And habits vary a lot. In the London study, they took anywhere from eighteen to two hundred fifty-four days.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What to keep in mind</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="self"><h3>Self-reported</h3><canvas class="mini" id="mn1"></canvas><p class="mute">People judge their own success. The classic study is 200 people from the 1980s.</p></div>
+  <div class="card rv" data-cue="model"><h3>A model, not a trial</h3><canvas class="mini" id="mn2"></canvas><p class="mute">The comeback rule's direction fits the research. Its exact size is my model's estimate.</p></div>
+  <div class="card rv" data-cue="range"><h3>Habits vary</h3><canvas class="mini" id="mn3"></canvas><p class="mute">18 to 254 days in the London study. Harder habits take longer than drinking water.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Expect the hardest part to be the first five weeks. [[b2]] Aim for day sixty-six, in early March, when the habit should start carrying you. [[b3]] And never miss twice. The day after a miss, do a small version, and phrase the goal as something to do.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Survive January. <span class="back glow">Never miss twice.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>The <b class="quit">first five weeks</b> are the danger zone.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Aim for <b class="habit">day 66</b>, early March.</span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>After a miss, <b class="back">do a small version.</b> Make it a "do."</span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Habit Runway. [[pick]] Pick a resolution or type your own, and say how hard it is. [[runway]] It marks the danger zone on your calendar, the day your habit should lock in, and your odds under each rule. [[track]] Then check off each day, and it warns you before a second miss. [[btn]] That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Habit <span class="habit">Runway.</span></h2>
+ <p class="lead rv" style="--d:2">Your resolution on a calendar: the danger zone, the day it should lock in, your odds, and a daily check-in that won't let you miss twice.</p>
+ <canvas id="cvTool" class="rv" data-cue="pick"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/habit-runway/"><span>Open Habit Runway</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Norcross &amp; Vangarelli, "The resolution solution," Journal of Substance Abuse, 1988-89 (200 resolvers: 77% at 1 week, 55% at 1 month, 40% at 6 months, 19% at 2 years; 53% of successes slipped). Lally et al., "How are habits formed," European Journal of Social Psychology, 2010 (96 people; 66 days typical, 18-254). Oscarsson et al., PLOS ONE, 2020 (1,066 people; approach 58.9% vs avoidance 47.1%). 100,000-person simulation, fit and chi-square: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={spark:"#fbbf24",habit:"#34d399",quit:"#f87171",data:"#7dd3fc",back:"#a78bfa",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const pill=(g,s,x,y,c,al="left")=>{const tw=g.measureText(s).width+12;const x0=al==="right"?x-tw:al==="center"?x-tw/2:x;g.fillStyle="rgba(5,5,6,.85)";rr(g,x0,y-13,tw,18,9);g.fill();T(g,s,x0+6,y,c)};
+const path=(g,pts,c,lw=2)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.lineWidth=1};
+/* my 100,000-person simulation: % still going, every 7 days from day 0 to 728 */
+const CV={"base":[100.0,81.6,71.4,62.8,56.5,52.3,49.8,48.1,46.8,46.0,45.3,44.7,44.1,43.7,43.2,42.8,42.4,42.0,41.6,41.1,40.8,40.4,40.1,39.7,39.3,39.0,38.6,38.3,37.9,37.6,37.2,36.9,36.5,36.2,35.9,35.5,35.3,34.9,34.6,34.3,34.0,33.7,33.5,33.2,32.9,32.6,32.3,32.0,31.7,31.4,31.1,30.9,30.6,30.3,30.1,29.8,29.6,29.3,29.1,28.8,28.6,28.3,28.1,27.9,27.6,27.4,27.1,26.9,26.7,26.4,26.2,25.9,25.7,25.5,25.3,25.0,24.8,24.6,24.4,24.1,23.9,23.7,23.5,23.3,23.1,22.9,22.7,22.5,22.3,22.1,21.9,21.7,21.5,21.3,21.1,20.9,20.8,20.6,20.4,20.2,20.1,19.9,19.7,19.6,19.4],"aon":[100,62.3,47.2,35.7,27.5,21.6,17.2,13.6,10.6,8.2,6.4,5.0,3.9,3.0,2.3,1.8,1.4,1.1,0.8,0.7,0.5,0.4,0.3,0.2,0.2,0.2,0.1,0.1,0.1,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"small":[100.0,93.5,88.8,84.3,80.5,77.8,76.2,75.3,74.7,74.3,74.1,73.9,73.9,73.8,73.7,73.7,73.7,73.6,73.6,73.6,73.6,73.5,73.5,73.5,73.5,73.5,73.4,73.4,73.4,73.4,73.3,73.3,73.3,73.3,73.3,73.3,73.2,73.2,73.2,73.2,73.1,73.1,73.1,73.1,73.0,73.0,73.0,73.0,73.0,72.9,72.9,72.9,72.8]};
+const at=(arr,d)=>{const i=Math.min(arr.length-2,Math.floor(d/7)),q=cl(d/7-i);return arr[i]+(arr[i+1]-arr[i])*q};
+const REAL=[[7,77],[30,55],[182,40],[730,19]];
+
+/* title + end: New Year sparks that rise and fade (motivation) while green day-dots stay lit (habit) */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);
+ const P=Array.from({length:70},()=>({x:R(),o:R(),v:.5+R()*.8,z:.5+R()}));const D=Array.from({length:42},(_,i)=>({x:R(),y:.55+R()*.4,o:R()}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  P.forEach(p=>{const k=reduce?.5:((t*.09*p.v+p.o)%1);const y=h*(1-k)-10,x=p.x*w+Math.sin(k*6+p.o*9)*16;g.globalAlpha=(calm?.18:.32)*(1-k)*p.z;dot(g,x,y,1.4+p.z*1.6,COL.spark)});
+  D.forEach(d=>{const k=reduce?1:cl((t*.05+d.o)%1.6);g.globalAlpha=(calm?.08:.12)*cl(k*3);dot(g,d.x*w,d.y*h,3,COL.habit)});g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: 200 resolvers as dots; they go dark as time passes */
+(function(){const c=$("#cvPeople"),s=c.closest(".slide"),R=rng(21);
+ const order=Array.from({length:200},(_,i)=>({i,r:R()})).sort((a,b)=>a.r-b.r).map(o=>o.i);const rank=new Array(200);order.forEach((p,k)=>rank[p]=k);
+ const st=steps("s02",["study","week","month","two"],{week(){count($("#n2a"),77,{dur:1100,suf:"%"})},month(){count($("#n2b"),55,{dur:1100,suf:"%"})},two(){count($("#n2c"),19,{dur:1100,suf:"%"})},enter(){zero("#n2a","#n2b","#n2c")}});
+ let shown=100;
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  const tgt=st.two>=0?19:st.month>=0?55:st.week>=0?77:100;shown+=(tgt-shown)*(reduce?1:.06);
+  const cols=w<520?20:25,rows=200/cols,top=22,cs=Math.min((w-8)/cols,(h-top-30)/rows),x0=(w-cs*cols)/2;
+  const lab=st.two>=0?"after 2 years":st.month>=0?"after 1 month":st.week>=0?"after 1 week":"January 1";
+  F(g,10.5,700);T(g,"200 people who made a resolution · "+lab,x0,12,COL.soft);
+  const k=prog(st.study,1600);
+  for(let i=0;i<200;i++){const r=Math.floor(i/cols),q=i%cols;const x=x0+q*cs+cs/2,y=top+r*cs+cs/2;const vis=cl(k*200/12-(r*cols+q)/12);if(vis<=0)continue;
+   const alive=rank[i]<shown*2;g.globalAlpha=vis;dot(g,x,y,cs*.33,alive?COL.data:"#2a2c33");if(alive&&st.study>=0&&!reduce){g.globalAlpha=vis*.18;dot(g,x,y,cs*.48,COL.data)}g.globalAlpha=1}
+  /* timeline */
+  const ty=top+rows*cs+16,tw=cs*cols;line(g,x0,ty,x0+tw,ty,COL.grid,2);
+  const marks=[["Jan 1",0],["1 wk",.12],["1 mo",.3],["2 yrs",1]];F(g,9,700);
+  marks.forEach(([n,f],j)=>{const on=[st.study,st.week,st.month,st.two][j]>=0;dot(g,x0+tw*f,ty,on?4:2.5,on?COL.data:COL.lab);T(g,n,cl(x0+tw*f,x0+14,x0+tw-16),ty+13,on?COL.soft:COL.lab,"center")});
+ })})();
+
+/* s03: the rocket — motivation fades, habit builds, their sum dips under the bar */
+(function(){const c=$("#cvRocket"),s=c.closest(".slide");
+ const m0=1.3,tau=12.3,H=1.4,c95=Math.log(20)/90;const M=t=>m0*Math.exp(-t/tau),A=t=>H*(1-Math.exp(-c95*t));
+ const st=steps("s03",["boost","habit","gap"],{boost(){count($("#n3a"),8.5,{dur:1100,dec:1})},habit(){count($("#n3b"),66,{dur:1100})},enter(){zero("#n3a","#n3b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:10,r:10,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,D=120,X=d=>m.l+pw*d/D,Y=v=>m.t+ph-ph*v/1.6;
+  F(g,10.5,700);T(g,"one example person · drive to do it, day by day",m.l,12,COL.soft);
+  line(g,m.l,Y(1),m.l+pw,Y(1),"rgba(255,255,255,.35)",1.2,[5,4]);F(g,9.5,700);T(g,"effort it takes",m.l+pw,Y(1)+14,COL.lab,"right");
+  F(g,9);[0,30,60,90,120].forEach(d=>T(g,d?"day "+d:"Jan 1",X(d),h-4,COL.lab,d?"center":"left"));
+  const curve=(fn,k,col,lw)=>{const pts=[];for(let d=0;d<=D*k;d+=1)pts.push([X(d),Y(fn(d))]);if(pts.length>1)path(g,pts,col,lw)};
+  if(st.gap>=0){const kk=prog(st.gap,1600);g.fillStyle="rgba(248,113,113,.18)";g.beginPath();let first=true;
+   for(let d=0;d<=D;d+=1){const v=M(d)+A(d);if(v<1){if(first){g.moveTo(X(d),Y(1));first=false}g.lineTo(X(d),Y(v))}}
+   for(let d=D;d>=0;d-=1){const v=M(d)+A(d);if(v<1)g.lineTo(X(d),Y(1))}g.globalAlpha=kk;g.fill();g.globalAlpha=1;
+   curve(d=>M(d)+A(d),kk,"#fff",2.2);if(kk>.8){F(g,10,800);pill(g,"the gap: quitting zone",X(22),Y(.78)+16,COL.quit,"center")}}
+  if(st.boost>=0){const kk=prog(st.boost,1500,ease.inOut);curve(M,kk,COL.spark,2.4);
+   if(!reduce&&kk<1){const d=D*kk;for(let i=0;i<6;i++){const a=t*7+i;dot(g,X(d)-4-i*3,Y(M(d))+Math.sin(a)*3,2.4-i*.3,COL.spark)}}
+   F(g,10,800);pill(g,"motivation",X(3),Y(M(3))-6,COL.spark)}
+  if(st.habit>=0){const kk=prog(st.habit,1800,ease.inOut);curve(A,kk,COL.habit,2.4);if(kk>.6){F(g,10,800);pill(g,"habit",X(98),Y(A(98))-10,COL.habit,"center")}}
+ })})();
+
+/* s04: three panels — data points, habit curve band, a crowd being simulated */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide"),R=rng(5);
+ const crowd=Array.from({length:150},()=>({x:R(),y:R(),q:R()}));
+ const st=steps("s04",["data","habit","sim"],{habit(){count($("#n4a"),96,{dur:1000})},sim(){count($("#n4b"),100000,{dur:1600})},enter(){zero("#n4a","#n4b")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=(w-24)/3,top=24,bh=h-top-10;
+  ["1 · real dropout","2 · habit curve","3 · simulate"].forEach((n,i)=>{const on=[st.data,st.habit,st.sim][i]>=0;F(g,Math.min(10.5,cw/10),800);T(g,n,8+i*(cw+4)+cw/2,14,on?COL.soft:"#4a4d55","center");g.strokeStyle=on?"#3a3d45":"#1f2026";rr(g,8+i*(cw+4),top,cw,bh,10);g.stroke()});
+  const px=i=>8+i*(cw+4);
+  if(st.data>=0){const k=prog(st.data,1600),x0=px(0)+10,pw=cw-20,y0=top+14,ph=bh-30,X=d=>x0+pw*Math.sqrt(d/730),Y=v=>y0+ph-ph*v/100;
+   line(g,x0,Y(0),x0+pw,Y(0),COL.grid);dot(g,X(0),Y(100),3.5,COL.data);
+   REAL.forEach(([d,v],i)=>{if(k>i/4){dot(g,X(d),Y(v),4.2,COL.data);F(g,Math.min(9,cw/14),700);T(g,v+"%",X(d)+(i===3?-6:6),Y(v)-7,COL.data,i===3?"right":"left")}});
+   F(g,Math.min(8.5,cw/15),600);T(g,"Jan",x0,Y(0)+12,COL.lab);T(g,"2 yrs",x0+pw,Y(0)+12,COL.lab,"right")}
+  if(st.habit>=0){const k=prog(st.habit,1800,ease.inOut),x0=px(1)+10,pw=cw-20,y0=top+14,ph=bh-30,X=d=>x0+pw*d/200,Y=v=>y0+ph-ph*v;
+   [[18,"rgba(52,211,153,.25)"],[254,"rgba(52,211,153,.25)"],[66,COL.habit]].forEach(([T95,col],j)=>{const cc=Math.log(20)/T95;const pts=[];for(let d=0;d<=200*k;d+=2)pts.push([X(d),Y(1-Math.exp(-cc*d))]);if(pts.length>1)path(g,pts,col,j===2?2.4:1.4)});
+   if(k>.5){const x=X(66),y=Y(.95);dot(g,x,y,4,COL.habit);F(g,Math.min(9,cw/14),800);pill(g,"66 days",x+6,y+18,COL.habit)}
+   F(g,Math.min(8.5,cw/15),600);T(g,"automatic →",x0,y0+4,COL.lab)}
+  if(st.sim>=0){const k=prog(st.sim,2600),x0=px(2)+8,pw=cw-16,y0=top+10,ph=bh-24;const day=k*365;
+   crowd.forEach(p=>{const alive=p.q*100<at(CV.base,day);const x=x0+p.x*pw,y=y0+p.y*ph;dot(g,x,y,2.3,alive?(day>66&&p.q*100<at(CV.base,365)?COL.habit:COL.spark):"#2a2c33")});
+   F(g,Math.min(9,cw/14),800);pill(g,"day "+Math.round(day),x0+pw/2,y0+ph-4,COL.soft,"center")}
+ })})();
+
+/* s05: survival curve vs the real study, with weekly quitting bars */
+(function(){const c=$("#cvFit"),s=c.closest(".slide");
+ const st=steps("s05",["fit","week","late","half"],{week(){count($("#n5a"),18,{dur:1000,suf:"%"})},late(){count($("#n5b"),0.9,{dur:1000,dec:1,suf:"%"})},half(){count($("#n5c"),56,{dur:1100,suf:"%"})},enter(){zero("#n5a","#n5b","#n5c")}});
+ const WK=[];for(let i=0;i<26;i++)WK.push((CV.base[i]-CV.base[i+1])/CV.base[i]*100);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:30,r:10,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b;
+  const X=d=>m.l+pw*Math.sqrt(d/730),Y=v=>m.t+ph-ph*v/100;
+  F(g,10.5,700);T(g,"% still going · model line, real study dots",4,12,COL.soft);
+  F(g,9);[0,50,100].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,v+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  [["Jan",0],["Feb",31],["6 mo",182],["1 yr",365],["2 yrs",730]].forEach(([n,d])=>T(g,n,X(d),h-4,COL.lab,d===730?"right":d?"center":"left"));
+  /* weekly quit bars, first 26 weeks */
+  if(st.week>=0){const k=prog(st.week,1500);for(let i=0;i<26;i++){const x0=X(i*7),x1=X(i*7+7),hh=ph*.55*WK[i]/20*cl(k*26-i);const lt=st.late>=0&&i===19;
+   g.fillStyle=lt?COL.soft:i<5?"rgba(248,113,113,.75)":"rgba(248,113,113,.35)";rr(g,x0+.5,Y(0)-hh,Math.max(1,x1-x0-1),hh,1.5);g.fill()}
+   F(g,9.5,800);if(k>.6)pill(g,"week 1: 18% quit",X(7)+4,Y(0)-ph*.55*WK[0]/20-6,COL.quit)}
+  if(st.late>=0){const x=X(19*7+3);F(g,9.5,800);pill(g,"week 20: 0.9%",x,Y(0)-28,COL.soft,"center")}
+  if(st.half>=0){const kk=prog(st.half,900);g.globalAlpha=.12*kk;g.fillStyle=COL.quit;g.fillRect(X(0),m.t,X(31)-X(0),ph);g.globalAlpha=1;F(g,9.5,800);if(kk>.7)pill(g,"January",X(15),m.t+12,COL.quit,"center")}
+  const k=st.fit>=0?prog(st.fit,2200,ease.inOut):0;const pts=[];for(let d=0;d<=730*k;d+=2)pts.push([X(d),Y(at(CV.base,d))]);if(pts.length>1)path(g,pts,COL.soft,2.4);
+  REAL.forEach(([d,v])=>{if(k>Math.sqrt(d/730)-.02){dot(g,X(d),Y(v),5,COL.data);dot(g,X(d),Y(v),2,"#050506")}});
+  if(k>.98){F(g,9.5,800);pill(g,w<520?"real 77·55·40·19 · model 82·55·39·19":"real: 77 · 55 · 40 · 19   model: 82 · 55 · 39 · 19",m.l+pw,Y(6),COL.data,"right")}
+ })})();
+
+/* s06: odds of lasting a year, from three starting points */
+(function(){const c=$("#cvOdds"),s=c.closest(".slide");
+ const st=steps("s06",["start","feb","march"],{start(){count($("#n6a"),31,{dur:1100,suf:"%"})},feb(){count($("#n6b"),56,{dur:1100,suf:"%"})},march(){count($("#n6c"),67,{dur:1100,suf:"%"})},enter(){zero("#n6a","#n6b","#n6c")}});
+ const B=[["Jan 1",30.6,COL.quit],["Feb 1",56.2,COL.spark],["day 66",67.0,COL.habit]];
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=24,bot=22,ph=h-top-bot,cw=w/3,Y=v=>top+ph-ph*v/100;
+  F(g,10.5,700);T(g,"chance you still have it a year after you started",4,12,COL.soft);
+  line(g,6,Y(50),w-6,Y(50),"rgba(255,255,255,.18)",1,[4,4]);F(g,9);T(g,"50%",2,Y(50)-4,COL.lab);
+  B.forEach(([n,v,col],i)=>{const on=[st.start,st.feb,st.march][i];const k=prog(on,1500,ease.inOut);const bw=Math.min(cw*.5,110),x=cw*i+cw/2-bw/2;
+   g.fillStyle="#15161a";rr(g,x,top+6,bw,ph-6,10);g.fill();
+   /* 100 people in the tube; the share who make it light up */
+   const cols=5,rows=20,cs=Math.min(bw/cols,(ph-14)/rows);const gx=x+(bw-cs*cols)/2;
+   for(let j=0;j<100;j++){const r=Math.floor(j/cols),q=j%cols;const lit=j<v*k;dot(g,gx+q*cs+cs/2,top+ph-4-r*cs-cs/2,cs*.32,lit?col:"#24262c")}
+   F(g,10,800);T(g,n,x+bw/2,h-6,on>=0?COL.soft:COL.lab,"center");
+   if(k>.9){F(g,12,800);pill(g,Math.round(v)+"%",x+bw/2,Y(v)-6,col,"center")}});
+  if(st.march>=0&&prog(st.march,2200)>.95){F(g,9.5,800);pill(g,"real study, 2 yrs: 19% → 35% once past January",w/2,Y(90),COL.data,"center")}
+ })})();
+
+/* s07: three rules race through the year */
+(function(){const c=$("#cvRules"),s=c.closest(".slide");
+ const st=steps("s07",["aon","normal","comeback"],{aon(){count($("#n7a"),0,{dur:600,suf:"%"})},normal(){count($("#n7b"),31,{dur:1100,suf:"%"})},comeback(){count($("#n7c"),73,{dur:1100,suf:"%"})},enter(){zero("#n7a","#n7b","#n7c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:30,r:12,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,X=d=>m.l+pw*d/364,Y=v=>m.t+ph-ph*v/100;
+  F(g,10.5,700);T(g,"% still going through the year",4,12,COL.soft);
+  F(g,9);[0,50,100].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,v+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  ["Jan","Apr","Jul","Oct","Dec"].forEach((n,i)=>T(g,n,X([0,90,181,273,364][i]),h-4,COL.lab,i?(i===4?"right":"center"):"left"));
+  const race=(key,t0,col,lab,dy)=>{if(t0<0)return;const k=prog(t0,2400,ease.inOut),pts=[];const arr=CV[key];for(let d=0;d<=364*k;d+=2)pts.push([X(d),Y(at(arr,d))]);if(pts.length>1)path(g,pts,col,2.6);
+   const d=364*k,v=at(arr,d);dot(g,X(d),Y(v),4.5,col);if(!reduce&&k<1){g.globalAlpha=.3;dot(g,X(d),Y(v),9,col);g.globalAlpha=1}
+   F(g,9.5,800);if(k>.95)pill(g,lab,X(364)-4,Y(v)+dy,col,"right")};
+  race("aon",st.aon,COL.quit,"one miss = quit",-8);race("base",st.normal,COL.soft,"usual: quit after 2 misses · 31%",-8);race("small",st.comeback,COL.back,"half-size comeback · 73%",-8);
+  if(st.aon>=0&&prog(st.aon,2400)>.9){F(g,9.5,800);pill(g,"gone by summer",X(150),Y(10),COL.quit,"center")}
+ })})();
+
+/* s08: two waffles of 100 — do vs don't */
+(function(){const c=$("#cvDo"),s=c.closest(".slide");
+ const st=steps("s08",["study","do","dont","test"],{do(){count($("#n8a"),59,{dur:1100,suf:"%"})},dont(){count($("#n8b"),47,{dur:1100,suf:"%"})},test(){count($("#n8c"),2,{dur:900})},enter(){zero("#n8a","#n8b","#n8c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=24,gap=24,bw=Math.min((w-gap-8)/2,(h-top-46)),cs=bw/10;
+  const x1=(w-(bw*2+gap))/2,x2=x1+bw+gap;
+  const k0=prog(st.study,1200);
+  [[x1,"do-goal · \"eat more fruit\"",58.9,st.do,COL.habit],[x2,"don't-goal · \"stop sweets\"",47.1,st.dont,COL.quit]].forEach(([x0,lab,v,on,col])=>{
+   F(g,Math.min(10.5,bw/22),700);T(g,lab,x0,12,on>=0?COL.soft:"#4a4d55");const k=prog(on,1500,ease.inOut);
+   for(let j=0;j<100;j++){const r=Math.floor(j/10),q=j%10;const vis=cl(k0*100/8-j/8);if(vis<=0)continue;const lit=j<v*k;g.globalAlpha=vis;g.fillStyle=lit?col:"#1c1d22";rr(g,x0+q*cs+1.5,top+(9-r)*cs+1.5,cs-3,cs-3,Math.min(4,cs/4));g.fill();g.globalAlpha=1}
+   if(k>.9){F(g,12,800);pill(g,v.toFixed(1)+"% succeeded",x0+bw/2,top+bw+16,col,"center")}});
+  if(st.test>=0){const kk=prog(st.test,900,ease.back);g.save();g.translate(w/2,top+bw+36);g.scale(kk,kk);F(g,10.5,800);pill(g,"χ² = 9.8 · p = 0.002",0,4,COL.data,"center");g.restore()}
+ })})();
+
+/* s09 minis */
+(function(){const s=$("#s09"),st=steps("s09",["self","model","range"]);
+ const m1=k=>{const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const n=20,cw=(w-4)/n;for(let i=0;i<n;i++){g.globalAlpha=cl(k*n-i);dot(g,2+cw*i+cw/2,h/2,Math.min(cw*.32,8),i%5===2?COL.spark:COL.data);g.globalAlpha=1}};
+ const m2=(k,t)=>{const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const pts=[];for(let d=0;d<=364*k;d+=4)pts.push([4+(w-8)*d/364,h-4-(h-8)*at(CV.small,d)/100]);if(pts.length>1){g.setLineDash([4,3]);path(g,pts,COL.back,2);g.setLineDash([])}};
+ const m3=k=>{const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const X=d=>4+(w-8)*d/260;line(g,X(0),h/2,X(260),h/2,COL.grid,2);g.fillStyle="rgba(52,211,153,.35)";rr(g,X(18),h/2-7,(X(254)-X(18))*k,14,7);g.fill();if(k>.5){dot(g,X(66),h/2,5,COL.habit)}F(g,Math.min(9,h/4.5),700);if(k>.9){T(g,"18",X(18),h-2,COL.lab,"center");T(g,"66",X(66),h-2,COL.habit,"center");T(g,"254",X(254)-6,h-2,COL.lab,"center")}};
+ loop(s,t=>{m1(prog(st.self,1000));m2(prog(st.model,1300),t);m3(prog(st.range,1200))})})();
+
+steps("s10",["b1","b2","b3"]);
+
+/* tool preview: a calendar runway — danger zone, lock-in day, check marks filling in */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["pick","runway","track","btn"]);const R=rng(4);const miss=new Set([9,23,40]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w-4,540),px=2;g.fillStyle="#0e1013";rr(g,px,2,pw,h-4,14);g.fill();g.strokeStyle="#25272d";g.stroke();
+  F(g,Math.min(11,pw*.026),800);T(g,"RUN 20 MIN · FROM JAN 1",px+14,20,COL.soft);
+  const cols=14,rows=6,gx=px+14,gy=32,cs=Math.min((pw-28)/cols,(h-gy-30)/rows);const k=prog(st.pick,1200),kr=prog(st.runway,1400),kt=st.track>=0?(reduce?1:cl((now()-st.track)/4000)):0;
+  for(let i=0;i<84;i++){const r=Math.floor(i/cols),q=i%cols,x=gx+q*cs,y=gy+r*cs;if(cl(k*84/6-i/6)<=0)continue;
+   const danger=i<35&&kr>i/84,lock=i===65&&kr>.8,done=i<kt*50;
+   g.fillStyle=danger?"rgba(248,113,113,.16)":"#17181c";rr(g,x+1.5,y+1.5,cs-3,cs-3,4);g.fill();
+   if(lock){g.strokeStyle=COL.habit;g.lineWidth=2;rr(g,x+1.5,y+1.5,cs-3,cs-3,4);g.stroke();g.lineWidth=1}
+   if(done){if(miss.has(i)){F(g,cs*.5,800);T(g,"×",x+cs/2,y+cs*.68,COL.quit,"center")}else if(miss.has(i-1)){dot(g,x+cs/2,y+cs/2,cs*.2,COL.back)}else dot(g,x+cs/2,y+cs/2,cs*.2,COL.habit)}}
+  if(kr>.9){F(g,Math.min(9.5,pw*.022),800);pill(g,"danger zone · 5 weeks",gx,gy+rows*cs+16,COL.quit);pill(g,"locks in ~ Mar 8",gx+pw-28,gy+rows*cs+16,COL.habit,"right")}
+ })})();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "Make it to March",
+  "topic": "Why most New Year's resolutions die in January: motivation fades faster than a habit builds, so quitting is front-loaded, the odds climb for anyone still going in March, and treating a missed day as a half-size day instead of a failure changes the outcome most",
+  "blurb": "Of 200 real resolvers, 55% lasted a month and 19% two years. A 100,000-person model fit to them: 18% quit in week one, a year's odds go 31% → 67% by day 66, and a half-size comeback after a miss lifts them to 73%.",
+  "tool": "Habit Runway",
+  "toolBlurb": "Put your resolution on a calendar: the danger zone, the day it should lock in, your odds under three ways of handling a miss, and a daily check-in that warns you before a second miss.",
+  "toolUrl": "/present/tools/habit-runway/",
+  "minutes": 4,
+  "url": "/present/2026-12-31/"
+ },
+ {
   "date": "2026-12-30",
   "title": "Why one comes first",
   "topic": "Benford's law: in real lists of numbers that span many sizes, about 30% start with a 1 and under 5% with a 9, because growth by percentages lingers in the ones; investigators use it to spot made-up numbers",
