@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:34:17-05:00",
+ "updated": "2027-01-01T06:33:57-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,60 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP recap (Dec 23-30)",
+  "label": "Bowl and CFP recap (Dec 23-31)",
   "results": [
+   {
+    "away": "USC",
+    "home": "Ole Miss",
+    "as": 24,
+    "hs": 35,
+    "awayRank": 12,
+    "homeRank": 24,
+    "blurb": "Trinidad Chambliss played through a sore back and threw three touchdowns as Ole Miss came back to win the Las Vegas Bowl.",
+    "stats": [
+     "Trinidad Chambliss: 18/30, 345 yds, 3 TD, 2 INT",
+     "Deuce Alexander: 6 rec, 164 yds, TD (long of 75)",
+     "Joshua Dye: 11 car, 124 yds, 2 TD"
+    ]
+   },
+   {
+    "away": "Florida",
+    "home": "Nebraska",
+    "as": 18,
+    "hs": 22,
+    "awayRank": 18,
+    "blurb": "Nebraska scored twice in the last 3:13, the winner on fourth down, to steal the ReliaQuest Bowl.",
+    "stats": [
+     "Anthony Colandrea: 19/30, 211 yds, TD",
+     "Quinn Clark: 5 rec, 78 yds, 35-yd winning TD with 1:16 left",
+     "Jamal Rule: 21 car, 104 yds, TD"
+    ]
+   },
+   {
+    "away": "SMU",
+    "home": "UCLA",
+    "as": 0,
+    "hs": 30,
+    "homeRank": 15,
+    "blurb": "UCLA shut out SMU in the Sun Bowl for a school-record 11th win, one year after going 3-9.",
+    "stats": [
+     "Madden Iamaleava: 14/19, 177 yds, TD",
+     "UCLA defense: 7 sacks, 2 INT",
+     "SMU: 139 total yds"
+    ]
+   },
+   {
+    "away": "Baylor",
+    "home": "Missouri",
+    "as": 28,
+    "hs": 31,
+    "blurb": "Missouri built a 21-0 lead and held on in the Texas Bowl, which ended with a brawl and eight ejections.",
+    "stats": [
+     "Matt Zollers: 18/25, 286 yds, 3 TD",
+     "Naeshaun Montgomery: 4 rec, 106 yds, TD (long of 79)",
+     "Ryelan Morris (Baylor): 10 car, 109 yds, 2 TD"
+    ]
+   },
    {
     "away": "Miami",
     "home": "Utah",
@@ -483,18 +535,6 @@
     ]
    },
    {
-    "away": "Penn State",
-    "home": "Kentucky",
-    "as": 27,
-    "hs": 20,
-    "blurb": "Backup Alex Manske threw the go-ahead touchdown with 6:12 left as Penn State came back to win the Music City Bowl.",
-    "stats": [
-     "Benjamin Brahmer: 9 rec, 161 yds, TD",
-     "Ibn McDaniels: 2 INT, the last one with 1:54 left",
-     "Jovantae Barnes (Kentucky): 15 car, 91 yds, TD"
-    ]
-   },
-   {
     "away": "Army",
     "home": "Virginia Tech",
     "as": 34,
@@ -504,44 +544,6 @@
      "Bryson Luter: 17 car, 127 yds, 2 TD",
      "Cale Hellums: 65 rush yds, 2 rush TD; 4/4, 48 yds, TD",
      "Army: 341 rush yds as a team"
-    ]
-   },
-   {
-    "away": "Houston",
-    "home": "Oregon",
-    "as": 16,
-    "hs": 38,
-    "awayRank": 16,
-    "homeRank": 20,
-    "blurb": "Devon Jackson's late interception return for a touchdown put away the Alamo Bowl as Oregon finished 9-4.",
-    "stats": [
-     "Dylan Raiola: 23/36, 292 yds, TD",
-     "Jeremiah McClellan: 8 rec, 128 yds",
-     "Makhi Hughes (Houston): 19 car, 107 yds, TD"
-    ]
-   },
-   {
-    "away": "Oklahoma State",
-    "home": "Clemson",
-    "as": 44,
-    "hs": 21,
-    "blurb": "Oklahoma State picked off three passes and ran past Clemson in the Pop-Tarts Bowl to finish 9-4.",
-    "stats": [
-     "Caleb Hawkins: 19 car, 137 yds, 2 TD; 1 TD catch",
-     "William Mason: 10 car, 94 yds, TD",
-     "Oklahoma State: 251 rush yds, 0 turnovers"
-    ]
-   },
-   {
-    "away": "East Carolina",
-    "home": "South Carolina",
-    "as": 27,
-    "hs": 35,
-    "blurb": "LaNorris Sellers led two fourth-quarter scoring drives as South Carolina came back to win the Birmingham Bowl.",
-    "stats": [
-     "LaNorris Sellers: 20/31, 258 yds, TD; 85 rush yds, TD",
-     "Sellers: now South Carolina's career leader in total offense",
-     "TJ Engleman Jr. (ECU): 22 car, 96 yds, TD"
     ]
    },
    {
@@ -558,28 +560,6 @@
    }
   ],
   "upcoming": [
-   {
-    "away": "Florida",
-    "home": "Nebraska",
-    "kick": "2026-12-31T17:00:00Z",
-    "note": "ReliaQuest Bowl · ESPN · Tampa",
-    "awayRank": 18
-   },
-   {
-    "away": "SMU",
-    "home": "UCLA",
-    "kick": "2026-12-31T19:00:00Z",
-    "note": "Sun Bowl · CBS · El Paso",
-    "homeRank": 15
-   },
-   {
-    "away": "USC",
-    "home": "Ole Miss",
-    "kick": "2026-12-31T20:45:00Z",
-    "note": "Las Vegas Bowl · ESPN",
-    "awayRank": 12,
-    "homeRank": 24
-   },
    {
     "away": "Iowa",
     "home": "Notre Dame",
@@ -615,82 +595,82 @@
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Ilulissat Icefjord",
-  "wiki": "Ilulissat_Icefjord",
-  "country": "Greenland",
-  "region": "Disko Bay, western Greenland",
-  "lat": 69.15,
-  "lon": -49.55,
-  "tagline": "Where skyscraper-size icebergs drift out to sea.",
-  "intro": "Ilulissat Icefjord is an ice-packed fjord about 250 km (155 mi) north of the Arctic Circle. It runs about 40 km (25 mi) from the Greenland ice sheet to Disko Bay, just south of the town of Ilulissat. The Jakobshavn Glacier keeps filling it with giant icebergs.",
+  "name": "Aït Benhaddou",
+  "wiki": "Aït_Benhaddou",
+  "country": "Morocco",
+  "region": "Ounila Valley, southeastern Morocco",
+  "lat": 31.0472,
+  "lon": -7.1289,
+  "tagline": "A mud-brick fortress town that keeps landing movie roles.",
+  "intro": "Aït Benhaddou is a walled village (a ksar) of packed earth and clay brick on a hill above the Ounila River. It guarded a caravan route across the Sahara near a pass through the Atlas Mountains. A few families still live inside the walls.",
   "stats": [
    {
-    "label": "Protected area",
-    "value": "402,400 ha (994,000 acres)"
-   },
-   {
-    "label": "Glacier speed",
-    "value": "20 to 35 m (66 to 115 ft) a day"
-   },
-   {
-    "label": "Ice out each year",
-    "value": "About 20 billion tonnes"
+    "label": "Fortified since",
+    "value": "11th century"
    },
    {
     "label": "UNESCO site since",
-    "value": "2004"
+    "value": "1987"
+   },
+   {
+    "label": "Protected core",
+    "value": "3.03 ha (7.5 acres)"
+   },
+   {
+    "label": "From Ouarzazate",
+    "value": "About 30 km (19 mi)"
    }
   ],
   "facts": [
-   "Ilulissat is the Greenlandic word for \"icebergs.\"",
-   "The glacier makes around 10% of all Greenland icebergs.",
-   "Some icebergs are too tall to float out, so they sit stuck on the shallow bottom for years.",
-   "Some of the ice in the fjord is about 250,000 years old.",
-   "The town has about 5,100 people and almost as many sled dogs."
+   "Gladiator, The Mummy, Lawrence of Arabia and Kingdom of Heaven all filmed here.",
+   "It also shows up in Game of Thrones.",
+   "People have fortified the spot since the 11th century, but the buildings standing today are thought to date from the 17th century or later.",
+   "A fortified granary sits at the very top of the hill.",
+   "Most residents now live in a modern village across the river. A footbridge finished in 2011 links the two."
   ],
-  "bestTime": "June to September for boat tours and hiking. January to April for dog sledding and northern lights.",
-  "gettingThere": "In summer, United flies nonstop from Newark to Nuuk (2027 flights are expected to start June 8). From Nuuk, take an Air Greenland flight to Ilulissat.",
-  "tip": "Start at the Icefjord Centre and take the boardwalk, the easiest way to the ice. In summer, bring bug spray for the mosquitoes."
+  "bestTime": "March to May and September to November. Summers get very hot, and winter nights are cold.",
+  "gettingThere": "Royal Air Maroc flies nonstop from JFK to Casablanca. Connect to Ouarzazate, then drive about 30 minutes. From Marrakesh, it's about a 4-hour drive over the mountains.",
+  "tip": "Go at sunrise or near sunset, when the tour groups are gone and the walls glow orange. Wear sturdy shoes, because the paths are uneven."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
-  "asOf": "Wed Dec 30 close",
-  "story": "Stocks fell for a third day after notes from the Fed's December meeting pointed to more rate hikes. Chip and big tech stocks were among the biggest drags.",
+  "asOf": "Thu Dec 31 close",
+  "story": "Stocks fell for a fourth day after a report that the White House was weighing new strikes on Iran pushed up oil prices and Treasury yields. The S&P 500 still finished 2026 up about 6%.",
   "indices": [
    {
     "name": "S&P 500",
-    "value": "7,331",
-    "chg": -0.84
+    "value": "7,266",
+    "chg": -0.9
    }
   ],
   "movers": [
    {
-    "sym": "SNAP",
-    "move": "+5.7%",
+    "sym": "HBM",
+    "move": "+13.1%",
     "dir": 1,
-    "why": "Agreed to pay up to $500 million to settle state child safety claims"
+    "why": "Copper miners jumped on a new US tariff on refined copper imports"
    },
    {
-    "sym": "CRWD",
-    "move": "+3.4%",
+    "sym": "FCX",
+    "move": "+12.5%",
     "dir": 1,
-    "why": "Cybersecurity stocks rallied after Google said Gemini code was stolen"
+    "why": "Says it makes about 70% of US refined copper, so the tariff helps"
    },
    {
-    "sym": "ETSY",
-    "move": "−8.0%",
+    "sym": "ALK",
+    "move": "−6.7%",
     "dir": -1,
-    "why": "Rosenblatt cut its price target to $95 from $105"
+    "why": "Higher oil prices raise jet fuel costs"
    },
    {
-    "sym": "NVDA",
-    "move": "−2.5%",
+    "sym": "NCLH",
+    "move": "−5.1%",
     "dir": -1,
-    "why": "Chip stocks fell ahead of a new US chip export law"
+    "why": "Cruise stocks fell as oil jumped"
    },
    {
-    "sym": "META",
-    "move": "−2.3%",
+    "sym": "CRWV",
+    "move": "−4.2%",
     "dir": -1,
     "why": "Part of the selling in AI-linked stocks"
    }
@@ -699,9 +679,9 @@
    {
     "game": "Buffalo Bills @ Miami Dolphins",
     "kick": "2027-01-03T18:00:00Z",
-    "spread": "BUF −15.5",
-    "total": "43.5",
-    "ml": "BUF −1520 / MIA +880",
+    "spread": "BUF −16.5",
+    "total": "44.5",
+    "ml": "BUF −1840 / MIA +980",
     "bills": true
    },
    {
@@ -714,8 +694,8 @@
    {
     "game": "Iowa @ Notre Dame",
     "kick": "2027-01-01T17:00:00Z",
-    "spread": "ND −10",
-    "total": "43.5",
+    "spread": "ND −10.5",
+    "total": "44.5",
     "ml": "IOWA +310 / ND −395"
    }
   ],
@@ -731,9 +711,9 @@
     "p": 84
    },
    {
-    "game": "Ravens @ Bengals",
-    "fav": "Bengals",
-    "p": 83
+    "game": "BYU @ Georgia",
+    "fav": "Georgia",
+    "p": 82
    },
    {
     "game": "Commanders @ Jaguars",
@@ -741,11 +721,11 @@
     "p": 82
    },
    {
-    "game": "BYU @ Georgia",
-    "fav": "Georgia",
-    "p": 82
+    "game": "Chiefs @ Chargers",
+    "fav": "Chiefs",
+    "p": 77
    }
   ],
-  "sources": "Yahoo Finance, Swingfolio and Eurasia Business News (Dec 30 close); lines DraftKings via ESPN; probabilities ESPN predictor (Dec 31)"
+  "sources": "CNBC, Swingfolio and Yahoo Finance (Dec 31 close); lines DraftKings via ESPN; probabilities ESPN predictor (Jan 1)"
  }
 }

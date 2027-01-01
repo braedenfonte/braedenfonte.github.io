@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:34:17-05:00",
+ "updated": "2027-01-01T06:33:57-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 13,
@@ -176,20 +176,20 @@
  },
  "news": [
   {
-   "h": "Moore and Knox miss practice",
-   "b": "DJ Moore (knee) and Dawson Knox (ankle/knee) sat out Wednesday. Coach Joe Brady said Moore is day to day. Dalton Kincaid (hip) was limited."
+   "h": "Moore misses practice again",
+   "b": "DJ Moore (knee) sat out Thursday for the second straight day, and Dalton Kincaid (hip) was also missing. Both are listed as questionable, and so is Dawson Knox (ankle)."
+  },
+  {
+   "h": "Allen backs Brady for Coach of the Year",
+   "b": "Josh Allen says Joe Brady belongs in the conversation. Brady's 13 wins in his first season already tie the most by any Bills coach in a year."
+  },
+  {
+   "h": "One win from the No. 1 seed",
+   "b": "A win at Miami on Sunday locks up the AFC's only bye and home field. It would be the Bills' first No. 1 seed since the 1993 season."
   },
   {
    "h": "Six Bills make the Pro Bowl",
-   "b": "Josh Allen, James Cook, Dion Dawkins, O'Cyrus Torrence, Amani Hooker and Greg Rousseau were picked. It's the first time for Torrence, Hooker and Rousseau."
-  },
-  {
-   "h": "One step from the No. 1 seed",
-   "b": "The Bills lock up the AFC's top seed with a win or tie at Miami, or if Jacksonville loses or ties against Washington on Saturday."
-  },
-  {
-   "h": "Dolphins lose their quarterback",
-   "b": "Miami put Malik Willis on injured reserve Tuesday, and he needs core muscle surgery. Kyle McCord is expected to start Sunday."
+   "b": "Josh Allen, James Cook, Dion Dawkins, O'Cyrus Torrence, Amani Hooker and Greg Rousseau were picked. It's six in a row for Dawkins."
   }
  ],
  "schedule": [
@@ -208,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, NFL.com, Yahoo Sports, BVM Sports, Bleacher Report (Dec 30-31)"
+ "source": "ESPN, AP, Yahoo Sports (Dec 31-Jan 1)"
 }
