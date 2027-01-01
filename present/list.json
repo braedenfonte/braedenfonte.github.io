@@ -1,5 +1,16 @@
 [
  {
+  "date": "2027-01-01",
+  "title": "Go for two first",
+  "topic": "Two-point conversions when down 14 late (NFL)",
+  "blurb": "Down fourteen late? Go for two on the first touchdown: 59% vs 46% to win with nine NFL seasons of real odds and a million simulated comebacks.",
+  "tool": "Try Call",
+  "toolBlurb": "After any touchdown: set the score, what's left and your odds; it says kick or go for two, with win chances and 1,000 games played out.",
+  "toolUrl": "/present/tools/try-call/",
+  "minutes": 4,
+  "url": "/present/2027-01-01/"
+ },
+ {
   "date": "2026-12-31",
   "title": "Make it to March",
   "topic": "Why most New Year's resolutions die in January: motivation fades faster than a habit builds, so quitting is front-loaded, the odds climb for anyone still going in March, and treating a missed day as a half-size day instead of a failure changes the outcome most",

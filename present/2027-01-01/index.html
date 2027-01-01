@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Go for Two First · Daily Brief</title>
+<meta name="description" content="Down fourteen late in an NFL game? Nine seasons of play-by-play data and a million simulated comebacks say go for two on the first touchdown, not the second.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: blue = kick the extra point, amber = go for two, violet = overtime, red = loss, green = real NFL data */
+:root{--kick:#7dd3fc;--two:#fbbf24;--ot:#a78bfa;--loss:#f87171;--data:#34d399}
+.kickc{color:var(--kick)} .two{color:var(--two)} .ot{color:var(--ot)} .loss{color:var(--loss)} .data{color:var(--data)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--two);color:#241a00;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(251,191,36,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#241a00;color:var(--two);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(251,191,36,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s08 .card p{font-size:13px;line-height:1.35} #s08 .mini{height:26px} #s08 .card{padding:9px 13px;gap:5px} #s08 h3{font-size:15.5px}
+ #tool .lead{display:none} .note{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Go for two first",sub:"Down fourteen late? Go for two on the first touchdown, not the second. Nine NFL seasons and a million simulated comebacks say so.",date:"Fri 1 Jan 2027",voice:"Alana",minutes:4};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir, and happy New Year. Today is about football. When a team is down fourteen late, the normal move is to kick two extra points and hope for overtime. Today I'll show you why the math says go for two on the first touchdown instead, and how much that call is worth.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · football decisions</p>
+ <h1 class="rv" style="--d:1">Go for two <span class="two glow">first.</span></h1>
+ <p class="lead rv" style="--d:2">Down fourteen late, the usual move is two extra points and overtime. The math says go for two on the first touchdown.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[tries]] Since twenty eighteen, NFL teams scored a fourth-quarter touchdown to pull within eight points one hundred fifty-one times. [[kicked]] About two times in three, the coach kicked the extra point. [[cost]] In my model, when a team goes on to score that second touchdown, kicking first costs about thirteen points of win chance.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · NFL 2018 to 2026, 4th quarter, down 8 after a touchdown</p>
+ <h2 class="rv" style="--d:1">Two in three coaches <span class="kickc">kick.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTries"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="tries"><p class="num data" id="n2a">0</p><p class="small">times a team<br>cut it to 8, late</p></div>
+  <div class="rv" data-cue="kicked"><p class="num kickc" id="n2b">0</p><p class="small">kicked the<br>extra point</p></div>
+  <div class="rv" data-cue="cost"><p class="num loss" id="n2c">0</p><p class="small">points of win chance<br>given up</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[early]] Going for two early is like taking the hard exam first, while there's still a retake. [[pass]] If you make it, you only need a kick later to win outright. [[fail]] If you miss, you still have a second chance to tie with another two-pointer. [[late]] Kick first, and the best you can hope for is a coin flip in overtime.">
+<div class="wrap">
+ <p class="kick rv">The intuition · take the hard test while there's a retake</p>
+ <h2 class="rv" style="--d:1">Find out <span class="two">early</span> what you need.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTree"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="pass"><p class="num two" id="n3a">+6 → win</p><p class="small">make it: a kick<br>wins the game</p></div>
+  <div class="rv" data-cue="fail"><p class="num ot" id="n3b">retake</p><p class="small">miss it: two more<br>still ties it</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I worked it out"
+ data-say="Here's how I worked it out. [[data]] First, the real odds, from every NFL play since twenty eighteen. That's one thousand one hundred ninety-seven two-point tries and about eleven and a half thousand extra points. [[tree]] Second, a decision tree that scores every branch exactly. [[sim]] Third, one million simulated comebacks each way, to check the math.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1"><span class="data">Real odds.</span> <span class="two">A decision tree.</span> A million games.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="data"><p class="num two" id="n4a">0</p><p class="small">two-point<br>tries</p></div>
+  <div class="rv" data-cue="data"><p class="num kickc" id="n4b">0</p><p class="small">extra<br>points</p></div>
+  <div class="rv" data-cue="sim"><p class="num" id="n4c">0</p><p class="small">simulated games<br>each way</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Two first wins"
+ data-say="Bottom line first, sir. Going for two first wins more. [[odds]] Two-point tries work forty-eight percent of the time, and extra points ninety-five. [[kick]] Kick both, and you win forty-six percent of the games where you score twice. [[two]] Go for two first, and you win fifty-nine percent. [[sim]] The million-game simulation lands within a tenth of a point of both.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · down 14, you score two touchdowns, they score nothing</p>
+ <h2 class="rv" style="--d:1"><span class="two">59%</span> beats <span class="kickc">46%.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvSim"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="odds"><p class="num data" id="n5a">0</p><p class="small">two-point<br>success rate</p></div>
+  <div class="rv" data-cue="kick"><p class="num kickc" id="n5b">0</p><p class="small">win if you<br>kick both</p></div>
+  <div class="rv" data-cue="two"><p class="num two" id="n5c">0</p><p class="small">win if you go<br>for two first</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="Even weak offenses"
+ data-say="Second, it holds up even for weak offenses. [[line]] Going for two first wins whenever your two-point odds beat about thirty-five percent. [[nfl]] NFL teams make forty-eight percent, and that rate has held steady for nine seasons. [[ot]] If you expect to lose in overtime, it matters even more. At forty percent in overtime, it's fifty-seven percent versus thirty-seven.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · win chance by how good your two-point play is</p>
+ <h2 class="rv" style="--d:1">Better above <span class="two">35%.</span> The NFL makes <span class="data">48%.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvCurve"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="line"><p class="num two" id="n6a">0</p><p class="small">break-even<br>two-point rate</p></div>
+  <div class="rv" data-cue="nfl"><p class="num data" id="n6b">0</p><p class="small">NFL rate,<br>2018 to 2026</p></div>
+  <div class="rv" data-cue="ot"><p class="num ot" id="n6c">0</p><p class="small">gained if you'd<br>lose overtime 60-40</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="Coaches catching on"
+ data-say="Third, coaches are catching on, slowly. [[old]] From twenty eighteen to twenty twenty-two, coaches down eight late went for two twenty-four percent of the time. [[new]] Since twenty twenty-three, it's forty-one percent. [[test]] A Fisher exact test says a jump that big would happen by luck only about four times in a hundred. [[still]] But most coaches still kick.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · share going for two, down 8 after a 4th-quarter touchdown</p>
+ <h2 class="rv" style="--d:1">From <span class="kickc">1 in 4</span> to <span class="two">2 in 5.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTrend"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="old"><p class="num kickc" id="n7a">0</p><p class="small">went for two<br>2018 to 2022</p></div>
+  <div class="rv" data-cue="new"><p class="num two" id="n7b">0</p><p class="small">went for two<br>2023 to 2026</p></div>
+  <div class="rv" data-cue="test"><p class="num data" id="n7c">0</p><p class="small">Fisher test<br>p-value</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Caveats"
+ data-say="Three caveats. [[both]] These numbers assume you score both touchdowns and the other team doesn't score in between. That part is hard, but it's the same under either choice. [[team]] Your own odds matter. A great short-yardage team should go for two even more often. [[real]] And real results are too few to prove it yet. Only a few dozen teams have faced this exact spot and scored twice.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What to keep in mind</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="both"><h3>You still need both</h3><canvas class="mini" id="mn1"></canvas><p class="mute">The math is for games where you score twice and they don't score. Same hill either way.</p></div>
+  <div class="card rv" data-cue="team"><h3>Your odds, not the average</h3><canvas class="mini" id="mn2"></canvas><p class="mute">A strong short-yardage offense gains more. Only a very weak one, under 35%, should kick.</p></div>
+  <div class="card rv" data-cue="real"><h3>Too few real games</h3><canvas class="mini" id="mn3"></canvas><p class="mute">A few dozen teams faced this spot and scored twice. Too few to prove it from results alone.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Down fourteen late, go for two on the first touchdown. [[b2]] If it works, kick to win. If it fails, go for two again to tie. [[b3]] It's the better call whenever your two-point odds beat about thirty-five percent, and NFL teams make about forty-eight.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Down 14? <span class="two glow">Go for two first.</span></h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span>On the <b class="two">first touchdown</b>, go for two.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span>Made it: <b class="kickc">kick to win.</b> Missed: <b class="ot">go for two to tie.</b></span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span>Right call above <b class="two">35%</b>. The NFL makes <b class="data">48%</b>.</span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Try Call. [[set]] Set the score, what's still to come, and your team's odds, or pick a preset. [[call]] It makes the call, kick or go for two, shows the win chance for each, and plays out a thousand games so you can watch the difference. [[btn]] It's handy for the playoffs. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Try <span class="two">Call.</span></h2>
+ <p class="lead rv" style="--d:2">After any touchdown: the score, what's left, your odds. It says kick or go for two, with the win chance for each and a thousand games played out.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/try-call/"><span>Open Try Call</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: nflverse / nflfastR play-by-play, NFL regular and post season 2018 to 2026 (2026 through week 17): 1,197 two-point tries (576 made, 48.1%), 11,490 extra points (94.6%), 151 fourth-quarter tries at down 8 (48 went for two), 144 overtime games (home team won 51%). Decision tree, 1,000,000-game simulation each way, break-even and Fisher exact test (p = 0.035): my own calculation. Overtime counted as a 50-50 coin flip unless stated.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={kick:"#7dd3fc",two:"#fbbf24",ot:"#a78bfa",loss:"#f87171",data:"#34d399",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const pill=(g,s,x,y,c,al="left")=>{const tw=g.measureText(s).width+12;const x0=al==="right"?x-tw:al==="center"?x-tw/2:x;g.fillStyle="rgba(5,5,6,.85)";rr(g,x0,y-13,tw,18,9);g.fill();T(g,s,x0+6,y,c)};
+const path=(g,pts,c,lw=2)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.lineWidth=1};
+/* real NFL rates, nflverse play-by-play 2018-2026: 576 of 1,197 two-point tries, 10,873 of 11,490 extra points */
+const P2=576/1197,XP=10873/11490;
+const KK=(p,x,o)=>x*x*o+(1-x)*p*o, TF=(p,x,o)=>p*(x+(1-x)*o)+(1-p)*p*o;
+/* fourth quarter, down 8 after a TD: [season, tries, went for two] */
+const SEAS=[[2018,19,2],[2019,16,4],[2020,20,6],[2021,13,3],[2022,12,4],[2023,23,7],[2024,13,6],[2025,17,9],[2026,18,7]];
+
+/* title + end: footballs arcing through goalposts */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);
+ const B=Array.from({length:16},()=>({o:R(),v:.35+R()*.4,x0:R()*.6,hh:.3+R()*.4,two:R()<.5}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  for(let i=0;i<12;i++){g.globalAlpha=calm?.04:.07;line(g,w*i/11,0,w*i/11,h,"#fff",1)}g.globalAlpha=1;
+  const px=w*.82,py=h*.62;g.globalAlpha=calm?.18:.3;line(g,px,py,px,h,COL.soft,3);line(g,px-34,py,px+34,py,COL.soft,3);line(g,px-34,py,px-34,py-h*.35,COL.soft,3);line(g,px+34,py,px+34,py-h*.35,COL.soft,3);g.globalAlpha=1;
+  B.forEach(b=>{const k=reduce?.5:((t*.08*b.v+b.o)%1);const x=w*b.x0+(px-w*b.x0)*k,y=h*.95-Math.sin(k*Math.PI)*h*b.hh-(py-h*.6)*k*.2;
+   for(let j=0;j<5;j++){const kk=Math.max(0,k-j*.012);const xx=w*b.x0+(px-w*b.x0)*kk,yy=h*.95-Math.sin(kk*Math.PI)*h*b.hh;g.globalAlpha=(calm?.12:.25)*(1-j/5)*(1-k*.6);dot(g,xx,yy,3-j*.4,b.two?COL.two:COL.kick)}});g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: 151 real tries as dots, by season; colour = kicked or went for two */
+(function(){const c=$("#cvTries"),s=c.closest(".slide");
+ const D=[];SEAS.forEach(([y,n,go])=>{for(let i=0;i<n;i++)D.push({y,go:i<go})});
+ const st=steps("s02",["tries","kicked","cost"],{tries(){count($("#n2a"),151,{dur:1200})},kicked(){count($("#n2b"),68,{dur:1100,suf:"%"})},cost(){count($("#n2c"),13,{dur:1100})},enter(){zero("#n2a","#n2b","#n2c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  F(g,10.5,700);T(g,"every late try at down 8 · one dot each",4,12,COL.soft);
+  const top=24,bot=16,cols=9,cw=(w-8)/cols;const k=prog(st.tries,1800),kk=prog(st.kicked,1200);
+  let idx=0;SEAS.forEach(([y,n],si)=>{const x0=4+si*cw;F(g,Math.min(9.5,cw/4.5),700);T(g,"'"+String(y).slice(2),x0+cw/2,h-3,COL.lab,"center");
+   const per=3,cs=Math.min((cw-6)/per,(h-top-bot-4)/8);
+   for(let i=0;i<n;i++){const d=D[idx++];const r=Math.floor(i/per),q=i%per;const vis=cl(k*151/8-(idx)/8);if(vis<=0)continue;
+    const x=x0+(cw-cs*per)/2+q*cs+cs/2,y=h-bot-6-r*cs-cs/2;const col=kk>0?(d.go?COL.two:COL.kick):COL.soft;g.globalAlpha=vis*(kk>0&&!d.go?.55+.45*kk:1);dot(g,x,y,cs*.36,col);g.globalAlpha=1}});
+  if(kk>.8){F(g,9.5,800);pill(g,"blue: kicked · 103",6,top+12,COL.kick);pill(g,"amber: went for two · 48",6,top+32,COL.two)}
+  if(st.cost>=0){const kc=prog(st.cost,1300);F(g,11,800);g.save();g.globalAlpha=kc;pill(g,"kicking first: −13 pts of win chance",6,top+52,COL.loss);g.restore()}
+ })})();
+
+/* s03: decision tree, two trunks */
+(function(){const c=$("#cvTree"),s=c.closest(".slide");
+ const st=steps("s03",["early","pass","fail","late"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  const half=w/2,top=18;F(g,10.5,700);T(g,"go for two first",half*.5,12,st.early>=0?COL.two:"#4a4d55","center");T(g,"kick first",half*1.5,12,st.late>=0?COL.kick:"#4a4d55","center");
+  line(g,half,top,half,h-4,COL.grid,1,[3,4]);
+  const node=(x,y,lab,col,k,sub)=>{if(k<=0)return;g.globalAlpha=k;F(g,Math.min(10.5,w/42),800);const tw=g.measureText(lab).width+16;g.fillStyle="#0d0e11";rr(g,x-tw/2,y-12,tw,22,11);g.fill();g.strokeStyle=col;g.lineWidth=1.5;g.stroke();g.lineWidth=1;T(g,lab,x,y+3.5,col,"center");if(sub){F(g,9,700);T(g,sub,x,y+22,COL.lab,"center")}g.globalAlpha=1};
+  const edge=(x0,y0,x1,y1,col,k,lab)=>{if(k<=0)return;const xe=x0+(x1-x0)*k,ye=y0+(y1-y0)*k;line(g,x0,y0,xe,ye,col,2);if(!reduce&&k<1)dot(g,xe,ye,3.5,col);if(lab&&k>.7){F(g,9,700);T(g,lab,(x0+x1)/2+(x1>x0?6:-6),(y0+y1)/2,col,x1>x0?"left":"right")}};
+  const y1=top+24,y2=top+(h-top)*.5,y3=h-26;
+  /* left tree */
+  const L=half*.5;const ke=prog(st.early,900),kp=prog(st.pass,1100),kf=prog(st.fail,1100);
+  node(L,y1,"down 8 · try 2",COL.two,ke);
+  edge(L,y1+11,L-half*.26,y2-11,COL.two,kp,"48% make");node(L-half*.26,y2,"down 6",COL.two,kp>0.95?1:0,"");
+  edge(L-half*.26,y2+11,L-half*.26,y3-11,COL.data,kp>0.95?prog(st.pass+1100,900):0,"");node(L-half*.26,y3,"TD + kick: WIN",COL.data,kp>0.99?prog(st.pass+1700,500):0);
+  edge(L,y1+11,L+half*.26,y2-11,COL.loss,kf,"52% miss");node(L+half*.26,y2,"down 8",COL.loss,kf>.95?1:0);
+  edge(L+half*.26,y2+11,L+half*.26,y3-11,COL.ot,kf>.95?prog(st.fail+1100,900):0,"");node(L+half*.26,y3,"TD + 2: tie",COL.ot,kf>.99?prog(st.fail+1700,500):0);
+  /* right tree */
+  const Rx=half*1.5;const kl=prog(st.late,1400);
+  node(Rx,y1,"down 8 · kick",COL.kick,kl);edge(Rx,y1+11,Rx,y2-11,COL.kick,kl,"95%");node(Rx,y2,"down 7",COL.kick,kl>.9?1:0);
+  edge(Rx,y2+11,Rx,y3-11,COL.ot,kl>.9?prog(st.late+1400,900):0,"");node(Rx,y3,"TD + kick: tie",COL.ot,kl>.9?prog(st.late+2000,500):0);
+  if(st.late>=0&&prog(st.late+2300,600)>.5){F(g,9.5,800);pill(g,"no way to win in regulation",Rx,y3-34,COL.loss,"center")}
+ })})();
+
+/* s04: three panels — real rates, the tree, a crowd of simulated games */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide"),R=rng(5);
+ const crowd=Array.from({length:160},()=>({x:R(),y:R(),a:R(),b:R(),o:R()}));
+ const st=steps("s04",["data","tree","sim"],{data(){count($("#n4a"),1197,{dur:1100});count($("#n4b"),11490,{dur:1300})},sim(){count($("#n4c"),1000000,{dur:1600})},enter(){zero("#n4a","#n4b","#n4c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const cw=(w-24)/3,top=24,bh=h-top-10;
+  ["1 · real odds","2 · decision tree","3 · simulate"].forEach((n,i)=>{const on=[st.data,st.tree,st.sim][i]>=0;F(g,Math.min(10.5,cw/10),800);T(g,n,8+i*(cw+4)+cw/2,14,on?COL.soft:"#4a4d55","center");g.strokeStyle=on?"#3a3d45":"#1f2026";rr(g,8+i*(cw+4),top,cw,bh,10);g.stroke()});
+  const px=i=>8+i*(cw+4);
+  if(st.data>=0){const k=prog(st.data,1500,ease.inOut),x0=px(0)+12,pw=cw-24,yb=top+bh-22,ph=bh-50;
+   [[P2,COL.two,"2-pt"],[XP,COL.kick,"kick"]].forEach(([v,col,n],i)=>{const bw=pw*.34,x=x0+i*pw*.55+pw*.05;g.fillStyle="#17181c";rr(g,x,yb-ph,bw,ph,6);g.fill();g.fillStyle=col;rr(g,x,yb-ph*v*k,bw,ph*v*k,6);g.fill();
+    F(g,Math.min(10,cw/12),800);if(k>.6)T(g,Math.round(v*100)+"%",x+bw/2,yb-ph*v*k-5,col,"center");F(g,Math.min(9,cw/14),700);T(g,n,x+bw/2,yb+13,COL.lab,"center")})}
+  if(st.tree>=0){const k=prog(st.tree,1600),x0=px(1)+cw/2,y0=top+18;const lv=[[0,0]],pts=[];
+   for(let d=0;d<3;d++){const n=1<<d;for(let i=0;i<n;i++)pts.push([x0+(i-(n-1)/2)*(cw*.8/n),y0+d*(bh-40)/2.2,d])}
+   pts.forEach(([x,y,d],i)=>{if(k<d/3)return;if(d>0){const pi=Math.floor((i-1)/2)-(d===2?0:0);const par=pts[d===1?0:1+Math.floor((i-3)/2)];line(g,par[0],par[1],x,y,i%2?COL.two:COL.loss,1.5)}});
+   pts.forEach(([x,y,d],i)=>{if(k<d/3)return;dot(g,x,y,d===2?5:4,d===2?[COL.data,COL.ot,COL.ot,COL.loss][i-3]:COL.soft)});
+   if(k>.9){F(g,Math.min(9,cw/14),700);T(g,"every branch, exact",x0,top+bh-8,COL.lab,"center")}}
+  if(st.sim>=0){const k=prog(st.sim,2600),x0=px(2)+8,pw=cw-16,y0=top+10,ph=bh-24;
+   crowd.forEach((p,i)=>{if(p.o>k)return;const a=p.a<P2,win=a?p.b<XP||p.b<XP+(1-XP)*.5:(p.b<P2&&p.y<.5);const x=x0+p.x*pw,y=y0+p.y*ph;dot(g,x,y,2.3,win?COL.two:"#2a2c33")});
+   F(g,Math.min(9,cw/14),800);pill(g,Math.round(k*1e6).toLocaleString()+" games",x0+pw/2,y0+ph-4,COL.soft,"center")}
+ })})();
+
+/* s05: simulated games drop into win / overtime / loss bins, both strategies */
+(function(){const c=$("#cvSim"),s=c.closest(".slide");const N=400;
+ const mk=(seed,kind)=>{const R=rng(seed),arr=[];for(let i=0;i<N;i++){let res;
+   if(kind==="kick"){const a=R()<XP;if(a)res=R()<XP?"ot":"loss";else res=R()<P2?"ot":"loss"}
+   else{const a=R()<P2;if(a)res=R()<XP?"win":"ot";else res=R()<P2?"ot":"loss"}
+   if(res==="ot")res=R()<.5?"otw":"otl";arr.push({res,d:R()})}return arr};
+ const GK=mk(11,"kick"),GT=mk(12,"two");
+ const st=steps("s05",["odds","kick","two","sim"],{odds(){count($("#n5a"),48,{dur:1000,suf:"%"})},kick(){count($("#n5b"),46,{dur:1100,suf:"%"})},two(){count($("#n5c"),59,{dur:1100,suf:"%"})},enter(){zero("#n5a","#n5b","#n5c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  F(g,10.5,700);T(g,w<520?"400 simulated comebacks each":"400 simulated comebacks each way",4,12,COL.soft);
+  const top=24,laneH=(h-top-8)/2;
+  [[GK,st.kick,"kick both",COL.kick,KK(P2,XP,.5)],[GT,st.two,"two first",COL.two,TF(P2,XP,.5)]].forEach(([G,t0,lab,col,val],li)=>{
+   const y0=top+li*laneH,k=t0<0?0:reduce?1:cl((now()-t0)/2600);
+   F(g,10,800);T(g,lab,6,y0+14,t0>=0?col:"#4a4d55");
+   const bins=["win","otw","otl","loss"],bl=["win in regulation","OT win","OT loss","loss"],bc=[COL.data,COL.ot,"#5b4a94",COL.loss];
+   const bx=92,bw=(w-bx-6)/4;let cnt=[0,0,0,0];
+   bins.forEach((b,j)=>{F(g,Math.max(8,Math.min(10,bw/9)),700);T(g,bw<80?["win","OT win","OT loss","loss"][j]:bl[j],bx+j*bw+4,y0+14,COL.lab)});
+   const avH=laneH-30,cs0=Math.sqrt((bw-8)*avH/380),cols=Math.max(4,Math.ceil((bw-8)/cs0)),cs=Math.min((bw-8)/cols,12);
+   G.forEach((gm,i)=>{if(i/N>k)return;const j=bins.indexOf(gm.res);const n=cnt[j]++;const r=Math.floor(n/cols),q=n%cols;
+    const x=bx+j*bw+4+q*cs+cs/2,y=y0+laneH-6-r*cs-cs/2;if(y<y0+20)return;dot(g,x,y,cs*.38,bc[j])});
+   if(t0>=0){const v=(cnt[0]+cnt[1])/Math.max(1,cnt.reduce((a,b)=>a+b,0));F(g,12,800);if(k>.95)pill(g,"wins "+Math.round(val*1000)/10+"%",6,y0+40,col)}
+   line(g,4,y0+laneH,w-4,y0+laneH,COL.grid)});
+  if(st.sim>=0){const ks=prog(st.sim,900,ease.back);g.save();g.translate(6,top+64);g.scale(ks,ks);F(g,9,800);pill(g,"1M check: 46.0 · 59.2",0,4,COL.soft);g.restore()}
+ })})();
+
+/* s06: win chance vs two-point rate, both strategies */
+(function(){const c=$("#cvCurve"),s=c.closest(".slide");
+ const st=steps("s06",["line","nfl","ot"],{line(){count($("#n6a"),35,{dur:1000,suf:"%"})},nfl(){count($("#n6b"),48,{dur:1000,suf:"%"})},ot(){count($("#n6c"),20,{dur:1100,suf:" pts"})},enter(){zero("#n6a","#n6b","#n6c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:32,r:12,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,q0=.2,q1=.7,X=q=>m.l+pw*(q-q0)/(q1-q0),Y=v=>m.t+ph-ph*(v-.2)/.6;
+  F(g,10.5,700);T(g,"win chance if you score twice · by two-point success rate",4,12,COL.soft);
+  F(g,9);[.2,.4,.6,.8].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,Math.round(v*100)+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  [.2,.3,.4,.5,.6,.7].forEach(q=>T(g,Math.round(q*100)+"%",X(q),h-4,COL.lab,"center"));
+  const o=st.ot>=0?.4:.5;const k=prog(st.line,1800,ease.inOut);
+  if(st.nfl>=0){const kn=prog(st.nfl,900);g.globalAlpha=.16*kn;g.fillStyle=COL.data;g.fillRect(X(.453),m.t,X(.510)-X(.453),ph);g.globalAlpha=1;line(g,X(P2),m.t,X(P2),m.t+ph,COL.data,1.5,[4,3]);if(kn>.7){F(g,9.5,800);pill(g,"NFL 48%",X(P2)+4,m.t+12,COL.data)}}
+  const curve=(fn,col,oo)=>{const pts=[];for(let q=q0;q<=q0+(q1-q0)*k+1e-9;q+=.005)pts.push([X(q),Y(fn(q,XP,oo))]);if(pts.length>1)path(g,pts,col,2.6)};
+  if(st.ot>=0){g.globalAlpha=.3;curve(KK,COL.kick,.5);curve(TF,COL.two,.5);g.globalAlpha=1}
+  if(st.line>=0){curve(KK,COL.kick,o);curve(TF,COL.two,o);
+   if(k>.95){const be=.3525;dot(g,X(be),Y(TF(be,XP,.5)),5,"#fff");F(g,9.5,800);if(st.ot<0)pill(g,"break-even 35%",X(be)-4,Y(TF(be,XP,.5))+20,COL.soft,"right");
+    F(g,9.5,800);pill(g,"two first",X(.68),Y(TF(.68,XP,o))+18,COL.two,"right");pill(g,"kick both",X(.68),Y(KK(.68,XP,o))-8,COL.kick,"right")}}
+  if(st.ot>=0&&prog(st.ot,1400)>.9){F(g,9.5,800);pill(g,"if you'd lose OT 60-40: 57% vs 37%",m.l+pw,Y(.24),COL.ot,"right")}
+ })})();
+
+/* s07: share going for two by season */
+(function(){const c=$("#cvTrend"),s=c.closest(".slide");
+ const st=steps("s07",["old","new","test","still"],{old(){count($("#n7a"),24,{dur:1000,suf:"%"})},new(){count($("#n7b"),41,{dur:1000,suf:"%"})},test(){count($("#n7c"),0.035,{dur:900,dec:3})},enter(){zero("#n7a","#n7b","#n7c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:32,r:8,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,Y=v=>m.t+ph-ph*v/.7,bw=pw/9;
+  F(g,10.5,700);T(g,"% who went for two, each season",4,12,COL.soft);
+  F(g,9);[0,.25,.5].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,Math.round(v*100)+"%",m.l-5,Y(v)+4,COL.lab,"right")});
+  SEAS.forEach(([y,n,go],i)=>{const isNew=y>=2023,t0=isNew?st.new:st.old,k=prog(t0,1300,ease.inOut);const x=m.l+i*bw+bw*.18,v=go/n*k;
+   g.fillStyle="#15161a";rr(g,x,m.t,bw*.64,ph,6);g.fill();g.fillStyle=isNew?COL.two:COL.kick;rr(g,x,Y(v),bw*.64,ph*v/.7,6);g.fill();
+   F(g,Math.min(9.5,bw/3.4),700);T(g,"'"+String(y).slice(2),x+bw*.32,h-4,COL.lab,"center");if(k>.9){F(g,Math.min(9,bw/3.6),800);T(g,Math.round(go/n*100),x+bw*.32,Y(v)-4,isNew?COL.two:COL.kick,"center")}});
+  const avg=(a,b,v,col,t0)=>{if(t0<0)return;const k=prog(t0,900);line(g,m.l+a*bw,Y(v),m.l+a*bw+(b-a)*bw*k,Y(v),col,2,[5,3])};
+  avg(0,5,19/80,"#fff",st.old);avg(5,9,29/71,"#fff",st.new);
+  if(st.test>=0&&prog(st.test,800)>.5){F(g,9.5,800);pill(g,"Fisher exact p = 0.035",m.l+4,m.t+12,COL.data)}
+  if(st.still>=0&&prog(st.still,800)>.5){F(g,9.5,800);pill(g,"still: 59% kick",m.l+pw,m.t+12,COL.kick,"right")}
+ })})();
+
+/* s08 minis */
+(function(){const s=$("#s08"),st=steps("s08",["both","team","real"]);
+ const m1=k=>{const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);const y=h/2;line(g,6,y,w-6,y,COL.grid,2);[[.2,"TD"],[.75,"TD"]].forEach(([f,n],i)=>{if(k>i*.5){dot(g,6+(w-12)*f,y,6,COL.data);F(g,Math.min(9,h/4.5),800);T(g,n,6+(w-12)*f,y-9,COL.data,"center")}});g.fillStyle=COL.two;rr(g,6,y-2,(w-12)*k,4,2);g.fill()};
+ const m2=k=>{const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const X=q=>6+(w-12)*(q-.2)/.5;const pts=[],pk=[];for(let q=.2;q<=.2+.5*k;q+=.01){pts.push([X(q),h-4-(h-8)*(TF(q,XP,.5)-.3)/.45]);pk.push([X(q),h-4-(h-8)*(KK(q,XP,.5)-.3)/.45])}if(pts.length>1){path(g,pk,COL.kick,2);path(g,pts,COL.two,2)}};
+ const m3=k=>{const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const n=30,cw=(w-4)/n;for(let i=0;i<n;i++){g.globalAlpha=cl(k*n-i);dot(g,2+cw*i+cw/2,h/2,Math.min(cw*.32,6),i<8?COL.two:COL.kick);g.globalAlpha=1}};
+ loop(s,t=>{m1(prog(st.both,1200));m2(prog(st.team,1300));m3(prog(st.real,1200))})})();
+
+steps("s09",["b1","b2","b3"]);
+
+/* tool preview: a scoreboard, the call stamping in, and win bars */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["set","call","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w-4,540),px=2;g.fillStyle="#0e1013";rr(g,px,2,pw,h-4,14);g.fill();g.strokeStyle="#25272d";g.stroke();
+  const k=prog(st.set,1200),kc=prog(st.call,1400);
+  F(g,Math.min(11,pw*.026),800);T(g,"4TH QTR · YOU JUST SCORED",px+14,22,COL.soft);
+  F(g,Math.min(30,pw*.07),800);T(g,"YOU "+Math.round(20*k),px+14,60,COL.two);T(g,"28 THEM",px+pw-14,60,COL.soft,"right");
+  F(g,Math.min(10,pw*.024),700);T(g,"still to come: your TD · 2-pt 48% · kick 95%",px+14,82,COL.lab);
+  const bx=px+14,bw=pw-28,by=h-58;
+  [["go for two",TF(P2,XP,.5),COL.two],["kick",Math.max(XP*Math.max(XP*.5,P2)+(1-XP)*P2*.5,0),COL.kick]].forEach(([n,v,col],i)=>{const y=by+i*24;g.fillStyle="#17181c";rr(g,bx+80,y,bw-80,14,7);g.fill();g.fillStyle=col;rr(g,bx+80,y,(bw-80)*v*kc,14,7);g.fill();F(g,10,800);T(g,n,bx,y+11,col);if(kc>.8)T(g,Math.round(v*100)+"%",bx+80+(bw-80)*v*kc+6,y+11,col)});
+  if(kc>.2){const ks=ease.back(cl((kc-.2)/.5));g.save();g.translate(px+pw*.5+60,52);g.rotate(-.08);g.scale(ks,ks);F(g,Math.min(14,pw*.032),800);const s2="GO FOR TWO",tw=g.measureText(s2).width+18;g.strokeStyle=COL.two;g.lineWidth=2;rr(g,-tw,-12,tw,26,6);g.stroke();T(g,s2,-tw+9,6,COL.two);g.restore()}
+ })})();
+})();
+</script>
+</body>
+</html>

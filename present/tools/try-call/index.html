@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Try Call · kick or go for two</title>
+<meta name="description" content="After any touchdown: set the score, what's still to come and your team's odds. It tells you whether to kick or go for two, the win chance for each, and plays out a thousand games.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--kick:#7dd3fc;--two:#fbbf24;--ot:#a78bfa;--loss:#f87171;--data:#34d399;--bulb:#ffb020}
+.kickc{color:var(--kick)} .two{color:var(--two)} .ot{color:var(--ot)} .data{color:var(--data)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:22px auto 0;color:var(--mute);font-size:14.5px}
+#app{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+@media (min-width:980px){#app{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}#right{grid-column:2;grid-row:1/span 2}}
+.panel{background:#0c0d10;border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2.6vw,24px);position:relative}
+.panel h3{font:700 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+/* scoreboard */
+.board{background:#070708;border:2px solid #1c1d22;border-radius:6px;padding:14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;box-shadow:inset 0 0 0 4px #0f1013}
+.team{text-align:center}
+.team p{font:700 11px/1 var(--mono);letter-spacing:.2em;color:var(--mute);margin:0 0 8px}
+.digits{font:800 clamp(44px,11vw,72px)/1 var(--mono);color:var(--bulb);text-shadow:0 0 14px rgba(255,176,32,.55);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.team.them .digits{color:#e8e8ea;text-shadow:0 0 12px rgba(255,255,255,.25)}
+.step{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.step button{width:42px;height:36px;border-radius:4px;background:#17181c;color:var(--soft);font:700 16px/1 var(--mono);border:1px solid #26282e}
+.mid{font:700 11px/1.5 var(--mono);color:var(--mute);text-align:center;letter-spacing:.12em}
+.mid b{display:block;font-size:20px;color:#fff;letter-spacing:0}
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px;min-height:38px;align-items:center}
+.tok{font:700 12.5px/1 var(--mono);padding:10px 12px;border-radius:4px;border:1px dashed #3a3d45;color:var(--soft)}
+.tok.us{border-color:var(--two);color:var(--two)} .tok.them{border-color:#5a5d66}
+.tok.end{border-style:solid;border-color:#2a2c33;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:40px;font-size:14px;padding:8px 13px;border-radius:6px}
+.seg .chip.on{background:var(--two);border-color:var(--two);color:#1a1200}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.vrow label{font:600 12.5px/1.2 var(--mono);color:var(--soft)}
+.vrow output{font:700 20px/1 var(--mono);color:#fff}
+/* verdict */
+.verdict{border-left:6px solid var(--two);padding:4px 0 4px 16px;margin-bottom:16px}
+.verdict.k{border-color:var(--kick)} .verdict.e{border-color:var(--ot)}
+.verdict .call{font:800 clamp(34px,7vw,60px)/1 var(--mono);letter-spacing:-.02em;margin:6px 0 8px}
+.verdict .plan{font-size:16px;color:var(--soft);max-width:46ch}
+.bars{display:grid;gap:10px;margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:92px 1fr 62px;gap:10px;align-items:center;font:700 13px/1 var(--mono)}
+.bar .tr{height:18px;background:#17181c;border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar output{text-align:right;font-size:16px}
+#cvCurve{width:100%;height:190px;display:block;margin-top:8px}
+#cvPlay{width:100%;height:130px;display:block;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:46px;padding:0 18px;border-radius:6px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font:700 13px/1.4 var(--mono)}
+.tally div{padding:10px 12px;border:1px solid #1f2026;border-radius:4px}
+.tally b{font-size:22px;display:block}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2027-01-01/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Fri 1 Jan 2027</p><h1>Try <span class="two">Call</span></h1><p class="lead">You just scored a touchdown. Set the score and what's still to come. It tells you whether to kick or go for two, and why.</p></div>
+
+<div id="app">
+ <div class="panel">
+  <h3>Scoreboard, right after your touchdown</h3>
+  <div class="board">
+   <div class="team"><p>YOU</p><div class="digits" id="sUs">20</div><div class="step"><button type="button" data-d="us,-1" aria-label="You minus one">−</button><button type="button" data-d="us,1" aria-label="You plus one">+</button></div></div>
+   <div class="mid" id="sMid">DOWN<b>8</b>BEFORE TRY</div>
+   <div class="team them"><p>THEM</p><div class="digits" id="sThem">28</div><div class="step"><button type="button" data-d="them,-1" aria-label="Them minus one">−</button><button type="button" data-d="them,1" aria-label="Them plus one">+</button></div></div>
+  </div>
+  <h3 style="margin-top:20px">Still to come, in order</h3>
+  <div class="seq" id="seq"></div>
+  <div class="seg" id="add"><button class="chip" type="button" data-e="TD">+ Your TD</button><button class="chip" type="button" data-e="FG">+ Your FG</button><button class="chip" type="button" data-e="oTD">+ Their TD</button><button class="chip" type="button" data-e="oFG">+ Their FG</button><button class="chip" type="button" data-e="clr">Clear</button></div>
+  <h3 style="margin-top:20px">Quick spots</h3>
+  <div class="seg" id="spots"></div>
+ </div>
+
+ <div class="panel" id="right">
+  <div class="verdict" id="vd"><p class="kick" style="margin:0">The call</p><p class="call" id="vCall">GO FOR TWO</p><p class="plan" id="vPlan"></p></div>
+  <div class="bars">
+   <div class="bar"><span class="two">Go for two</span><span class="tr"><i id="bTwo" style="background:var(--two)"></i></span><output id="oTwo" class="two">0%</output></div>
+   <div class="bar"><span class="kickc">Kick</span><span class="tr"><i id="bKick" style="background:var(--kick)"></i></span><output id="oKick" class="kickc">0%</output></div>
+  </div>
+  <p class="small" id="vNote"></p>
+  <canvas id="cvCurve"></canvas>
+  <h3 style="margin-top:18px">Play it out · 1,000 games each way</h3>
+  <canvas id="cvPlay"></canvas>
+  <div class="tally"><div><span class="two">Go for two</span><b id="tTwo" class="two">–</b></div><div><span class="kickc">Kick</span><b id="tKick" class="kickc">–</b></div></div>
+  <div class="btns"><button class="btn" id="play" type="button">Play 1,000 games</button><button class="btn ghost" id="share" type="button">Share this call</button></div>
+ </div>
+
+ <div class="panel">
+  <h3>Your team's odds</h3>
+  <div class="seg" id="teams"></div>
+  <div class="vrow"><label for="rP">Two-point success</label><output id="oP">48%</output></div><input type="range" id="rP" min="20" max="75" value="48">
+  <div class="vrow"><label for="rX">Extra point success</label><output id="oX">95%</output></div><input type="range" id="rX" min="80" max="100" value="95">
+  <div class="vrow"><label for="rO">Your chance in overtime</label><output id="oO">50%</output></div><input type="range" id="rO" min="20" max="80" value="50">
+ </div>
+</div>
+<p class="how">How it works: it scores every branch of the game that's left. Each of your touchdowns gets the better of a kick or a two-point try, chosen with what you know at that moment. Their touchdowns count as 7. A tie at the end goes to overtime at your chosen odds. It assumes only the scores you list happen. NFL defaults from nflverse play-by-play, 2018 to 2026: two-point tries 48.1% (576 of 1,197), extra points 94.6%. Your settings are saved on this device only.</p>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={us:20,them:28,seq:["TD"],p:48,x:95,o:50};
+try{Object.assign(S,JSON.parse(localStorage.getItem("try-call"))||{})}catch(e){}
+try{const q=new URLSearchParams(location.search);if(q.get("s")){const[a,b,c,d,e,f]=q.get("s").split("_");Object.assign(S,{us:+a,them:+b,seq:c?c.split("-").filter(Boolean):[],p:+d,x:+e,o:+f})}}catch(e){}
+const SPOTS=[["Down 14 late",20,28,["TD"]],["Down 15 late",20,29,["TD"]],["TD, then a FG",20,24,["FG"]],["Last TD, down 1",20,21,[]],["Down 16",19,29,["TD"]],["Down 21, two TDs to go",20,35,["TD","TD"]]];
+const TEAMS=[["NFL average",48,95,50],["Great short yardage",58,95,50],["Struggling offense",38,95,50],["Shaky kicker",48,88,50],["Weaker in overtime",48,95,40]];
+$("#spots").innerHTML=SPOTS.map((s,i)=>`<button class="chip" type="button" data-s="${i}">${s[0]}</button>`).join("");
+$("#teams").innerHTML=TEAMS.map((s,i)=>`<button class="chip" type="button" data-t="${i}">${s[0]}</button>`).join("");
+const NAME={TD:"your TD",FG:"your FG",oTD:"their TD",oFG:"their FG"};
+
+/* exact game tree: W = win chance after a try, V = before a try */
+function solve(p,x,o,m0,seq){
+ const W=(m,i)=>{if(i>=seq.length)return m>0?1:m===0?o:0;const e=seq[i];
+  if(e==="TD")return V(m+6,i+1).v;if(e==="FG")return W(m+3,i+1);if(e==="oTD")return W(m-7,i+1);return W(m-3,i+1)};
+ const V=(m,i)=>{const k=x*W(m+1,i)+(1-x)*W(m,i),t=p*W(m+2,i)+(1-p)*W(m,i);return{v:Math.max(k,t),k,t,c:t>k+1e-9?"two":"kick"}};
+ const r=V(m0,0);
+ /* follow-up plan after this try: next TD's call if made / missed */
+ let next=null;const j=seq.indexOf("TD");
+ if(j>=0){const at=(m)=>{let mm=m;for(let i=0;i<j;i++){const e=seq[i];mm+=e==="FG"?3:e==="oTD"?-7:e==="oFG"?-3:0}return V(mm+6,j+1)};
+  next={made:at(m0+(r.c==="two"?2:1)),miss:at(m0)}}
+ return{...r,next}}
+
+function state(){return{p:S.p/100,x:S.x/100,o:S.o/100,m:S.us-S.them}}
+const fmt=v=>(Math.round(v*1000)/10).toFixed(1)+"%";
+function render(){try{localStorage.setItem("try-call",JSON.stringify(S))}catch(e){}
+ $("#sUs").textContent=S.us;$("#sThem").textContent=S.them;const m=S.us-S.them;
+ $("#sMid").innerHTML=(m<0?"DOWN":m>0?"UP":"TIED")+"<b>"+Math.abs(m)+"</b>BEFORE TRY";
+ $("#seq").innerHTML=(S.seq.map(e=>`<span class="tok ${e[0]==="o"?"them":"us"}">${NAME[e]}</span>`).join('<span class="small">→</span>'))+`<span class="small">→</span><span class="tok end">final</span>`;
+ ["p","x","o"].forEach(k=>{const r=$("#r"+k.toUpperCase());r.value=S[k];r.style.setProperty("--p",((S[k]-r.min)/(r.max-r.min)*100)+"%");$("#o"+k.toUpperCase()).textContent=S[k]+"%"});
+ const{p,x,o}=state(),r=solve(p,x,o,m,S.seq);const d=r.t-r.k;
+ const vd=$("#vd");const even=Math.abs(d)<.005;vd.className="verdict"+(even?" e":r.c==="kick"?" k":"");
+ $("#vCall").textContent=even?"TOSS-UP":r.c==="two"?"GO FOR TWO":"KICK IT";$("#vCall").style.color=even?"var(--ot)":r.c==="two"?"var(--two)":"var(--kick)";
+ let plan="";const nm=c=>c==="two"?"go for two":"kick";
+ if(even)plan="Both choices land within half a point. Go with your gut, or your best play.";
+ else if(r.next){plan=`${r.c==="two"?"Go for two now":"Kick now"}. If it works, ${nm(r.next.made.c)} on the next touchdown. If it fails, ${nm(r.next.miss.c)}.`}
+ else plan=r.c==="two"?"Two points changes the result more than one does here.":"The sure point is worth more than the gamble here.";
+ if(r.t===r.k&&(r.t===1||r.t===0))plan=r.t===1?"You win either way if only these scores happen.":"No try changes the result: you need more scoring.";
+ $("#vPlan").textContent=plan;
+ $("#bTwo").style.width=(r.t*100)+"%";$("#bKick").style.width=(r.k*100)+"%";$("#oTwo").textContent=fmt(r.t);$("#oKick").textContent=fmt(r.k);
+ $("#vNote").textContent=even?"":`${r.c==="two"?"Going for two":"Kicking"} is worth ${(Math.abs(d)*100).toFixed(1)} points of win chance here.`;
+ curve();$("#tTwo").textContent="–";$("#tKick").textContent="–";games=null;drawPlay(0)}
+
+/* win chance vs two-point rate */
+function cv(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g,w,h}}
+function curve(){const c=$("#cvCurve"),{g,w,h}=cv(c);g.clearRect(0,0,w,h);const{x,o,m}=state();const L=34,R=10,Tp=18,B=20,pw=w-L-R,ph=h-Tp-B;
+ const K=[],Tw=[];for(let q=.2;q<=.75001;q+=.01){const r=solve(q,x,o,m,S.seq);K.push([q,r.k]);Tw.push([q,r.t])}
+ const all=[...K,...Tw].map(a=>a[1]);let lo=Math.min(...all),hi=Math.max(...all);if(hi-lo<.1){lo=Math.max(0,lo-.05);hi=Math.min(1,hi+.05)}
+ const X=q=>L+pw*(q-.2)/.55,Y=v=>Tp+ph-ph*(v-lo)/(hi-lo||1);
+ g.font="600 10px JetBrains Mono";g.fillStyle="#8d919b";g.fillText("win chance by two-point success rate",2,11);
+ [lo,(lo+hi)/2,hi].forEach(v=>{g.strokeStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.textAlign="right";g.fillText(Math.round(v*100)+"%",L-4,Y(v)+3);g.textAlign="left"});
+ [.2,.3,.4,.5,.6,.7].forEach(q=>{g.textAlign="center";g.fillText(Math.round(q*100)+"%",X(q),h-5);g.textAlign="left"});
+ const ln=(pts,col)=>{g.strokeStyle=col;g.lineWidth=2.4;g.beginPath();pts.forEach(([q,v],i)=>i?g.lineTo(X(q),Y(v)):g.moveTo(X(q),Y(v)));g.stroke();g.lineWidth=1};
+ ln(K,"#7dd3fc");ln(Tw,"#fbbf24");
+ let be=null;for(let i=1;i<K.length;i++){const a=Tw[i-1][1]-K[i-1][1],b=Tw[i][1]-K[i][1];if(a<0&&b>=0){be=K[i-1][0]+.01*(-a/(b-a))}}
+ const px=X(S.p/100);g.strokeStyle="#fff";g.setLineDash([3,3]);g.beginPath();g.moveTo(px,Tp);g.lineTo(px,Tp+ph);g.stroke();g.setLineDash([]);
+ g.font="700 10px JetBrains Mono";g.fillStyle="#fff";g.fillText("you "+S.p+"%",Math.min(px+4,w-56),Tp+10);
+ if(be!==null){const r=solve(be,x,o,m,S.seq);g.fillStyle="#fff";g.beginPath();g.arc(X(be),Y(r.t),4,0,7);g.fill();g.fillStyle="#c8cbd2";g.fillText("break-even "+Math.round(be*100)+"%",Math.max(L,Math.min(X(be)-40,w-120)),Y(r.t)+18)}}
+
+/* play out 1,000 games each way */
+let games=null,t0=0,raf=0;
+function simGame(first){const{p,x,o,m}=state();let mm=m;const rnd=Math.random;
+ const tryIt=(c)=>c==="two"?(rnd()<p?2:0):(rnd()<x?1:0);
+ mm+=tryIt(first);
+ for(let i=0;i<S.seq.length;i++){const e=S.seq[i];if(e==="TD"){mm+=6;const rest=S.seq.slice(i+1);const v=solve(p,x,o,mm,rest);mm+=tryIt(v.c)}else if(e==="FG")mm+=3;else if(e==="oTD")mm-=7;else mm-=3}
+ if(mm>0)return"w";if(mm<0)return"l";return rnd()<o?"ow":"ol"}
+function drawPlay(k){const c=$("#cvPlay"),{g,w,h}=cv(c);g.clearRect(0,0,w,h);const half=(w-12)/2;
+ [["two","#fbbf24"],["kick","#7dd3fc"]].forEach(([n,col],li)=>{const x0=li*(half+12);g.font="700 10px JetBrains Mono";g.fillStyle=col;g.fillText(n==="two"?"GO FOR TWO":"KICK",x0,11);
+  const cols=40,cs=half/cols;const arr=games?games[n]:null;let wins=0,seen=0;
+  for(let i=0;i<1000;i++){const r=Math.floor(i/cols),q=i%cols;const x=x0+q*cs+cs/2,y=20+r*cs+cs/2;if(y>h-4)break;let col2="#1a1b20";
+   if(arr&&i<k*1000){const v=arr[i];seen++;if(v==="w"||v==="ow")wins++;col2=v==="w"?"#34d399":v==="ow"?"#a78bfa":v==="ol"?"#4b3d78":"#5b2b2b"}
+   g.fillStyle=col2;g.fillRect(x-cs*.36,y-cs*.36,cs*.72,cs*.72)}
+  if(arr)$(n==="two"?"#tTwo":"#tKick").textContent=wins+" wins · "+(seen?Math.round(wins/seen*100):0)+"%"});
+}
+function play(){games={two:[],kick:[]};for(let i=0;i<1000;i++){games.two.push(simGame("two"));games.kick.push(simGame("kick"))}
+ cancelAnimationFrame(raf);t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/2200);drawPlay(matchMedia("(prefers-reduced-motion:reduce)").matches?1:k);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+
+/* wiring */
+$$(".step button").forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.d.split(",");S[k]=Math.max(0,Math.min(99,S[k]+ +d));render()});
+$$("#add .chip").forEach(b=>b.onclick=()=>{const e=b.dataset.e;if(e==="clr")S.seq=[];else if(S.seq.length<3)S.seq.push(e);render()});
+$$("#spots .chip").forEach(b=>b.onclick=()=>{const s=SPOTS[+b.dataset.s];S.us=s[1];S.them=s[2];S.seq=s[3].slice();render();$$("#spots .chip").forEach(c=>c.classList.toggle("on",c===b))});
+$$("#teams .chip").forEach(b=>b.onclick=()=>{const t=TEAMS[+b.dataset.t];S.p=t[1];S.x=t[2];S.o=t[3];render();$$("#teams .chip").forEach(c=>c.classList.toggle("on",c===b))});
+["p","x","o"].forEach(k=>$("#r"+k.toUpperCase()).oninput=e=>{S[k]=+e.target.value;$$("#teams .chip").forEach(c=>c.classList.remove("on"));render()});
+$("#play").onclick=play;
+$("#share").onclick=async()=>{const{p,x,o,m}=state(),r=solve(p,x,o,m,S.seq);const url=location.origin+location.pathname+"?s="+[S.us,S.them,S.seq.join("-"),S.p,S.x,S.o].join("_");
+ const txt=`Try Call: ${S.us}-${S.them} after the TD, still to come: ${S.seq.map(e=>NAME[e]).join(", ")||"nothing"}. Call: ${r.c==="two"?"go for two":"kick"} (${fmt(r.t)} vs ${fmt(r.k)}). ${url}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied"}catch(e){}};
+addEventListener("resize",()=>{curve();drawPlay(games?1:0)});
+render();setTimeout(play,500);
+})();
+</script>
+</body>
+</html>
