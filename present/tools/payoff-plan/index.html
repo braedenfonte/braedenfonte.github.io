@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Payoff Plan · which debt first</title>
+<meta name="description" content="Enter your debts and what you can pay each month. See your debt-free date and total interest paying highest rate first or smallest balance first, and what a little more each month buys.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+html{scroll-snap-type:none}
+body{padding:max(22px,4svh) max(16px,5vw) 60px}
+:root{--int:#f87171;--ava:#60a5fa;--snow:#f0abfc;--xtra:#34d399;--data:#fbbf24;--paper:#0c0d10}
+.int{color:var(--int)} .ava{color:var(--ava)} .snow{color:var(--snow)} .xtra{color:var(--xtra)} .data{color:var(--data)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 26px;max-width:1180px}
+.top a{color:var(--mute);text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.head{max-width:1180px;margin:0 auto 22px}
+.head h1{font-size:clamp(38px,8vw,80px);margin:10px 0}
+.how{max-width:1180px;margin:22px auto 0;color:var(--mute);font-size:14.5px}
+#app{max-width:1180px;margin:0 auto;display:grid;gap:18px}
+#left{display:grid;gap:18px;align-content:start}
+@media (min-width:980px){#app{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2.6vw,24px);position:relative}
+.panel h3{font:700 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font:600 14px/1.2 var(--mono)}
+.ledger th{font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 6px 8px;border-bottom:1px solid #26282e}
+.ledger td{padding:6px 4px;border-bottom:1px dashed #1f2026;vertical-align:middle}
+.ledger input,.ledger select{width:100%;background:#07080a;border:1px solid #23252b;border-radius:4px;color:#fff;font:600 14px/1 var(--mono);padding:9px 7px;min-height:40px}
+.ledger input:focus,.ledger select:focus{outline:none;border-color:var(--xtra)}
+.ledger td.nm{width:30%} .ledger td.bal{width:22%} .ledger td.apr{width:15%} .ledger td.kd{width:21%}
+.ledger .rm{width:36px;height:36px;border-radius:4px;background:none;border:1px solid #26282e;color:var(--mute);font:700 15px/1 var(--mono)}
+.ledger .minline{font:600 11px/1.3 var(--mono);color:var(--mute);padding-top:0;border-bottom:1px dashed #1f2026}
+.ledger .minline input{width:96px;min-height:32px;padding:5px 7px;font-size:13px;display:inline-block}
+@media (max-width:560px){.ledger td.kd{width:26%} .ledger select{font-size:12.5px;padding:9px 3px} .ledger input{font-size:13px;padding:9px 5px}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{min-height:40px;font-size:14px;padding:8px 13px;border-radius:6px}
+.seg .chip.on{background:var(--xtra);border-color:var(--xtra);color:#03140d}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.vrow label{font:600 12.5px/1.2 var(--mono);color:var(--soft)}
+.vrow output{font:700 22px/1 var(--mono);color:#fff}
+input[type=range]{width:100%;accent-color:var(--xtra);margin-top:10px}
+.sub{font:600 12px/1.4 var(--mono);color:var(--mute);margin-top:6px}
+.sub.warn{color:var(--int)}
+/* verdict */
+.verdict{border-left:6px solid var(--xtra);padding:4px 0 4px 16px;margin-bottom:16px}
+.verdict .date{font:800 clamp(34px,7vw,58px)/1 var(--mono);letter-spacing:-.02em;margin:6px 0 8px}
+.verdict .plan{font-size:16px;color:var(--soft);max-width:48ch}
+.stamp{position:absolute;right:18px;top:16px;transform:rotate(-6deg);border:2px solid var(--xtra);color:var(--xtra);font:800 12px/1 var(--mono);letter-spacing:.14em;padding:7px 9px;border-radius:4px;opacity:.9}
+.stamp.bad{border-color:var(--int);color:var(--int)}
+.mtab{display:flex;gap:8px;margin:2px 0 14px}
+.mtab button{flex:1;min-height:44px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--soft);font:700 13px/1.1 var(--mono)}
+.mtab button.on.a{background:var(--ava);border-color:var(--ava);color:#06121f}
+.mtab button.on.s{background:var(--snow);border-color:var(--snow);color:#1f0a22}
+.bars{display:grid;gap:10px;margin:10px 0 6px}
+.bar{display:grid;grid-template-columns:96px 1fr 78px;gap:10px;align-items:center;font:700 13px/1 var(--mono)}
+.bar .tr{height:18px;background:#17181c;border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar output{text-align:right;font-size:15px}
+.gapline{font:600 13.5px/1.45 var(--mono);color:var(--soft);margin:8px 0 0}
+#cv{width:100%;height:210px;display:block;margin-top:10px}
+.order{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font:600 13px/1.3 var(--mono)}
+.order li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:8px 10px;border:1px solid #1d1e23;border-radius:4px}
+.order li b{color:#fff}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.more div{border:1px solid #1f2026;border-radius:4px;padding:10px 12px;font:600 12px/1.35 var(--mono);color:var(--mute)}
+.more b{display:block;font-size:19px;color:var(--xtra);margin-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:46px;padding:0 18px;border-radius:6px;background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:none;color:var(--soft);border:1px solid var(--line)}
+.trap{margin-top:14px;padding:12px 14px;border:1px dashed #3a2020;border-radius:4px;font:600 13px/1.45 var(--mono);color:var(--soft)}
+.trap b{color:var(--int)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/present/">← Daily presentations</a><a href="/present/2027-01-02/">Watch the brief ▶</a></div>
+<div class="head"><p class="kick">Tool · from the brief of Sat 2 Jan 2027</p><h1>Payoff <span class="xtra">Plan</span></h1><p class="lead">Your debts and what you can pay each month. Your debt-free date, the interest paying highest rate first or smallest first, and what a little more buys.</p></div>
+
+<div id="app">
+ <div id="left">
+ <div class="panel">
+  <h3>Start from</h3>
+  <div class="seg" id="presets"></div>
+  <h3 style="margin-top:22px">Your debts</h3>
+  <table class="ledger"><thead><tr><th>Name</th><th>Balance</th><th>Rate %</th><th>Type</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="btns"><button class="btn ghost" id="add" type="button">Add a debt</button></div>
+ </div>
+ <div class="panel">
+  <h3>Each month you can pay, in total</h3>
+  <div class="vrow"><label for="bud">Monthly budget</label><output id="budO">$0</output></div>
+  <input type="range" id="bud" min="0" max="3000" step="10">
+  <p class="sub" id="budSub"></p>
+ </div>
+ </div>
+ <div class="panel" id="right">
+  <span class="stamp" id="stamp">PLAN</span>
+  <h3 style="margin-bottom:30px">Your plan</h3>
+  <div class="mtab"><button type="button" class="a" data-m="ava">Highest rate first</button><button type="button" class="s" data-m="snow">Smallest first</button></div>
+  <div class="verdict" id="verdict"><p class="kick">Debt-free</p><p class="date" id="date">—</p><p class="plan" id="plan"></p></div>
+  <div class="bars">
+   <div class="bar"><span class="ava">Rate first</span><span class="tr"><i id="bA" style="background:var(--ava)"></i></span><output id="oA" class="ava">$0</output></div>
+   <div class="bar"><span class="snow">Small first</span><span class="tr"><i id="bS" style="background:var(--snow)"></i></span><output id="oS" class="snow">$0</output></div>
+  </div>
+  <p class="gapline" id="gap"></p>
+  <canvas id="cv"></canvas>
+  <h3 style="margin-top:16px">Order, and when each is gone</h3>
+  <ul class="order" id="order"></ul>
+  <h3 style="margin-top:18px">What a little more buys</h3>
+  <div class="more" id="more"></div>
+  <div class="trap" id="trap"></div>
+  <div class="btns"><button class="btn" id="share" type="button">Share this plan</button><button class="btn ghost" id="reset" type="button">Start over</button></div>
+ </div>
+</div>
+<p class="how">How it works: every month each debt grows by its rate divided by twelve. Every debt gets its minimum. Cards use the usual card rule, 1% of the balance plus that month's interest, at least $25, so the minimum shrinks as you pay. Loans keep a fixed payment you set. Whatever is left of your budget goes to one target: the highest rate first, or the smallest balance first. When a debt is gone, its money rolls to the next. Fees, promo rates and new spending are not included. This is arithmetic, not financial advice.</p>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=v=>"$"+Math.round(v).toLocaleString();
+const PRESETS=[
+ ["From the brief",{d:[["Personal loan",1800,13,"loan",90],["Store card",2600,29,"card",0],["Visa",4200,24,"card",0],["Car loan",12000,7.5,"loan",360]],b:1000}],
+ ["Three cards",{d:[["Store card",900,29.9,"card",0],["Rewards card",3400,23.5,"card",0],["Old card",6200,21,"card",0]],b:600}],
+ ["New grad",{d:[["Card",2800,22.4,"card",0],["Car loan",18000,6.9,"loan",355],["Student loan",24000,5.5,"loan",260]],b:1100}],
+ ["One card",{d:[["Card",6000,22.36,"card",0]],b:272}],
+ ["Far-apart rates",{d:[["Store card",7500,30,"card",0],["Student loan",1200,6,"loan",60],["Family loan",800,0,"loan",50]],b:700}]
+];
+const KEY="payoff-plan";
+let S={d:PRESETS[0][1].d.map(r=>r.slice()),b:PRESETS[0][1].b,m:"ava"};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.d))S=v}catch(e){}
+try{const q=new URLSearchParams(location.search).get("p");if(q){const v=JSON.parse(decodeURIComponent(escape(atob(q))));if(v&&Array.isArray(v.d))S=v}}catch(e){}
+
+function minOf(d,bal){if(bal<=0)return 0;const i=bal*d.r/12;if(d.k==="card")return Math.min(bal+i,Math.max(25,bal*.01+i));return Math.min(bal+i,Math.max(d.p,i+1))}
+function debts(){return S.d.map(([n,b,r,k,p])=>({n:n||"Debt",b:Math.max(0,+b||0),r:Math.max(0,+r||0)/100,k,p:+p||0})).filter(d=>d.b>0)}
+function sumMin(D){return D.reduce((a,d)=>a+minOf(d,d.b),0)}
+/* month-by-month payoff, same rules as the brief's 20,000-mix simulation */
+function run(D,budget,mode){const b=D.map(d=>d.b);let I=0,m=0;const close=D.map(()=>0),path=[b.reduce((a,x)=>a+x,0)];
+ if(!D.length)return{I:0,m:0,close,path,stuck:false};
+ while(b.some(x=>x>.005)&&m<600){m++;
+  const mins=D.map((d,j)=>minOf(d,b[j]));let pay=budget;
+  for(let j=0;j<D.length;j++){if(b[j]<=0)continue;const i=b[j]*D[j].r/12;I+=i;b[j]+=i}
+  for(let j=0;j<D.length;j++){const p=Math.min(mins[j],b[j],Math.max(0,pay));b[j]-=p;pay-=p}
+  const act=D.map((d,j)=>j).filter(j=>b[j]>.005).sort(mode==="ava"?(x,y)=>D[y].r-D[x].r||b[x]-b[y]:(x,y)=>b[x]-b[y]||D[y].r-D[x].r);
+  for(const j of act){if(pay<=0)break;const p=Math.min(pay,b[j]);b[j]-=p;pay-=p}
+  for(let j=0;j<D.length;j++){if(b[j]<=.005){b[j]=0;if(!close[j])close[j]=m}}
+  path.push(b.reduce((a,x)=>a+x,0))}
+ return{I,m,close,path,stuck:m>=600}}
+function minOnly(D){const b=D.map(d=>d.b);let I=0,m=0;while(b.some(x=>x>.005)&&m<900){m++;for(let j=0;j<D.length;j++){if(b[j]<=0)continue;const i=b[j]*D[j].r/12;const p=minOf(D[j],b[j]);I+=i;b[j]=Math.max(0,b[j]+i-p)}}return{I,m}}
+const when=m=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString("en-US",{month:"short",year:"numeric"})};
+const span=m=>m<12?m+" mo":(m/12).toFixed(1)+" yrs";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("#presets").innerHTML=PRESETS.map((p,i)=>`<button class="chip" type="button" data-p="${i}">${p[0]}</button>`).join("");
+$("#presets").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=PRESETS[+b.dataset.p][1];S.d=p.d.map(r=>r.slice());S.b=p.b;drawRows();render(true)};
+
+function drawRows(){
+ $("#rows").innerHTML=S.d.map((r,i)=>`<tr data-i="${i}"><td class="nm"><input aria-label="Name" data-f="0" value="${esc(r[0])}" maxlength="18"></td><td class="bal"><input aria-label="Balance" data-f="1" inputmode="decimal" value="${r[1]}"></td><td class="apr"><input aria-label="Rate" data-f="2" inputmode="decimal" value="${r[2]}"></td><td class="kd"><select aria-label="Type" data-f="3"><option value="card"${r[3]==="card"?" selected":""}>Card</option><option value="loan"${r[3]==="loan"?" selected":""}>Loan</option></select></td><td><button class="rm" type="button" aria-label="Remove ${esc(r[0])}" data-rm="${i}">×</button></td></tr>`+
+  (r[3]==="loan"?`<tr data-i="${i}"><td colspan="5" class="minline">fixed monthly payment $ <input aria-label="Loan payment" data-f="4" inputmode="decimal" value="${r[4]}"></td></tr>`:"")).join("")||`<tr><td colspan="5" class="minline">No debts yet. Add one, or pick a preset.</td></tr>`}
+$("#rows").addEventListener("input",e=>{const f=e.target.dataset.f;if(f===undefined)return;const i=+e.target.closest("tr").dataset.i;let v=e.target.value;if(f!=="0"&&f!=="3")v=parseFloat(v.replace(/[^0-9.]/g,""))||0;S.d[i][+f]=v;if(f==="3"){if(v==="loan"&&!S.d[i][4])S.d[i][4]=Math.round(S.d[i][1]*.03);drawRows()}render()});
+$("#rows").addEventListener("change",e=>{if(e.target.dataset.f==="3"){}});
+$("#rows").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;S.d.splice(+b.dataset.rm,1);drawRows();render(true)});
+$("#add").onclick=()=>{if(S.d.length>=10)return;S.d.push(["Card "+(S.d.length+1),1500,22.4,"card",0]);drawRows();render(true)};
+$("#bud").oninput=e=>{S.b=+e.target.value;render()};
+$$(".mtab button").forEach(b=>b.onclick=()=>{S.m=b.dataset.m;render(true)});
+$("#reset").onclick=()=>{S={d:PRESETS[0][1].d.map(r=>r.slice()),b:PRESETS[0][1].b,m:"ava"};drawRows();render(true)};
+
+let anim=0,last=null;
+function render(animate){
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ const D=debts(),mn=sumMin(D);const bud=$("#bud");
+ bud.max=Math.max(500,Math.ceil((mn*3+600)/100)*100);if(S.b<Math.ceil(mn))S.b=Math.ceil(mn/10)*10;bud.min=Math.floor(mn/10)*10;bud.value=S.b;
+ $("#budO").textContent=money(S.b);$("#budSub").textContent=D.length?`Minimums this month: ${money(mn)}. Extra toward the target: ${money(S.b-mn)}.`:"Add a debt to start.";
+ $$(".mtab button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.m));
+ const A=run(D,S.b,"ava"),Sn=run(D,S.b,"snow"),P=S.m==="ava"?A:Sn;
+ if(!D.length){$("#date").textContent="—";$("#plan").textContent="Nothing owed. Add a debt or pick a preset.";$("#oA").textContent=$("#oS").textContent="$0";$("#bA").style.width=$("#bS").style.width="0";$("#gap").textContent="";$("#order").innerHTML="";$("#more").innerHTML="";$("#trap").innerHTML="";$("#stamp").textContent="NO DEBT";draw(null,null,1);return}
+ $("#date").textContent=P.stuck?"50+ yrs":when(P.m);$("#date").className="date "+(S.m==="ava"?"ava":"snow");
+ $("#plan").textContent=P.stuck?"At this budget the balance barely moves. Raise the monthly amount.":`${span(P.m)} from now, ${money(P.I)} in interest on ${money(D.reduce((a,d)=>a+d.b,0))} owed.`;
+ const mx=Math.max(A.I,Sn.I,1);$("#bA").style.width=(A.I/mx*100)+"%";$("#bS").style.width=(Sn.I/mx*100)+"%";$("#oA").textContent=money(A.I);$("#oS").textContent=money(Sn.I);
+ const g=Sn.I-A.I,fa=Math.min(...A.close.filter(x=>x)),fs=Math.min(...Sn.close.filter(x=>x));
+ $("#gap").innerHTML=Math.abs(g)<1?`Same cost either way. Smallest first gives your first win at month <b class="snow">${fs}</b>${fs<fa?` instead of ${fa}`:""}.`:
+  `Rate first saves <b class="ava">${money(g)}</b>${A.m!==Sn.m?` and ${Math.abs(Sn.m-A.m)} mo`:""}. Smallest first clears a debt at month <b class="snow">${fs}</b> vs <b class="ava">${fa}</b>. ${g<300?"Small gap: pick the one you'll stick with.":g<1000?"A real gap, worth a thought.":"A big gap: rate first is worth it."}`;
+ $("#stamp").textContent=P.stuck?"RAISE IT":"DEBT-FREE "+when(P.m).toUpperCase();$("#stamp").classList.toggle("bad",P.stuck);
+ const idx=D.map((d,j)=>j).sort((x,y)=>P.close[x]-P.close[y]);
+ $("#order").innerHTML=idx.map((j,k)=>`<li><span class="${S.m==="ava"?"ava":"snow"}">#${k+1}</span><span><b>${esc(D[j].n)}</b> · ${money(D[j].b)} at ${(D[j].r*100).toFixed(1).replace(/\.0$/,"")}%</span><span>${P.close[j]?"month "+P.close[j]:"—"}</span></li>`).join("");
+ $("#more").innerHTML=[50,100,250].map(x=>{const R=run(D,S.b+x,S.m);return`<div><b>+${money(x)}</b>saves ${money(P.I-R.I)}<br>${Math.max(0,P.m-R.m)} months sooner</div>`}).join("");
+ const M=minOnly(D);$("#trap").innerHTML=`Paying only the shrinking minimums: <b>${M.m>=900?"75+ years":span(M.m)}</b> and <b>${money(M.I)}</b> in interest. Your plan saves <b class="xtra" style="color:var(--xtra)">${money(Math.max(0,M.I-P.I))}</b>.`;
+ last={A,Sn};if(animate)anim=performance.now();draw(A,Sn)}
+
+function draw(A,Sn,force){const c=$("#cv"),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height;g.clearRect(0,0,w,h);
+ g.font="600 10px JetBrains Mono";g.fillStyle="#8d919b";
+ if(!A){g.fillText("nothing to pay off",8,20);return}
+ const N=Math.max(A.path.length,Sn.path.length)-1,top=A.path[0]||1,m={l:60,r:10,t:16,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,X=i=>m.l+pw*i/Math.max(1,N),Y=v=>m.t+ph-ph*v/top;
+ [0,.5,1].forEach(f=>{g.strokeStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(m.l,Y(top*f));g.lineTo(m.l+pw,Y(top*f));g.stroke();g.fillStyle="#8d919b";g.textAlign="right";g.fillText(money(top*f),m.l-5,Y(top*f)+3)});
+ g.textAlign="center";[0,Math.round(N/2),N].forEach(i=>g.fillText(i?span(i):"now",X(i),h-5));g.textAlign="left";
+ const k=matchMedia("(prefers-reduced-motion: reduce)").matches?1:Math.min(1,(performance.now()-anim)/1100);
+ [[Sn,"#f0abfc"],[A,"#60a5fa"]].forEach(([R,col])=>{const n=Math.floor((R.path.length-1)*k);g.strokeStyle=col;g.lineWidth=S.m===(R===A?"ava":"snow")?2.6:1.4;g.beginPath();for(let i=0;i<=n;i++){const x=X(i),y=Y(R.path[i]);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.lineWidth=1;
+  R.close.forEach(mo=>{if(mo&&mo<=n){g.fillStyle=col;g.beginPath();g.arc(X(mo),Y(R.path[mo]),3.5,0,7);g.fill()}})});
+ g.fillStyle="#8d919b";g.fillText("total owed · dots = a debt gone",m.l,10);
+ if(k<1)requestAnimationFrame(()=>draw(last.A,last.Sn))}
+addEventListener("resize",()=>last&&draw(last.A,last.Sn));
+
+$("#share").onclick=async()=>{let url=location.origin+location.pathname;try{url+="?p="+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
+ const D=debts(),P=run(D,S.b,S.m);const txt=`My payoff plan: debt-free ${when(P.m)}, ${money(P.I)} interest (${S.m==="ava"?"highest rate first":"smallest first"}). ${url}`;
+ try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("#share").textContent="Copied"}catch(e){}};
+
+drawRows();render(true);
+})();
+</script>
+</body>
+</html>

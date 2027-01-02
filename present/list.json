@@ -1,5 +1,16 @@
 [
  {
+  "date": "2027-01-02",
+  "title": "Which debt first",
+  "topic": "Debt payoff order: avalanche (highest rate first) vs snowball (smallest first), and the minimum-payment trap",
+  "blurb": "Smallest first or highest rate first? Across 20,000 simulated debt mixes the gap is a typical $73. Never letting your payment shrink, and paying a bit more, matter far more.",
+  "tool": "Payoff Plan",
+  "toolBlurb": "Your debts and monthly budget in: debt-free date, interest both ways, first win, and what +$50 to +$250 a month buys.",
+  "toolUrl": "/present/tools/payoff-plan/",
+  "minutes": 5,
+  "url": "/present/2027-01-02/"
+ },
+ {
   "date": "2027-01-01",
   "title": "Go for two first",
   "topic": "Two-point conversions when down 14 late (NFL)",

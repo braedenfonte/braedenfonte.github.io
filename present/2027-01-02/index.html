@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>Which Debt First · Daily Brief</title>
+<meta name="description" content="Smallest balance first or highest rate first? Twenty thousand simulated debt mixes say the order matters far less than people argue. What matters is never letting your payment shrink.">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/present/engine.css">
+<style>
+/* colour per idea, kept on every slide: red = interest, blue = avalanche (highest rate first), pink = snowball (smallest first), green = extra money, amber = real data */
+:root{--int:#f87171;--ava:#60a5fa;--snow:#f0abfc;--xtra:#34d399;--data:#fbbf24}
+.int{color:var(--int)} .ava{color:var(--ava)} .snow{color:var(--snow)} .xtra{color:var(--xtra)} .data{color:var(--data)}
+.glow{text-shadow:0 0 30px currentColor}
+.stat3{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:nowrap}
+.stat3 .num{font-size:clamp(26px,5.6vw,58px);white-space:nowrap}
+.fig.cv{height:min(42svh,380px);min-height:170px}
+@media (min-width:721px) and (max-height:820px){.fig.cv{height:min(32svh,300px)} #cvTool{height:min(22svh,190px)} #tool .lead{display:none}}
+.adj .card{display:flex;flex-direction:column;gap:8px}
+.mini{height:46px;width:100%}
+.bl{display:flex;flex-direction:column;gap:12px}
+.bl p{font-size:clamp(18px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;display:flex;gap:14px;align-items:baseline}
+.bl p>span:first-child{font:700 13px/1 var(--mono);color:var(--mute)}
+#cvTool{display:block;width:100%;max-width:560px;height:min(30svh,250px);min-height:150px}
+.open{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:0 10px 0 24px;border-radius:999px;background:var(--xtra);color:#03140d;text-decoration:none;font-weight:800;font-size:clamp(17px,2.4vw,20px);max-width:460px;box-shadow:0 10px 40px rgba(52,211,153,.2)}
+.open i{width:44px;height:44px;flex:none;border-radius:50%;background:#03140d;color:var(--xtra);display:grid;place-items:center}
+.open svg{width:20px;height:20px}
+.open.shown{animation:pulse 2.4s ease-in-out 1s 3}
+@keyframes pulse{50%{box-shadow:0 10px 60px rgba(52,211,153,.5);transform:scale(1.02)}}
+.src{font-size:11px!important;line-height:1.35}
+@media (max-width:720px){
+ .stat3{gap:18px}
+ .fig.cv{height:34svh;min-height:150px}
+ .open{min-height:54px}
+}
+@media (max-width:720px) and (max-height:700px){
+ .stat3 .num{font-size:25px}
+ #s09 .card p{font-size:13px;line-height:1.35} #s09 .mini{height:26px} #s09 .card{padding:9px 13px;gap:5px} #s09 h3{font-size:15.5px}
+ #tool .lead{display:none}
+ .fig.cv{height:30svh;min-height:125px}
+ #cvTool{height:22svh;min-height:115px}
+ .src{font-size:10px!important}
+}
+</style>
+</head>
+<body>
+<script>window.DECK={title:"Which debt first",sub:"Smallest balance first, or highest rate first? Twenty thousand simulated debt mixes say the order matters less than people argue. Your payment size matters far more.",date:"Sat 2 Jan 2027",voice:"Alana",minutes:5};</script>
+
+<section class="slide" id="s01" data-name="Title"
+ data-say="Good morning, sir. Today is about debt. If you owe money on a few cards or loans, there are two famous ways to pay them off. Pay the smallest balance first for quick wins, or the highest interest rate first to save money. Today I'll show you how much that choice really matters, and what matters more.">
+<canvas class="bgcv" id="cvTitle"></canvas>
+<div class="wrap">
+ <p class="kick rv">Daily brief · money decisions</p>
+ <h1 class="rv" style="--d:1">Which debt <span class="xtra glow">first?</span></h1>
+ <p class="lead rv" style="--d:2">Smallest balance first, or highest rate first? The fight is loud. The gap is usually small. Something else matters far more.</p>
+</div>
+</section>
+
+<section class="slide alt" id="s02" data-name="Why it matters"
+ data-say="Here's why it matters. [[total]] Americans now owe about one point two nine trillion dollars on credit cards. [[rate]] A card that charges interest charges about twenty-two percent a year on average. [[trap]] At that rate, six thousand dollars paid at the minimum takes almost twenty-one years to clear, and costs about ten thousand dollars in interest.">
+<div class="wrap">
+ <p class="kick rv">Why it matters · US credit cards, 2026</p>
+ <h2 class="rv" style="--d:1">$6,000 on the minimum: <span class="int">21 years.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvTrap"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="total"><p class="num data" id="n2a">0</p><p class="small">owed on US cards,<br>Q3 2026</p></div>
+  <div class="rv" data-cue="rate"><p class="num int" id="n2b">0</p><p class="small">average card rate<br>when interest is charged</p></div>
+  <div class="rv" data-cue="trap"><p class="num int" id="n2c">0</p><p class="small">interest on $6,000<br>at the minimum</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s03" data-name="The intuition"
+ data-say="Here's the intuition. [[leaks]] Think of your debts as holes in a boat, each leaking at its own speed. [[ava]] The avalanche method plugs the fastest leak first. That's the highest interest rate. [[snow]] The snowball method plugs the smallest hole first, so you see one close quickly. [[same]] Either way, you pay the minimum on every debt and put every spare dollar on one target.">
+<div class="wrap">
+ <p class="kick rv">The intuition · debts are leaks</p>
+ <h2 class="rv" style="--d:1">Plug the <span class="ava">fastest leak</span>, or the <span class="snow">smallest hole?</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvLeaks"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="ava"><p class="num ava">Avalanche</p><p class="small">highest rate<br>first</p></div>
+  <div class="rv" data-cue="snow"><p class="num snow">Snowball</p><p class="small">smallest balance<br>first</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s04" data-name="How I worked it out"
+ data-say="Here's how I worked it out. [[mix]] I built twenty thousand realistic debt mixes, each with three to six debts. Cards, store cards, personal loans, car loans and student loans, at real average rates. [[budget]] Each mix gets the same monthly budget both ways, the minimums plus one to six hundred dollars extra. [[run]] Then I paid every mix off month by month, both ways, and added up the interest.">
+<div class="wrap">
+ <p class="kick rv">Methodology · three steps</p>
+ <h2 class="rv" style="--d:1"><span class="data">20,000 debt mixes.</span> One budget. <span class="ava">Both</span> <span class="snow">ways.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvMethod"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="mix"><p class="num data" id="n4a">0</p><p class="small">simulated<br>debt mixes</p></div>
+  <div class="rv" data-cue="budget"><p class="num xtra" id="n4b">$100–600</p><p class="small">extra each month<br>over the minimums</p></div>
+  <div class="rv" data-cue="run"><p class="num" id="n4c">0</p><p class="small">months paid off,<br>one by one</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s05" data-name="Freeze the payment"
+ data-say="First result, sir, and it matters most. [[min]] The minimum payment shrinks as your balance shrinks, so the debt drags on for decades. [[fixed]] Keep paying the first minimum, one hundred seventy-two dollars, and the same six thousand dollars is gone in under five years, for about three thousand eight hundred in interest. [[plus]] Add one hundred dollars more, and it's gone in twenty-nine months.">
+<div class="wrap">
+ <p class="kick rv">Result 1 · $6,000 card at 22.4%</p>
+ <h2 class="rv" style="--d:1">Never let the payment <span class="int">shrink.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvRace"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="min"><p class="num int" id="n5a">0</p><p class="small">years on the<br>shrinking minimum</p></div>
+  <div class="rv" data-cue="fixed"><p class="num data" id="n5b">0</p><p class="small">years at a fixed<br>$172 a month</p></div>
+  <div class="rv" data-cue="plus"><p class="num xtra" id="n5c">0</p><p class="small">months at<br>$272 a month</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s06" data-name="The gap is small"
+ data-say="Second, the order matters less than people argue. [[always]] The avalanche never cost more in any of the twenty thousand mixes. [[median]] But the typical saving was just seventy-three dollars, over about three years. [[tie]] In one mix in four, the two methods cost exactly the same. [[big]] Only about seven in a hundred saved more than one thousand dollars.">
+<div class="wrap">
+ <p class="kick rv">Result 2 · interest the avalanche saves over the snowball</p>
+ <h2 class="rv" style="--d:1">Typical gap: <span class="ava">$73.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvGap"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="median"><p class="num ava" id="n6a">0</p><p class="small">median saving,<br>whole payoff</p></div>
+  <div class="rv" data-cue="tie"><p class="num" id="n6b">0</p><p class="small">cost exactly<br>the same</p></div>
+  <div class="rv" data-cue="big"><p class="num int" id="n6c">0</p><p class="small">saved more<br>than $1,000</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s07" data-name="What snowball buys"
+ data-say="Third, the snowball buys you something real. [[first]] Your first debt is gone at month three, instead of month five. [[study]] A study of nearly six thousand people in a debt program found that closing accounts predicted who finished. [[be]] And in my model, the snowball pays for itself if it raises your odds of finishing by less than two percentage points, in the typical mix.">
+<div class="wrap">
+ <p class="kick rv">Result 3 · the first win, month by month</p>
+ <h2 class="rv" style="--d:1">A win at <span class="snow">month 3</span>, not <span class="ava">month 5.</span></h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvWin"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="first"><p class="num snow" id="n7a">0</p><p class="small">months to first<br>debt gone, snowball</p></div>
+  <div class="rv" data-cue="study"><p class="num data" id="n7b">0</p><p class="small">real people in<br>Gal and McShane</p></div>
+  <div class="rv" data-cue="be"><p class="num snow" id="n7c">0</p><p class="small">more finishing needed<br>to be worth it</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s08" data-name="Amount beats order"
+ data-say="Fourth, the amount beats the order. [[extra]] Adding one hundred dollars a month saved a typical six hundred thirty dollars of interest, and four months. [[ratio]] That's about eight times the gap between the two methods. [[most]] In nine mixes out of ten, the extra hundred dollars beat the best ordering.">
+<div class="wrap">
+ <p class="kick rv">Result 4 · same 3,000 mixes, typical interest saved</p>
+ <h2 class="rv" style="--d:1"><span class="xtra">+$100 a month</span> beats the best order.</h2>
+ <div class="fig cv rv" style="--d:2"><canvas id="cvAmt"></canvas></div>
+ <div class="stat3">
+  <div class="rv" data-cue="extra"><p class="num xtra" id="n8a">0</p><p class="small">saved by $100<br>more a month</p></div>
+  <div class="rv" data-cue="ratio"><p class="num xtra" id="n8b">0</p><p class="small">bigger than the<br>order gap</p></div>
+  <div class="rv" data-cue="most"><p class="num" id="n8c">0</p><p class="small">of mixes where<br>the $100 wins</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="s09" data-name="Caveats"
+ data-say="Three caveats. [[gap]] When rates are far apart, like a thirty percent store card and a six percent student loan, the avalanche saves more. Check your own numbers. [[promo]] Zero percent promotions and late fees change the ranking. [[model]] And these are modelled mixes built from national averages, not real people's accounts.">
+<div class="wrap adj">
+ <p class="kick rv">Real-world caveats</p>
+ <h2 class="rv" style="--d:1">What to keep in mind</h2>
+ <div class="g3">
+  <div class="card rv" data-cue="gap"><h3>Far-apart rates</h3><canvas class="mini" id="mn1"></canvas><p class="mute">A 30% store card next to a 6% student loan can make the gap worth thousands. Run your own numbers.</p></div>
+  <div class="card rv" data-cue="promo"><h3>Promos and fees</h3><canvas class="mini" id="mn2"></canvas><p class="mute">A 0% transfer that ends, or a late fee, changes which debt is really the most expensive.</p></div>
+  <div class="card rv" data-cue="model"><h3>Modelled, not real</h3><canvas class="mini" id="mn3"></canvas><p class="mute">Mixes are built from national averages. Card minimum rules differ; I used 1% plus interest, at least $25.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="slide alt" id="s10" data-name="Bottom line"
+ data-say="Bottom line, sir. [[b1]] Never let your payment shrink. Freeze it at today's minimum, or more. [[b2]] Pick the order you'll stick with. The avalanche usually saves less than a few hundred dollars. [[b3]] And every extra hundred dollars a month matters about eight times more than the order.">
+<canvas class="bgcv" id="cvEnd"></canvas>
+<div class="wrap">
+ <p class="kick rv">Bottom line</p>
+ <h1 class="rv" style="--d:1;font-size:clamp(38px,8vw,84px)">Pay <span class="xtra glow">more</span>, then pick an order.</h1>
+ <div class="bl">
+  <p class="rv" data-cue="b1"><span>01</span><span><b class="int">Freeze</b> your payment at today's minimum, or more.</span></p>
+  <p class="rv" data-cue="b2"><span>02</span><span><b class="ava">Avalanche</b> saves a typical $73. <b class="snow">Snowball</b> if it keeps you going.</span></p>
+  <p class="rv" data-cue="b3"><span>03</span><span><b class="xtra">+$100 a month</b> is worth about 8× the order.</span></p>
+ </div>
+</div>
+</section>
+
+<section class="slide" id="tool" data-name="Your tool"
+ data-say="Finally, I built you a tool called Payoff Plan. [[set]] Enter each debt, its balance, rate and minimum, and your monthly budget, or start from a preset. [[plan]] It shows your debt-free date and total interest for both methods, the gap between them, and what an extra fifty or one hundred dollars would do. [[btn]] Your plan stays saved on your phone. That concludes today's brief.">
+<div class="wrap">
+ <p class="kick rv">Your tool</p>
+ <h2 class="rv" style="--d:1">Payoff <span class="xtra">Plan.</span></h2>
+ <p class="lead rv" style="--d:2">Your debts and your budget in. Your debt-free date, the interest both ways, and what a little more each month buys.</p>
+ <canvas id="cvTool" class="rv" data-cue="set"></canvas>
+ <a class="open rv" data-cue="btn" href="/present/tools/payoff-plan/"><span>Open Payoff Plan</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="small src rv" data-cue="btn">Sources: Federal Reserve Bank of New York, Household Debt and Credit Report Q3 2026 ($1.29 trillion card balances); Federal Reserve G.19 via FRED TERMCBCCINTNS, Aug 2026 (22.36% on accounts assessed interest); Gal and McShane, Journal of Marketing Research 2012 (nearly 6,000 debt-settlement clients). Minimum rule 1% of balance plus interest, at least $25. 20,000-mix simulation (3 to 6 debts, $100 to $600 extra), 3,000-mix extra-payment and quit-cost runs: my own calculation.</p>
+</div>
+</section>
+
+<script src="/present/engine.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const {canvas,loop,count,ease,reduce}=Deck;
+const COL={int:"#f87171",ava:"#60a5fa",snow:"#f0abfc",xtra:"#34d399",data:"#fbbf24",lab:"#8d919b",soft:"#c8cbd2",dim:"#2a2c33",grid:"rgba(255,255,255,.08)"};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),now=()=>performance.now();
+const prog=(t0,d,e=ease.out)=>t0<0?0:reduce?1:e(cl((now()-t0)/d));
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)))};
+const F=(g,s,w=600)=>{g.font=w+" "+s+"px JetBrains Mono"};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fill()};
+const T=(g,s,x,y,c,al="left")=>{g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign="left"};
+const line=(g,x0,y0,x1,y1,c,lw=1,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);g.lineWidth=1};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const steps=(id,names,extra={})=>{const st={};const clear=()=>names.forEach(n=>st[n]=-1);clear();const cue={};
+ names.forEach((n,i)=>cue[n]=()=>{for(let k=0;k<i;k++)if(st[names[k]]<0)st[names[k]]=now()-9000;st[n]=now();if(extra[n])extra[n]()});
+ Deck.on(id,{enter(){clear();if(extra.enter)extra.enter()},cue});return st};
+const zero=(...q)=>q.forEach(s=>$(s).textContent="0");
+const pill=(g,s,x,y,c,al="left")=>{const tw=g.measureText(s).width+12;const x0=al==="right"?x-tw:al==="center"?x-tw/2:x;g.fillStyle="rgba(5,5,6,.85)";rr(g,x0,y-13,tw,18,9);g.fill();T(g,s,x0+6,y,c)};
+const path=(g,pts,c,lw=2)=>{g.strokeStyle=c;g.lineWidth=lw;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.lineWidth=1};
+const money=v=>"$"+Math.round(v).toLocaleString();
+
+/* the card model used on every slide: 22.36% APR (Fed G.19, Aug 2026), minimum = 1% of balance + interest, at least $25 */
+const APR=.2236;
+const card=(b0,pay)=>{let b=b0,I=0;const P=[b];for(let m=0;m<400&&b>.005;m++){const i=b*APR/12;I+=i;const mp=pay||Math.max(25,b*.01+i);b=Math.max(0,b+i-Math.min(mp,b+i));P.push(b)}return{P,I,m:P.length-1}};
+const MIN=card(6000),FIX=card(6000,171.8),PLUS=card(6000,271.8);
+
+/* title + end: coins drifting up out of a shrinking stack of bars */
+const bg=(id,seed,calm)=>{const c=$(id),s=c.closest(".slide"),R=rng(seed);
+ const P=Array.from({length:40},()=>({x:R(),o:R(),v:.3+R()*.5,r:2+R()*3,c:[COL.ava,COL.snow,COL.xtra][Math.floor(R()*3)]}));
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);
+  const n=14,bw=w/n;for(let i=0;i<n;i++){const hh=h*(.08+.3*Math.abs(Math.sin(i*1.7+seed)))*(reduce?1:.75+.25*Math.cos(t*.3+i));g.globalAlpha=calm?.05:.08;g.fillStyle="#fff";g.fillRect(i*bw+bw*.2,h-hh,bw*.6,hh)}
+  P.forEach(p=>{const k=reduce?p.o:((t*.05*p.v+p.o)%1);g.globalAlpha=(calm?.18:.32)*Math.sin(k*Math.PI);dot(g,w*p.x+Math.sin(k*6+p.o*9)*14,h*(1-k),p.r,p.c)});g.globalAlpha=1})};
+bg("#cvTitle",3,false);bg("#cvEnd",9,true);
+
+/* s02: the $6,000 balance draining over 21 years, interest piling up */
+(function(){const c=$("#cvTrap"),s=c.closest(".slide");
+ const st=steps("s02",["total","rate","trap"],{total(){count($("#n2a"),1.29,{dur:1200,dec:2,pre:"$",suf:"T"});setTimeout(()=>{const e=$("#n2a");if(!/\$/.test(e.textContent))e.textContent="$"+e.textContent+"T"},1300)},rate(){count($("#n2b"),22.4,{dur:1100,dec:1,suf:"%"})},trap(){count($("#n2c"),10105,{dur:1500,pre:"$"});setTimeout(()=>{const e=$("#n2c");if(!/\$/.test(e.textContent))e.textContent="$"+e.textContent},1600)},enter(){zero("#n2a","#n2b","#n2c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:10,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,N=MIN.m,X=i=>m.l+pw*i/N,Y=v=>m.t+ph-ph*v/6000;
+  F(g,10.5,700);T(g,"$6,000 card · paying only the minimum",4,12,COL.soft);
+  F(g,9);[0,2000,4000,6000].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,"$"+v/1000+"k",m.l-5,Y(v)+4,COL.lab,"right")});
+  [0,5,10,15,20].forEach(y=>T(g,y+"y",X(y*12),h-4,COL.lab,"center"));
+  const k=st.rate>=0?prog(st.rate,3200,ease.inOut):0;const n=Math.floor(N*k);
+  if(n>0){g.beginPath();g.moveTo(X(0),Y(0));for(let i=0;i<=n;i++)g.lineTo(X(i),Y(MIN.P[i]));g.lineTo(X(n),Y(0));g.closePath();g.fillStyle="rgba(96,165,250,.12)";g.fill();
+   const pts=[];for(let i=0;i<=n;i++)pts.push([X(i),Y(MIN.P[i])]);path(g,pts,COL.ava,2.4);dot(g,X(n),Y(MIN.P[n]),4,COL.ava);
+   let I=0;for(let i=0;i<n;i++)I+=MIN.P[i]*APR/12;F(g,10,800);pill(g,"interest paid "+money(I),m.l+pw,m.t+14,COL.int,"right");
+   F(g,9.5,700);pill(g,"year "+(n/12).toFixed(1),X(n),Math.max(m.t+34,Y(MIN.P[n])-10),COL.soft,n>N*.7?"right":"left")}
+  if(st.trap>=0){const kt=prog(st.trap,900);g.globalAlpha=kt;F(g,10,800);pill(g,"20.8 years · "+money(MIN.I)+" interest",m.l+pw,Y(3000),COL.int,"right");g.globalAlpha=1}
+  /* falling interest coins */
+  if(k>0&&k<1&&!reduce){for(let j=0;j<8;j++){const f=((t*1.2+j/8)%1);dot(g,m.l+pw-20-j*9,m.t+20+f*30,2.5,COL.int)}}
+ })})();
+
+/* s03: four debts as holes, droplets leak at the rate's speed */
+const EX=[{n:"personal loan",b:1800,r:.13,a:3,s:1},{n:"store card",b:2600,r:.29,a:1,s:2},{n:"visa",b:4200,r:.24,a:2,s:3},{n:"car loan",b:12000,r:.075,a:4,s:4}];
+(function(){const c=$("#cvLeaks"),s=c.closest(".slide"),R=rng(4);const D=[];for(let i=0;i<160;i++)D.push({j:i%4,o:R(),x:R()-.5});
+ const st=steps("s03",["leaks","ava","snow","same"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=22,cw=(w-8)/4,maxb=12000;
+  F(g,10.5,700);T(g,w<480?"hole = balance · drips = rate":"four debts · hole size = balance · drip speed = rate",4,12,COL.soft);
+  const mode=st.snow>=0?"snow":st.ava>=0?"ava":"";const kt=mode?prog(mode==="snow"?st.snow:st.ava,900):0;const col=mode==="ava"?COL.ava:COL.snow;
+  const rmax=Math.min(cw*.36,(h-top)*.22);
+  EX.forEach((d,j)=>{const cx=4+cw*j+cw/2,rad=rmax*Math.sqrt(d.b/maxb)+5,cy=top+rmax+10;
+   const rk=mode?d[mode==="ava"?"a":"s"]:0;
+   g.strokeStyle=rk===1?col:"#3a3d45";g.lineWidth=rk===1?2.5:1.5;g.beginPath();g.arc(cx,cy,rad,0,7);g.stroke();g.lineWidth=1;
+   g.fillStyle="#0b0c0f";g.beginPath();g.arc(cx,cy,rad-2,0,7);g.fill();
+   F(g,Math.min(10,cw/9),800);T(g,d.n,cx,cy+rmax+16,COL.soft,"center");F(g,Math.min(9.5,cw/10),700);T(g,money(d.b)+" · "+Math.round(d.r*100)+"%",cx,cy+rmax+30,COL.lab,"center");
+   if(st.leaks>=0){const kl=prog(st.leaks,900);D.filter(p=>p.j===j).forEach(p=>{const f=reduce?p.o:((t*d.r*2.4+p.o)%1);const y0=cy+rmax+38,y=y0+f*(h-y0-4);g.globalAlpha=kl*(1-f)*.9;dot(g,cx+p.x*Math.min(rad,cw*.3),y,2.2,COL.int)});g.globalAlpha=1}
+   if(mode){const bx=cx+rad*.72,by=cy-rad*.72;g.globalAlpha=kt;g.fillStyle=col;g.beginPath();g.arc(bx,by,10,0,7);g.fill();F(g,11,800);T(g,String(rk),bx,by+4,"#0b0c0f","center");g.globalAlpha=1}
+  });
+  if(st.same>=0&&prog(st.same,900)>.4){F(g,9.5,800);pill(g,"minimums on all · every spare dollar → #1",w/2,h-4,COL.xtra,"center")}
+ })})();
+
+/* s04: a wall of debt-mix tiles; budget bar; month counter sweeping */
+(function(){const c=$("#cvMethod"),s=c.closest(".slide"),R=rng(5);
+ const tiles=Array.from({length:180},()=>({o:R(),k:3+Math.floor(R()*4),h:[R(),R(),R(),R(),R(),R()],d:R()}));
+ const st=steps("s04",["mix","budget","run"],{mix(){count($("#n4a"),20000,{dur:1300})},run(){count($("#n4c"),38,{dur:1500,suf:" mo"})},enter(){zero("#n4a","#n4c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=22;
+  F(g,10.5,700);T(g,w<480?"each tile: one debt mix":"each tile: one household's debt mix (180 of 20,000 shown)",4,12,COL.soft);
+  const cols=w<480?15:20,rows=Math.ceil(180/cols),tw=(w-8)/cols,th=Math.min((h-top-34)/rows,tw*1.1);
+  const km=prog(st.mix,1800),kr=prog(st.run,3000,ease.inOut),kb=prog(st.budget,900);
+  const pal=[COL.int,"#fb923c",COL.data,"#a78bfa","#94a3b8","#64748b"];
+  tiles.forEach((p,i)=>{if(p.o>km)return;const x=4+(i%cols)*tw,y=top+Math.floor(i/cols)*th;const iw=tw-3,ih=th-3;
+   g.fillStyle="#121318";rr(g,x,y,iw,ih,3);g.fill();
+   let tot=0;for(let q=0;q<p.k;q++)tot+=.3+p.h[q];let yy=y+ih;const done=kr>p.d?1:kr/p.d;
+   for(let q=0;q<p.k;q++){const hh=(ih-4)*(.3+p.h[q])/tot*(1-done*(kr>=1?1:.85));yy-=hh;g.fillStyle=pal[q];g.globalAlpha=.75;g.fillRect(x+iw*.2,yy,iw*.6,Math.max(0,hh-1))}g.globalAlpha=1;
+   if(kr>p.d){dot(g,x+iw/2,y+ih/2,Math.min(iw,ih)*.16,COL.xtra)}});
+  if(st.budget>=0){const y=h-22,bw=w-8;g.fillStyle="#17181c";rr(g,4,y,bw,12,6);g.fill();g.fillStyle="#5b5f69";rr(g,4,y,bw*.62*kb,12,6);g.fill();g.fillStyle=COL.xtra;rr(g,4+bw*.62*kb,y,bw*.3*kb,12,6);g.fill();
+   F(g,9.5,800);if(kb>.8){T(g,"minimums",8,y-4,COL.lab);T(g,"+ extra → target",4+bw*.62+4,y-4,COL.xtra)}}
+  if(st.run>=0){F(g,10,800);pill(g,"month "+Math.round(kr*38)+(w<480?"":" (typical mix debt-free at 38)"),w-4,14,COL.xtra,"right")}
+ })})();
+
+/* s05: three balance lines race down: shrinking minimum, fixed $172, $272 */
+(function(){const c=$("#cvRace"),s=c.closest(".slide");
+ const st=steps("s05",["min","fixed","plus"],{min(){count($("#n5a"),20.8,{dur:1200,dec:1})},fixed(){count($("#n5b"),4.8,{dur:1100,dec:1})},plus(){count($("#n5c"),29,{dur:1000})},enter(){zero("#n5a","#n5b","#n5c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:40,r:10,t:24,b:20},pw=w-m.l-m.r,ph=h-m.t-m.b,N=MIN.m,X=i=>m.l+pw*Math.sqrt(i/N),Y=v=>m.t+ph-ph*v/6000;
+  F(g,10.5,700);T(g,"balance left · time axis stretched at the start",4,12,COL.soft);
+  F(g,9);[0,3000,6000].forEach(v=>{line(g,m.l,Y(v),m.l+pw,Y(v),COL.grid);T(g,"$"+v/1000+"k",m.l-5,Y(v)+4,COL.lab,"right")});
+  [[6,"6m"],[24,"2y"],[60,"5y"],[120,"10y"],[249,"21y"]].forEach(([i,l])=>{line(g,X(i),m.t,X(i),m.t+ph,COL.grid);T(g,l,X(i),h-4,COL.lab,"center")});
+  const draw=(D,t0,col,lab,dur)=>{if(t0<0)return;const k=prog(t0,dur,ease.inOut),n=Math.floor((D.P.length-1)*k);const pts=[];for(let i=0;i<=n;i++)pts.push([X(i),Y(D.P[i])]);if(pts.length>1)path(g,pts,col,2.6);dot(g,X(n),Y(D.P[n]),4,col);
+   if(k>.98){F(g,9.5,800);pill(g,lab,m.l+pw,m.t+12+(D===MIN?0:D===FIX?20:40),col,"right")}};
+  draw(MIN,st.min,COL.int,"minimum: 20.8 y · "+money(MIN.I),2600);
+  draw(FIX,st.fixed,COL.data,"$172 fixed: 57 mo · "+money(FIX.I),1800);
+  draw(PLUS,st.plus,COL.xtra,"$272: 29 mo · "+money(PLUS.I),1400);
+ })})();
+
+/* s06: histogram of avalanche saving, 20,000 mixes, dots fall into bins */
+(function(){const c=$("#cvGap"),s=c.closest(".slide"),R=rng(6);
+ const BINS=[["$0",.25225],["<$100",.294],["$100–250",.16295],["$250–500",.12815],["$500–1k",.0967],["$1–2k",.04655],[">$2k",.0194]];
+ const DOTS=[];BINS.forEach(([n,p],j)=>{const k=Math.round(p*400);for(let i=0;i<k;i++)DOTS.push({j,i,o:R()})});
+ const st=steps("s06",["always","median","tie","big"],{median(){count($("#n6a"),73,{dur:1000,pre:"$"});setTimeout(()=>{const e=$("#n6a");if(!/\$/.test(e.textContent))e.textContent="$"+e.textContent},1100)},tie(){count($("#n6b"),25,{dur:1000,suf:"%"})},big(){count($("#n6c"),7,{dur:900,suf:"%"})},enter(){zero("#n6a","#n6b","#n6c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=24,bot=22,bw=(w-8)/BINS.length;
+  F(g,10.5,700);T(g,w<480?"400 dots = 20,000 mixes":"avalanche saving · 400 dots = 20,000 mixes",4,12,COL.soft);
+  const k=prog(st.always,2200);const avH=h-top-bot-58,per=Math.max(3,Math.ceil(Math.sqrt(118*(bw-10)/avH))),cs=Math.min((bw-10)/per,avH/Math.ceil(118/per),16);
+  BINS.forEach(([n,p],j)=>{F(g,Math.min(9.5,bw/6),700);const hl=(st.tie>=0&&j===0)||(st.big>=0&&j>=5)||(st.median>=0&&j===1);T(g,n,4+j*bw+bw/2,h-6,hl?COL.soft:COL.lab,"center");
+   if(k>.9){F(g,Math.min(9.5,bw/5.5),800);T(g,Math.round(p*100)+"%",4+j*bw+bw/2,h-bot-Math.ceil(p*400/per)*cs-6,j===0?COL.soft:j>=5?COL.int:COL.ava,"center")}});
+  DOTS.forEach(d=>{const vis=cl((k*1.3-d.o*.3-d.i/140));if(vis<=0)return;const r=Math.floor(d.i/per),q=d.i%per;const x=4+d.j*bw+(bw-per*cs)/2+q*cs+cs/2,yT=h-bot-r*cs-cs/2,y=yT-(1-ease.out(vis))*60;
+   const col=d.j===0?"#9aa0aa":d.j>=5?COL.int:COL.ava;g.globalAlpha=Math.min(1,vis*1.5);dot(g,x,y,cs*.38,col)});g.globalAlpha=1;
+  if(st.always>=0&&k>.95){F(g,9.5,800);pill(g,"snowball cheaper: 0 of 20,000",w-4,top+10,COL.snow,"right")}
+  if(st.median>=0&&prog(st.median,700)>.5){F(g,9.5,800);pill(g,"median $73 · 1.5% of the interest",w-4,top+30,COL.ava,"right")}
+ })})();
+
+/* s07: month-by-month tracks, debts closing; then a break-even gauge */
+(function(){const c=$("#cvWin"),s=c.closest(".slide");
+ const st=steps("s07",["first","study","be"],{first(){count($("#n7a"),3,{dur:800})},study(){count($("#n7b"),6000,{dur:1200,pre:"~"})},be(){count($("#n7c"),1.6,{dur:1000,dec:1,suf:" pts"})},enter(){zero("#n7a","#n7b","#n7c")}});
+ const SN=[3,8,14,20,31],AV=[5,8,14,20,31];/* a real simulated 5-debt mix with the median first wins (3 vs 5), same finish, $42 apart */
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const m={l:76,r:12,t:24},pw=w-m.l-m.r,X=mo=>m.l+pw*mo/34;
+  const top=m.t,gh=st.be>=0?(h-top)*.55:(h-top-10);
+  F(g,10.5,700);T(g,w<480?"one simulated 5-debt mix":"when each debt is gone · one simulated 5-debt mix",4,12,COL.soft);
+  const k=prog(st.first,3200,ease.inOut),mo=k*34;
+  F(g,9);[0,12,24].forEach(v=>{line(g,X(v),top,X(v),top+gh-14,COL.grid);T(g,v?v+"m":"0",X(v),top+gh-2,COL.lab,"center")});
+  [[SN,"snowball",COL.snow],[AV,"avalanche",COL.ava]].forEach(([A,n,col],r)=>{const y=top+12+r*(gh-30)/2+(gh-30)/4;F(g,10,800);T(g,n,4,y+4,col);
+   line(g,X(0),y,X(Math.min(mo,34)),y,col,2);
+   A.forEach((a,i)=>{const on=mo>=a;g.globalAlpha=on?1:.25;g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.arc(X(a),y,7,0,7);g.stroke();g.lineWidth=1;if(on){dot(g,X(a),y,5,col);if(i===0){F(g,9.5,800);pill(g,"first win · month "+a,X(a)+10,y-10,col)}}g.globalAlpha=1})});
+  if(st.be>=0){const kb=prog(st.be,1600),y0=top+gh+16,bw=w-m.l-m.r;F(g,9.5,700);T(g,"extra finish odds needed for the snowball to pay",4,y0-4,COL.soft);
+   g.fillStyle="#17181c";rr(g,4,y0,w-8,14,7);g.fill();const sc=v=>(w-8)*v/20;
+   g.fillStyle=COL.snow;rr(g,4,y0,sc(1.6)*kb,14,7);g.fill();F(g,9.5,800);if(kb>.7)T(g,"1.6 pts typical",4+sc(1.6)+6,y0+11,COL.snow);
+   g.globalAlpha=.6*kb;g.fillStyle=COL.snow;g.fillRect(4+sc(13.8),y0-3,2,20);g.globalAlpha=1;if(kb>.8){F(g,9,700);T(g,"14 pts: 9 in 10 mixes",4+sc(13.8)-4,y0+30,COL.lab,"right")}}
+ })})();
+
+/* s08: two stacks of coins: order gap $73 vs extra $100/mo $629 */
+(function(){const c=$("#cvAmt"),s=c.closest(".slide");
+ const st=steps("s08",["extra","ratio","most"],{extra(){count($("#n8a"),629,{dur:1200,pre:"$"});setTimeout(()=>{const e=$("#n8a");if(!/\$/.test(e.textContent))e.textContent="$"+e.textContent},1300)},ratio(){count($("#n8b"),8,{dur:900,suf:"×"})},most(){count($("#n8c"),90,{dur:1000,suf:"%"})},enter(){zero("#n8a","#n8b","#n8c")}});
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const top=24,bot=22,ph=h-top-bot,coin=Math.max(5,Math.min(16,(ph-30)/10));
+  F(g,10.5,700);T(g,"typical interest saved · one coin = $10",4,12,COL.soft);
+  const stack=(cx,n,col,k,lab,val)=>{const shown=Math.floor(n*k);for(let i=0;i<shown;i++){const y=h-bot-i*coin;const per=7,row=Math.floor(i/per),col2=i%per;}
+   const cols=n>20?7:1,rows=Math.ceil(n/cols),cw=coin*2.2;
+   for(let i=0;i<shown;i++){const r=Math.floor(i/cols),q=i%cols;const x=cx+(q-(cols-1)/2)*cw,y=h-bot-r*coin-coin/2;g.fillStyle=col;g.beginPath();g.ellipse(x,y,cw*.44,coin*.42,0,0,7);g.fill();g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x-cw*.44,y,cw*.88,1)}
+   F(g,10,800);T(g,lab,cx,h-6,col,"center");if(k>.95){F(g,12,800);T(g,val,cx,h-bot-Math.ceil(n/cols)*coin-8,col,"center")}};
+  const ka=prog(st.extra,600),kx=prog(st.extra,2200,ease.inOut);
+  stack(w*.26,7,COL.ava,ka,"best order","$73");
+  stack(w*.66,63,COL.xtra,kx,"+$100 a month","$629");
+  if(st.ratio>=0&&prog(st.ratio,800)>.4){F(g,11,800);pill(g,"$629 ≈ 8× $73",4,top+10,COL.xtra)}
+  if(st.most>=0&&prog(st.most,800)>.4){F(g,9.5,800);pill(g,"and 4 months sooner",w-4,top+10,COL.xtra,"right")}
+ })})();
+
+/* s09 minis */
+(function(){const s=$("#s09"),st=steps("s09",["gap","promo","model"]);
+ const m1=k=>{const{g,w,h}=canvas($("#mn1"));g.clearRect(0,0,w,h);[[.3,COL.int,"30%"],[.06,COL.ava,"6%"]].forEach(([r,col,l],i)=>{const bw=(w-50)*r/.3*k;g.fillStyle=col;rr(g,34,6+i*(h/2),bw,h/2-10,4);g.fill();F(g,Math.min(9,h/4),800);T(g,l,2,6+i*(h/2)+h/4,col)})};
+ const m2=k=>{const{g,w,h}=canvas($("#mn2"));g.clearRect(0,0,w,h);const pts=[];for(let i=0;i<=40*k;i++){const x=4+(w-8)*i/40;const v=i<22?0:.8;pts.push([x,h-6-(h-12)*v])}if(pts.length>1)path(g,pts,COL.data,2);if(k>.6){F(g,Math.min(9,h/4.5),800);T(g,"0% → 27%",w-4,12,COL.int,"right")}};
+ const m3=k=>{const{g,w,h}=canvas($("#mn3"));g.clearRect(0,0,w,h);const n=28,cw=(w-4)/n;for(let i=0;i<n;i++){g.globalAlpha=cl(k*n-i);g.strokeStyle=COL.lab;g.strokeRect(2+cw*i+cw*.2,h/2-cw*.3,cw*.6,cw*.6);g.globalAlpha=1}};
+ loop(s,t=>{m1(prog(st.gap,1200));m2(prog(st.promo,1300));m3(prog(st.model,1200))})})();
+
+steps("s10",["b1","b2","b3"]);
+
+/* tool preview: a debt list, two payoff bars, a debt-free date stamping in */
+(function(){const c=$("#cvTool"),s=c.closest(".slide");const st=steps("tool",["set","plan","btn"]);
+ loop(s,t=>{const{g,w,h}=canvas(c);g.clearRect(0,0,w,h);const pw=Math.min(w-4,540),px=2;g.fillStyle="#0e1013";rr(g,px,2,pw,h-4,14);g.fill();g.strokeStyle="#25272d";g.stroke();
+  const k=prog(st.set,1400),kp=prog(st.plan,1600);
+  F(g,Math.min(11,pw*.026),800);T(g,"YOUR DEBTS",px+14,22,COL.soft);
+  const rows=[["personal","$1,800","13%"],["store card","$2,600","29%"],["visa","$4,200","24%"],["car loan","$12,000","7.5%"]];const rh=Math.min(18,(h-96)/4);
+  rows.forEach((r,i)=>{if(k<(i+1)/4.4)return;const y=38+i*rh;F(g,Math.min(10.5,pw*.024),700);T(g,r[0],px+14,y+4,COL.soft);T(g,r[1],px+pw*.38,y+4,COL.soft,"right");T(g,r[2],px+pw*.5,y+4,COL.int,"right")});
+  const by=h-50,bx=px+14,bw=pw-28;
+  [["avalanche",2514/2724,COL.ava,"$2,514"],["snowball",1,COL.snow,"$2,724"]].forEach(([n,v,col,val],i)=>{const y=by+i*20;g.fillStyle="#17181c";rr(g,bx+80,y,bw-140,12,6);g.fill();g.fillStyle=col;rr(g,bx+80,y,(bw-140)*v*kp,12,6);g.fill();F(g,10,800);T(g,n,bx,y+10,col);if(kp>.8)T(g,val,bx+bw,y+10,col,"right")});
+  if(kp>.3){const ks=ease.back(cl((kp-.3)/.5));g.save();g.translate(px+pw-12,50);g.rotate(-.06);g.scale(ks,ks);F(g,Math.min(14,pw*.028),800);const s2="DEBT-FREE JAN 2029",tw=g.measureText(s2).width+18;g.strokeStyle=COL.xtra;g.lineWidth=2;rr(g,-tw,-12,tw,26,6);g.stroke();T(g,s2,-tw+9,6,COL.xtra);g.restore()}
+ })})();
+})();
+</script>
+</body>
+</html>
