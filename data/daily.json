@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:33:57-05:00",
+ "updated": "2027-01-02T06:33:43-05:00",
  "flights": [
   {
    "from": "LGA",
@@ -453,8 +453,36 @@
   }
  ],
  "football": {
-  "label": "Bowl and CFP recap (Dec 23-31)",
+  "label": "Bowl and CFP recap (Dec 23-Jan 1)",
   "results": [
+   {
+    "away": "Iowa",
+    "home": "Notre Dame",
+    "as": 21,
+    "hs": 34,
+    "awayRank": 11,
+    "homeRank": 3,
+    "blurb": "Notre Dame let a 14-0 lead slip to 21-21, then scored the last 13 points to win the Cotton Bowl and reach the CFP semifinals.",
+    "stats": [
+     "CJ Carr: 29/37, 311 yds, 3 TD, INT",
+     "Jordan Faison: 8 rec, 133 yds",
+     "Nolan James Jr.: 23 car, 115 yds"
+    ]
+   },
+   {
+    "away": "BYU",
+    "home": "Georgia",
+    "as": 15,
+    "hs": 31,
+    "awayRank": 10,
+    "homeRank": 1,
+    "blurb": "Georgia scored first on a blocked punt and never trailed in the Peach Bowl to reach the CFP semifinals at 13-1.",
+    "stats": [
+     "Gunner Stockton: 18/27, 167 yds, 2 TD, INT",
+     "Nate Frazier: 19 car, 83 yds, TD",
+     "Georgia: 202 rush yds as a team"
+    ]
+   },
    {
     "away": "USC",
     "home": "Ole Miss",
@@ -480,31 +508,6 @@
      "Anthony Colandrea: 19/30, 211 yds, TD",
      "Quinn Clark: 5 rec, 78 yds, 35-yd winning TD with 1:16 left",
      "Jamal Rule: 21 car, 104 yds, TD"
-    ]
-   },
-   {
-    "away": "SMU",
-    "home": "UCLA",
-    "as": 0,
-    "hs": 30,
-    "homeRank": 15,
-    "blurb": "UCLA shut out SMU in the Sun Bowl for a school-record 11th win, one year after going 3-9.",
-    "stats": [
-     "Madden Iamaleava: 14/19, 177 yds, TD",
-     "UCLA defense: 7 sacks, 2 INT",
-     "SMU: 139 total yds"
-    ]
-   },
-   {
-    "away": "Baylor",
-    "home": "Missouri",
-    "as": 28,
-    "hs": 31,
-    "blurb": "Missouri built a 21-0 lead and held on in the Texas Bowl, which ended with a brawl and eight ejections.",
-    "stats": [
-     "Matt Zollers: 18/25, 286 yds, 3 TD",
-     "Naeshaun Montgomery: 4 rec, 106 yds, TD (long of 79)",
-     "Ryelan Morris (Baylor): 10 car, 109 yds, 2 TD"
     ]
    },
    {
@@ -561,76 +564,60 @@
   ],
   "upcoming": [
    {
-    "away": "Iowa",
-    "home": "Notre Dame",
-    "kick": "2027-01-01T17:00:00Z",
-    "note": "CFP quarterfinal, Cotton Bowl · TNT · Arlington, Tex.",
-    "awayRank": 11,
-    "homeRank": 3
-   },
-   {
-    "away": "BYU",
-    "home": "Georgia",
-    "kick": "2027-01-01T21:00:00Z",
-    "note": "CFP quarterfinal, Peach Bowl · ABC/ESPN · Atlanta",
-    "awayRank": 10,
-    "homeRank": 1
-   },
-   {
-    "away": "Texas",
-    "home": "Wake Forest",
-    "kick": "2027-01-02T01:00:00Z",
-    "note": "CFP quarterfinal, Rose Bowl · ESPN · Pasadena",
-    "awayRank": 5,
-    "homeRank": 4
-   },
-   {
     "away": "Oklahoma",
     "home": "Wisconsin",
     "kick": "2027-01-02T17:00:00Z",
     "note": "Citrus Bowl · ABC · Orlando",
     "awayRank": 17
+   },
+   {
+    "away": "Texas",
+    "home": "Wake Forest",
+    "kick": "2027-01-02T21:00:00Z",
+    "note": "CFP quarterfinal, Rose Bowl · ABC · Pasadena · moved from Friday by storms",
+    "awayRank": 5,
+    "homeRank": 4
    }
   ],
   "poll": "AP Top 25, Week 15 (Dec 6, final regular-season poll)"
  },
  "location": {
-  "name": "Aït Benhaddou",
-  "wiki": "Aït_Benhaddou",
-  "country": "Morocco",
-  "region": "Ounila Valley, southeastern Morocco",
-  "lat": 31.0472,
-  "lon": -7.1289,
-  "tagline": "A mud-brick fortress town that keeps landing movie roles.",
-  "intro": "Aït Benhaddou is a walled village (a ksar) of packed earth and clay brick on a hill above the Ounila River. It guarded a caravan route across the Sahara near a pass through the Atlas Mountains. A few families still live inside the walls.",
+  "name": "Raja Ampat Islands",
+  "wiki": "Raja_Ampat_Islands",
+  "country": "Indonesia",
+  "region": "Southwest Papua, off the northwest tip of New Guinea",
+  "lat": -0.2333,
+  "lon": 130.5078,
+  "tagline": "The richest coral reefs on Earth, under a maze of green islands.",
+  "intro": "Raja Ampat is a chain of jungle-covered islands just south of the equator, off the western end of New Guinea. Divers come for the reefs, which hold more kinds of coral and fish than almost anywhere else.",
   "stats": [
    {
-    "label": "Fortified since",
-    "value": "11th century"
+    "label": "Islands",
+    "value": "612 (over 1,500 with cays and shoals)"
    },
    {
-    "label": "UNESCO site since",
-    "value": "1987"
+    "label": "Land area",
+    "value": "8,034 km² (3,102 sq mi)"
    },
    {
-    "label": "Protected core",
-    "value": "3.03 ha (7.5 acres)"
+    "label": "Hard coral species",
+    "value": "Over 500"
    },
    {
-    "label": "From Ouarzazate",
-    "value": "About 30 km (19 mi)"
+    "label": "UNESCO biosphere reserve",
+    "value": "Since 2025"
    }
   ],
   "facts": [
-   "Gladiator, The Mummy, Lawrence of Arabia and Kingdom of Heaven all filmed here.",
-   "It also shows up in Game of Thrones.",
-   "People have fortified the spot since the 11th century, but the buildings standing today are thought to date from the 17th century or later.",
-   "A fortified granary sits at the very top of the hill.",
-   "Most residents now live in a modern village across the river. A footbridge finished in 2011 links the two."
+   "The name means \"Four Kings.\" It comes from a local legend about seven eggs.",
+   "About 75% of the world's known hard coral species have been recorded here.",
+   "In 2012, fish expert Gerry Allen counted 374 species on a single dive at Cape Kri, a record at the time.",
+   "More than 100 reef fish species here are found nowhere else.",
+   "Surveys have recorded about 700 species of mollusks."
   ],
-  "bestTime": "March to May and September to November. Summers get very hot, and winter nights are cold.",
-  "gettingThere": "Royal Air Maroc flies nonstop from JFK to Casablanca. Connect to Ouarzazate, then drive about 30 minutes. From Marrakesh, it's about a 4-hour drive over the mountains.",
-  "tip": "Go at sunrise or near sunset, when the tour groups are gone and the walls glow orange. Wear sturdy shoes, because the paths are uneven."
+  "bestTime": "October to April, when the seas are calmest. Heavier rain falls from May to October.",
+  "gettingThere": "No nonstop from New York. Fly JFK to Jakarta with one connection, then about 4.5 hours to Sorong, then a 2-hour ferry to Waisai.",
+  "tip": "Take the overnight flight from Jakarta so you land in Sorong in time for the morning ferry, and check the ferry times before you book."
  },
  "flightsNote": "Real fares from Kayak searches run Nov 9 with your exact pass window, JFK/LGA/EWR only. San Juan and Aguadilla are always included.",
  "markets": {
@@ -679,24 +666,24 @@
    {
     "game": "Buffalo Bills @ Miami Dolphins",
     "kick": "2027-01-03T18:00:00Z",
-    "spread": "BUF −16.5",
+    "spread": "BUF −15.5",
     "total": "44.5",
-    "ml": "BUF −1840 / MIA +980",
+    "ml": "BUF −1740 / MIA +950",
     "bills": true
    },
    {
     "game": "Texas @ Wake Forest",
-    "kick": "2027-01-02T01:00:00Z",
+    "kick": "2027-01-02T21:00:00Z",
     "spread": "TEX −3.5",
-    "total": "43.5",
-    "ml": "TEX −175 / WAKE +145"
+    "total": "49.5",
+    "ml": "TEX −185 / WAKE +154"
    },
    {
-    "game": "Iowa @ Notre Dame",
-    "kick": "2027-01-01T17:00:00Z",
-    "spread": "ND −10.5",
-    "total": "44.5",
-    "ml": "IOWA +310 / ND −395"
+    "game": "Oklahoma @ Wisconsin",
+    "kick": "2027-01-02T17:00:00Z",
+    "spread": "OU −1.5",
+    "total": "38.5",
+    "ml": "OU −115 / WIS −105"
    }
   ],
   "probs": [
@@ -711,11 +698,6 @@
     "p": 84
    },
    {
-    "game": "BYU @ Georgia",
-    "fav": "Georgia",
-    "p": 82
-   },
-   {
     "game": "Commanders @ Jaguars",
     "fav": "Jaguars",
     "p": 82
@@ -724,8 +706,13 @@
     "game": "Chiefs @ Chargers",
     "fav": "Chiefs",
     "p": 77
+   },
+   {
+    "game": "Ohio @ North Dakota State",
+    "fav": "North Dakota State",
+    "p": 75
    }
   ],
-  "sources": "CNBC, Swingfolio and Yahoo Finance (Dec 31 close); lines DraftKings via ESPN; probabilities ESPN predictor (Jan 1)"
+  "sources": "CNBC, Swingfolio and Yahoo Finance (Dec 31 close; markets closed Jan 1); lines DraftKings via ESPN; probabilities ESPN predictor (Jan 2)"
  }
 }

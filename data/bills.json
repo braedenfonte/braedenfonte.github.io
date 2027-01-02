@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:33:57-05:00",
+ "updated": "2027-01-02T06:33:43-05:00",
  "team": "Buffalo Bills",
  "record": {
   "w": 13,
@@ -176,20 +176,20 @@
  },
  "news": [
   {
-   "h": "Moore misses practice again",
-   "b": "DJ Moore (knee) sat out Thursday for the second straight day, and Dalton Kincaid (hip) was also missing. Both are listed as questionable, and so is Dawson Knox (ankle)."
+   "h": "Moore and Knox out Sunday",
+   "b": "DJ Moore (knee), Dawson Knox (ankle/knee) and Keleki Latu (thumb) are ruled out at Miami. Dalton Kincaid (hip) is questionable."
   },
   {
-   "h": "Allen backs Brady for Coach of the Year",
-   "b": "Josh Allen says Joe Brady belongs in the conversation. Brady's 13 wins in his first season already tie the most by any Bills coach in a year."
+   "h": "Shakir closes in on 1,000",
+   "b": "Khalil Shakir has 963 receiving yards. He needs 37 more at Miami for his first 1,000-yard season."
+  },
+  {
+   "h": "Rousseau should play",
+   "b": "Joe Brady said Greg Rousseau \"will be good\" for Sunday. DeWayne Carter, Landon Jackson, Javon Solomon and Zane Durant are questionable."
   },
   {
    "h": "One win from the No. 1 seed",
    "b": "A win at Miami on Sunday locks up the AFC's only bye and home field. It would be the Bills' first No. 1 seed since the 1993 season."
-  },
-  {
-   "h": "Six Bills make the Pro Bowl",
-   "b": "Josh Allen, James Cook, Dion Dawkins, O'Cyrus Torrence, Amani Hooker and Greg Rousseau were picked. It's six in a row for Dawkins."
   }
  ],
  "schedule": [
@@ -208,5 +208,5 @@
    "note": "Date and time may flex"
   }
  ],
- "source": "ESPN, AP, Yahoo Sports (Dec 31-Jan 1)"
+ "source": "ESPN, buffalobills.com, CBS Sports, SI (Jan 1-2)"
 }
